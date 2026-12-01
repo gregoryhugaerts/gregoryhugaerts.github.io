@@ -3,11 +3,11 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-07-30 Thu 22:23 -->
+<!-- 2026-08-07 Fri 15:46 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Wireshark</title>
-<meta name="author" content="Gregory Hugaerts" />
+<meta name="author" content="termux" />
 <meta name="generator" content="Org Mode" />
 <link rel="stylesheet" href="style.css" type="text/css"/>
 <style type='text/css'>
@@ -860,24 +860,6 @@ pre {
 </head>
 <body>
 <div id="preamble" class="status">
-<div id='generated-header' class='generated'><header>
- <nav>
-<a class='nav-title'href='/index.html' >
-Gregory Hugaerts
-</a>
-<input id='nav-toggle-top' class='nav-toggle' type='checkbox'>
-<label class='nav-button' for='nav-toggle-top'><span/></label>
-<div class='separator menu-sep'></div>
-<ul class='nav-list'>
-<li class='nav-item'>
-<a class='nav-link' href='/index.html'>
-Knowledge Base</a>
-</li>
-</ul>
-<div class='separator'></div>
-</nav>
-</header>
-</div>
 <div id='view-controls'><div id='toggle-mode' title='Mode'>&#9788;</div><div id='goto-top' title='Top'>&#8963;</div><div id='toggle-toc' title='Contents'>&#9776;</div></div>
 </div>
 <div id="content" class="content">
@@ -886,32 +868,32 @@ Knowledge Base</a>
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgec85bff">Capture</a>
+<li><a href="#org8571285">Capture</a>
 <ul>
-<li><a href="#orgb2bf20b">Capture Filters (set before capture starts)</a></li>
+<li><a href="#org4df349f">Capture Filters (set before capture starts)</a></li>
 </ul>
 </li>
-<li><a href="#orgf61e5b8">Display Filters</a>
+<li><a href="#orgfa2027e">Display Filters</a>
 <ul>
-<li><a href="#orgbed9749">Basic</a></li>
-<li><a href="#org80b7a57">Combining Filters</a></li>
-<li><a href="#org8c8961b">HTTP-Specific</a></li>
-<li><a href="#org4805a1c">DNS-Specific</a></li>
-<li><a href="#orgd764a26">TCP Stream Analysis</a></li>
+<li><a href="#org67355b2">Basic</a></li>
+<li><a href="#orgb810728">Combining Filters</a></li>
+<li><a href="#org86b93a3">HTTP-Specific</a></li>
+<li><a href="#org234e77a">DNS-Specific</a></li>
+<li><a href="#org233e549">TCP Stream Analysis</a></li>
 </ul>
 </li>
-<li><a href="#org490a3f0">Security and Malware Analysis Use</a>
+<li><a href="#orgf92029c">Security and Malware Analysis Use</a>
 <ul>
-<li><a href="#org5e1df9c">Following a Conversation</a></li>
-<li><a href="#org13778e0">Extracting Files from a Capture</a></li>
-<li><a href="#org3b76176">Identifying C2 Beaconing</a></li>
-<li><a href="#org57cc1c0">Credential Capture</a></li>
-<li><a href="#org9558c10">DNS Tunnelling / DGA Indicators</a></li>
+<li><a href="#org1198ba5">Following a Conversation</a></li>
+<li><a href="#org23da596">Extracting Files from a Capture</a></li>
+<li><a href="#org75b3630">Identifying C2 Beaconing</a></li>
+<li><a href="#org6560b04">Credential Capture</a></li>
+<li><a href="#orge3bc883">DNS Tunnelling / DGA Indicators</a></li>
 </ul>
 </li>
-<li><a href="#org8aeed75">Statistics Menu</a></li>
-<li><a href="#orge95ddfb">Command Line — tshark</a></li>
-<li><a href="#org6cd7aa7">Tips</a></li>
+<li><a href="#org3f85b3c">Statistics Menu</a></li>
+<li><a href="#orgc9ef76b">Command Line — tshark</a></li>
+<li><a href="#orgc726be3">Tips</a></li>
 </ul>
 </div>
 </div>
@@ -931,15 +913,15 @@ Related: <a href="Malware Analysis.html">Malware Analysis</a>
          <a href="20260314T005740--pivoting__concept_cybersecurity.html">Pivoting</a>
 	 <a href="20260206T060720--pcap__concept_cybersecurity.html">PCAP</a>
 </p>
-<div id="outline-container-orgec85bff" class="outline-2">
-<h2 id="orgec85bff">Capture</h2>
-<div class="outline-text-2" id="text-orgec85bff">
+<div id="outline-container-org8571285" class="outline-2">
+<h2 id="org8571285">Capture</h2>
+<div class="outline-text-2" id="text-org8571285">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_cb0f78c93aa04cb98e9cc13f7134eb70>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_284975f73f4d4adbbca82ca2bf68ae96>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_cb0f78c93aa04cb98e9cc13f7134eb70=document.querySelector('button[name=btn_cb0f78c93aa04cb98e9cc13f7134eb70]');
-copyBtnbtn_cb0f78c93aa04cb98e9cc13f7134eb70.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`Capture → choose interface → start (shark fin icon)\nCtrl+E       — stop/start capture\nCtrl+S       — save capture\nFile → Open — load a .pcap/.pcapng for offline analysis\n`);copyBtnbtn_cb0f78c93aa04cb98e9cc13f7134eb70.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_cb0f78c93aa04cb98e9cc13f7134eb70.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_284975f73f4d4adbbca82ca2bf68ae96=document.querySelector('button[name=btn_284975f73f4d4adbbca82ca2bf68ae96]');
+copyBtnbtn_284975f73f4d4adbbca82ca2bf68ae96.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`Capture → choose interface → start (shark fin icon)\nCtrl+E       — stop/start capture\nCtrl+S       — save capture\nFile → Open — load a .pcap/.pcapng for offline analysis\n`);copyBtnbtn_284975f73f4d4adbbca82ca2bf68ae96.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_284975f73f4d4adbbca82ca2bf68ae96.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -950,15 +932,15 @@ File &#8594; Open &#8212; load a .pcap/.pcapng for offline analysis
 </pre>
 </div></div>
 </div>
-<div id="outline-container-orgb2bf20b" class="outline-3">
-<h3 id="orgb2bf20b">Capture Filters (set before capture starts)</h3>
-<div class="outline-text-3" id="text-orgb2bf20b">
+<div id="outline-container-org4df349f" class="outline-3">
+<h3 id="org4df349f">Capture Filters (set before capture starts)</h3>
+<div class="outline-text-3" id="text-org4df349f">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_a139e326d4074cd4a9486251ed69269b>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_59955d42128845fd94e92fffb05525db>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_a139e326d4074cd4a9486251ed69269b=document.querySelector('button[name=btn_a139e326d4074cd4a9486251ed69269b]');
-copyBtnbtn_a139e326d4074cd4a9486251ed69269b.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`host 192.168.1.10              # traffic to/from a specific host\nnet 192.168.1.0/24             # traffic within a subnet\nport 443                       # traffic on a specific port\nhost 192.168.1.10 and port 80  # combine conditions\nnot arp and not icmp           # exclude noise\n`);copyBtnbtn_a139e326d4074cd4a9486251ed69269b.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_a139e326d4074cd4a9486251ed69269b.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_59955d42128845fd94e92fffb05525db=document.querySelector('button[name=btn_59955d42128845fd94e92fffb05525db]');
+copyBtnbtn_59955d42128845fd94e92fffb05525db.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`host 192.168.1.10              # traffic to/from a specific host\nnet 192.168.1.0/24             # traffic within a subnet\nport 443                       # traffic on a specific port\nhost 192.168.1.10 and port 80  # combine conditions\nnot arp and not icmp           # exclude noise\n`);copyBtnbtn_59955d42128845fd94e92fffb05525db.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_59955d42128845fd94e92fffb05525db.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -972,23 +954,23 @@ not arp and not icmp           # exclude noise
 </div>
 </div>
 </div>
-<div id="outline-container-orgf61e5b8" class="outline-2">
-<h2 id="orgf61e5b8">Display Filters</h2>
-<div class="outline-text-2" id="text-orgf61e5b8">
+<div id="outline-container-orgfa2027e" class="outline-2">
+<h2 id="orgfa2027e">Display Filters</h2>
+<div class="outline-text-2" id="text-orgfa2027e">
 <p>
 Applied after capture, in the filter bar. Different syntax from
 capture filters.
 </p>
 </div>
-<div id="outline-container-orgbed9749" class="outline-3">
-<h3 id="orgbed9749">Basic</h3>
-<div class="outline-text-3" id="text-orgbed9749">
+<div id="outline-container-org67355b2" class="outline-3">
+<h3 id="org67355b2">Basic</h3>
+<div class="outline-text-3" id="text-org67355b2">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_f19e619843964af48ae61d21f5a341b7>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_6c36c7ac280742c3a91d60e93aacf283>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_f19e619843964af48ae61d21f5a341b7=document.querySelector('button[name=btn_f19e619843964af48ae61d21f5a341b7]');
-copyBtnbtn_f19e619843964af48ae61d21f5a341b7.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`ip.addr == 192.168.1.10              # traffic to/from this IP\nip.src == 192.168.1.10               # source only\nip.dst == 192.168.1.10               # destination only\ntcp.port == 443\nudp.port == 53\nhttp\ndns\ntls\n`);copyBtnbtn_f19e619843964af48ae61d21f5a341b7.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_f19e619843964af48ae61d21f5a341b7.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_6c36c7ac280742c3a91d60e93aacf283=document.querySelector('button[name=btn_6c36c7ac280742c3a91d60e93aacf283]');
+copyBtnbtn_6c36c7ac280742c3a91d60e93aacf283.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`ip.addr == 192.168.1.10              # traffic to/from this IP\nip.src == 192.168.1.10               # source only\nip.dst == 192.168.1.10               # destination only\ntcp.port == 443\nudp.port == 53\nhttp\ndns\ntls\n`);copyBtnbtn_6c36c7ac280742c3a91d60e93aacf283.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_6c36c7ac280742c3a91d60e93aacf283.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -1004,15 +986,15 @@ tls
 </div></div>
 </div>
 </div>
-<div id="outline-container-org80b7a57" class="outline-3">
-<h3 id="org80b7a57">Combining Filters</h3>
-<div class="outline-text-3" id="text-org80b7a57">
+<div id="outline-container-orgb810728" class="outline-3">
+<h3 id="orgb810728">Combining Filters</h3>
+<div class="outline-text-3" id="text-orgb810728">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_92a85471feb04d79b6e6b05bda9a2075>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_da929f8947894e5f8c3317a873a9e863>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_92a85471feb04d79b6e6b05bda9a2075=document.querySelector('button[name=btn_92a85471feb04d79b6e6b05bda9a2075]');
-copyBtnbtn_92a85471feb04d79b6e6b05bda9a2075.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`ip.addr == 192.168.1.10 and tcp.port == 443\nhttp.request.method == \"POST\"\nhttp and ip.addr == 192.168.1.10\nnot (ip.addr == 192.168.1.1)         # exclude an address (e.g. gateway noise)\n`);copyBtnbtn_92a85471feb04d79b6e6b05bda9a2075.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_92a85471feb04d79b6e6b05bda9a2075.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_da929f8947894e5f8c3317a873a9e863=document.querySelector('button[name=btn_da929f8947894e5f8c3317a873a9e863]');
+copyBtnbtn_da929f8947894e5f8c3317a873a9e863.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`ip.addr == 192.168.1.10 and tcp.port == 443\nhttp.request.method == \"POST\"\nhttp and ip.addr == 192.168.1.10\nnot (ip.addr == 192.168.1.1)         # exclude an address (e.g. gateway noise)\n`);copyBtnbtn_da929f8947894e5f8c3317a873a9e863.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_da929f8947894e5f8c3317a873a9e863.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -1024,15 +1006,15 @@ not (ip.addr == 192.168.1.1)         # exclude an address (e.g. gateway noise)
 </div></div>
 </div>
 </div>
-<div id="outline-container-org8c8961b" class="outline-3">
-<h3 id="org8c8961b">HTTP-Specific</h3>
-<div class="outline-text-3" id="text-org8c8961b">
+<div id="outline-container-org86b93a3" class="outline-3">
+<h3 id="org86b93a3">HTTP-Specific</h3>
+<div class="outline-text-3" id="text-org86b93a3">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_abece0f436e6484786cb5263deeae09f>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_b63dde5a71e24cffaa025326a3b9954f>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_abece0f436e6484786cb5263deeae09f=document.querySelector('button[name=btn_abece0f436e6484786cb5263deeae09f]');
-copyBtnbtn_abece0f436e6484786cb5263deeae09f.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`http.request                          # all HTTP requests\nhttp.request.method == \"POST\"\nhttp.request.uri contains \"login\"\nhttp.response.code == 200\nhttp contains \"password\"              # search payload for plaintext credentials\n`);copyBtnbtn_abece0f436e6484786cb5263deeae09f.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_abece0f436e6484786cb5263deeae09f.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_b63dde5a71e24cffaa025326a3b9954f=document.querySelector('button[name=btn_b63dde5a71e24cffaa025326a3b9954f]');
+copyBtnbtn_b63dde5a71e24cffaa025326a3b9954f.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`http.request                          # all HTTP requests\nhttp.request.method == \"POST\"\nhttp.request.uri contains \"login\"\nhttp.response.code == 200\nhttp contains \"password\"              # search payload for plaintext credentials\n`);copyBtnbtn_b63dde5a71e24cffaa025326a3b9954f.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_b63dde5a71e24cffaa025326a3b9954f.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -1045,15 +1027,15 @@ http contains "password"              # search payload for plaintext credentials
 </div></div>
 </div>
 </div>
-<div id="outline-container-org4805a1c" class="outline-3">
-<h3 id="org4805a1c">DNS-Specific</h3>
-<div class="outline-text-3" id="text-org4805a1c">
+<div id="outline-container-org234e77a" class="outline-3">
+<h3 id="org234e77a">DNS-Specific</h3>
+<div class="outline-text-3" id="text-org234e77a">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_d4e18148a2ed47bbb7905d7becb81000>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_044dfc977ce0439ba346c625746fb6a7>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_d4e18148a2ed47bbb7905d7becb81000=document.querySelector('button[name=btn_d4e18148a2ed47bbb7905d7becb81000]');
-copyBtnbtn_d4e18148a2ed47bbb7905d7becb81000.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`dns.qry.name contains \"suspicious\"\ndns.flags.response == 0               # queries only, not responses\ndns.qry.type == 1                     # A record queries\n`);copyBtnbtn_d4e18148a2ed47bbb7905d7becb81000.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_d4e18148a2ed47bbb7905d7becb81000.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_044dfc977ce0439ba346c625746fb6a7=document.querySelector('button[name=btn_044dfc977ce0439ba346c625746fb6a7]');
+copyBtnbtn_044dfc977ce0439ba346c625746fb6a7.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`dns.qry.name contains \"suspicious\"\ndns.flags.response == 0               # queries only, not responses\ndns.qry.type == 1                     # A record queries\n`);copyBtnbtn_044dfc977ce0439ba346c625746fb6a7.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_044dfc977ce0439ba346c625746fb6a7.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -1064,15 +1046,15 @@ dns.qry.type == 1                     # A record queries
 </div></div>
 </div>
 </div>
-<div id="outline-container-orgd764a26" class="outline-3">
-<h3 id="orgd764a26">TCP Stream Analysis</h3>
-<div class="outline-text-3" id="text-orgd764a26">
+<div id="outline-container-org233e549" class="outline-3">
+<h3 id="org233e549">TCP Stream Analysis</h3>
+<div class="outline-text-3" id="text-org233e549">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_f9e20702064a46218b45f16251c80264>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_b1a0cd57a2b245c9872c12144f5b5e75>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_f9e20702064a46218b45f16251c80264=document.querySelector('button[name=btn_f9e20702064a46218b45f16251c80264]');
-copyBtnbtn_f9e20702064a46218b45f16251c80264.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`tcp.stream eq 5                       # isolate a single conversation\ntcp.flags.syn == 1 and tcp.flags.ack == 0   # SYN packets — connection attempts\ntcp.analysis.retransmission           # retransmitted packets — possible issues\ntcp.analysis.flags                    # any TCP anomaly\n`);copyBtnbtn_f9e20702064a46218b45f16251c80264.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_f9e20702064a46218b45f16251c80264.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_b1a0cd57a2b245c9872c12144f5b5e75=document.querySelector('button[name=btn_b1a0cd57a2b245c9872c12144f5b5e75]');
+copyBtnbtn_b1a0cd57a2b245c9872c12144f5b5e75.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`tcp.stream eq 5                       # isolate a single conversation\ntcp.flags.syn == 1 and tcp.flags.ack == 0   # SYN packets — connection attempts\ntcp.analysis.retransmission           # retransmitted packets — possible issues\ntcp.analysis.flags                    # any TCP anomaly\n`);copyBtnbtn_b1a0cd57a2b245c9872c12144f5b5e75.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_b1a0cd57a2b245c9872c12144f5b5e75.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -1085,19 +1067,19 @@ tcp.analysis.flags                    # any TCP anomaly
 </div>
 </div>
 </div>
-<div id="outline-container-org490a3f0" class="outline-2">
-<h2 id="org490a3f0">Security and Malware Analysis Use</h2>
-<div class="outline-text-2" id="text-org490a3f0">
+<div id="outline-container-orgf92029c" class="outline-2">
+<h2 id="orgf92029c">Security and Malware Analysis Use</h2>
+<div class="outline-text-2" id="text-orgf92029c">
 </div>
-<div id="outline-container-org5e1df9c" class="outline-3">
-<h3 id="org5e1df9c">Following a Conversation</h3>
-<div class="outline-text-3" id="text-org5e1df9c">
+<div id="outline-container-org1198ba5" class="outline-3">
+<h3 id="org1198ba5">Following a Conversation</h3>
+<div class="outline-text-3" id="text-org1198ba5">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_44fb3db11c4b4491bdc1e7e08735717c>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_e7bba877a2bb4a14a97316ef7deb7818>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_44fb3db11c4b4491bdc1e7e08735717c=document.querySelector('button[name=btn_44fb3db11c4b4491bdc1e7e08735717c]');
-copyBtnbtn_44fb3db11c4b4491bdc1e7e08735717c.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`Right-click packet → Follow → TCP Stream / HTTP Stream\n# Reconstructs the full conversation in readable form —\n# fastest way to read plaintext credentials, exfiltrated data,\n# or C2 commands sent in cleartext\n`);copyBtnbtn_44fb3db11c4b4491bdc1e7e08735717c.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_44fb3db11c4b4491bdc1e7e08735717c.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_e7bba877a2bb4a14a97316ef7deb7818=document.querySelector('button[name=btn_e7bba877a2bb4a14a97316ef7deb7818]');
+copyBtnbtn_e7bba877a2bb4a14a97316ef7deb7818.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`Right-click packet → Follow → TCP Stream / HTTP Stream\n# Reconstructs the full conversation in readable form —\n# fastest way to read plaintext credentials, exfiltrated data,\n# or C2 commands sent in cleartext\n`);copyBtnbtn_e7bba877a2bb4a14a97316ef7deb7818.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_e7bba877a2bb4a14a97316ef7deb7818.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -1109,15 +1091,15 @@ let res = copyTextToClipboard(`Right-click packet → Follow → TCP Stream / HT
 </div></div>
 </div>
 </div>
-<div id="outline-container-org13778e0" class="outline-3">
-<h3 id="org13778e0">Extracting Files from a Capture</h3>
-<div class="outline-text-3" id="text-org13778e0">
+<div id="outline-container-org23da596" class="outline-3">
+<h3 id="org23da596">Extracting Files from a Capture</h3>
+<div class="outline-text-3" id="text-org23da596">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_93bb828bdaa84aaba7b7c31c8dc8ef52>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_6edec98905cf4ca9816d446d0c14a03f>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_93bb828bdaa84aaba7b7c31c8dc8ef52=document.querySelector('button[name=btn_93bb828bdaa84aaba7b7c31c8dc8ef52]');
-copyBtnbtn_93bb828bdaa84aaba7b7c31c8dc8ef52.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`File → Export Objects → HTTP (or SMB, DICOM, etc.)\n# Lists every file transferred in the capture — save any of\n# interest for separate analysis (e.g. malware dropped via HTTP)\n`);copyBtnbtn_93bb828bdaa84aaba7b7c31c8dc8ef52.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_93bb828bdaa84aaba7b7c31c8dc8ef52.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_6edec98905cf4ca9816d446d0c14a03f=document.querySelector('button[name=btn_6edec98905cf4ca9816d446d0c14a03f]');
+copyBtnbtn_6edec98905cf4ca9816d446d0c14a03f.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`File → Export Objects → HTTP (or SMB, DICOM, etc.)\n# Lists every file transferred in the capture — save any of\n# interest for separate analysis (e.g. malware dropped via HTTP)\n`);copyBtnbtn_6edec98905cf4ca9816d446d0c14a03f.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_6edec98905cf4ca9816d446d0c14a03f.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -1128,15 +1110,15 @@ let res = copyTextToClipboard(`File → Export Objects → HTTP (or SMB, DICOM, 
 </div></div>
 </div>
 </div>
-<div id="outline-container-org3b76176" class="outline-3">
-<h3 id="org3b76176">Identifying C2 Beaconing</h3>
-<div class="outline-text-3" id="text-org3b76176">
+<div id="outline-container-org75b3630" class="outline-3">
+<h3 id="org75b3630">Identifying C2 Beaconing</h3>
+<div class="outline-text-3" id="text-org75b3630">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_25120eaccde143ac8d6811a67528bb68>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_9bb516171a7a4fb395b3dc56b48b5a96>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_25120eaccde143ac8d6811a67528bb68=document.querySelector('button[name=btn_25120eaccde143ac8d6811a67528bb68]');
-copyBtnbtn_25120eaccde143ac8d6811a67528bb68.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`Statistics → Conversations → sort by Duration or Packets\n# Look for: regular-interval connections to the same destination,\n# small consistent packet sizes, long-duration single conversations\n\n# Filter to isolate a suspect destination\nip.addr == <suspect_C2_IP>\n\n# Statistics → IO Graph — visualise traffic over time, beaconing\n# shows as regular spikes at consistent intervals\n`);copyBtnbtn_25120eaccde143ac8d6811a67528bb68.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_25120eaccde143ac8d6811a67528bb68.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_9bb516171a7a4fb395b3dc56b48b5a96=document.querySelector('button[name=btn_9bb516171a7a4fb395b3dc56b48b5a96]');
+copyBtnbtn_9bb516171a7a4fb395b3dc56b48b5a96.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`Statistics → Conversations → sort by Duration or Packets\n# Look for: regular-interval connections to the same destination,\n# small consistent packet sizes, long-duration single conversations\n\n# Filter to isolate a suspect destination\nip.addr == <suspect_C2_IP>\n\n# Statistics → IO Graph — visualise traffic over time, beaconing\n# shows as regular spikes at consistent intervals\n`);copyBtnbtn_9bb516171a7a4fb395b3dc56b48b5a96.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_9bb516171a7a4fb395b3dc56b48b5a96.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -1153,15 +1135,15 @@ ip.addr == &lt;suspect_C2_IP&gt;
 </div></div>
 </div>
 </div>
-<div id="outline-container-org57cc1c0" class="outline-3">
-<h3 id="org57cc1c0">Credential Capture</h3>
-<div class="outline-text-3" id="text-org57cc1c0">
+<div id="outline-container-org6560b04" class="outline-3">
+<h3 id="org6560b04">Credential Capture</h3>
+<div class="outline-text-3" id="text-org6560b04">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_986ec795f1bb48c58ddda62fc023c251>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_7ddf5f91441045ba83c11ee64f6839da>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_986ec795f1bb48c58ddda62fc023c251=document.querySelector('button[name=btn_986ec795f1bb48c58ddda62fc023c251]');
-copyBtnbtn_986ec795f1bb48c58ddda62fc023c251.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`http contains \"password\"\nhttp.request.method == \"POST\" and http contains \"pass\"\nftp.request.command == \"PASS\"\n`);copyBtnbtn_986ec795f1bb48c58ddda62fc023c251.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_986ec795f1bb48c58ddda62fc023c251.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_7ddf5f91441045ba83c11ee64f6839da=document.querySelector('button[name=btn_7ddf5f91441045ba83c11ee64f6839da]');
+copyBtnbtn_7ddf5f91441045ba83c11ee64f6839da.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`http contains \"password\"\nhttp.request.method == \"POST\" and http contains \"pass\"\nftp.request.command == \"PASS\"\n`);copyBtnbtn_7ddf5f91441045ba83c11ee64f6839da.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_7ddf5f91441045ba83c11ee64f6839da.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -1172,15 +1154,15 @@ ftp.request.command == "PASS"
 </div></div>
 </div>
 </div>
-<div id="outline-container-org9558c10" class="outline-3">
-<h3 id="org9558c10">DNS Tunnelling / DGA Indicators</h3>
-<div class="outline-text-3" id="text-org9558c10">
+<div id="outline-container-orge3bc883" class="outline-3">
+<h3 id="orge3bc883">DNS Tunnelling / DGA Indicators</h3>
+<div class="outline-text-3" id="text-orge3bc883">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_279a0935da08434788643c7f3e6e4e55>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_6c591b072f234c1fbe35d8fe16cdb6dc>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_279a0935da08434788643c7f3e6e4e55=document.querySelector('button[name=btn_279a0935da08434788643c7f3e6e4e55]');
-copyBtnbtn_279a0935da08434788643c7f3e6e4e55.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`dns.qry.name.len > 50              # unusually long queries\ndns and frame.len > 100            # oversized DNS packets (data exfil)\n# DGA domains often appear as long, random-looking subdomains —\n# sort Statistics → DNS by query name to spot patterns\n`);copyBtnbtn_279a0935da08434788643c7f3e6e4e55.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_279a0935da08434788643c7f3e6e4e55.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_6c591b072f234c1fbe35d8fe16cdb6dc=document.querySelector('button[name=btn_6c591b072f234c1fbe35d8fe16cdb6dc]');
+copyBtnbtn_6c591b072f234c1fbe35d8fe16cdb6dc.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`dns.qry.name.len > 50              # unusually long queries\ndns and frame.len > 100            # oversized DNS packets (data exfil)\n# DGA domains often appear as long, random-looking subdomains —\n# sort Statistics → DNS by query name to spot patterns\n`);copyBtnbtn_6c591b072f234c1fbe35d8fe16cdb6dc.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_6c591b072f234c1fbe35d8fe16cdb6dc.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -1193,15 +1175,15 @@ dns and frame.len &gt; 100            # oversized DNS packets (data exfil)
 </div>
 </div>
 </div>
-<div id="outline-container-org8aeed75" class="outline-2">
-<h2 id="org8aeed75">Statistics Menu</h2>
-<div class="outline-text-2" id="text-org8aeed75">
+<div id="outline-container-org3f85b3c" class="outline-2">
+<h2 id="org3f85b3c">Statistics Menu</h2>
+<div class="outline-text-2" id="text-org3f85b3c">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_dcb6a4be09b24879b28c0e478c95658e>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_9cf9e897ae234d62b04a18110c1437bb>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_dcb6a4be09b24879b28c0e478c95658e=document.querySelector('button[name=btn_dcb6a4be09b24879b28c0e478c95658e]');
-copyBtnbtn_dcb6a4be09b24879b28c0e478c95658e.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`Statistics → Protocol Hierarchy   — breakdown of traffic by protocol\nStatistics → Conversations        — every host pair, sortable by volume\nStatistics → Endpoints            — every unique host involved\nStatistics → IO Graph             — traffic volume over time, spot beaconing\n`);copyBtnbtn_dcb6a4be09b24879b28c0e478c95658e.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_dcb6a4be09b24879b28c0e478c95658e.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_9cf9e897ae234d62b04a18110c1437bb=document.querySelector('button[name=btn_9cf9e897ae234d62b04a18110c1437bb]');
+copyBtnbtn_9cf9e897ae234d62b04a18110c1437bb.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`Statistics → Protocol Hierarchy   — breakdown of traffic by protocol\nStatistics → Conversations        — every host pair, sortable by volume\nStatistics → Endpoints            — every unique host involved\nStatistics → IO Graph             — traffic volume over time, spot beaconing\n`);copyBtnbtn_9cf9e897ae234d62b04a18110c1437bb.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_9cf9e897ae234d62b04a18110c1437bb.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -1213,20 +1195,20 @@ Statistics &#8594; IO Graph             &#8212; traffic volume over time, spot b
 </div></div>
 </div>
 </div>
-<div id="outline-container-orge95ddfb" class="outline-2">
-<h2 id="orge95ddfb">Command Line — tshark</h2>
-<div class="outline-text-2" id="text-orge95ddfb">
+<div id="outline-container-orgc9ef76b" class="outline-2">
+<h2 id="orgc9ef76b">Command Line — tshark</h2>
+<div class="outline-text-2" id="text-orgc9ef76b">
 <p>
 For scripted or headless analysis, <code>tshark</code> provides the same
 engine without the GUI.
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_cd6296462b3543718fae2a2f4fb931b3>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_fe6b9c714c8343bbb0d640a0794c4ef4>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_cd6296462b3543718fae2a2f4fb931b3=document.querySelector('button[name=btn_cd6296462b3543718fae2a2f4fb931b3]');
-copyBtnbtn_cd6296462b3543718fae2a2f4fb931b3.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Capture to file\ntshark -i eth0 -w capture.pcap\n\n# Read and filter an existing capture\ntshark -r capture.pcap -Y \"http.request\"\n\n# Extract specific fields\ntshark -r capture.pcap -Y \"dns\" -T fields -e dns.qry.name | sort -u\n`);copyBtnbtn_cd6296462b3543718fae2a2f4fb931b3.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_cd6296462b3543718fae2a2f4fb931b3.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_fe6b9c714c8343bbb0d640a0794c4ef4=document.querySelector('button[name=btn_fe6b9c714c8343bbb0d640a0794c4ef4]');
+copyBtnbtn_fe6b9c714c8343bbb0d640a0794c4ef4.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Capture to file\ntshark -i eth0 -w capture.pcap\n\n# Read and filter an existing capture\ntshark -r capture.pcap -Y \"http.request\"\n\n# Extract specific fields\ntshark -r capture.pcap -Y \"dns\" -T fields -e dns.qry.name | sort -u\n`);copyBtnbtn_fe6b9c714c8343bbb0d640a0794c4ef4.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_fe6b9c714c8343bbb0d640a0794c4ef4.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -1242,9 +1224,9 @@ let res = copyTextToClipboard(`# Capture to file\ntshark -i eth0 -w capture.pcap
 </div></div>
 </div>
 </div>
-<div id="outline-container-org6cd7aa7" class="outline-2">
-<h2 id="org6cd7aa7">Tips</h2>
-<div class="outline-text-2" id="text-org6cd7aa7">
+<div id="outline-container-orgc726be3" class="outline-2">
+<h2 id="orgc726be3">Tips</h2>
+<div class="outline-text-2" id="text-orgc726be3">
 <ul class="org-ul">
 <li>Follow TCP/HTTP Stream is the single highest-value feature for
 security analysis — reconstructs readable conversations instantly
@@ -1265,20 +1247,6 @@ actual payload or C2 response content</li>
 </div>
 </div>
 <div id="postamble" class="status">
-<div id='generated-footer' class='generated'><footer>
- <nav>
-<div class='separator'></div>
-<a class='nav-author'href='https://gregoryhugaerts.github.io' >
-gregoryhugaerts.github.io
-</a>
-<input id='nav-toggle-bot' class='nav-toggle' type='checkbox'>
-<label class='nav-button' for='nav-toggle-bot'><span/></label>
-<div class='separator menu-sep'></div>
-<ul class='nav-list'>
-</ul>
-</nav>
-</footer>
-</div>
 <script type="text/javascript">
 <!--/*--><![CDATA[/*><!--*/
 if (!document.cookie.split('; ').find(r => r.startsWith('mode'))) {
@@ -1286,7 +1254,6 @@ document.cookie = 'mode=dark'
 }
 document.cookie = 'light=modus-operandi-tinted'
 document.cookie = 'dark=modus-vivendi-tinted'
-document.cookie = 'options=collapsing:t__src-lang:t';
 /*
 ;; nice-org-html.js
 ;;==============================================================================

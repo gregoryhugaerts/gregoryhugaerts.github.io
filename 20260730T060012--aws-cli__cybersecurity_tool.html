@@ -3,11 +3,11 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-07-30 Thu 22:27 -->
+<!-- 2026-08-07 Fri 15:49 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>aws-cli</title>
-<meta name="author" content="Gregory Hugaerts" />
+<meta name="author" content="termux" />
 <meta name="generator" content="Org Mode" />
 <link rel="stylesheet" href="style.css" type="text/css"/>
 <style type='text/css'>
@@ -860,24 +860,6 @@ pre {
 </head>
 <body>
 <div id="preamble" class="status">
-<div id='generated-header' class='generated'><header>
- <nav>
-<a class='nav-title'href='/index.html' >
-Gregory Hugaerts
-</a>
-<input id='nav-toggle-top' class='nav-toggle' type='checkbox'>
-<label class='nav-button' for='nav-toggle-top'><span/></label>
-<div class='separator menu-sep'></div>
-<ul class='nav-list'>
-<li class='nav-item'>
-<a class='nav-link' href='/index.html'>
-Knowledge Base</a>
-</li>
-</ul>
-<div class='separator'></div>
-</nav>
-</header>
-</div>
 <div id='view-controls'><div id='toggle-mode' title='Mode'>&#9788;</div><div id='goto-top' title='Top'>&#8963;</div><div id='toggle-toc' title='Contents'>&#9776;</div></div>
 </div>
 <div id="content" class="content">
@@ -886,19 +868,19 @@ Knowledge Base</a>
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org6beb052">Configuring Credentials</a></li>
-<li><a href="#org69db2b6">Confirming and Identifying Credentials</a></li>
-<li><a href="#org05a7169">Enumerating Permissions</a></li>
-<li><a href="#org16e7140">S3 Bucket Enumeration and Access</a></li>
-<li><a href="#org210321f">DynamoDB Enumeration</a>
+<li><a href="#orgc47bdd7">Configuring Credentials</a></li>
+<li><a href="#org3f55e16">Confirming and Identifying Credentials</a></li>
+<li><a href="#org8970d49">Enumerating Permissions</a></li>
+<li><a href="#org9bda23b">S3 Bucket Enumeration and Access</a></li>
+<li><a href="#orgd3b70cd">DynamoDB Enumeration</a>
 <ul>
-<li><a href="#org87ea4a7">Reading Scan Output</a></li>
-<li><a href="#org625ecc0">Pagination</a></li>
+<li><a href="#org4f1a6ba">Reading Scan Output</a></li>
+<li><a href="#orgbc09071">Pagination</a></li>
 </ul>
 </li>
-<li><a href="#org1a03205">EC2 / Instance Metadata (SSRF-Relevant)</a></li>
-<li><a href="#org278e4b6">Secrets Manager / Parameter Store</a></li>
-<li><a href="#org14c4674">Tips</a></li>
+<li><a href="#orgca8ec0e">EC2 / Instance Metadata (SSRF-Relevant)</a></li>
+<li><a href="#org1ef163f">Secrets Manager / Parameter Store</a></li>
+<li><a href="#org6e50f29">Tips</a></li>
 </ul>
 </div>
 </div>
@@ -917,15 +899,15 @@ Related: <a href="20260206T060514--azure__cloud.html">Azure</a>
          [[Denote query for ‘20260709T193500’]]
          <a href="20260614T002010--pt1-vulnerability-classification-cheat-sheet__comparison_cybersecurity_pentesting_reference.html">PT1 Vulnerability Classification Cheat Sheet</a>
 </p>
-<div id="outline-container-org6beb052" class="outline-2">
-<h2 id="org6beb052">Configuring Credentials</h2>
-<div class="outline-text-2" id="text-org6beb052">
+<div id="outline-container-orgc47bdd7" class="outline-2">
+<h2 id="orgc47bdd7">Configuring Credentials</h2>
+<div class="outline-text-2" id="text-orgc47bdd7">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_7e41d7f2f8e54d8b81956b9e5659607f>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_1292dcaafc3d4cad99f1ed4a1d092794>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_7e41d7f2f8e54d8b81956b9e5659607f=document.querySelector('button[name=btn_7e41d7f2f8e54d8b81956b9e5659607f]');
-copyBtnbtn_7e41d7f2f8e54d8b81956b9e5659607f.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Interactive setup — prompts for access key, secret key, region, output format\naws configure\n\n# Or set directly via environment variables (useful for quickly\n# testing credentials found during an engagement without persisting them)\nexport AWS_ACCESS_KEY_ID=AKIA...\nexport AWS_SECRET_ACCESS_KEY=...\nexport AWS_SESSION_TOKEN=...   # only needed for temporary/STS credentials\n\n# Multiple credential sets — use named profiles\naws configure --profile found-creds\naws s3 ls --profile found-creds\n`);copyBtnbtn_7e41d7f2f8e54d8b81956b9e5659607f.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_7e41d7f2f8e54d8b81956b9e5659607f.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_1292dcaafc3d4cad99f1ed4a1d092794=document.querySelector('button[name=btn_1292dcaafc3d4cad99f1ed4a1d092794]');
+copyBtnbtn_1292dcaafc3d4cad99f1ed4a1d092794.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Interactive setup — prompts for access key, secret key, region, output format\naws configure\n\n# Or set directly via environment variables (useful for quickly\n# testing credentials found during an engagement without persisting them)\nexport AWS_ACCESS_KEY_ID=AKIA...\nexport AWS_SECRET_ACCESS_KEY=...\nexport AWS_SESSION_TOKEN=...   # only needed for temporary/STS credentials\n\n# Multiple credential sets — use named profiles\naws configure --profile found-creds\naws s3 ls --profile found-creds\n`);copyBtnbtn_1292dcaafc3d4cad99f1ed4a1d092794.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_1292dcaafc3d4cad99f1ed4a1d092794.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -945,9 +927,9 @@ aws s3 ls --profile found-creds
 </div></div>
 </div>
 </div>
-<div id="outline-container-org69db2b6" class="outline-2">
-<h2 id="org69db2b6">Confirming and Identifying Credentials</h2>
-<div class="outline-text-2" id="text-org69db2b6">
+<div id="outline-container-org3f55e16" class="outline-2">
+<h2 id="org3f55e16">Confirming and Identifying Credentials</h2>
+<div class="outline-text-2" id="text-org3f55e16">
 <p>
 Always confirm what a set of credentials actually is before
 enumerating further — this single command tells you the account,
@@ -955,11 +937,11 @@ user/role ARN, and whether the credentials even work at all.
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_9c34308b8ff9483e813ed6599788c11f>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_7a5532aa058e4078a76edeccf82d77ba>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_9c34308b8ff9483e813ed6599788c11f=document.querySelector('button[name=btn_9c34308b8ff9483e813ed6599788c11f]');
-copyBtnbtn_9c34308b8ff9483e813ed6599788c11f.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`aws sts get-caller-identity\n`);copyBtnbtn_9c34308b8ff9483e813ed6599788c11f.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_9c34308b8ff9483e813ed6599788c11f.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_7a5532aa058e4078a76edeccf82d77ba=document.querySelector('button[name=btn_7a5532aa058e4078a76edeccf82d77ba]');
+copyBtnbtn_7a5532aa058e4078a76edeccf82d77ba.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`aws sts get-caller-identity\n`);copyBtnbtn_7a5532aa058e4078a76edeccf82d77ba.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_7a5532aa058e4078a76edeccf82d77ba.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -968,9 +950,9 @@ let res = copyTextToClipboard(`aws sts get-caller-identity\n`);copyBtnbtn_9c3430
 </div></div>
 </div>
 </div>
-<div id="outline-container-org05a7169" class="outline-2">
-<h2 id="org05a7169">Enumerating Permissions</h2>
-<div class="outline-text-2" id="text-org05a7169">
+<div id="outline-container-org8970d49" class="outline-2">
+<h2 id="org8970d49">Enumerating Permissions</h2>
+<div class="outline-text-2" id="text-org8970d49">
 <p>
 AWS has no single "list my permissions" command — permission
 enumeration is inferential, done by attempting actions and noting
@@ -978,11 +960,11 @@ what succeeds vs. what returns <code>AccessDenied</code>.
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_ff6327ee2ef84506911ce3585513da52>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_7fb2c89b452f43a484e47dbf0b75531b>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_ff6327ee2ef84506911ce3585513da52=document.querySelector('button[name=btn_ff6327ee2ef84506911ce3585513da52]');
-copyBtnbtn_ff6327ee2ef84506911ce3585513da52.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# List attached policies for the current user (if permitted)\naws iam list-attached-user-policies --user-name <username>\naws iam list-user-policies --user-name <username>\n\n# List all users, roles, and groups (broad IAM read often over-permissioned)\naws iam list-users\naws iam list-roles\n\n# Automated permission enumeration — far faster than manual guessing\n# (external tool, not part of aws-cli itself)\n# pacu, enumerate-iam.py, or ScoutSuite are the standard choices\n`);copyBtnbtn_ff6327ee2ef84506911ce3585513da52.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_ff6327ee2ef84506911ce3585513da52.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_7fb2c89b452f43a484e47dbf0b75531b=document.querySelector('button[name=btn_7fb2c89b452f43a484e47dbf0b75531b]');
+copyBtnbtn_7fb2c89b452f43a484e47dbf0b75531b.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# List attached policies for the current user (if permitted)\naws iam list-attached-user-policies --user-name <username>\naws iam list-user-policies --user-name <username>\n\n# List all users, roles, and groups (broad IAM read often over-permissioned)\naws iam list-users\naws iam list-roles\n\n# Automated permission enumeration — far faster than manual guessing\n# (external tool, not part of aws-cli itself)\n# pacu, enumerate-iam.py, or ScoutSuite are the standard choices\n`);copyBtnbtn_7fb2c89b452f43a484e47dbf0b75531b.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_7fb2c89b452f43a484e47dbf0b75531b.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -1001,19 +983,19 @@ aws iam list-roles
 </div></div>
 </div>
 </div>
-<div id="outline-container-org16e7140" class="outline-2">
-<h2 id="org16e7140">S3 Bucket Enumeration and Access</h2>
-<div class="outline-text-2" id="text-org16e7140">
+<div id="outline-container-org9bda23b" class="outline-2">
+<h2 id="org9bda23b">S3 Bucket Enumeration and Access</h2>
+<div class="outline-text-2" id="text-org9bda23b">
 <p>
 One of the most common findings — misconfigured bucket permissions.
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_45f4e3978724455b8593a0952fa380b4>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_817ad10b32754d46ac3b8906965384e8>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_45f4e3978724455b8593a0952fa380b4=document.querySelector('button[name=btn_45f4e3978724455b8593a0952fa380b4]');
-copyBtnbtn_45f4e3978724455b8593a0952fa380b4.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# List all buckets the credentials can see\naws s3 ls\n\n# List contents of a specific bucket\naws s3 ls s3://bucket-name\n\n# Download bucket contents\naws s3 sync s3://bucket-name ./local-dir\n\n# Test anonymous/unauthenticated access to a bucket (no credentials needed)\naws s3 ls s3://bucket-name --no-sign-request\n\n# Check a bucket's actual ACL/policy\naws s3api get-bucket-acl --bucket bucket-name\naws s3api get-bucket-policy --bucket bucket-name\n`);copyBtnbtn_45f4e3978724455b8593a0952fa380b4.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_45f4e3978724455b8593a0952fa380b4.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_817ad10b32754d46ac3b8906965384e8=document.querySelector('button[name=btn_817ad10b32754d46ac3b8906965384e8]');
+copyBtnbtn_817ad10b32754d46ac3b8906965384e8.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# List all buckets the credentials can see\naws s3 ls\n\n# List contents of a specific bucket\naws s3 ls s3://bucket-name\n\n# Download bucket contents\naws s3 sync s3://bucket-name ./local-dir\n\n# Test anonymous/unauthenticated access to a bucket (no credentials needed)\naws s3 ls s3://bucket-name --no-sign-request\n\n# Check a bucket's actual ACL/policy\naws s3api get-bucket-acl --bucket bucket-name\naws s3api get-bucket-policy --bucket bucket-name\n`);copyBtnbtn_817ad10b32754d46ac3b8906965384e8.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_817ad10b32754d46ac3b8906965384e8.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -1036,9 +1018,9 @@ aws s3api get-bucket-policy --bucket bucket-name
 </div></div>
 </div>
 </div>
-<div id="outline-container-org210321f" class="outline-2">
-<h2 id="org210321f">DynamoDB Enumeration</h2>
-<div class="outline-text-2" id="text-org210321f">
+<div id="outline-container-orgd3b70cd" class="outline-2">
+<h2 id="orgd3b70cd">DynamoDB Enumeration</h2>
+<div class="outline-text-2" id="text-orgd3b70cd">
 <p>
 DynamoDB is AWS's NoSQL database service — worth checking whenever
 credentials grant any level of access, since tables often contain
@@ -1047,11 +1029,11 @@ tokens) a CTF or engagement is ultimately after.
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_99984a0f1fa247d697a882b46335b4d5>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_7688efca99744d8c8acc1c679cf4149f>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_99984a0f1fa247d697a882b46335b4d5=document.querySelector('button[name=btn_99984a0f1fa247d697a882b46335b4d5]');
-copyBtnbtn_99984a0f1fa247d697a882b46335b4d5.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# List all tables the credentials can see\naws dynamodb list-tables\n\n# Describe a table's structure — key schema, attributes, item count\naws dynamodb describe-table --table-name <table-name>\n\n# Scan a table — dumps every item, no query condition needed\naws dynamodb scan --table-name <table-name>\n\n# Scan with a specific region if not set in default config/profile\naws dynamodb scan --table-name <table-name> --region us-east-1\n\n# Query instead of scan when you know the partition key — faster\n# and more targeted than a full scan on a large table\naws dynamodb query --table-name <table-name> \\\n  --key-condition-expression \"PK = :pk\" \\\n  --expression-attribute-values '{\":pk\": {\"S\": \"USER#admin\"}}'\n`);copyBtnbtn_99984a0f1fa247d697a882b46335b4d5.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_99984a0f1fa247d697a882b46335b4d5.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_7688efca99744d8c8acc1c679cf4149f=document.querySelector('button[name=btn_7688efca99744d8c8acc1c679cf4149f]');
+copyBtnbtn_7688efca99744d8c8acc1c679cf4149f.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# List all tables the credentials can see\naws dynamodb list-tables\n\n# Describe a table's structure — key schema, attributes, item count\naws dynamodb describe-table --table-name <table-name>\n\n# Scan a table — dumps every item, no query condition needed\naws dynamodb scan --table-name <table-name>\n\n# Scan with a specific region if not set in default config/profile\naws dynamodb scan --table-name <table-name> --region us-east-1\n\n# Query instead of scan when you know the partition key — faster\n# and more targeted than a full scan on a large table\naws dynamodb query --table-name <table-name> \\\n  --key-condition-expression \"PK = :pk\" \\\n  --expression-attribute-values '{\":pk\": {\"S\": \"USER#admin\"}}'\n`);copyBtnbtn_7688efca99744d8c8acc1c679cf4149f.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_7688efca99744d8c8acc1c679cf4149f.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -1075,9 +1057,9 @@ let res = copyTextToClipboard(`# List all tables the credentials can see\naws dy
 </pre>
 </div></div>
 </div>
-<div id="outline-container-org87ea4a7" class="outline-3">
-<h3 id="org87ea4a7">Reading Scan Output</h3>
-<div class="outline-text-3" id="text-org87ea4a7">
+<div id="outline-container-org4f1a6ba" class="outline-3">
+<h3 id="org4f1a6ba">Reading Scan Output</h3>
+<div class="outline-text-3" id="text-org4f1a6ba">
 <p>
 DynamoDB's JSON output is type-annotated rather than plain
 key-value — each attribute is wrapped with its data type (<code>S</code>
@@ -1086,11 +1068,11 @@ this going in so the output isn't confusing:
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>JSON</span><button class='copyBtn' name=btn_58900066ddab4ec9a69a2332109e1b9b>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>JSON</span><button class='copyBtn' name=btn_443d42f62d9c4e7f987e3a65aa629d7c>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_58900066ddab4ec9a69a2332109e1b9b=document.querySelector('button[name=btn_58900066ddab4ec9a69a2332109e1b9b]');
-copyBtnbtn_58900066ddab4ec9a69a2332109e1b9b.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`{\n  \"Items\": [\n    {\n      \"username\": {\"S\": \"admin\"},\n      \"password_hash\": {\"S\": \"5f4dcc3b5aa765d61d8327deb882cf99\"},\n      \"role\": {\"S\": \"administrator\"}\n    }\n  ]\n}\n`);copyBtnbtn_58900066ddab4ec9a69a2332109e1b9b.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_58900066ddab4ec9a69a2332109e1b9b.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_443d42f62d9c4e7f987e3a65aa629d7c=document.querySelector('button[name=btn_443d42f62d9c4e7f987e3a65aa629d7c]');
+copyBtnbtn_443d42f62d9c4e7f987e3a65aa629d7c.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`{\n  \"Items\": [\n    {\n      \"username\": {\"S\": \"admin\"},\n      \"password_hash\": {\"S\": \"5f4dcc3b5aa765d61d8327deb882cf99\"},\n      \"role\": {\"S\": \"administrator\"}\n    }\n  ]\n}\n`);copyBtnbtn_443d42f62d9c4e7f987e3a65aa629d7c.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_443d42f62d9c4e7f987e3a65aa629d7c.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -1112,11 +1094,11 @@ annotations for faster reading during a live engagement:
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_40f4e95b897d4fcca3987dee5b1f0e2e>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_48b70e6b707f41e0861831e24468a068>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_40f4e95b897d4fcca3987dee5b1f0e2e=document.querySelector('button[name=btn_40f4e95b897d4fcca3987dee5b1f0e2e]');
-copyBtnbtn_40f4e95b897d4fcca3987dee5b1f0e2e.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`aws dynamodb scan --table-name <table-name> --output json | \\\n  jq -r '.Items[] | \"\\(.username.S): \\(.password_hash.S)\"'\n`);copyBtnbtn_40f4e95b897d4fcca3987dee5b1f0e2e.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_40f4e95b897d4fcca3987dee5b1f0e2e.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_48b70e6b707f41e0861831e24468a068=document.querySelector('button[name=btn_48b70e6b707f41e0861831e24468a068]');
+copyBtnbtn_48b70e6b707f41e0861831e24468a068.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`aws dynamodb scan --table-name <table-name> --output json | \\\n  jq -r '.Items[] | \"\\(.username.S): \\(.password_hash.S)\"'\n`);copyBtnbtn_48b70e6b707f41e0861831e24468a068.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_48b70e6b707f41e0861831e24468a068.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -1126,20 +1108,20 @@ let res = copyTextToClipboard(`aws dynamodb scan --table-name <table-name> --out
 </div></div>
 </div>
 </div>
-<div id="outline-container-org625ecc0" class="outline-3">
-<h3 id="org625ecc0">Pagination</h3>
-<div class="outline-text-3" id="text-org625ecc0">
+<div id="outline-container-orgbc09071" class="outline-3">
+<h3 id="orgbc09071">Pagination</h3>
+<div class="outline-text-3" id="text-orgbc09071">
 <p>
 Large tables paginate — a single scan may not return everything on
 the first call:
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_2a20c07b77f248a6a878165e9ae4080c>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_4da783ece59c4ef497b08d76940c0fe6>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_2a20c07b77f248a6a878165e9ae4080c=document.querySelector('button[name=btn_2a20c07b77f248a6a878165e9ae4080c]');
-copyBtnbtn_2a20c07b77f248a6a878165e9ae4080c.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Check for LastEvaluatedKey in the response — if present, more data remains\naws dynamodb scan --table-name <table-name> \\\n  --exclusive-start-key '{\"PK\": {\"S\": \"last-key-from-previous-response\"}}'\n\n# Or just use --output text and let the CLI's built-in pagination\n# handle it automatically for most cases\naws dynamodb scan --table-name <table-name> --no-paginate\n`);copyBtnbtn_2a20c07b77f248a6a878165e9ae4080c.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_2a20c07b77f248a6a878165e9ae4080c.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_4da783ece59c4ef497b08d76940c0fe6=document.querySelector('button[name=btn_4da783ece59c4ef497b08d76940c0fe6]');
+copyBtnbtn_4da783ece59c4ef497b08d76940c0fe6.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Check for LastEvaluatedKey in the response — if present, more data remains\naws dynamodb scan --table-name <table-name> \\\n  --exclusive-start-key '{\"PK\": {\"S\": \"last-key-from-previous-response\"}}'\n\n# Or just use --output text and let the CLI's built-in pagination\n# handle it automatically for most cases\naws dynamodb scan --table-name <table-name> --no-paginate\n`);copyBtnbtn_4da783ece59c4ef497b08d76940c0fe6.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_4da783ece59c4ef497b08d76940c0fe6.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -1155,9 +1137,9 @@ let res = copyTextToClipboard(`# Check for LastEvaluatedKey in the response — 
 </div>
 </div>
 </div>
-<div id="outline-container-org1a03205" class="outline-2">
-<h2 id="org1a03205">EC2 / Instance Metadata (SSRF-Relevant)</h2>
-<div class="outline-text-2" id="text-org1a03205">
+<div id="outline-container-orgca8ec0e" class="outline-2">
+<h2 id="orgca8ec0e">EC2 / Instance Metadata (SSRF-Relevant)</h2>
+<div class="outline-text-2" id="text-orgca8ec0e">
 <p>
 If SSRF grants access to an EC2 instance's metadata service, the
 resulting temporary credentials can be used directly with aws-cli —
@@ -1166,11 +1148,11 @@ targets.
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_1641be479ce24d3aad6c8626eb13fd94>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_7fc9fbb66222424286fd34233d80f9df>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_1641be479ce24d3aad6c8626eb13fd94=document.querySelector('button[name=btn_1641be479ce24d3aad6c8626eb13fd94]');
-copyBtnbtn_1641be479ce24d3aad6c8626eb13fd94.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# From inside the exploited request (IMDSv1 — no token required)\ncurl http://169.254.169.254/latest/meta-data/iam/security-credentials/\ncurl http://169.254.169.254/latest/meta-data/iam/security-credentials/<role-name>\n\n# IMDSv2 requires a token first (defense against basic SSRF)\nTOKEN=$(curl -X PUT \"http://169.254.169.254/latest/api/token\" \\\n  -H \"X-aws-ec2-metadata-token-ttl-seconds: 21600\")\ncurl -H \"X-aws-ec2-metadata-token: $TOKEN\" \\\n  http://169.254.169.254/latest/meta-data/iam/security-credentials/<role-name>\n\n# The response includes AccessKeyId, SecretAccessKey, and Token —\n# export these and use aws-cli normally\n`);copyBtnbtn_1641be479ce24d3aad6c8626eb13fd94.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_1641be479ce24d3aad6c8626eb13fd94.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_7fc9fbb66222424286fd34233d80f9df=document.querySelector('button[name=btn_7fc9fbb66222424286fd34233d80f9df]');
+copyBtnbtn_7fc9fbb66222424286fd34233d80f9df.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# From inside the exploited request (IMDSv1 — no token required)\ncurl http://169.254.169.254/latest/meta-data/iam/security-credentials/\ncurl http://169.254.169.254/latest/meta-data/iam/security-credentials/<role-name>\n\n# IMDSv2 requires a token first (defense against basic SSRF)\nTOKEN=$(curl -X PUT \"http://169.254.169.254/latest/api/token\" \\\n  -H \"X-aws-ec2-metadata-token-ttl-seconds: 21600\")\ncurl -H \"X-aws-ec2-metadata-token: $TOKEN\" \\\n  http://169.254.169.254/latest/meta-data/iam/security-credentials/<role-name>\n\n# The response includes AccessKeyId, SecretAccessKey, and Token —\n# export these and use aws-cli normally\n`);copyBtnbtn_7fc9fbb66222424286fd34233d80f9df.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_7fc9fbb66222424286fd34233d80f9df.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -1190,20 +1172,20 @@ curl -H <span style="color: var(--clr-string); background-color: var(--bg-string
 </div></div>
 </div>
 </div>
-<div id="outline-container-org278e4b6" class="outline-2">
-<h2 id="org278e4b6">Secrets Manager / Parameter Store</h2>
-<div class="outline-text-2" id="text-org278e4b6">
+<div id="outline-container-org1ef163f" class="outline-2">
+<h2 id="org1ef163f">Secrets Manager / Parameter Store</h2>
+<div class="outline-text-2" id="text-org1ef163f">
 <p>
 Common places credentials for other services get stored — worth
 checking once any IAM read access is confirmed.
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_091ed9c7bb7c441f94443ce3afdf042c>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_62611f4e11fb41ea95cbe32a9c0e2512>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_091ed9c7bb7c441f94443ce3afdf042c=document.querySelector('button[name=btn_091ed9c7bb7c441f94443ce3afdf042c]');
-copyBtnbtn_091ed9c7bb7c441f94443ce3afdf042c.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`aws secretsmanager list-secrets\naws secretsmanager get-secret-value --secret-id <secret-name>\n\naws ssm describe-parameters\naws ssm get-parameter --name <parameter-name> --with-decryption\n`);copyBtnbtn_091ed9c7bb7c441f94443ce3afdf042c.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_091ed9c7bb7c441f94443ce3afdf042c.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_62611f4e11fb41ea95cbe32a9c0e2512=document.querySelector('button[name=btn_62611f4e11fb41ea95cbe32a9c0e2512]');
+copyBtnbtn_62611f4e11fb41ea95cbe32a9c0e2512.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`aws secretsmanager list-secrets\naws secretsmanager get-secret-value --secret-id <secret-name>\n\naws ssm describe-parameters\naws ssm get-parameter --name <parameter-name> --with-decryption\n`);copyBtnbtn_62611f4e11fb41ea95cbe32a9c0e2512.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_62611f4e11fb41ea95cbe32a9c0e2512.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -1216,9 +1198,9 @@ aws ssm get-parameter --name &lt;parameter-name&gt; --with-decryption
 </div></div>
 </div>
 </div>
-<div id="outline-container-org14c4674" class="outline-2">
-<h2 id="org14c4674">Tips</h2>
-<div class="outline-text-2" id="text-org14c4674">
+<div id="outline-container-org6e50f29" class="outline-2">
+<h2 id="org6e50f29">Tips</h2>
+<div class="outline-text-2" id="text-org6e50f29">
 <ul class="org-ul">
 <li>Always run <code>aws sts get-caller-identity</code> first — confirms the
 credentials work and tells you exactly what account/role you're
@@ -1243,20 +1225,6 @@ credential set can do</li>
 </div>
 </div>
 <div id="postamble" class="status">
-<div id='generated-footer' class='generated'><footer>
- <nav>
-<div class='separator'></div>
-<a class='nav-author'href='https://gregoryhugaerts.github.io' >
-gregoryhugaerts.github.io
-</a>
-<input id='nav-toggle-bot' class='nav-toggle' type='checkbox'>
-<label class='nav-button' for='nav-toggle-bot'><span/></label>
-<div class='separator menu-sep'></div>
-<ul class='nav-list'>
-</ul>
-</nav>
-</footer>
-</div>
 <script type="text/javascript">
 <!--/*--><![CDATA[/*><!--*/
 if (!document.cookie.split('; ').find(r => r.startsWith('mode'))) {
@@ -1264,7 +1232,6 @@ document.cookie = 'mode=dark'
 }
 document.cookie = 'light=modus-operandi-tinted'
 document.cookie = 'dark=modus-vivendi-tinted'
-document.cookie = 'options=collapsing:t__src-lang:t';
 /*
 ;; nice-org-html.js
 ;;==============================================================================

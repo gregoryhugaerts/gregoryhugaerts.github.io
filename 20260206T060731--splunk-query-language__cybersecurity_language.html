@@ -3,11 +3,11 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-07-30 Thu 22:23 -->
+<!-- 2026-12-01 Tue 20:37 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Splunk Query Language</title>
-<meta name="author" content="Gregory Hugaerts" />
+<meta name="author" content="termux" />
 <meta name="generator" content="Org Mode" />
 <link rel="stylesheet" href="style.css" type="text/css"/>
 <style type='text/css'>
@@ -860,24 +860,6 @@ pre {
 </head>
 <body>
 <div id="preamble" class="status">
-<div id='generated-header' class='generated'><header>
- <nav>
-<a class='nav-title'href='/index.html' >
-Gregory Hugaerts
-</a>
-<input id='nav-toggle-top' class='nav-toggle' type='checkbox'>
-<label class='nav-button' for='nav-toggle-top'><span/></label>
-<div class='separator menu-sep'></div>
-<ul class='nav-list'>
-<li class='nav-item'>
-<a class='nav-link' href='/index.html'>
-Knowledge Base</a>
-</li>
-</ul>
-<div class='separator'></div>
-</nav>
-</header>
-</div>
 <div id='view-controls'><div id='toggle-mode' title='Mode'>&#9788;</div><div id='goto-top' title='Top'>&#8963;</div><div id='toggle-toc' title='Contents'>&#9776;</div></div>
 </div>
 <div id="content" class="content">
@@ -886,194 +868,674 @@ Knowledge Base</a>
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org072fb3c">Splunk Query Language</a>
+<li><a href="#orgdfea645">Search &amp; Reporting App</a></li>
+<li><a href="#org3131d29">Free-Text Search and Operators</a>
 <ul>
-<li><a href="#org9476737">Core Structure</a></li>
-<li><a href="#org9d96ec1">Common Commands and Usage</a></li>
-<li><a href="#orgdcd2bb0">Examples</a>
-<ul>
-<li><a href="#orgc151cf3">Example : Basic Search for Errors</a></li>
-<li><a href="#orgc437b0b">Example 2: Counting Errors by Server</a></li>
-<li><a href="#orgac7f0d4">Example 3: Creating a Report of Top Talkers</a></li>
+<li><a href="#org29fc1a3">Free-Text Search</a></li>
+<li><a href="#orgbb26b74">Relational Operators</a></li>
+<li><a href="#org732bb27">Logical Operators</a></li>
+<li><a href="#org3a702ba">Wildcards and CIDR</a></li>
+<li><a href="#orgfcef0e6">Quotes and Parentheses</a></li>
 </ul>
 </li>
+<li><a href="#org0f8cb95">Filtering Commands</a></li>
+<li><a href="#org69a2f25">Structuring Commands</a></li>
+<li><a href="#org8cab923">Subsearches</a></li>
+<li><a href="#org694a526">Transforming Commands</a>
+<ul>
+<li><a href="#org229cc33">Data Enrichment</a></li>
 </ul>
 </li>
+<li><a href="#orgc6e0465">Anomaly Detection</a>
+<ul>
+<li><a href="#orgced0d78">Outliers by Country</a></li>
+<li><a href="#orgd29cf34">Outliers by Hour (Z-Score)</a></li>
+<li><a href="#org285c052">Beyond SPL</a></li>
+</ul>
+</li>
+<li><a href="#org20aa776">Tips</a></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org072fb3c" class="outline-2">
-<h2 id="org072fb3c">Splunk Query Language</h2>
-<div class="outline-text-2" id="text-org072fb3c">
 <p>
-Splunk Query Language, also known as SPL, is the language used to interact with the <a href="20260213T111158--splunk__cybersecurity_tool.html">Splunk</a> data platform.
-</p>
-</div>
-<div id="outline-container-org9476737" class="outline-3">
-<h3 id="org9476737">Core Structure</h3>
-<div class="outline-text-3" id="text-org9476737">
-<p>
-The fundamental structure of an SPL query is a series of commands chained together using the pipe <code>|</code> character. The query flows from left to right, where the output of one command becomes the input for the next.
+Splunk Query Language (SPL) is the language used to search,
+filter, and transform data in <a href="20260213T111158--splunk__cybersecurity_tool.html">Splunk</a>. Queries are built as a
+chain of commands linked by the pipe <code>|</code> character, flowing left
+to right: an initial search retrieves raw events, and each
+subsequent piped command filters, reshapes, or aggregates the
+output of the one before it.
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SPL</span><button class='copyBtn' name=btn_2afbb20ce0dd44119904606876a781ba>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SPL</span><button class='copyBtn' name=btn_d1fe2c9861e245a3bd433298a21af532>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_2afbb20ce0dd44119904606876a781ba=document.querySelector('button[name=btn_2afbb20ce0dd44119904606876a781ba]');
-copyBtnbtn_2afbb20ce0dd44119904606876a781ba.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`search_criteria | transforming_command1 | transforming_command2 ...\n`);copyBtnbtn_2afbb20ce0dd44119904606876a781ba.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_2afbb20ce0dd44119904606876a781ba.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_d1fe2c9861e245a3bd433298a21af532=document.querySelector('button[name=btn_d1fe2c9861e245a3bd433298a21af532]');
+copyBtnbtn_d1fe2c9861e245a3bd433298a21af532.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`search_criteria | command1 | command2 ...\n`);copyBtnbtn_d1fe2c9861e245a3bd433298a21af532.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_d1fe2c9861e245a3bd433298a21af532.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-spl">search_criteria | transforming_command1 | transforming_command2 ...
-</pre>
+<pre class="src src-spl"><code>search_criteria | command1 | command2 ...
+</code></pre>
 </div></div>
 
-<ol class="org-ol">
-<li>Search Criteria: The query almost always begins with a search term that retrieves a set of raw events from Splunk indexes. This can be as simple as a keyword or more specific, like <code>index=web sourcetype=access_log</code>.</li>
-<li>Piped Commands: After the initial data retrieval, you use the pipe | to send those results to subsequent commands that filter, group, transform, or perform calculations on the data.</li>
-</ol>
-</div>
-</div>
-<div id="outline-container-org9d96ec1" class="outline-3">
-<h3 id="org9d96ec1">Common Commands and Usage</h3>
-<div class="outline-text-3" id="text-org9d96ec1">
 <p>
-Here are some of the most fundamental commands you will use in SPL:
+Related: <a href="20260213T111158--splunk__cybersecurity_tool.html">Splunk</a>
+         <a href="20260314T005749==siem--security-information-and-event-management__concept_cybersecurity.html">SIEM</a>
+         <a href="20260206T060740--windows-event-logs__concept_cybersecurity.html">Windows Event Logs</a>
+         <a href="20260816T194600--soc-l2-alert-triage__concept_cybersecurity.html">SOC L2 Alert Triage</a>
+</p>
+<div id="outline-container-orgdfea645" class="outline-2">
+<h2 id="orgdfea645">Search &amp; Reporting App</h2>
+<div class="outline-text-2" id="text-orgdfea645">
+<p>
+The default Splunk UI for searching. Key elements:
 </p>
 
 <ul class="org-ul">
-<li>stats: Calculates aggregate statistics over the results set. This is one of the most powerful commands in SPL.
-<ul class="org-ul">
-<li>Usage: <code>… | stats count by host</code> (Counts events for each host)</li>
-<li>Common functions: count(), avg(), sum(), min(), max(), distinct<sub>count</sub>()</li>
-</ul></li>
-<li>table: Formats the results into a table, displaying only the fields you specify.
-<ul class="org-ul">
-<li>Usage: <code>… | table _time, src_ip, user</code> (Creates a table with columns for time, source IP, and user)</li>
-</ul></li>
-<li>rename: Renames a field for better readability in the final output.
-<ul class="org-ul">
-<li>Usage: <code>… | rename src_ip as "Source IP Address"</code></li>
-</ul></li>
-<li>sort: Sorts the results by one or more fields. By default, it sorts in ascending order. Use a minus sign (-) for descending order.
-<ul class="org-ul">
-<li>Usage: <code>… | sort -count</code> (Sorts the results by the 'count' field, largest first)</li>
-</ul></li>
-<li>eval: Creates or manipulates fields. You can use it to perform calculations or define new fields based on existing data.
-<ul class="org-ul">
-<li>Usage: <code>… | eval velocity_kbps = megaBytes / duration * 1024</code></li>
-</ul></li>
-<li>top / rare: top finds the most frequent values of a field, while rare finds the least frequent.
-<ul class="org-ul">
-<li>Usage: <code>… | top limit=5 user</code> (Shows the top 5 users with the most events)</li>
-</ul></li>
+<li><b>Search Head</b> — where queries are entered</li>
+<li><b>Time Picker</b> — selects the search's time range (default views
+are often limited; set to All time when unsure)</li>
+<li><b>Search History</b> — previously run queries</li>
+<li><b>Data Summary</b> — overview of available hosts, sources, and
+sourcetypes</li>
+<li><b>Fields Sidebar</b> — Selected Fields (default extracted) vs
+Interesting Fields (auto-detected candidates), marked <code>#</code> for
+numeric and <code>α</code> for alpha-numeric, each with a per-field event
+count</li>
 </ul>
-</div>
-</div>
-<div id="outline-container-orgdcd2bb0" class="outline-3">
-<h3 id="orgdcd2bb0">Examples</h3>
-<div class="outline-text-3" id="text-orgdcd2bb0">
-</div>
-<div id="outline-container-orgc151cf3" class="outline-4">
-<h4 id="orgc151cf3">Example : Basic Search for Errors</h4>
-<div class="outline-text-4" id="text-orgc151cf3">
+
 <p>
-Find all events from web servers that resulted in an error (HTTP status codes 400-599).
+An <code>index</code> is Splunk's container for a given dataset (e.g.
+<code>index=windowslogs</code>). Both <code>index=windowslogs</code> and
+<code>index = windowslogs</code> are valid syntax.
+</p>
+</div>
+</div>
+<div id="outline-container-org3131d29" class="outline-2">
+<h2 id="org3131d29">Free-Text Search and Operators</h2>
+<div class="outline-text-2" id="text-org3131d29">
+</div>
+<div id="outline-container-org29fc1a3" class="outline-3">
+<h3 id="org29fc1a3">Free-Text Search</h3>
+<div class="outline-text-3" id="text-org29fc1a3">
+<p>
+<code>index=windowslogs alice</code> searches for the case-insensitive
+keyword <code>alice</code> anywhere in the event. Best used when field names
+are unknown or for a quick unstructured hunt — structured
+operators below give more precision.
+</p>
+</div>
+</div>
+<div id="outline-container-orgbb26b74" class="outline-3">
+<h3 id="orgbb26b74">Relational Operators</h3>
+<div class="outline-text-3" id="text-orgbb26b74">
+<p>
+Require the target field to already be parsed out of the event.
+</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">Operator</th>
+<th scope="col" class="org-left">Example</th>
+<th scope="col" class="org-left">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">=</td>
+<td class="org-left"><code>UserName=Mark</code></td>
+<td class="org-left">Field equals value</td>
+</tr>
+
+<tr>
+<td class="org-left">!=</td>
+<td class="org-left"><code>UserName!=Mark</code></td>
+<td class="org-left">Field does not equal value</td>
+</tr>
+
+<tr>
+<td class="org-left">&lt;</td>
+<td class="org-left"><code>Age&lt;10</code></td>
+<td class="org-left">Less than</td>
+</tr>
+
+<tr>
+<td class="org-left">&lt;=</td>
+<td class="org-left"><code>Age&lt;=10</code></td>
+<td class="org-left">Less than or equal</td>
+</tr>
+
+<tr>
+<td class="org-left">&gt;</td>
+<td class="org-left"><code>Outbound_Traffic&gt;50</code></td>
+<td class="org-left">Greater than</td>
+</tr>
+
+<tr>
+<td class="org-left">&gt;=</td>
+<td class="org-left"><code>Outbound_Traffic&gt;=50</code></td>
+<td class="org-left">Greater than or equal</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="outline-container-org732bb27" class="outline-3">
+<h3 id="org732bb27">Logical Operators</h3>
+<div class="outline-text-3" id="text-org732bb27">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">Operator</th>
+<th scope="col" class="org-left">Example</th>
+<th scope="col" class="org-left">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">NOT</td>
+<td class="org-left"><code>NOT UserName=*</code></td>
+<td class="org-left">Field does not exist — distinct from <code>!=</code>, which requires the field to exist with a different value</td>
+</tr>
+
+<tr>
+<td class="org-left">AND</td>
+<td class="org-left"><code>UserName=David AND IPAddress=10.10.10.10</code></td>
+<td class="org-left">Both conditions true (implied when omitted)</td>
+</tr>
+
+<tr>
+<td class="org-left">OR</td>
+<td class="org-left"><code>UserName=David OR UserName=John</code></td>
+<td class="org-left">Either condition true</td>
+</tr>
+
+<tr>
+<td class="org-left">IN</td>
+<td class="org-left"><code>UserName IN(David, John)</code></td>
+<td class="org-left">Shorthand for a long OR list</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="outline-container-org3a702ba" class="outline-3">
+<h3 id="org3a702ba">Wildcards and CIDR</h3>
+<div class="outline-text-3" id="text-org3a702ba">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">Symbol</th>
+<th scope="col" class="org-left">Example</th>
+<th scope="col" class="org-left">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left"><code>*</code></td>
+<td class="org-left"><code>status=*fail*</code></td>
+<td class="org-left">Partial match (failed, failure, appfail&hellip;)</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>*</code></td>
+<td class="org-left"><code>DestinationIp=172.*</code></td>
+<td class="org-left">Prefix match on an IP field</td>
+</tr>
+
+<tr>
+<td class="org-left">n/a</td>
+<td class="org-left"><code>DestinationIp=172.18.0.0/16</code></td>
+<td class="org-left">CIDR subnet match, no wildcard needed</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="outline-container-orgfcef0e6" class="outline-3">
+<h3 id="orgfcef0e6">Quotes and Parentheses</h3>
+<div class="outline-text-3" id="text-orgfcef0e6">
+<p>
+Quotes define an exact phrase (word order matters) and escape
+operator keywords used as literal search terms:
+<code>index=windowslogs "failed login"</code> differs from
+<code>index=windowslogs failed login</code> (both keywords, any order).
+<code>index=windowslogs "TO BE OR NOT TO BE"</code> treats <code>OR=/=NOT</code> as
+literal text, not operators.
+</p>
+
+<p>
+Parentheses matter because <code>OR</code> takes precedence over <code>AND</code> —
+without them, Splunk may not group conditions the way you intend:
+</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">Query</th>
+<th scope="col" class="org-left">Evaluated as</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left"><code>alice AND bob OR charlie</code> (no parens)</td>
+<td class="org-left"><code>alice AND (bob OR charlie)</code> — likely a mistake</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>(alice AND bob) OR charlie</code> (explicit parens)</td>
+<td class="org-left">Matches intent</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+Example — filtering to a single non-system account:
+<code>index=windowslogs AccountName!=SYSTEM AccountName=James</code>
+(<code>AND</code> is implied between clauses).
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-org0f8cb95" class="outline-2">
+<h2 id="org0f8cb95">Filtering Commands</h2>
+<div class="outline-text-2" id="text-org0f8cb95">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">Command</th>
+<th scope="col" class="org-left">Example</th>
+<th scope="col" class="org-left">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">fields</td>
+<td class="org-left"><code>\vert fields host User SourceIp</code></td>
+<td class="org-left">Include/exclude fields; <code>-field</code> excludes, <code>+field</code> includes (default)</td>
+</tr>
+
+<tr>
+<td class="org-left">dedup</td>
+<td class="org-left"><code>\vert dedup SourceIp</code></td>
+<td class="org-left">Remove duplicate values on a field — useful for subsearches and noisy sources (e.g. M365 emitting ~50 events per single action)</td>
+</tr>
+
+<tr>
+<td class="org-left">rename</td>
+<td class="org-left"><code>\vert rename User as Employee</code></td>
+<td class="org-left">Relabel a field for readability, e.g. before formal reports</td>
+</tr>
+
+<tr>
+<td class="org-left">regex</td>
+<td class="org-left"><code>\vert regex Image = "\.exe$"</code></td>
+<td class="org-left">PCRE pattern match on a field value; irreplaceable for custom/poorly-parsed sources</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+<code>rename</code> also flattens nested JSON/XML subfields: a log entry like
+<code>{"request": {"path": "/admin", "ip": "10.0.0.2"}}</code> produces
+<code>request.path</code> and <code>request.ip</code>; <code>rename request.* as *</code> strips
+the shared prefix to <code>path</code> and <code>ip</code>.
+</p>
+</div>
+</div>
+<div id="outline-container-org69a2f25" class="outline-2">
+<h2 id="org69a2f25">Structuring Commands</h2>
+<div class="outline-text-2" id="text-org69a2f25">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">Command</th>
+<th scope="col" class="org-left">Example</th>
+<th scope="col" class="org-left">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">table</td>
+<td class="org-left"><code>\vert table _time EventID Hostname SourceName</code></td>
+<td class="org-left">Clean, ordered display of selected fields — the core tool for building timelines</td>
+</tr>
+
+<tr>
+<td class="org-left">head</td>
+<td class="org-left"><code>\vert head 20</code></td>
+<td class="org-left">First (newest) N events — speeds up exploratory searches</td>
+</tr>
+
+<tr>
+<td class="org-left">tail</td>
+<td class="org-left"><code>\vert tail 20</code></td>
+<td class="org-left">Last (oldest) N events</td>
+</tr>
+
+<tr>
+<td class="org-left">sort</td>
+<td class="org-left"><code>\vert sort User</code></td>
+<td class="org-left">Alphabetical/field-based ordering</td>
+</tr>
+
+<tr>
+<td class="org-left">reverse</td>
+<td class="org-left"><code>\vert reverse</code></td>
+<td class="org-left">Flips result order — commonly paired with <code>table</code> to get chronological order instead of newest-first</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+Timeline example: reconstruct a host's activity in order —
+<code>index=windowslogs Hostname=Salena.Adam | table _time Hostname EventID Category | reverse</code>
+</p>
+</div>
+</div>
+<div id="outline-container-org8cab923" class="outline-2">
+<h2 id="org8cab923">Subsearches</h2>
+<div class="outline-text-2" id="text-org8cab923">
+<p>
+Correlate two data sources within one search via a subsearch (in
+<code>[ ... ]</code>) and <code>join</code>. The subsearch runs first, producing a
+temporary lookup of tuples; the main search then matches its own
+field values against that lookup and enriches matching events.
+</p>
+
+<p>
+Named pattern — enriching Sysmon process creation with logon
+context. Sysmon (EventID=1) has <code>Image</code>, <code>User</code>, <code>LogonId</code> but not
+<code>LogonType</code>; Windows Security (EventID=4624) has <code>LogonType</code> and
+<code>IpAddress</code> but under a differently-named field
+(<code>TargetLogonId</code>). <code>LogonId</code> is the shared join key:
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SPL</span><button class='copyBtn' name=btn_28ffc5457b4d4a4da030ae55d937e631>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SPL</span><button class='copyBtn' name=btn_00a959810839473ab26731bafe99eae1>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_28ffc5457b4d4a4da030ae55d937e631=document.querySelector('button[name=btn_28ffc5457b4d4a4da030ae55d937e631]');
-copyBtnbtn_28ffc5457b4d4a4da030ae55d937e631.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`index=web sourcetype=access_log status>=400\n`);copyBtnbtn_28ffc5457b4d4a4da030ae55d937e631.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_28ffc5457b4d4a4da030ae55d937e631.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_00a959810839473ab26731bafe99eae1=document.querySelector('button[name=btn_00a959810839473ab26731bafe99eae1]');
+copyBtnbtn_00a959810839473ab26731bafe99eae1.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`index=windowslogs EventID=1\n| join LogonId\n    [ search index=windowslogs EventID=4624\n    | rename TargetLogonId as LogonId\n    | fields LogonId LogonType IpAddress]\n| table _time Image User LogonType IpAddress\n`);copyBtnbtn_00a959810839473ab26731bafe99eae1.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_00a959810839473ab26731bafe99eae1.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-spl">index=web sourcetype=access_log status&gt;=400
-</pre>
+<pre class="src src-spl"><code>index=windowslogs EventID=1
+| join LogonId
+    [ search index=windowslogs EventID=4624
+    | rename TargetLogonId as LogonId
+    | fields LogonId LogonType IpAddress]
+| table _time Image User LogonType IpAddress
+</code></pre>
 </div></div>
 
-<ul class="org-ul">
-<li><code>index=web sourcetype=access_log</code>: Narrows the search to a specific dataset.</li>
-<li><code>status&gt;=400</code>: Filters those results for events where the status field is 400 or higher.</li>
-</ul>
-</div>
-</div>
-<div id="outline-container-orgc437b0b" class="outline-4">
-<h4 id="orgc437b0b">Example 2: Counting Errors by Server</h4>
-<div class="outline-text-4" id="text-orgc437b0b">
 <p>
-Count the number of errors and group them by the web server (host).
+Subsearches don't perform well on large datasets — most use cases
+are better served by <code>stats</code> + <code>eval</code> (below), but subsearch+join
+remains the right tool specifically for enriching data source A
+with fields from data source B.
+</p>
+</div>
+</div>
+<div id="outline-container-org694a526" class="outline-2">
+<h2 id="org694a526">Transforming Commands</h2>
+<div class="outline-text-2" id="text-org694a526">
+<p>
+Aggregate, count, and summarise across events rather than viewing
+them individually. Searches using these are called transforming
+searches.
 </p>
 
-<div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SPL</span><button class='copyBtn' name=btn_5a2aa77ba3024347877fb55683e68bdd>&#10697;</button>
-<script type='text/javascript'>
-var copyBtnbtn_5a2aa77ba3024347877fb55683e68bdd=document.querySelector('button[name=btn_5a2aa77ba3024347877fb55683e68bdd]');
-copyBtnbtn_5a2aa77ba3024347877fb55683e68bdd.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`index=web sourcetype=access_log status>=400 | stats count by host\n`);copyBtnbtn_5a2aa77ba3024347877fb55683e68bdd.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_5a2aa77ba3024347877fb55683e68bdd.innerHTML = '&#10697;'}, 3000);
-});
-</script>
-</div><div class="org-src-container">
-<pre class="src src-spl">index=web sourcetype=access_log status&gt;=400 | stats count by host
-</pre>
-</div></div>
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">Command</th>
+<th scope="col" class="org-left">Example</th>
+<th scope="col" class="org-left">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">top</td>
+<td class="org-left"><code>\vert top User limit=5</code></td>
+<td class="org-left">Most frequent field values</td>
+</tr>
+
+<tr>
+<td class="org-left">rare</td>
+<td class="org-left"><code>\vert rare User limit=5</code></td>
+<td class="org-left">Least frequent field values</td>
+</tr>
+
+<tr>
+<td class="org-left">highlight</td>
+<td class="org-left"><code>\vert highlight User EventID Image "Process accessed"</code></td>
+<td class="org-left">Visually marks terms in raw event view (switch List → Raw)</td>
+</tr>
+
+<tr>
+<td class="org-left">stats</td>
+<td class="org-left"><code>\vert stats count by EventID \vert sort EventID</code></td>
+<td class="org-left">Aggregate functions: <code>avg()</code>, <code>max()</code>, <code>min()</code>, <code>sum()</code>, <code>count by field</code></td>
+</tr>
+
+<tr>
+<td class="org-left">chart</td>
+<td class="org-left"><code>\vert chart count by User</code></td>
+<td class="org-left">Tabular output built for visualization; shares stats functions</td>
+</tr>
+
+<tr>
+<td class="org-left">timechart</td>
+<td class="org-left"><code>\vert timechart span=30m count by Image limit=5</code></td>
+<td class="org-left">Time-bucketed series — spot trends/peaks/anomalies over time</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+Report example: top 10 talkers by traffic volume, formatted for
+readability —
+<code>index=network sourcetype=firewall \vert top limit=10 src_ip \vert rename src_ip as "Client IP", count as "Connections" \vert table "Client IP", Connections</code>
+</p>
+</div>
+<div id="outline-container-org229cc33" class="outline-3">
+<h3 id="org229cc33">Data Enrichment</h3>
+<div class="outline-text-3" id="text-org229cc33">
 <ul class="org-ul">
-<li><code>… | stats count by host</code>: Takes the error events from the initial search and counts them, creating a separate row for each unique value in the host field.</li>
+<li><b>iplocation</b> — adds <code>City=/=Region=/=Country</code> from Splunk's
+built-in geo tables: <code>\vert iplocation SourceIp \vert stats count by Country</code></li>
+<li><b>lookup</b> — enriches events against an external CSV/lookup table
+matched on a shared field:
+<code>\vert lookup user_roles Hostname OUTPUT UserRole \vert stats count by Hostname UserRole</code></li>
+<li><b>eval</b> — creates or modifies fields inline, including
+conditional logic via <code>case()</code>:
+<code>\vert eval LogonTypeDesc = case(LogonType =</code> 3, "Network Logon", LogonType <code>= 5, "Service")</code></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-orgac7f0d4" class="outline-4">
-<h4 id="orgac7f0d4">Example 3: Creating a Report of Top Talkers</h4>
-<div class="outline-text-4" id="text-orgac7f0d4">
+</div>
+<div id="outline-container-orgc6e0465" class="outline-2">
+<h2 id="orgc6e0465">Anomaly Detection</h2>
+<div class="outline-text-2" id="text-orgc6e0465">
 <p>
-Find the top 10 client IPs generating traffic, sort them, and present the results in a clean table.
+Built entirely from the primitives above, plus two additions:
+<code>eventstats</code> (like <code>stats</code>, but preserves individual raw events
+rather than collapsing to aggregates — this is what makes
+per-event anomaly scoring possible) and <code>where</code> (a more powerful
+post-aggregation filter than <code>search</code>).
 </p>
 
+<p>
+The core technique in both methods below is baselining against
+<b>each user's own history</b>, not a global norm — this is what lets
+both a light and a heavy user get meaningfully flagged without one
+drowning out the other.
+</p>
+</div>
+<div id="outline-container-orgced0d78" class="outline-3">
+<h3 id="orgced0d78">Outliers by Country</h3>
+<div class="outline-text-3" id="text-orgced0d78">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SPL</span><button class='copyBtn' name=btn_a18fbb8d9b4e4eaaadfbd6b1c309ec10>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SPL</span><button class='copyBtn' name=btn_4613c7729d1f4531a37b9534b43fe8d1>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_a18fbb8d9b4e4eaaadfbd6b1c309ec10=document.querySelector('button[name=btn_a18fbb8d9b4e4eaaadfbd6b1c309ec10]');
-copyBtnbtn_a18fbb8d9b4e4eaaadfbd6b1c309ec10.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`index=network sourcetype=firewall \n| top limit=10 src_ip \n| rename src_ip as \"Client IP\", count as \"Connections\"\n| table \"Client IP\", Connections\n`);copyBtnbtn_a18fbb8d9b4e4eaaadfbd6b1c309ec10.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_a18fbb8d9b4e4eaaadfbd6b1c309ec10.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_4613c7729d1f4531a37b9534b43fe8d1=document.querySelector('button[name=btn_4613c7729d1f4531a37b9534b43fe8d1]');
+copyBtnbtn_4613c7729d1f4531a37b9534b43fe8d1.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`index=vpnlogs\n| eventstats count as logins_by_user by user\n| eventstats count as logins_by_user_country by user src_country\n| eval country_freq=logins_by_user_country/logins_by_user\n| where country_freq < 0.1\n| table _time user src_ip src_country country_freq\n`);copyBtnbtn_4613c7729d1f4531a37b9534b43fe8d1.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_4613c7729d1f4531a37b9534b43fe8d1.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-spl">index=network sourcetype=firewall 
-| top limit=10 src_ip 
-| rename src_ip as "Client IP", count as "Connections"
-| table "Client IP", Connections
-</pre>
+<pre class="src src-spl"><code>index=vpnlogs
+| eventstats count as logins_by_user by user
+| eventstats count as logins_by_user_country by user src_country
+| eval country_freq=logins_by_user_country/logins_by_user
+| where country_freq &lt; 0.1
+| table _time user src_ip src_country country_freq
+</code></pre>
+</div></div>
+
+<p>
+Builds a per-user total, a per-user-per-country total, then a
+ratio between them. Filtering the ratio below a sensitivity
+threshold (0.1 here) surfaces logins from a country that's rare
+<b>for that specific user</b> — a single login from an unusual country
+is a strong signal even if the country itself is common
+organisation-wide.
+</p>
+</div>
+</div>
+<div id="outline-container-orgd29cf34" class="outline-3">
+<h3 id="orgd29cf34">Outliers by Hour (Z-Score)</h3>
+<div class="outline-text-3" id="text-orgd29cf34">
+<div class='org-src-wrapper'>
+<div class='org-src-bar'><span class='srcLangLabel'>SPL</span><button class='copyBtn' name=btn_ffc074e467d6428abc36e42d958901ce>&#10697;</button>
+<script type='text/javascript'>
+var copyBtnbtn_ffc074e467d6428abc36e42d958901ce=document.querySelector('button[name=btn_ffc074e467d6428abc36e42d958901ce]');
+copyBtnbtn_ffc074e467d6428abc36e42d958901ce.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`index=vpnlogs\n| eval hour=tonumber(strftime(_time, \"%H\")) + tonumber(strftime(_time, \"%M\"))/60\n| eventstats avg(hour) as typical_hour stdev(hour) as stdev_hour by user\n| eval zscore=abs(hour - typical_hour) / stdev_hour\n| where zscore > 3\n| table _time user src_ip src_country hour typical_hour stdev_hour zscore\n`);copyBtnbtn_ffc074e467d6428abc36e42d958901ce.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_ffc074e467d6428abc36e42d958901ce.innerHTML = '&#10697;'}, 3000);
+});
+</script>
+</div><div class="org-src-container">
+<pre class="src src-spl"><code>index=vpnlogs
+| eval hour=tonumber(strftime(_time, "%H")) + tonumber(strftime(_time, "%M"))/60
+| eventstats avg(hour) as typical_hour stdev(hour) as stdev_hour by user
+| eval zscore=abs(hour - typical_hour) / stdev_hour
+| where zscore &gt; 3
+| table _time user src_ip src_country hour typical_hour stdev_hour zscore
+</code></pre>
 </div></div>
 
 <ul class="org-ul">
-<li><code>… | top limit=10 src_ip</code>: Finds the 10 most common values in the src<sub>ip</sub> field.</li>
-<li><code>… | rename …</code>: Makes the column headers more readable.</li>
-<li><code>… | table …</code>: Displays only the renamed fields in the final output.</li>
+<li><code>typical_hour</code> — the user's average login hour</li>
+<li><code>stdev_hour</code> — how predictable that hour is (0 = perfectly
+predictable; e.g. <code>2</code> means logins are expected within ±2 hours
+of typical)</li>
+<li><code>zscore</code> — how many standard deviations the observed login is
+from that user's own typical hour; <code>zscore &gt; 3</code> flags a login
+that's statistically unusual for that specific person, even if
+the hour itself is unremarkable org-wide</li>
 </ul>
 </div>
 </div>
+<div id="outline-container-org285c052" class="outline-3">
+<h3 id="org285c052">Beyond SPL</h3>
+<div class="outline-text-3" id="text-org285c052">
+<p>
+More advanced detections (e.g. Impossible Travel) build on the
+same primitives — SPL, basic statistics, and enrichment via
+<code>iplocation</code> or threat intel lookups. Splunk's <code>fit=/=apply</code>
+commands go further, training ML models on your data to improve
+detection of future outliers.
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-org20aa776" class="outline-2">
+<h2 id="org20aa776">Tips</h2>
+<div class="outline-text-2" id="text-org20aa776">
+<ul class="org-ul">
+<li><code>NOT field=*</code> (field doesn't exist) and <code>field!=value</code> (field
+exists with a different value) are easy to conflate — they
+answer different questions.</li>
+<li>Without parentheses, <code>AND=/=OR</code> don't evaluate left-to-right —
+<code>OR</code> binds first. Any query mixing both operators should use
+explicit parentheses to avoid a silent logic error.</li>
+<li>Reach for <code>stats=/=eval</code> before =join=+subsearch by default;
+only fall back to subsearch when you specifically need to enrich
+one data source with fields from another and the dataset is
+small enough that the performance cost is acceptable.</li>
+<li>Both anomaly detection methods here generalise beyond VPN logins
+— any field with a per-user (or per-host, per-service) "normal"
+baseline can use the same eventstats-ratio or eventstats-zscore
+pattern.</li>
+</ul>
 </div>
 </div>
 </div>
 <div id="postamble" class="status">
-<div id='generated-footer' class='generated'><footer>
- <nav>
-<div class='separator'></div>
-<a class='nav-author'href='https://gregoryhugaerts.github.io' >
-gregoryhugaerts.github.io
-</a>
-<input id='nav-toggle-bot' class='nav-toggle' type='checkbox'>
-<label class='nav-button' for='nav-toggle-bot'><span/></label>
-<div class='separator menu-sep'></div>
-<ul class='nav-list'>
-</ul>
-</nav>
-</footer>
-</div>
 <script type="text/javascript">
 <!--/*--><![CDATA[/*><!--*/
 if (!document.cookie.split('; ').find(r => r.startsWith('mode'))) {
@@ -1081,7 +1543,6 @@ document.cookie = 'mode=dark'
 }
 document.cookie = 'light=modus-operandi-tinted'
 document.cookie = 'dark=modus-vivendi-tinted'
-document.cookie = 'options=collapsing:t__src-lang:t';
 /*
 ;; nice-org-html.js
 ;;==============================================================================

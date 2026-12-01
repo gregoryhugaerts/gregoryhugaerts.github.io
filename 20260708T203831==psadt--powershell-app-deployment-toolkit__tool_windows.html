@@ -3,11 +3,11 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-07-30 Thu 22:26 -->
+<!-- 2026-08-07 Fri 15:48 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Powershell App Deployment Toolkit</title>
-<meta name="author" content="Gregory Hugaerts" />
+<meta name="author" content="termux" />
 <meta name="generator" content="Org Mode" />
 <link rel="stylesheet" href="style.css" type="text/css"/>
 <style type='text/css'>
@@ -860,24 +860,6 @@ pre {
 </head>
 <body>
 <div id="preamble" class="status">
-<div id='generated-header' class='generated'><header>
- <nav>
-<a class='nav-title'href='/index.html' >
-Gregory Hugaerts
-</a>
-<input id='nav-toggle-top' class='nav-toggle' type='checkbox'>
-<label class='nav-button' for='nav-toggle-top'><span/></label>
-<div class='separator menu-sep'></div>
-<ul class='nav-list'>
-<li class='nav-item'>
-<a class='nav-link' href='/index.html'>
-Knowledge Base</a>
-</li>
-</ul>
-<div class='separator'></div>
-</nav>
-</header>
-</div>
 <div id='view-controls'><div id='toggle-mode' title='Mode'>&#9788;</div><div id='goto-top' title='Top'>&#8963;</div><div id='toggle-toc' title='Contents'>&#9776;</div></div>
 </div>
 <div id="content" class="content">
@@ -886,23 +868,23 @@ Knowledge Base</a>
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgce2a006">Installation</a></li>
-<li><a href="#org43d9d3c">Folder Structure</a></li>
-<li><a href="#org24cf139">Deployment Phases</a></li>
-<li><a href="#orgda9169d">Deploy-Application.ps1 Structure</a></li>
-<li><a href="#orgd4b2a4c">Key Functions</a>
+<li><a href="#org12877db">Installation</a></li>
+<li><a href="#orgc6c0bdb">Folder Structure</a></li>
+<li><a href="#org60b5ce7">Deployment Phases</a></li>
+<li><a href="#org365e215">Deploy-Application.ps1 Structure</a></li>
+<li><a href="#org8a463b8">Key Functions</a>
 <ul>
-<li><a href="#org87e131b">Installation</a></li>
-<li><a href="#orga13308c">User interaction</a></li>
-<li><a href="#org0c7ed33">File and registry operations</a></li>
-<li><a href="#org1b0d0b6">Detection and conditions</a></li>
+<li><a href="#org14ef768">Installation</a></li>
+<li><a href="#orgaed1896">User interaction</a></li>
+<li><a href="#org74bb1c7">File and registry operations</a></li>
+<li><a href="#orgb57c6f5">Detection and conditions</a></li>
 </ul>
 </li>
-<li><a href="#org3bdcb2b">Deployment Modes</a></li>
-<li><a href="#org49a91ea">Integration with Intune</a></li>
-<li><a href="#orgfd14660">Logging</a></li>
-<li><a href="#orgfd01c4a">Exit Codes</a></li>
-<li><a href="#org5c91291">Tips</a></li>
+<li><a href="#orgeb3d667">Deployment Modes</a></li>
+<li><a href="#org657cd22">Integration with Intune</a></li>
+<li><a href="#org0c077a5">Logging</a></li>
+<li><a href="#org4d0405f">Exit Codes</a></li>
+<li><a href="#orgbe2790d">Tips</a></li>
 </ul>
 </div>
 </div>
@@ -924,36 +906,36 @@ GitHub: <a href="https://github.com/PSAppDeployToolkit/PSAppDeployToolkit">https
 Related: <a href="20260314T005652--powershell__tool.html">PowerShell</a>
          <a href="Microsoft Intune.html">Microsoft Intune</a>
 </p>
-<div id="outline-container-orgce2a006" class="outline-2">
-<h2 id="orgce2a006">Installation</h2>
-<div class="outline-text-2" id="text-orgce2a006">
+<div id="outline-container-org12877db" class="outline-2">
+<h2 id="org12877db">Installation</h2>
+<div class="outline-text-2" id="text-org12877db">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>POWERSHELL</span><button class='copyBtn' name=btn_1182ef9e21bb4737b643e3375d6624f2>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>POWERSHELL</span><button class='copyBtn' name=btn_fafd4435904d422e97db714673e0de55>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_1182ef9e21bb4737b643e3375d6624f2=document.querySelector('button[name=btn_1182ef9e21bb4737b643e3375d6624f2]');
-copyBtnbtn_1182ef9e21bb4737b643e3375d6624f2.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# From PowerShell Gallery (recommended)\nInstall-Module -Name PSAppDeployToolkit -Scope CurrentUser\n\n# Or download the zip from GitHub releases and extract\n# https://github.com/PSAppDeployToolkit/PSAppDeployToolkit/releases\n`);copyBtnbtn_1182ef9e21bb4737b643e3375d6624f2.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_1182ef9e21bb4737b643e3375d6624f2.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_fafd4435904d422e97db714673e0de55=document.querySelector('button[name=btn_fafd4435904d422e97db714673e0de55]');
+copyBtnbtn_fafd4435904d422e97db714673e0de55.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# From PowerShell Gallery (recommended)\nInstall-Module -Name PSAppDeployToolkit -Scope CurrentUser\n\n# Or download the zip from GitHub releases and extract\n# https://github.com/PSAppDeployToolkit/PSAppDeployToolkit/releases\n`);copyBtnbtn_fafd4435904d422e97db714673e0de55.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_fafd4435904d422e97db714673e0de55.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-powershell"># From PowerShell Gallery (recommended)
-Install-Module -Name PSAppDeployToolkit -Scope CurrentUser
+<pre class="src src-powershell"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">From PowerShell Gallery (recommended)
+</span><span style="color: var(--function-clr-name); background-color: var(--function-bg-name);">Install-Module</span> <span style="color: var(--clr-constant); background-color: var(--bg-constant);">-Name</span> PSAppDeployToolkit <span style="color: var(--clr-constant); background-color: var(--bg-constant);">-Scope</span> CurrentUser
 
-# Or download the zip from GitHub releases and extract
-# https://github.com/PSAppDeployToolkit/PSAppDeployToolkit/releases
+<span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Or download the zip from GitHub releases and extract
+</span><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">https://github.com/PSAppDeployToolkit/PSAppDeployToolkit/releases</span>
 </pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org43d9d3c" class="outline-2">
-<h2 id="org43d9d3c">Folder Structure</h2>
-<div class="outline-text-2" id="text-org43d9d3c">
+<div id="outline-container-orgc6c0bdb" class="outline-2">
+<h2 id="orgc6c0bdb">Folder Structure</h2>
+<div class="outline-text-2" id="text-orgc6c0bdb">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_a9730b809a8c4138b662d233b0b63846>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_3bbb4b0feef34845b362dbcf57aa98b8>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_a9730b809a8c4138b662d233b0b63846=document.querySelector('button[name=btn_a9730b809a8c4138b662d233b0b63846]');
-copyBtnbtn_a9730b809a8c4138b662d233b0b63846.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`MyApp-1.0\\\n├── Deploy-Application.ps1      ← your deployment script\n├── Deploy-Application.exe      ← launcher (runs as SYSTEM)\n├── AppDeployToolkit\\           ← toolkit files (don't edit)\n│   ├── PSAppDeployToolkit\\     ← PowerShell module\n│   └── AppDeployToolkitConfig.psd1\n└── Files\\                      ← your installer files go here\n    ├── setup.msi\n    └── setup.exe\n`);copyBtnbtn_a9730b809a8c4138b662d233b0b63846.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_a9730b809a8c4138b662d233b0b63846.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_3bbb4b0feef34845b362dbcf57aa98b8=document.querySelector('button[name=btn_3bbb4b0feef34845b362dbcf57aa98b8]');
+copyBtnbtn_3bbb4b0feef34845b362dbcf57aa98b8.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`MyApp-1.0\\\n├── Deploy-Application.ps1      ← your deployment script\n├── Deploy-Application.exe      ← launcher (runs as SYSTEM)\n├── AppDeployToolkit\\           ← toolkit files (don't edit)\n│   ├── PSAppDeployToolkit\\     ← PowerShell module\n│   └── AppDeployToolkitConfig.psd1\n└── Files\\                      ← your installer files go here\n    ├── setup.msi\n    └── setup.exe\n`);copyBtnbtn_3bbb4b0feef34845b362dbcf57aa98b8.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_3bbb4b0feef34845b362dbcf57aa98b8.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -970,9 +952,9 @@ let res = copyTextToClipboard(`MyApp-1.0\\\n├── Deploy-Application.ps1    
 </div></div>
 </div>
 </div>
-<div id="outline-container-org24cf139" class="outline-2">
-<h2 id="org24cf139">Deployment Phases</h2>
-<div class="outline-text-2" id="text-org24cf139">
+<div id="outline-container-org60b5ce7" class="outline-2">
+<h2 id="org60b5ce7">Deployment Phases</h2>
+<div class="outline-text-2" id="text-org60b5ce7">
 <p>
 Every PSADT deployment follows three phases:
 </p>
@@ -1020,162 +1002,162 @@ Same three phases apply to Uninstallation and Repair.
 </p>
 </div>
 </div>
-<div id="outline-container-orgda9169d" class="outline-2">
-<h2 id="orgda9169d">Deploy-Application.ps1 Structure</h2>
-<div class="outline-text-2" id="text-orgda9169d">
+<div id="outline-container-org365e215" class="outline-2">
+<h2 id="org365e215">Deploy-Application.ps1 Structure</h2>
+<div class="outline-text-2" id="text-org365e215">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>POWERSHELL</span><button class='copyBtn' name=btn_649d817d342e438b83b6f79f522cd626>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>POWERSHELL</span><button class='copyBtn' name=btn_973f558a0cd9413b95c71467966ff8de>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_649d817d342e438b83b6f79f522cd626=document.querySelector('button[name=btn_649d817d342e438b83b6f79f522cd626]');
-copyBtnbtn_649d817d342e438b83b6f79f522cd626.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`$adtSession = @{\n    AppName    = 'Mozilla Firefox'\n    AppVersion = '126.0'\n    AppVendor  = 'Mozilla'\n    DeploymentType = 'Install'   # Install | Uninstall | Repair\n}\n\n# Open the session\nOpen-ADTSession -SessionState $ExecutionContext.SessionState @adtSession\n\n##*===============================================\n##* PRE-INSTALLATION\n##*===============================================\n\n# Prompt user to close Firefox before installing\nShow-ADTInstallationWelcome -CloseProcesses 'firefox' -AllowDefer -DeferTimes 3\n\n##*===============================================\n##* INSTALLATION\n##*===============================================\n\n# Install MSI\nStart-ADTMsiProcess -Action 'Install' -FilePath 'Firefox Setup 126.0.msi' \`\n    -AdditionalArguments '/QB-'\n\n# Or install EXE\nStart-Process -FilePath 'Files\\setup.exe' -ArgumentList '/S' -Wait\n\n##*===============================================\n##* POST-INSTALLATION\n##*===============================================\n\n# Set a registry key\nSet-ADTRegistryKey -Key 'HKLM:\\Software\\MyApp' -Name 'Installed' -Value '1'\n\n# Close the session\nClose-ADTSession\n`);copyBtnbtn_649d817d342e438b83b6f79f522cd626.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_649d817d342e438b83b6f79f522cd626.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_973f558a0cd9413b95c71467966ff8de=document.querySelector('button[name=btn_973f558a0cd9413b95c71467966ff8de]');
+copyBtnbtn_973f558a0cd9413b95c71467966ff8de.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`$adtSession = @{\n    AppName    = 'Mozilla Firefox'\n    AppVersion = '126.0'\n    AppVendor  = 'Mozilla'\n    DeploymentType = 'Install'   # Install | Uninstall | Repair\n}\n\n# Open the session\nOpen-ADTSession -SessionState $ExecutionContext.SessionState @adtSession\n\n##*===============================================\n##* PRE-INSTALLATION\n##*===============================================\n\n# Prompt user to close Firefox before installing\nShow-ADTInstallationWelcome -CloseProcesses 'firefox' -AllowDefer -DeferTimes 3\n\n##*===============================================\n##* INSTALLATION\n##*===============================================\n\n# Install MSI\nStart-ADTMsiProcess -Action 'Install' -FilePath 'Firefox Setup 126.0.msi' \`\n    -AdditionalArguments '/QB-'\n\n# Or install EXE\nStart-Process -FilePath 'Files\\setup.exe' -ArgumentList '/S' -Wait\n\n##*===============================================\n##* POST-INSTALLATION\n##*===============================================\n\n# Set a registry key\nSet-ADTRegistryKey -Key 'HKLM:\\Software\\MyApp' -Name 'Installed' -Value '1'\n\n# Close the session\nClose-ADTSession\n`);copyBtnbtn_973f558a0cd9413b95c71467966ff8de.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_973f558a0cd9413b95c71467966ff8de.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-powershell">$adtSession = @{
-    AppName    = 'Mozilla Firefox'
-    AppVersion = '126.0'
-    AppVendor  = 'Mozilla'
-    DeploymentType = 'Install'   # Install | Uninstall | Repair
-}
+<pre class="src src-powershell"><span style="color: var(--clr-variable); background-color: var(--bg-variable);">$adtSession</span> = @{
+    AppName    = <span style="color: var(--clr-string); background-color: var(--bg-string);">'Mozilla Firefox'</span>
+    AppVersion = <span style="color: var(--clr-string); background-color: var(--bg-string);">'126.0'</span>
+    AppVendor  = <span style="color: var(--clr-string); background-color: var(--bg-string);">'Mozilla'</span>
+    DeploymentType = <span style="color: var(--clr-string); background-color: var(--bg-string);">'Install'</span>   <span style="color: var(--clr-comment); background-color: var(--bg-comment);"># Install | Uninstall | Repair
+</span>}
 
-# Open the session
-Open-ADTSession -SessionState $ExecutionContext.SessionState @adtSession
+<span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Open the session
+</span><span style="color: var(--function-clr-name); background-color: var(--function-bg-name);">Open-ADTSession</span> <span style="color: var(--clr-constant); background-color: var(--bg-constant);">-SessionState</span> <span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">$ExecutionContext</span>.SessionState @adtSession
 
-##*===============================================
-##* PRE-INSTALLATION
-##*===============================================
+<span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);">##</span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">*===============================================
+</span><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);">##</span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">* PRE-INSTALLATION
+</span><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);">##</span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">*===============================================
+</span>
+<span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Prompt user to close Firefox before installing
+</span><span style="color: var(--function-clr-name); background-color: var(--function-bg-name);">Show-ADTInstallationWelcome</span> <span style="color: var(--clr-constant); background-color: var(--bg-constant);">-CloseProcesses</span> <span style="color: var(--clr-string); background-color: var(--bg-string);">'firefox'</span> <span style="color: var(--clr-constant); background-color: var(--bg-constant);">-AllowDefer</span> <span style="color: var(--clr-constant); background-color: var(--bg-constant);">-DeferTimes</span> 3
 
-# Prompt user to close Firefox before installing
-Show-ADTInstallationWelcome -CloseProcesses 'firefox' -AllowDefer -DeferTimes 3
+<span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);">##</span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">*===============================================
+</span><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);">##</span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">* INSTALLATION
+</span><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);">##</span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">*===============================================
+</span>
+<span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Install MSI
+</span><span style="color: var(--function-clr-name); background-color: var(--function-bg-name);">Start-ADTMsiProcess</span> <span style="color: var(--clr-constant); background-color: var(--bg-constant);">-Action</span> <span style="color: var(--clr-string); background-color: var(--bg-string);">'Install'</span> <span style="color: var(--clr-constant); background-color: var(--bg-constant);">-FilePath</span> <span style="color: var(--clr-string); background-color: var(--bg-string);">'Firefox Setup 126.0.msi'</span> `
+    <span style="color: var(--clr-constant); background-color: var(--bg-constant);">-AdditionalArguments</span> <span style="color: var(--clr-string); background-color: var(--bg-string);">'/QB-'</span>
 
-##*===============================================
-##* INSTALLATION
-##*===============================================
+<span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Or install EXE
+</span><span style="color: var(--function-clr-name); background-color: var(--function-bg-name);">Start-Process</span> <span style="color: var(--clr-constant); background-color: var(--bg-constant);">-FilePath</span> <span style="color: var(--clr-string); background-color: var(--bg-string);">'Files\setup.exe'</span> <span style="color: var(--clr-constant); background-color: var(--bg-constant);">-ArgumentList</span> <span style="color: var(--clr-string); background-color: var(--bg-string);">'/S'</span> <span style="color: var(--clr-constant); background-color: var(--bg-constant);">-Wait</span>
 
-# Install MSI
-Start-ADTMsiProcess -Action 'Install' -FilePath 'Firefox Setup 126.0.msi' `
-    -AdditionalArguments '/QB-'
+<span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);">##</span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">*===============================================
+</span><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);">##</span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">* POST-INSTALLATION
+</span><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);">##</span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">*===============================================
+</span>
+<span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Set a registry key
+</span><span style="color: var(--function-clr-name); background-color: var(--function-bg-name);">Set-ADTRegistryKey</span> <span style="color: var(--clr-constant); background-color: var(--bg-constant);">-Key</span> <span style="color: var(--clr-string); background-color: var(--bg-string);">'HKLM:\Software\MyApp'</span> <span style="color: var(--clr-constant); background-color: var(--bg-constant);">-Name</span> <span style="color: var(--clr-string); background-color: var(--bg-string);">'Installed'</span> <span style="color: var(--clr-constant); background-color: var(--bg-constant);">-Value</span> <span style="color: var(--clr-string); background-color: var(--bg-string);">'1'</span>
 
-# Or install EXE
-Start-Process -FilePath 'Files\setup.exe' -ArgumentList '/S' -Wait
-
-##*===============================================
-##* POST-INSTALLATION
-##*===============================================
-
-# Set a registry key
-Set-ADTRegistryKey -Key 'HKLM:\Software\MyApp' -Name 'Installed' -Value '1'
-
-# Close the session
-Close-ADTSession
+<span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Close the session
+</span><span style="color: var(--function-clr-name); background-color: var(--function-bg-name);">Close-ADTSession</span>
 </pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-orgd4b2a4c" class="outline-2">
-<h2 id="orgd4b2a4c">Key Functions</h2>
-<div class="outline-text-2" id="text-orgd4b2a4c">
+<div id="outline-container-org8a463b8" class="outline-2">
+<h2 id="org8a463b8">Key Functions</h2>
+<div class="outline-text-2" id="text-org8a463b8">
 </div>
-<div id="outline-container-org87e131b" class="outline-3">
-<h3 id="org87e131b">Installation</h3>
-<div class="outline-text-3" id="text-org87e131b">
+<div id="outline-container-org14ef768" class="outline-3">
+<h3 id="org14ef768">Installation</h3>
+<div class="outline-text-3" id="text-org14ef768">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>POWERSHELL</span><button class='copyBtn' name=btn_2315f379f8344fb593a3177065111efd>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>POWERSHELL</span><button class='copyBtn' name=btn_2d5a1be79fca4cd593ae247f1ddbac80>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_2315f379f8344fb593a3177065111efd=document.querySelector('button[name=btn_2315f379f8344fb593a3177065111efd]');
-copyBtnbtn_2315f379f8344fb593a3177065111efd.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# MSI install / uninstall\nStart-ADTMsiProcess -Action 'Install' -FilePath 'app.msi'\nStart-ADTMsiProcess -Action 'Uninstall' -FilePath 'app.msi'\nStart-ADTMsiProcess -Action 'Uninstall' -ProductCode '{GUID}'\n\n# Run any executable\nStart-Process -FilePath 'Files\\setup.exe' -ArgumentList '/silent' -Wait\n`);copyBtnbtn_2315f379f8344fb593a3177065111efd.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_2315f379f8344fb593a3177065111efd.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_2d5a1be79fca4cd593ae247f1ddbac80=document.querySelector('button[name=btn_2d5a1be79fca4cd593ae247f1ddbac80]');
+copyBtnbtn_2d5a1be79fca4cd593ae247f1ddbac80.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# MSI install / uninstall\nStart-ADTMsiProcess -Action 'Install' -FilePath 'app.msi'\nStart-ADTMsiProcess -Action 'Uninstall' -FilePath 'app.msi'\nStart-ADTMsiProcess -Action 'Uninstall' -ProductCode '{GUID}'\n\n# Run any executable\nStart-Process -FilePath 'Files\\setup.exe' -ArgumentList '/silent' -Wait\n`);copyBtnbtn_2d5a1be79fca4cd593ae247f1ddbac80.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_2d5a1be79fca4cd593ae247f1ddbac80.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-powershell"># MSI install / uninstall
-Start-ADTMsiProcess -Action 'Install' -FilePath 'app.msi'
-Start-ADTMsiProcess -Action 'Uninstall' -FilePath 'app.msi'
-Start-ADTMsiProcess -Action 'Uninstall' -ProductCode '{GUID}'
+<pre class="src src-powershell"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">MSI install / uninstall
+</span><span style="color: var(--function-clr-name); background-color: var(--function-bg-name);">Start-ADTMsiProcess</span> <span style="color: var(--clr-constant); background-color: var(--bg-constant);">-Action</span> <span style="color: var(--clr-string); background-color: var(--bg-string);">'Install'</span> <span style="color: var(--clr-constant); background-color: var(--bg-constant);">-FilePath</span> <span style="color: var(--clr-string); background-color: var(--bg-string);">'app.msi'</span>
+<span style="color: var(--function-clr-name); background-color: var(--function-bg-name);">Start-ADTMsiProcess</span> <span style="color: var(--clr-constant); background-color: var(--bg-constant);">-Action</span> <span style="color: var(--clr-string); background-color: var(--bg-string);">'Uninstall'</span> <span style="color: var(--clr-constant); background-color: var(--bg-constant);">-FilePath</span> <span style="color: var(--clr-string); background-color: var(--bg-string);">'app.msi'</span>
+<span style="color: var(--function-clr-name); background-color: var(--function-bg-name);">Start-ADTMsiProcess</span> <span style="color: var(--clr-constant); background-color: var(--bg-constant);">-Action</span> <span style="color: var(--clr-string); background-color: var(--bg-string);">'Uninstall'</span> <span style="color: var(--clr-constant); background-color: var(--bg-constant);">-ProductCode</span> <span style="color: var(--clr-string); background-color: var(--bg-string);">'{GUID}'</span>
 
-# Run any executable
-Start-Process -FilePath 'Files\setup.exe' -ArgumentList '/silent' -Wait
+<span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Run any executable
+</span><span style="color: var(--function-clr-name); background-color: var(--function-bg-name);">Start-Process</span> <span style="color: var(--clr-constant); background-color: var(--bg-constant);">-FilePath</span> <span style="color: var(--clr-string); background-color: var(--bg-string);">'Files\setup.exe'</span> <span style="color: var(--clr-constant); background-color: var(--bg-constant);">-ArgumentList</span> <span style="color: var(--clr-string); background-color: var(--bg-string);">'/silent'</span> <span style="color: var(--clr-constant); background-color: var(--bg-constant);">-Wait</span>
 </pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-orga13308c" class="outline-3">
-<h3 id="orga13308c">User interaction</h3>
-<div class="outline-text-3" id="text-orga13308c">
+<div id="outline-container-orgaed1896" class="outline-3">
+<h3 id="orgaed1896">User interaction</h3>
+<div class="outline-text-3" id="text-orgaed1896">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>POWERSHELL</span><button class='copyBtn' name=btn_d9b02ef00e334bdc81dfb737a2028ef3>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>POWERSHELL</span><button class='copyBtn' name=btn_02d3ae1018334b588bf988129094b892>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_d9b02ef00e334bdc81dfb737a2028ef3=document.querySelector('button[name=btn_d9b02ef00e334bdc81dfb737a2028ef3]');
-copyBtnbtn_d9b02ef00e334bdc81dfb737a2028ef3.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Prompt user to close apps (with optional deferral)\nShow-ADTInstallationWelcome -CloseProcesses 'word','excel' -AllowDefer -DeferTimes 3\n\n# Show progress bar\nShow-ADTInstallationProgress -StatusMessage 'Installing Firefox...'\n\n# Show completion\nShow-ADTInstallationPrompt -Message 'Installation complete.' -ButtonRightText 'OK'\n\n# Prompt restart\nShow-ADTInstallationRestartPrompt -CountdownSeconds 120\n`);copyBtnbtn_d9b02ef00e334bdc81dfb737a2028ef3.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_d9b02ef00e334bdc81dfb737a2028ef3.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_02d3ae1018334b588bf988129094b892=document.querySelector('button[name=btn_02d3ae1018334b588bf988129094b892]');
+copyBtnbtn_02d3ae1018334b588bf988129094b892.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Prompt user to close apps (with optional deferral)\nShow-ADTInstallationWelcome -CloseProcesses 'word','excel' -AllowDefer -DeferTimes 3\n\n# Show progress bar\nShow-ADTInstallationProgress -StatusMessage 'Installing Firefox...'\n\n# Show completion\nShow-ADTInstallationPrompt -Message 'Installation complete.' -ButtonRightText 'OK'\n\n# Prompt restart\nShow-ADTInstallationRestartPrompt -CountdownSeconds 120\n`);copyBtnbtn_02d3ae1018334b588bf988129094b892.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_02d3ae1018334b588bf988129094b892.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-powershell"># Prompt user to close apps (with optional deferral)
-Show-ADTInstallationWelcome -CloseProcesses 'word','excel' -AllowDefer -DeferTimes 3
+<pre class="src src-powershell"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Prompt user to close apps (with optional deferral)
+</span><span style="color: var(--function-clr-name); background-color: var(--function-bg-name);">Show-ADTInstallationWelcome</span> <span style="color: var(--clr-constant); background-color: var(--bg-constant);">-CloseProcesses</span> <span style="color: var(--clr-string); background-color: var(--bg-string);">'word'</span>,<span style="color: var(--clr-string); background-color: var(--bg-string);">'excel'</span> <span style="color: var(--clr-constant); background-color: var(--bg-constant);">-AllowDefer</span> <span style="color: var(--clr-constant); background-color: var(--bg-constant);">-DeferTimes</span> 3
 
-# Show progress bar
-Show-ADTInstallationProgress -StatusMessage 'Installing Firefox...'
+<span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Show progress bar
+</span><span style="color: var(--function-clr-name); background-color: var(--function-bg-name);">Show-ADTInstallationProgress</span> <span style="color: var(--clr-constant); background-color: var(--bg-constant);">-StatusMessage</span> <span style="color: var(--clr-string); background-color: var(--bg-string);">'Installing Firefox...'</span>
 
-# Show completion
-Show-ADTInstallationPrompt -Message 'Installation complete.' -ButtonRightText 'OK'
+<span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Show completion
+</span><span style="color: var(--function-clr-name); background-color: var(--function-bg-name);">Show-ADTInstallationPrompt</span> <span style="color: var(--clr-constant); background-color: var(--bg-constant);">-Message</span> <span style="color: var(--clr-string); background-color: var(--bg-string);">'Installation complete.'</span> <span style="color: var(--clr-constant); background-color: var(--bg-constant);">-ButtonRightText</span> <span style="color: var(--clr-string); background-color: var(--bg-string);">'OK'</span>
 
-# Prompt restart
-Show-ADTInstallationRestartPrompt -CountdownSeconds 120
+<span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Prompt restart
+</span><span style="color: var(--function-clr-name); background-color: var(--function-bg-name);">Show-ADTInstallationRestartPrompt</span> <span style="color: var(--clr-constant); background-color: var(--bg-constant);">-CountdownSeconds</span> 120
 </pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org0c7ed33" class="outline-3">
-<h3 id="org0c7ed33">File and registry operations</h3>
-<div class="outline-text-3" id="text-org0c7ed33">
+<div id="outline-container-org74bb1c7" class="outline-3">
+<h3 id="org74bb1c7">File and registry operations</h3>
+<div class="outline-text-3" id="text-org74bb1c7">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>POWERSHELL</span><button class='copyBtn' name=btn_608191b04da94b6797552fa14324bb8a>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>POWERSHELL</span><button class='copyBtn' name=btn_ac017793ec4a4685aa6a5646ac84452b>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_608191b04da94b6797552fa14324bb8a=document.querySelector('button[name=btn_608191b04da94b6797552fa14324bb8a]');
-copyBtnbtn_608191b04da94b6797552fa14324bb8a.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Copy files\nCopy-ADTFile -Path 'Files\\config.ini' -Destination \"$env:ProgramFiles\\MyApp\\\"\n\n# Registry\nSet-ADTRegistryKey -Key 'HKLM:\\Software\\MyApp' -Name 'Setting' -Value 'Value'\nRemove-ADTRegistryKey -Key 'HKLM:\\Software\\MyApp'\nGet-ADTRegistryKey -Key 'HKLM:\\Software\\MyApp' -Value 'Setting'\n`);copyBtnbtn_608191b04da94b6797552fa14324bb8a.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_608191b04da94b6797552fa14324bb8a.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_ac017793ec4a4685aa6a5646ac84452b=document.querySelector('button[name=btn_ac017793ec4a4685aa6a5646ac84452b]');
+copyBtnbtn_ac017793ec4a4685aa6a5646ac84452b.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Copy files\nCopy-ADTFile -Path 'Files\\config.ini' -Destination \"$env:ProgramFiles\\MyApp\\\"\n\n# Registry\nSet-ADTRegistryKey -Key 'HKLM:\\Software\\MyApp' -Name 'Setting' -Value 'Value'\nRemove-ADTRegistryKey -Key 'HKLM:\\Software\\MyApp'\nGet-ADTRegistryKey -Key 'HKLM:\\Software\\MyApp' -Value 'Setting'\n`);copyBtnbtn_ac017793ec4a4685aa6a5646ac84452b.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_ac017793ec4a4685aa6a5646ac84452b.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-powershell"># Copy files
-Copy-ADTFile -Path 'Files\config.ini' -Destination "$env:ProgramFiles\MyApp\"
+<pre class="src src-powershell"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Copy files
+</span><span style="color: var(--function-clr-name); background-color: var(--function-bg-name);">Copy-ADTFile</span> <span style="color: var(--clr-constant); background-color: var(--bg-constant);">-Path</span> <span style="color: var(--clr-string); background-color: var(--bg-string);">'Files\config.ini'</span> <span style="color: var(--clr-constant); background-color: var(--bg-constant);">-Destination</span> <span style="color: var(--clr-string); background-color: var(--bg-string);">"$env:ProgramFiles\MyApp\"</span>
 
-# Registry
-Set-ADTRegistryKey -Key 'HKLM:\Software\MyApp' -Name 'Setting' -Value 'Value'
-Remove-ADTRegistryKey -Key 'HKLM:\Software\MyApp'
-Get-ADTRegistryKey -Key 'HKLM:\Software\MyApp' -Value 'Setting'
+<span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Registry
+</span><span style="color: var(--function-clr-name); background-color: var(--function-bg-name);">Set-ADTRegistryKey</span> <span style="color: var(--clr-constant); background-color: var(--bg-constant);">-Key</span> <span style="color: var(--clr-string); background-color: var(--bg-string);">'HKLM:\Software\MyApp'</span> <span style="color: var(--clr-constant); background-color: var(--bg-constant);">-Name</span> <span style="color: var(--clr-string); background-color: var(--bg-string);">'Setting'</span> <span style="color: var(--clr-constant); background-color: var(--bg-constant);">-Value</span> <span style="color: var(--clr-string); background-color: var(--bg-string);">'Value'</span>
+<span style="color: var(--function-clr-name); background-color: var(--function-bg-name);">Remove-ADTRegistryKey</span> <span style="color: var(--clr-constant); background-color: var(--bg-constant);">-Key</span> <span style="color: var(--clr-string); background-color: var(--bg-string);">'HKLM:\Software\MyApp'</span>
+<span style="color: var(--function-clr-name); background-color: var(--function-bg-name);">Get-ADTRegistryKey</span> <span style="color: var(--clr-constant); background-color: var(--bg-constant);">-Key</span> <span style="color: var(--clr-string); background-color: var(--bg-string);">'HKLM:\Software\MyApp'</span> <span style="color: var(--clr-constant); background-color: var(--bg-constant);">-Value</span> <span style="color: var(--clr-string); background-color: var(--bg-string);">'Setting'</span>
 </pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org1b0d0b6" class="outline-3">
-<h3 id="org1b0d0b6">Detection and conditions</h3>
-<div class="outline-text-3" id="text-org1b0d0b6">
+<div id="outline-container-orgb57c6f5" class="outline-3">
+<h3 id="orgb57c6f5">Detection and conditions</h3>
+<div class="outline-text-3" id="text-orgb57c6f5">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>POWERSHELL</span><button class='copyBtn' name=btn_ee375097b6c0416f82f8983e8439d951>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>POWERSHELL</span><button class='copyBtn' name=btn_45eb354469964b198666ea7ab9ead88f>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_ee375097b6c0416f82f8983e8439d951=document.querySelector('button[name=btn_ee375097b6c0416f82f8983e8439d951]');
-copyBtnbtn_ee375097b6c0416f82f8983e8439d951.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Check if application is already installed\n$installed = Get-ADTApplication -Name 'Firefox'\nif ($installed) { Close-ADTSession -ExitCode 0 }   # already installed, exit cleanly\n\n# Get free disk space\n$freeDisk = Get-ADTFreeDiskSpace -Drive 'C:'\n`);copyBtnbtn_ee375097b6c0416f82f8983e8439d951.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_ee375097b6c0416f82f8983e8439d951.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_45eb354469964b198666ea7ab9ead88f=document.querySelector('button[name=btn_45eb354469964b198666ea7ab9ead88f]');
+copyBtnbtn_45eb354469964b198666ea7ab9ead88f.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Check if application is already installed\n$installed = Get-ADTApplication -Name 'Firefox'\nif ($installed) { Close-ADTSession -ExitCode 0 }   # already installed, exit cleanly\n\n# Get free disk space\n$freeDisk = Get-ADTFreeDiskSpace -Drive 'C:'\n`);copyBtnbtn_45eb354469964b198666ea7ab9ead88f.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_45eb354469964b198666ea7ab9ead88f.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-powershell"># Check if application is already installed
-$installed = Get-ADTApplication -Name 'Firefox'
-if ($installed) { Close-ADTSession -ExitCode 0 }   # already installed, exit cleanly
-
-# Get free disk space
-$freeDisk = Get-ADTFreeDiskSpace -Drive 'C:'
+<pre class="src src-powershell"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Check if application is already installed
+</span><span style="color: var(--clr-variable); background-color: var(--bg-variable);">$installed</span> = <span style="color: var(--function-clr-name); background-color: var(--function-bg-name);">Get-ADTApplication</span> <span style="color: var(--clr-constant); background-color: var(--bg-constant);">-Name</span> <span style="color: var(--clr-string); background-color: var(--bg-string);">'Firefox'</span>
+<span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">if</span> (<span style="color: var(--clr-variable); background-color: var(--bg-variable);">$installed</span>) { <span style="color: var(--function-clr-name); background-color: var(--function-bg-name);">Close-ADTSession</span> <span style="color: var(--clr-constant); background-color: var(--bg-constant);">-ExitCode</span> 0 }   <span style="color: var(--clr-comment); background-color: var(--bg-comment);"># already installed, exit cleanly
+</span>
+<span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Get free disk space
+</span><span style="color: var(--clr-variable); background-color: var(--bg-variable);">$freeDisk</span> = <span style="color: var(--function-clr-name); background-color: var(--function-bg-name);">Get-ADTFreeDiskSpace</span> <span style="color: var(--clr-constant); background-color: var(--bg-constant);">-Drive</span> <span style="color: var(--clr-string); background-color: var(--bg-string);">'C:'</span>
 </pre>
 </div></div>
 </div>
 </div>
 </div>
-<div id="outline-container-org3bdcb2b" class="outline-2">
-<h2 id="org3bdcb2b">Deployment Modes</h2>
-<div class="outline-text-2" id="text-org3bdcb2b">
+<div id="outline-container-orgeb3d667" class="outline-2">
+<h2 id="orgeb3d667">Deployment Modes</h2>
+<div class="outline-text-2" id="text-orgeb3d667">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
 
@@ -1221,33 +1203,33 @@ $freeDisk = Get-ADTFreeDiskSpace -Drive 'C:'
 </table>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>POWERSHELL</span><button class='copyBtn' name=btn_e60626bb7f17410dbee77986ec5bb7ab>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>POWERSHELL</span><button class='copyBtn' name=btn_607e0178d19e40dd93a174e8f4a156ba>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_e60626bb7f17410dbee77986ec5bb7ab=document.querySelector('button[name=btn_e60626bb7f17410dbee77986ec5bb7ab]');
-copyBtnbtn_e60626bb7f17410dbee77986ec5bb7ab.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Override mode at runtime\nDeploy-Application.exe -DeploymentType Install -DeployMode Silent\n`);copyBtnbtn_e60626bb7f17410dbee77986ec5bb7ab.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_e60626bb7f17410dbee77986ec5bb7ab.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_607e0178d19e40dd93a174e8f4a156ba=document.querySelector('button[name=btn_607e0178d19e40dd93a174e8f4a156ba]');
+copyBtnbtn_607e0178d19e40dd93a174e8f4a156ba.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Override mode at runtime\nDeploy-Application.exe -DeploymentType Install -DeployMode Silent\n`);copyBtnbtn_607e0178d19e40dd93a174e8f4a156ba.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_607e0178d19e40dd93a174e8f4a156ba.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-powershell"># Override mode at runtime
-Deploy-Application.exe -DeploymentType Install -DeployMode Silent
+<pre class="src src-powershell"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Override mode at runtime
+</span><span style="color: var(--function-clr-name); background-color: var(--function-bg-name);">Deploy-Application</span>.exe <span style="color: var(--clr-constant); background-color: var(--bg-constant);">-DeploymentType</span> Install <span style="color: var(--clr-constant); background-color: var(--bg-constant);">-DeployMode</span> Silent
 </pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org49a91ea" class="outline-2">
-<h2 id="org49a91ea">Integration with Intune</h2>
-<div class="outline-text-2" id="text-org49a91ea">
+<div id="outline-container-org657cd22" class="outline-2">
+<h2 id="org657cd22">Integration with Intune</h2>
+<div class="outline-text-2" id="text-org657cd22">
 <p>
 No longer requires ServiceUI to display UI from SYSTEM context — v4 uses a client-server architecture where UI runs in the user session and logic runs as SYSTEM.
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_b0aaf5b651ab4c0cb3ea7f4812ee28ff>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_084d2ba456374646bec441ac66dc1612>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_b0aaf5b651ab4c0cb3ea7f4812ee28ff=document.querySelector('button[name=btn_b0aaf5b651ab4c0cb3ea7f4812ee28ff]');
-copyBtnbtn_b0aaf5b651ab4c0cb3ea7f4812ee28ff.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`Intune Win32 app settings:\nInstall command:   Deploy-Application.exe -DeploymentType Install\nUninstall command: Deploy-Application.exe -DeploymentType Uninstall\nDetection rule:    Registry key or file set during Post-installation\n`);copyBtnbtn_b0aaf5b651ab4c0cb3ea7f4812ee28ff.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_b0aaf5b651ab4c0cb3ea7f4812ee28ff.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_084d2ba456374646bec441ac66dc1612=document.querySelector('button[name=btn_084d2ba456374646bec441ac66dc1612]');
+copyBtnbtn_084d2ba456374646bec441ac66dc1612.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`Intune Win32 app settings:\nInstall command:   Deploy-Application.exe -DeploymentType Install\nUninstall command: Deploy-Application.exe -DeploymentType Uninstall\nDetection rule:    Registry key or file set during Post-installation\n`);copyBtnbtn_084d2ba456374646bec441ac66dc1612.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_084d2ba456374646bec441ac66dc1612.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -1263,19 +1245,19 @@ Package with the <code>IntuneWinAppUtil.exe</code> tool to create a <code>.intun
 </p>
 </div>
 </div>
-<div id="outline-container-orgfd14660" class="outline-2">
-<h2 id="orgfd14660">Logging</h2>
-<div class="outline-text-2" id="text-orgfd14660">
+<div id="outline-container-org0c077a5" class="outline-2">
+<h2 id="org0c077a5">Logging</h2>
+<div class="outline-text-2" id="text-org0c077a5">
 <p>
 PSADT provides extensive logging of both toolkit functions and MSI installation/uninstallation.
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_eb53e19982cb4c9ea87719937301bb79>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_94a454f6d9e04de3b5ccaf371c949918>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_eb53e19982cb4c9ea87719937301bb79=document.querySelector('button[name=btn_eb53e19982cb4c9ea87719937301bb79]');
-copyBtnbtn_eb53e19982cb4c9ea87719937301bb79.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`Default log location: C:\\Windows\\Logs\\Software\\\nLog filename:         AppName_DeploymentType_DateTime.log\n\nLogs capture:\n— Every function called\n— MSI verbose output\n— Exit codes\n— User interaction choices (deferred, accepted, etc.)\n`);copyBtnbtn_eb53e19982cb4c9ea87719937301bb79.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_eb53e19982cb4c9ea87719937301bb79.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_94a454f6d9e04de3b5ccaf371c949918=document.querySelector('button[name=btn_94a454f6d9e04de3b5ccaf371c949918]');
+copyBtnbtn_94a454f6d9e04de3b5ccaf371c949918.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`Default log location: C:\\Windows\\Logs\\Software\\\nLog filename:         AppName_DeploymentType_DateTime.log\n\nLogs capture:\n— Every function called\n— MSI verbose output\n— Exit codes\n— User interaction choices (deferred, accepted, etc.)\n`);copyBtnbtn_94a454f6d9e04de3b5ccaf371c949918.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_94a454f6d9e04de3b5ccaf371c949918.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -1291,9 +1273,9 @@ Logs capture:
 </div></div>
 </div>
 </div>
-<div id="outline-container-orgfd01c4a" class="outline-2">
-<h2 id="orgfd01c4a">Exit Codes</h2>
-<div class="outline-text-2" id="text-orgfd01c4a">
+<div id="outline-container-org4d0405f" class="outline-2">
+<h2 id="org4d0405f">Exit Codes</h2>
+<div class="outline-text-2" id="text-org4d0405f">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
 
@@ -1347,9 +1329,9 @@ Logs capture:
 </table>
 </div>
 </div>
-<div id="outline-container-org5c91291" class="outline-2">
-<h2 id="org5c91291">Tips</h2>
-<div class="outline-text-2" id="text-org5c91291">
+<div id="outline-container-orgbe2790d" class="outline-2">
+<h2 id="orgbe2790d">Tips</h2>
+<div class="outline-text-2" id="text-orgbe2790d">
 <ul class="org-ul">
 <li>Always test locally before deploying via Intune or SCCM —
 run <code>Deploy-Application.exe -DeploymentType Install</code> manually
@@ -1368,20 +1350,6 @@ for a GUI browser of all available functions and their parameters</li>
 </div>
 </div>
 <div id="postamble" class="status">
-<div id='generated-footer' class='generated'><footer>
- <nav>
-<div class='separator'></div>
-<a class='nav-author'href='https://gregoryhugaerts.github.io' >
-gregoryhugaerts.github.io
-</a>
-<input id='nav-toggle-bot' class='nav-toggle' type='checkbox'>
-<label class='nav-button' for='nav-toggle-bot'><span/></label>
-<div class='separator menu-sep'></div>
-<ul class='nav-list'>
-</ul>
-</nav>
-</footer>
-</div>
 <script type="text/javascript">
 <!--/*--><![CDATA[/*><!--*/
 if (!document.cookie.split('; ').find(r => r.startsWith('mode'))) {
@@ -1389,7 +1357,6 @@ document.cookie = 'mode=dark'
 }
 document.cookie = 'light=modus-operandi-tinted'
 document.cookie = 'dark=modus-vivendi-tinted'
-document.cookie = 'options=collapsing:t__src-lang:t';
 /*
 ;; nice-org-html.js
 ;;==============================================================================

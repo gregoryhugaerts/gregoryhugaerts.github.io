@@ -3,11 +3,11 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-07-30 Thu 22:24 -->
+<!-- 2026-12-01 Tue 20:37 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Chain-of-thought Prompting</title>
-<meta name="author" content="Gregory Hugaerts" />
+<meta name="author" content="termux" />
 <meta name="generator" content="Org Mode" />
 <link rel="stylesheet" href="style.css" type="text/css"/>
 <style type='text/css'>
@@ -892,24 +892,6 @@ pre {
 </head>
 <body>
 <div id="preamble" class="status">
-<div id='generated-header' class='generated'><header>
- <nav>
-<a class='nav-title'href='/index.html' >
-Gregory Hugaerts
-</a>
-<input id='nav-toggle-top' class='nav-toggle' type='checkbox'>
-<label class='nav-button' for='nav-toggle-top'><span/></label>
-<div class='separator menu-sep'></div>
-<ul class='nav-list'>
-<li class='nav-item'>
-<a class='nav-link' href='/index.html'>
-Knowledge Base</a>
-</li>
-</ul>
-<div class='separator'></div>
-</nav>
-</header>
-</div>
 <div id='view-controls'><div id='toggle-mode' title='Mode'>&#9788;</div><div id='goto-top' title='Top'>&#8963;</div><div id='toggle-toc' title='Contents'>&#9776;</div></div>
 </div>
 <div id="content" class="content">
@@ -918,18 +900,21 @@ Knowledge Base</a>
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org4442d72">Chain-of-thought Prompting</a>
+<li><a href="#org228e0e4">Chain-of-thought Prompting</a>
 <ul>
-<li><a href="#org494546d">Description</a>
+<li><a href="#org20142d1">Description</a>
 <ul>
-<li><a href="#orga3dda53">How it Works</a></li>
-<li><a href="#org9af9fff">Purpose and Benefits</a></li>
+<li><a href="#org52e4111">How it Works</a></li>
+<li><a href="#org50913e8">Purpose and Benefits</a></li>
+<li><a href="#org348fe1b">Model Size Dependency</a></li>
+<li><a href="#orgafaba22">Reasoning Models</a></li>
 </ul>
 </li>
-<li><a href="#orgcdb7ad8">Examples</a>
+<li><a href="#org6d4e82b">Examples</a>
 <ul>
-<li><a href="#orga32bb9a">. Zero-shot CoT (Implicit Instruction)</a></li>
-<li><a href="#org236bacf">2. Few-shot CoT (Explicit Example)</a></li>
+<li><a href="#org134bf76">. Zero-shot CoT (Implicit Instruction)</a></li>
+<li><a href="#org2850f7c">2. Few-shot CoT (Explicit Example)</a></li>
+<li><a href="#org7611088">3. Security Analysis CoT</a></li>
 </ul>
 </li>
 </ul>
@@ -937,20 +922,20 @@ Knowledge Base</a>
 </ul>
 </div>
 </div>
-<div id="outline-container-org4442d72" class="outline-2">
-<h2 id="org4442d72">Chain-of-thought Prompting</h2>
-<div class="outline-text-2" id="text-org4442d72">
+<div id="outline-container-org228e0e4" class="outline-2">
+<h2 id="org228e0e4">Chain-of-thought Prompting</h2>
+<div class="outline-text-2" id="text-org228e0e4">
 </div>
-<div id="outline-container-org494546d" class="outline-3">
-<h3 id="org494546d">Description</h3>
-<div class="outline-text-3" id="text-org494546d">
+<div id="outline-container-org20142d1" class="outline-3">
+<h3 id="org20142d1">Description</h3>
+<div class="outline-text-3" id="text-org20142d1">
 <p>
 <b>Chain-of-thought (CoT) prompting</b> is a prompt engineering strategy used to significantly improve the ability of Large Language Models (LLMs) to handle tasks that require <b>multi-step reasoning</b>, such as arithmetic, symbolic manipulation, and commonsense reasoning.
 </p>
 </div>
-<div id="outline-container-orga3dda53" class="outline-4">
-<h4 id="orga3dda53">How it Works</h4>
-<div class="outline-text-4" id="text-orga3dda53">
+<div id="outline-container-org52e4111" class="outline-4">
+<h4 id="org52e4111">How it Works</h4>
+<div class="outline-text-4" id="text-org52e4111">
 <p>
 CoT prompting guides the LLM to <b>break down the problem</b> into a sequence of simpler, logical steps, effectively converting a difficult, single-step problem into a series of easier, intermediate steps.
 </p>
@@ -962,26 +947,51 @@ CoT prompting guides the LLM to <b>break down the problem</b> into a sequence of
 </ol>
 </div>
 </div>
-<div id="outline-container-org9af9fff" class="outline-4">
-<h4 id="org9af9fff">Purpose and Benefits</h4>
-<div class="outline-text-4" id="text-org9af9fff">
+<div id="outline-container-org50913e8" class="outline-4">
+<h4 id="org50913e8">Purpose and Benefits</h4>
+<div class="outline-text-4" id="text-org50913e8">
 <ul class="org-ul">
 <li><b>Improved Accuracy:</b> By forcing the model to articulate its logic, CoT prompting dramatically improves performance on complex reasoning tasks compared to standard prompting, especially in arithmetic and logical deduction.</li>
 <li><b>Transparency and Auditing:</b> The intermediate steps provide an <b>audit trail</b>, making the model's logic transparent. This allows users to trace the reasoning, verify its soundness, and easily identify where the model may have made a mistake.</li>
 <li><b>Enhanced Generalization:</b> This structured reasoning makes the model better at generalizing to new and novel problems that require similar logical decomposition.</li>
 </ul>
+</div>
+</div>
+<div id="outline-container-org348fe1b" class="outline-4">
+<h4 id="org348fe1b">Model Size Dependency</h4>
+<div class="outline-text-4" id="text-org348fe1b">
+<p>
+CoT prompting only works well with models above roughly 100B
+parameters. Smaller models have been known to generate reasoning
+chains that <b>look</b> coherent but lead to wrong answers — the surface
+form of step-by-step reasoning without the underlying capability to
+reason correctly. Worth checking model scale before relying on CoT
+for accuracy-critical tasks.
+</p>
+</div>
+</div>
+<div id="outline-container-orgafaba22" class="outline-4">
+<h4 id="orgafaba22">Reasoning Models</h4>
+<div class="outline-text-4" id="text-orgafaba22">
+<p>
+Modern "reasoning models" (OpenAI's o1 series, Claude's thinking
+mode, etc.) have step-by-step reasoning built into the model itself
+rather than requiring explicit CoT prompting to elicit it — the
+technique has effectively been internalised into a subset of the
+model landscape.
+</p>
 
 <hr />
 </div>
 </div>
 </div>
-<div id="outline-container-orgcdb7ad8" class="outline-3">
-<h3 id="orgcdb7ad8">Examples</h3>
-<div class="outline-text-3" id="text-orgcdb7ad8">
+<div id="outline-container-org6d4e82b" class="outline-3">
+<h3 id="org6d4e82b">Examples</h3>
+<div class="outline-text-3" id="text-org6d4e82b">
 </div>
-<div id="outline-container-orga32bb9a" class="outline-4">
-<h4 id="orga32bb9a">. Zero-shot CoT (Implicit Instruction)</h4>
-<div class="outline-text-4" id="text-orga32bb9a">
+<div id="outline-container-org134bf76" class="outline-4">
+<h4 id="org134bf76">. Zero-shot CoT (Implicit Instruction)</h4>
+<div class="outline-text-4" id="text-org134bf76">
 <p>
 This method involves simply appending a phrase to trigger the step-by-step reasoning.
 </p>
@@ -1009,9 +1019,9 @@ This method involves simply appending a phrase to trigger the step-by-step reaso
 </table>
 </div>
 </div>
-<div id="outline-container-org236bacf" class="outline-4">
-<h4 id="org236bacf">2. Few-shot CoT (Explicit Example)</h4>
-<div class="outline-text-4" id="text-org236bacf">
+<div id="outline-container-org2850f7c" class="outline-4">
+<h4 id="org2850f7c">2. Few-shot CoT (Explicit Example)</h4>
+<div class="outline-text-4" id="text-org2850f7c">
 <p>
 This involves providing one or more examples where the problem is solved using the full reasoning chain, which teaches the model the desired format and logic.
 </p>
@@ -1039,24 +1049,49 @@ This involves providing one or more examples where the problem is solved using t
 </table>
 </div>
 </div>
+<div id="outline-container-org7611088" class="outline-4">
+<h4 id="org7611088">3. Security Analysis CoT</h4>
+<div class="outline-text-4" id="text-org7611088">
+<p>
+CoT is not limited to arithmetic — it applies directly to security
+triage/analysis reasoning, where the "steps" are indicators rather
+than calculations.
+</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">Without CoT</th>
+<th scope="col" class="org-left">With CoT</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">Q: A user downloaded "invoice.pdf.exe" from an email. Should this be flagged? A: Yes, suspicious.</td>
+<td class="org-left">Q: A user downloaded "invoice.pdf.exe" from an email. Should this be flagged? A: Let me analyse this: First, the file has a double extension (.pdf.exe), a common technique to disguise executables. Second, it came from email, a frequent malware delivery vector. Third, legitimate PDFs don't have .exe extensions. This exhibits two red flags: masquerading and suspicious origin. <b>Answer: Yes, flag as high-priority threat.</b></td>
+</tr>
+</tbody>
+</table>
+
+<p>
+The CoT version produces an auditable justification an analyst can
+verify or challenge; the non-CoT version produces a bare verdict with
+no inspectable reasoning — a meaningful difference when the output
+feeds into an incident report or a decision someone else has to trust.
+</p>
+</div>
+</div>
 </div>
 </div>
 </div>
 <div id="postamble" class="status">
-<div id='generated-footer' class='generated'><footer>
- <nav>
-<div class='separator'></div>
-<a class='nav-author'href='https://gregoryhugaerts.github.io' >
-gregoryhugaerts.github.io
-</a>
-<input id='nav-toggle-bot' class='nav-toggle' type='checkbox'>
-<label class='nav-button' for='nav-toggle-bot'><span/></label>
-<div class='separator menu-sep'></div>
-<ul class='nav-list'>
-</ul>
-</nav>
-</footer>
-</div>
 <script type="text/javascript">
 <!--/*--><![CDATA[/*><!--*/
 if (!document.cookie.split('; ').find(r => r.startsWith('mode'))) {
@@ -1064,7 +1099,6 @@ document.cookie = 'mode=dark'
 }
 document.cookie = 'light=modus-operandi-tinted'
 document.cookie = 'dark=modus-vivendi-tinted'
-document.cookie = 'options=collapsing:t__src-lang:t';
 /*
 ;; nice-org-html.js
 ;;==============================================================================

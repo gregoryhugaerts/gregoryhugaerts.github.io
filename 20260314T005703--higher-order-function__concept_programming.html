@@ -3,11 +3,11 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-07-30 Thu 22:25 -->
+<!-- 2026-08-07 Fri 15:48 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Higher-Order Functions</title>
-<meta name="author" content="Gregory Hugaerts" />
+<meta name="author" content="termux" />
 <meta name="generator" content="Org Mode" />
 <link rel="stylesheet" href="style.css" type="text/css"/>
 <style type='text/css'>
@@ -860,24 +860,6 @@ pre {
 </head>
 <body>
 <div id="preamble" class="status">
-<div id='generated-header' class='generated'><header>
- <nav>
-<a class='nav-title'href='/index.html' >
-Gregory Hugaerts
-</a>
-<input id='nav-toggle-top' class='nav-toggle' type='checkbox'>
-<label class='nav-button' for='nav-toggle-top'><span/></label>
-<div class='separator menu-sep'></div>
-<ul class='nav-list'>
-<li class='nav-item'>
-<a class='nav-link' href='/index.html'>
-Knowledge Base</a>
-</li>
-</ul>
-<div class='separator'></div>
-</nav>
-</header>
-</div>
 <div id='view-controls'><div id='toggle-mode' title='Mode'>&#9788;</div><div id='goto-top' title='Top'>&#8963;</div><div id='toggle-toc' title='Contents'>&#9776;</div></div>
 </div>
 <div id="content" class="content">
@@ -886,18 +868,18 @@ Knowledge Base</a>
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org2ac8a13">First-Class Functions</a></li>
-<li><a href="#org057051d">Built-in Higher-Order Functions</a>
+<li><a href="#orgbcaff4a">First-Class Functions</a></li>
+<li><a href="#orge8d5267">Built-in Higher-Order Functions</a>
 <ul>
-<li><a href="#org2b76f3c">map, filter, reduce</a></li>
-<li><a href="#org1310a6c">sorted with key</a></li>
+<li><a href="#orge129977">map, filter, reduce</a></li>
+<li><a href="#orgd7bf8d8">sorted with key</a></li>
 </ul>
 </li>
-<li><a href="#orge585f6c">Returning Functions</a></li>
-<li><a href="#orgf1dcf3b">Decorators</a></li>
-<li><a href="#orge911b7b">functools Utilities</a></li>
-<li><a href="#org384e4c3">Rust</a></li>
-<li><a href="#orgb400769">Tips</a></li>
+<li><a href="#org191783a">Returning Functions</a></li>
+<li><a href="#orgc2297d0">Decorators</a></li>
+<li><a href="#org205e102">functools Utilities</a></li>
+<li><a href="#org5f38f89">Rust</a></li>
+<li><a href="#org201700e">Tips</a></li>
 </ul>
 </div>
 </div>
@@ -916,15 +898,15 @@ Related: <a href="20260206T060606--functional-programming__concept_programming.h
          <a href="20260206T060627--python-functions__concept_programming_python.html">Python Functions</a>
          <a href="20260206T060525--closures-in-rust__concept_programming_rust.html">Closures in Rust</a>
 </p>
-<div id="outline-container-org2ac8a13" class="outline-2">
-<h2 id="org2ac8a13">First-Class Functions</h2>
-<div class="outline-text-2" id="text-org2ac8a13">
+<div id="outline-container-orgbcaff4a" class="outline-2">
+<h2 id="orgbcaff4a">First-Class Functions</h2>
+<div class="outline-text-2" id="text-orgbcaff4a">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_f0fb883717034e42941ea247b9e86557>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_029ec56079b44e1f906c5eae3315728f>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_f0fb883717034e42941ea247b9e86557=document.querySelector('button[name=btn_f0fb883717034e42941ea247b9e86557]');
-copyBtnbtn_f0fb883717034e42941ea247b9e86557.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Functions can be assigned to variables\ndef double(x):\n    return x * 2\n\nfn = double\nfn(5)          # 10\n\n# Functions can be stored in data structures\nops = [double, str.upper, len]\nops[0](5)      # 10\n\n# Functions can be passed as arguments\ndef apply(func, value):\n    return func(value)\n\napply(double, 5)   # 10\napply(str.upper, \"hello\")   # \"HELLO\"\n`);copyBtnbtn_f0fb883717034e42941ea247b9e86557.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_f0fb883717034e42941ea247b9e86557.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_029ec56079b44e1f906c5eae3315728f=document.querySelector('button[name=btn_029ec56079b44e1f906c5eae3315728f]');
+copyBtnbtn_029ec56079b44e1f906c5eae3315728f.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Functions can be assigned to variables\ndef double(x):\n    return x * 2\n\nfn = double\nfn(5)          # 10\n\n# Functions can be stored in data structures\nops = [double, str.upper, len]\nops[0](5)      # 10\n\n# Functions can be passed as arguments\ndef apply(func, value):\n    return func(value)\n\napply(double, 5)   # 10\napply(str.upper, \"hello\")   # \"HELLO\"\n`);copyBtnbtn_029ec56079b44e1f906c5eae3315728f.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_029ec56079b44e1f906c5eae3315728f.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -949,19 +931,19 @@ ops[0](5)      <span style="color: var(--clr-comment-delimiter); background-colo
 </div></div>
 </div>
 </div>
-<div id="outline-container-org057051d" class="outline-2">
-<h2 id="org057051d">Built-in Higher-Order Functions</h2>
-<div class="outline-text-2" id="text-org057051d">
+<div id="outline-container-orge8d5267" class="outline-2">
+<h2 id="orge8d5267">Built-in Higher-Order Functions</h2>
+<div class="outline-text-2" id="text-orge8d5267">
 </div>
-<div id="outline-container-org2b76f3c" class="outline-3">
-<h3 id="org2b76f3c">map, filter, reduce</h3>
-<div class="outline-text-3" id="text-org2b76f3c">
+<div id="outline-container-orge129977" class="outline-3">
+<h3 id="orge129977">map, filter, reduce</h3>
+<div class="outline-text-3" id="text-orge129977">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_128ca9d8b18e4b2ebbd8970a71e0bac6>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_984c98b748714eccb6635937c43760fe>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_128ca9d8b18e4b2ebbd8970a71e0bac6=document.querySelector('button[name=btn_128ca9d8b18e4b2ebbd8970a71e0bac6]');
-copyBtnbtn_128ca9d8b18e4b2ebbd8970a71e0bac6.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`from functools import reduce\n\nnumbers = [1, 2, 3, 4, 5]\n\n# map — apply function to every element\ndoubled = list(map(lambda x: x * 2, numbers))   # [2, 4, 6, 8, 10]\n\n# filter — keep elements where function returns True\nevens = list(filter(lambda x: x % 2 == 0, numbers))   # [2, 4]\n\n# reduce — fold sequence to a single value\ntotal = reduce(lambda acc, x: acc + x, numbers, 0)   # 15\n\n# List comprehensions are usually cleaner for map/filter\ndoubled = [x * 2 for x in numbers]\nevens   = [x for x in numbers if x % 2 == 0]\n`);copyBtnbtn_128ca9d8b18e4b2ebbd8970a71e0bac6.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_128ca9d8b18e4b2ebbd8970a71e0bac6.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_984c98b748714eccb6635937c43760fe=document.querySelector('button[name=btn_984c98b748714eccb6635937c43760fe]');
+copyBtnbtn_984c98b748714eccb6635937c43760fe.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`from functools import reduce\n\nnumbers = [1, 2, 3, 4, 5]\n\n# map — apply function to every element\ndoubled = list(map(lambda x: x * 2, numbers))   # [2, 4, 6, 8, 10]\n\n# filter — keep elements where function returns True\nevens = list(filter(lambda x: x % 2 == 0, numbers))   # [2, 4]\n\n# reduce — fold sequence to a single value\ntotal = reduce(lambda acc, x: acc + x, numbers, 0)   # 15\n\n# List comprehensions are usually cleaner for map/filter\ndoubled = [x * 2 for x in numbers]\nevens   = [x for x in numbers if x % 2 == 0]\n`);copyBtnbtn_984c98b748714eccb6635937c43760fe.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_984c98b748714eccb6635937c43760fe.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -985,15 +967,15 @@ let res = copyTextToClipboard(`from functools import reduce\n\nnumbers = [1, 2, 
 </div></div>
 </div>
 </div>
-<div id="outline-container-org1310a6c" class="outline-3">
-<h3 id="org1310a6c">sorted with key</h3>
-<div class="outline-text-3" id="text-org1310a6c">
+<div id="outline-container-orgd7bf8d8" class="outline-3">
+<h3 id="orgd7bf8d8">sorted with key</h3>
+<div class="outline-text-3" id="text-orgd7bf8d8">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_fb8bdb8dcc3c4719a7bfe9ba501e31ac>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_0b90b1e4c3bc4cfc81e9ad64c91edace>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_fb8bdb8dcc3c4719a7bfe9ba501e31ac=document.querySelector('button[name=btn_fb8bdb8dcc3c4719a7bfe9ba501e31ac]');
-copyBtnbtn_fb8bdb8dcc3c4719a7bfe9ba501e31ac.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`words = [\"banana\", \"apple\", \"fig\", \"cherry\"]\n\nsorted(words, key=len)                    # sort by length\nsorted(words, key=str.lower)              # case-insensitive sort\nsorted(people, key=lambda p: p.surname)   # sort by attribute\n`);copyBtnbtn_fb8bdb8dcc3c4719a7bfe9ba501e31ac.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_fb8bdb8dcc3c4719a7bfe9ba501e31ac.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_0b90b1e4c3bc4cfc81e9ad64c91edace=document.querySelector('button[name=btn_0b90b1e4c3bc4cfc81e9ad64c91edace]');
+copyBtnbtn_0b90b1e4c3bc4cfc81e9ad64c91edace.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`words = [\"banana\", \"apple\", \"fig\", \"cherry\"]\n\nsorted(words, key=len)                    # sort by length\nsorted(words, key=str.lower)              # case-insensitive sort\nsorted(people, key=lambda p: p.surname)   # sort by attribute\n`);copyBtnbtn_0b90b1e4c3bc4cfc81e9ad64c91edace.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_0b90b1e4c3bc4cfc81e9ad64c91edace.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -1007,15 +989,15 @@ let res = copyTextToClipboard(`words = [\"banana\", \"apple\", \"fig\", \"cherry
 </div>
 </div>
 </div>
-<div id="outline-container-orge585f6c" class="outline-2">
-<h2 id="orge585f6c">Returning Functions</h2>
-<div class="outline-text-2" id="text-orge585f6c">
+<div id="outline-container-org191783a" class="outline-2">
+<h2 id="org191783a">Returning Functions</h2>
+<div class="outline-text-2" id="text-org191783a">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_5cc9632b43e545abbc4e5f08a5f22d1a>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_f5ad50b7f5764aa1af41630b59420713>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_5cc9632b43e545abbc4e5f08a5f22d1a=document.querySelector('button[name=btn_5cc9632b43e545abbc4e5f08a5f22d1a]');
-copyBtnbtn_5cc9632b43e545abbc4e5f08a5f22d1a.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Function factory — returns a configured function\ndef make_multiplier(n):\n    def multiplier(x):\n        return x * n\n    return multiplier\n\ntriple = make_multiplier(3)\ntriple(5)   # 15\n\n# With lambda\ndef make_adder(n):\n    return lambda x: x + n\n\nadd10 = make_adder(10)\nadd10(5)   # 15\n`);copyBtnbtn_5cc9632b43e545abbc4e5f08a5f22d1a.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_5cc9632b43e545abbc4e5f08a5f22d1a.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_f5ad50b7f5764aa1af41630b59420713=document.querySelector('button[name=btn_f5ad50b7f5764aa1af41630b59420713]');
+copyBtnbtn_f5ad50b7f5764aa1af41630b59420713.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Function factory — returns a configured function\ndef make_multiplier(n):\n    def multiplier(x):\n        return x * n\n    return multiplier\n\ntriple = make_multiplier(3)\ntriple(5)   # 15\n\n# With lambda\ndef make_adder(n):\n    return lambda x: x + n\n\nadd10 = make_adder(10)\nadd10(5)   # 15\n`);copyBtnbtn_f5ad50b7f5764aa1af41630b59420713.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_f5ad50b7f5764aa1af41630b59420713.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -1038,20 +1020,20 @@ add10(5)   <span style="color: var(--clr-comment-delimiter); background-color: v
 </div></div>
 </div>
 </div>
-<div id="outline-container-orgf1dcf3b" class="outline-2">
-<h2 id="orgf1dcf3b">Decorators</h2>
-<div class="outline-text-2" id="text-orgf1dcf3b">
+<div id="outline-container-orgc2297d0" class="outline-2">
+<h2 id="orgc2297d0">Decorators</h2>
+<div class="outline-text-2" id="text-orgc2297d0">
 <p>
 Python decorators are higher-order functions that wrap another
 function to modify its behaviour:
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_3003cc717fe5475b895b1757274e7100>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_539145a5d89249939935d42e4b34e462>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_3003cc717fe5475b895b1757274e7100=document.querySelector('button[name=btn_3003cc717fe5475b895b1757274e7100]');
-copyBtnbtn_3003cc717fe5475b895b1757274e7100.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`def log_calls(func):\n    def wrapper(*args, **kwargs):\n        print(f\"Calling {func.__name__}\")\n        result = func(*args, **kwargs)\n        print(f\"Done: {result}\")\n        return result\n    return wrapper\n\n@log_calls\ndef add(a, b):\n    return a + b\n\n# Equivalent to: add = log_calls(add)\nadd(2, 3)   # prints \"Calling add\", then \"Done: 5\"\n`);copyBtnbtn_3003cc717fe5475b895b1757274e7100.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_3003cc717fe5475b895b1757274e7100.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_539145a5d89249939935d42e4b34e462=document.querySelector('button[name=btn_539145a5d89249939935d42e4b34e462]');
+copyBtnbtn_539145a5d89249939935d42e4b34e462.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`def log_calls(func):\n    def wrapper(*args, **kwargs):\n        print(f\"Calling {func.__name__}\")\n        result = func(*args, **kwargs)\n        print(f\"Done: {result}\")\n        return result\n    return wrapper\n\n@log_calls\ndef add(a, b):\n    return a + b\n\n# Equivalent to: add = log_calls(add)\nadd(2, 3)   # prints \"Calling add\", then \"Done: 5\"\n`);copyBtnbtn_539145a5d89249939935d42e4b34e462.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_539145a5d89249939935d42e4b34e462.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -1073,15 +1055,15 @@ let res = copyTextToClipboard(`def log_calls(func):\n    def wrapper(*args, **kw
 </div></div>
 </div>
 </div>
-<div id="outline-container-orge911b7b" class="outline-2">
-<h2 id="orge911b7b">functools Utilities</h2>
-<div class="outline-text-2" id="text-orge911b7b">
+<div id="outline-container-org205e102" class="outline-2">
+<h2 id="org205e102">functools Utilities</h2>
+<div class="outline-text-2" id="text-org205e102">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_ab451f9ea08243e9b059459dae1bdf8a>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_308b9eab63d44f3c8569b559b3afcb32>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_ab451f9ea08243e9b059459dae1bdf8a=document.querySelector('button[name=btn_ab451f9ea08243e9b059459dae1bdf8a]');
-copyBtnbtn_ab451f9ea08243e9b059459dae1bdf8a.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`from functools import partial, lru_cache, wraps\n\n# partial — pre-fill some arguments\nfrom functools import partial\n\ndef power(base, exp):\n    return base ** exp\n\nsquare = partial(power, exp=2)\ncube   = partial(power, exp=3)\nsquare(5)   # 25\n\n# lru_cache — memoise a function\n@lru_cache(maxsize=None)\ndef fibonacci(n):\n    if n <= 1: return n\n    return fibonacci(n-1) + fibonacci(n-2)\n\n# compose — chain functions (no built-in, but easy to write)\ndef compose(*funcs):\n    def composed(x):\n        for f in reversed(funcs):\n            x = f(x)\n        return x\n    return composed\n\nprocess = compose(str.strip, str.lower, str.title)\nprocess(\"  hello world  \")   # \"Hello World\"\n`);copyBtnbtn_ab451f9ea08243e9b059459dae1bdf8a.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_ab451f9ea08243e9b059459dae1bdf8a.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_308b9eab63d44f3c8569b559b3afcb32=document.querySelector('button[name=btn_308b9eab63d44f3c8569b559b3afcb32]');
+copyBtnbtn_308b9eab63d44f3c8569b559b3afcb32.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`from functools import partial, lru_cache, wraps\n\n# partial — pre-fill some arguments\nfrom functools import partial\n\ndef power(base, exp):\n    return base ** exp\n\nsquare = partial(power, exp=2)\ncube   = partial(power, exp=3)\nsquare(5)   # 25\n\n# lru_cache — memoise a function\n@lru_cache(maxsize=None)\ndef fibonacci(n):\n    if n <= 1: return n\n    return fibonacci(n-1) + fibonacci(n-2)\n\n# compose — chain functions (no built-in, but easy to write)\ndef compose(*funcs):\n    def composed(x):\n        for f in reversed(funcs):\n            x = f(x)\n        return x\n    return composed\n\nprocess = compose(str.strip, str.lower, str.title)\nprocess(\"  hello world  \")   # \"Hello World\"\n`);copyBtnbtn_308b9eab63d44f3c8569b559b3afcb32.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_308b9eab63d44f3c8569b559b3afcb32.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -1117,15 +1099,15 @@ process(<span style="color: var(--clr-string); background-color: var(--bg-string
 </div></div>
 </div>
 </div>
-<div id="outline-container-org384e4c3" class="outline-2">
-<h2 id="org384e4c3">Rust</h2>
-<div class="outline-text-2" id="text-org384e4c3">
+<div id="outline-container-org5f38f89" class="outline-2">
+<h2 id="org5f38f89">Rust</h2>
+<div class="outline-text-2" id="text-org5f38f89">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_014838d2333244fcb1a411f7a1cc6289>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_775d951e814944779774e9b26c278ffe>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_014838d2333244fcb1a411f7a1cc6289=document.querySelector('button[name=btn_014838d2333244fcb1a411f7a1cc6289]');
-copyBtnbtn_014838d2333244fcb1a411f7a1cc6289.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`// Functions as arguments\nfn apply<F: Fn(i32) -> i32>(f: F, x: i32) -> i32 {\n    f(x)\n}\n\napply(|x| x * 2, 5)   // 10\n\n// Iterator methods take closures\nlet doubled: Vec<i32> = vec![1, 2, 3]\n    .iter()\n    .map(|x| x * 2)\n    .collect();\n\n// Returning a function\nfn make_adder(n: i32) -> impl Fn(i32) -> i32 {\n    move |x| x + n\n}\n`);copyBtnbtn_014838d2333244fcb1a411f7a1cc6289.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_014838d2333244fcb1a411f7a1cc6289.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_775d951e814944779774e9b26c278ffe=document.querySelector('button[name=btn_775d951e814944779774e9b26c278ffe]');
+copyBtnbtn_775d951e814944779774e9b26c278ffe.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`// Functions as arguments\nfn apply<F: Fn(i32) -> i32>(f: F, x: i32) -> i32 {\n    f(x)\n}\n\napply(|x| x * 2, 5)   // 10\n\n// Iterator methods take closures\nlet doubled: Vec<i32> = vec![1, 2, 3]\n    .iter()\n    .map(|x| x * 2)\n    .collect();\n\n// Returning a function\nfn make_adder(n: i32) -> impl Fn(i32) -> i32 {\n    move |x| x + n\n}\n`);copyBtnbtn_775d951e814944779774e9b26c278ffe.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_775d951e814944779774e9b26c278ffe.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -1150,9 +1132,9 @@ fn make_adder(n: i32) -&gt; impl Fn(i32) -&gt; i32 {
 </div></div>
 </div>
 </div>
-<div id="outline-container-orgb400769" class="outline-2">
-<h2 id="orgb400769">Tips</h2>
-<div class="outline-text-2" id="text-orgb400769">
+<div id="outline-container-org201700e" class="outline-2">
+<h2 id="org201700e">Tips</h2>
+<div class="outline-text-2" id="text-org201700e">
 <ul class="org-ul">
 <li>Prefer list comprehensions over <code>map=/=filter</code> in Python —
 they read more naturally and are often faster</li>
@@ -1169,20 +1151,6 @@ see <a href="20260206T060525--closures-in-rust__concept_programming_rust.html">C
 </div>
 </div>
 <div id="postamble" class="status">
-<div id='generated-footer' class='generated'><footer>
- <nav>
-<div class='separator'></div>
-<a class='nav-author'href='https://gregoryhugaerts.github.io' >
-gregoryhugaerts.github.io
-</a>
-<input id='nav-toggle-bot' class='nav-toggle' type='checkbox'>
-<label class='nav-button' for='nav-toggle-bot'><span/></label>
-<div class='separator menu-sep'></div>
-<ul class='nav-list'>
-</ul>
-</nav>
-</footer>
-</div>
 <script type="text/javascript">
 <!--/*--><![CDATA[/*><!--*/
 if (!document.cookie.split('; ').find(r => r.startsWith('mode'))) {
@@ -1190,7 +1158,6 @@ document.cookie = 'mode=dark'
 }
 document.cookie = 'light=modus-operandi-tinted'
 document.cookie = 'dark=modus-vivendi-tinted'
-document.cookie = 'options=collapsing:t__src-lang:t';
 /*
 ;; nice-org-html.js
 ;;==============================================================================

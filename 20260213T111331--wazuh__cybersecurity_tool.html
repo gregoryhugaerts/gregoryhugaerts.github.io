@@ -3,11 +3,11 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-07-30 Thu 22:24 -->
+<!-- 2026-08-07 Fri 15:46 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Wazuh</title>
-<meta name="author" content="Gregory Hugaerts" />
+<meta name="author" content="termux" />
 <meta name="generator" content="Org Mode" />
 <link rel="stylesheet" href="style.css" type="text/css"/>
 <style type='text/css'>
@@ -860,24 +860,6 @@ pre {
 </head>
 <body>
 <div id="preamble" class="status">
-<div id='generated-header' class='generated'><header>
- <nav>
-<a class='nav-title'href='/index.html' >
-Gregory Hugaerts
-</a>
-<input id='nav-toggle-top' class='nav-toggle' type='checkbox'>
-<label class='nav-button' for='nav-toggle-top'><span/></label>
-<div class='separator menu-sep'></div>
-<ul class='nav-list'>
-<li class='nav-item'>
-<a class='nav-link' href='/index.html'>
-Knowledge Base</a>
-</li>
-</ul>
-<div class='separator'></div>
-</nav>
-</header>
-</div>
 <div id='view-controls'><div id='toggle-mode' title='Mode'>&#9788;</div><div id='goto-top' title='Top'>&#8963;</div><div id='toggle-toc' title='Contents'>&#9776;</div></div>
 </div>
 <div id="content" class="content">
@@ -886,25 +868,25 @@ Knowledge Base</a>
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org8d66dfb">Installation</a>
+<li><a href="#orge590f21">Installation</a>
 <ul>
-<li><a href="#org782ac25">Docker (recommended for lab)</a></li>
-<li><a href="#orged0879f">Raspberry Pi / Linux (native)</a></li>
+<li><a href="#orge6cab3d">Docker (recommended for lab)</a></li>
+<li><a href="#orgd8e2cd7">Raspberry Pi / Linux (native)</a></li>
 </ul>
 </li>
-<li><a href="#org9c56e49">Agent Deployment</a>
+<li><a href="#orgea1a27e">Agent Deployment</a>
 <ul>
-<li><a href="#orgd9265cc">Linux agent</a></li>
-<li><a href="#orgca4b90b">Windows agent</a></li>
-<li><a href="#org0482e35">Verify agent connection (on manager)</a></li>
+<li><a href="#org79c75eb">Linux agent</a></li>
+<li><a href="#orgdf15518">Windows agent</a></li>
+<li><a href="#org6d34de7">Verify agent connection (on manager)</a></li>
 </ul>
 </li>
-<li><a href="#org4c290d8">Key Components</a></li>
-<li><a href="#org088b6bb">Configuration</a></li>
-<li><a href="#orgdbd18d5">Alert Levels</a></li>
-<li><a href="#orgd216369">Custom Rules</a></li>
-<li><a href="#orgf61baf9">Useful CLI Commands</a></li>
-<li><a href="#org476a3f6">Tips</a></li>
+<li><a href="#org09e1ddd">Key Components</a></li>
+<li><a href="#org92fcc22">Configuration</a></li>
+<li><a href="#org5cb44f4">Alert Levels</a></li>
+<li><a href="#org9c610e6">Custom Rules</a></li>
+<li><a href="#org51cca3d">Useful CLI Commands</a></li>
+<li><a href="#org73d7e6a">Tips</a></li>
 </ul>
 </div>
 </div>
@@ -933,19 +915,19 @@ Related: <a href="20260314T005749==siem--security-information-and-event-manageme
          <a href="20260213T072338--endpoint-detection-and-response__concept_cybersecurity.html">EDR</a>
          <a href="20260616T220417--windows-client-dfir__concept_cybersecurity.html">windows client DFIR</a>
 </p>
-<div id="outline-container-org8d66dfb" class="outline-2">
-<h2 id="org8d66dfb">Installation</h2>
-<div class="outline-text-2" id="text-org8d66dfb">
+<div id="outline-container-orge590f21" class="outline-2">
+<h2 id="orge590f21">Installation</h2>
+<div class="outline-text-2" id="text-orge590f21">
 </div>
-<div id="outline-container-org782ac25" class="outline-3">
-<h3 id="org782ac25">Docker (recommended for lab)</h3>
-<div class="outline-text-3" id="text-org782ac25">
+<div id="outline-container-orge6cab3d" class="outline-3">
+<h3 id="orge6cab3d">Docker (recommended for lab)</h3>
+<div class="outline-text-3" id="text-orge6cab3d">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_681627e1e60a4f89b2789d6766f20897>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_218e6e7940564991bb4b0190aa0bf3e2>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_681627e1e60a4f89b2789d6766f20897=document.querySelector('button[name=btn_681627e1e60a4f89b2789d6766f20897]');
-copyBtnbtn_681627e1e60a4f89b2789d6766f20897.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Clone the docker deployment repo\ngit clone https://github.com/wazuh/wazuh-docker.git -b v4.9.0\ncd wazuh-docker/single-node\n\n# Generate certificates\ndocker compose -f generate-indexer-certs.yml run --rm generator\n\n# Start the stack\ndocker compose up -d\n\n# Access dashboard\n# https://localhost (default: admin / SecretPassword)\n`);copyBtnbtn_681627e1e60a4f89b2789d6766f20897.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_681627e1e60a4f89b2789d6766f20897.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_218e6e7940564991bb4b0190aa0bf3e2=document.querySelector('button[name=btn_218e6e7940564991bb4b0190aa0bf3e2]');
+copyBtnbtn_218e6e7940564991bb4b0190aa0bf3e2.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Clone the docker deployment repo\ngit clone https://github.com/wazuh/wazuh-docker.git -b v4.9.0\ncd wazuh-docker/single-node\n\n# Generate certificates\ndocker compose -f generate-indexer-certs.yml run --rm generator\n\n# Start the stack\ndocker compose up -d\n\n# Access dashboard\n# https://localhost (default: admin / SecretPassword)\n`);copyBtnbtn_218e6e7940564991bb4b0190aa0bf3e2.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_218e6e7940564991bb4b0190aa0bf3e2.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -965,15 +947,15 @@ let res = copyTextToClipboard(`# Clone the docker deployment repo\ngit clone htt
 </div></div>
 </div>
 </div>
-<div id="outline-container-orged0879f" class="outline-3">
-<h3 id="orged0879f">Raspberry Pi / Linux (native)</h3>
-<div class="outline-text-3" id="text-orged0879f">
+<div id="outline-container-orgd8e2cd7" class="outline-3">
+<h3 id="orgd8e2cd7">Raspberry Pi / Linux (native)</h3>
+<div class="outline-text-3" id="text-orgd8e2cd7">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_2847b209bb3c4d368af5a33b4e213a33>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_2de03e8528434c70903d03ea9f7a7673>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_2847b209bb3c4d368af5a33b4e213a33=document.querySelector('button[name=btn_2847b209bb3c4d368af5a33b4e213a33]');
-copyBtnbtn_2847b209bb3c4d368af5a33b4e213a33.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Add Wazuh repository\ncurl -s https://packages.wazuh.com/key/GPG-KEY-WAZUH | gpg --no-default-keyring \\\n  --keyring gnupg-ring:/usr/share/keyrings/wazuh.gpg --import\n\necho \"deb [signed-by=/usr/share/keyrings/wazuh.gpg] \\\n  https://packages.wazuh.com/4.x/apt/ stable main\" \\\n  | tee /etc/apt/sources.list.d/wazuh.list\n\napt update\n\n# Install manager (on the Wazuh server)\napt install wazuh-manager\n\n# Install indexer and dashboard separately\n# Full docs: https://documentation.wazuh.com/current/installation-guide/\n`);copyBtnbtn_2847b209bb3c4d368af5a33b4e213a33.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_2847b209bb3c4d368af5a33b4e213a33.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_2de03e8528434c70903d03ea9f7a7673=document.querySelector('button[name=btn_2de03e8528434c70903d03ea9f7a7673]');
+copyBtnbtn_2de03e8528434c70903d03ea9f7a7673.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Add Wazuh repository\ncurl -s https://packages.wazuh.com/key/GPG-KEY-WAZUH | gpg --no-default-keyring \\\n  --keyring gnupg-ring:/usr/share/keyrings/wazuh.gpg --import\n\necho \"deb [signed-by=/usr/share/keyrings/wazuh.gpg] \\\n  https://packages.wazuh.com/4.x/apt/ stable main\" \\\n  | tee /etc/apt/sources.list.d/wazuh.list\n\napt update\n\n# Install manager (on the Wazuh server)\napt install wazuh-manager\n\n# Install indexer and dashboard separately\n# Full docs: https://documentation.wazuh.com/current/installation-guide/\n`);copyBtnbtn_2de03e8528434c70903d03ea9f7a7673.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_2de03e8528434c70903d03ea9f7a7673.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -997,23 +979,23 @@ apt update
 </div>
 </div>
 </div>
-<div id="outline-container-org9c56e49" class="outline-2">
-<h2 id="org9c56e49">Agent Deployment</h2>
-<div class="outline-text-2" id="text-org9c56e49">
+<div id="outline-container-orgea1a27e" class="outline-2">
+<h2 id="orgea1a27e">Agent Deployment</h2>
+<div class="outline-text-2" id="text-orgea1a27e">
 <p>
 Agents run on monitored endpoints and forward events to the
 manager on port 1514/UDP or 1514/TCP.
 </p>
 </div>
-<div id="outline-container-orgd9265cc" class="outline-3">
-<h3 id="orgd9265cc">Linux agent</h3>
-<div class="outline-text-3" id="text-orgd9265cc">
+<div id="outline-container-org79c75eb" class="outline-3">
+<h3 id="org79c75eb">Linux agent</h3>
+<div class="outline-text-3" id="text-org79c75eb">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_8bd95b80afb14e40ac597bf55548c85f>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_14d5b654723b4511a0b37660c17e9ce1>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_8bd95b80afb14e40ac597bf55548c85f=document.querySelector('button[name=btn_8bd95b80afb14e40ac597bf55548c85f]');
-copyBtnbtn_8bd95b80afb14e40ac597bf55548c85f.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Install\napt install wazuh-agent\n\n# Configure manager address\nsed -i \"s|MANAGER_IP|$MANAGER_IP|g\" /var/ossec/etc/ossec.conf\n\n# Start\nsystemctl daemon-reload\nsystemctl enable wazuh-agent\nsystemctl start wazuh-agent\n`);copyBtnbtn_8bd95b80afb14e40ac597bf55548c85f.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_8bd95b80afb14e40ac597bf55548c85f.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_14d5b654723b4511a0b37660c17e9ce1=document.querySelector('button[name=btn_14d5b654723b4511a0b37660c17e9ce1]');
+copyBtnbtn_14d5b654723b4511a0b37660c17e9ce1.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Install\napt install wazuh-agent\n\n# Configure manager address\nsed -i \"s|MANAGER_IP|$MANAGER_IP|g\" /var/ossec/etc/ossec.conf\n\n# Start\nsystemctl daemon-reload\nsystemctl enable wazuh-agent\nsystemctl start wazuh-agent\n`);copyBtnbtn_14d5b654723b4511a0b37660c17e9ce1.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_14d5b654723b4511a0b37660c17e9ce1.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -1031,38 +1013,38 @@ systemctl start wazuh-agent
 </div></div>
 </div>
 </div>
-<div id="outline-container-orgca4b90b" class="outline-3">
-<h3 id="orgca4b90b">Windows agent</h3>
-<div class="outline-text-3" id="text-orgca4b90b">
+<div id="outline-container-orgdf15518" class="outline-3">
+<h3 id="orgdf15518">Windows agent</h3>
+<div class="outline-text-3" id="text-orgdf15518">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>POWERSHELL</span><button class='copyBtn' name=btn_6d6217019f844c478f8d637ea9fd6ab4>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>POWERSHELL</span><button class='copyBtn' name=btn_6f09c34fc9944aaebd3b38a98029fc91>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_6d6217019f844c478f8d637ea9fd6ab4=document.querySelector('button[name=btn_6d6217019f844c478f8d637ea9fd6ab4]');
-copyBtnbtn_6d6217019f844c478f8d637ea9fd6ab4.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# PowerShell — download and install silently\nInvoke-WebRequest -Uri \"https://packages.wazuh.com/4.x/windows/wazuh-agent-4.9.0-1.msi\" \`\n  -OutFile wazuh-agent.msi\nmsiexec /i wazuh-agent.msi WAZUH_MANAGER=$MANAGER_IP /quiet\n\n# Start service\nNET START WazuhSvc\n`);copyBtnbtn_6d6217019f844c478f8d637ea9fd6ab4.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_6d6217019f844c478f8d637ea9fd6ab4.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_6f09c34fc9944aaebd3b38a98029fc91=document.querySelector('button[name=btn_6f09c34fc9944aaebd3b38a98029fc91]');
+copyBtnbtn_6f09c34fc9944aaebd3b38a98029fc91.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# PowerShell — download and install silently\nInvoke-WebRequest -Uri \"https://packages.wazuh.com/4.x/windows/wazuh-agent-4.9.0-1.msi\" \`\n  -OutFile wazuh-agent.msi\nmsiexec /i wazuh-agent.msi WAZUH_MANAGER=$MANAGER_IP /quiet\n\n# Start service\nNET START WazuhSvc\n`);copyBtnbtn_6f09c34fc9944aaebd3b38a98029fc91.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_6f09c34fc9944aaebd3b38a98029fc91.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-powershell"># PowerShell — download and install silently
-Invoke-WebRequest -Uri "https://packages.wazuh.com/4.x/windows/wazuh-agent-4.9.0-1.msi" `
-  -OutFile wazuh-agent.msi
-msiexec /i wazuh-agent.msi WAZUH_MANAGER=$MANAGER_IP /quiet
+<pre class="src src-powershell"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">PowerShell &#8212; download and install silently
+</span><span style="color: var(--function-clr-name); background-color: var(--function-bg-name);">Invoke-WebRequest</span> <span style="color: var(--clr-constant); background-color: var(--bg-constant);">-Uri</span> <span style="color: var(--clr-string); background-color: var(--bg-string);">"https://packages.wazuh.com/4.x/windows/wazuh-agent-4.9.0-1.msi"</span> `
+  <span style="color: var(--clr-constant); background-color: var(--bg-constant);">-OutFile</span> <span style="color: var(--function-clr-name); background-color: var(--function-bg-name);">wazuh-agent</span>.msi
+msiexec /i <span style="color: var(--function-clr-name); background-color: var(--function-bg-name);">wazuh-agent</span>.msi WAZUH_MANAGER=<span style="color: var(--clr-variable); background-color: var(--bg-variable);">$MANAGER_IP</span> /quiet
 
-# Start service
-NET START WazuhSvc
+<span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Start service
+</span>NET START WazuhSvc
 </pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org0482e35" class="outline-3">
-<h3 id="org0482e35">Verify agent connection (on manager)</h3>
-<div class="outline-text-3" id="text-org0482e35">
+<div id="outline-container-org6d34de7" class="outline-3">
+<h3 id="org6d34de7">Verify agent connection (on manager)</h3>
+<div class="outline-text-3" id="text-org6d34de7">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_23c56873f9a94fe195bd3529d1b87505>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_766705be5bf14370a6f564e75a2b0fe8>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_23c56873f9a94fe195bd3529d1b87505=document.querySelector('button[name=btn_23c56873f9a94fe195bd3529d1b87505]');
-copyBtnbtn_23c56873f9a94fe195bd3529d1b87505.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# List connected agents\n/var/ossec/bin/agent_control -l\n\n# Check agent status\n/var/ossec/bin/agent_control -i 001\n`);copyBtnbtn_23c56873f9a94fe195bd3529d1b87505.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_23c56873f9a94fe195bd3529d1b87505.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_766705be5bf14370a6f564e75a2b0fe8=document.querySelector('button[name=btn_766705be5bf14370a6f564e75a2b0fe8]');
+copyBtnbtn_766705be5bf14370a6f564e75a2b0fe8.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# List connected agents\n/var/ossec/bin/agent_control -l\n\n# Check agent status\n/var/ossec/bin/agent_control -i 001\n`);copyBtnbtn_766705be5bf14370a6f564e75a2b0fe8.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_766705be5bf14370a6f564e75a2b0fe8.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -1076,9 +1058,9 @@ let res = copyTextToClipboard(`# List connected agents\n/var/ossec/bin/agent_con
 </div>
 </div>
 </div>
-<div id="outline-container-org4c290d8" class="outline-2">
-<h2 id="org4c290d8">Key Components</h2>
-<div class="outline-text-2" id="text-org4c290d8">
+<div id="outline-container-org09e1ddd" class="outline-2">
+<h2 id="org09e1ddd">Key Components</h2>
+<div class="outline-text-2" id="text-org09e1ddd">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
 
@@ -1122,19 +1104,19 @@ let res = copyTextToClipboard(`# List connected agents\n/var/ossec/bin/agent_con
 </table>
 </div>
 </div>
-<div id="outline-container-org088b6bb" class="outline-2">
-<h2 id="org088b6bb">Configuration</h2>
-<div class="outline-text-2" id="text-org088b6bb">
+<div id="outline-container-org92fcc22" class="outline-2">
+<h2 id="org92fcc22">Configuration</h2>
+<div class="outline-text-2" id="text-org92fcc22">
 <p>
 Main config file: <code>/var/ossec/etc/ossec.conf</code>
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>XML</span><button class='copyBtn' name=btn_61ed31c084a8448f8ded5cb512aa4e14>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>XML</span><button class='copyBtn' name=btn_3ce2fa3f7ca04a6db26540f85ec33ede>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_61ed31c084a8448f8ded5cb512aa4e14=document.querySelector('button[name=btn_61ed31c084a8448f8ded5cb512aa4e14]');
-copyBtnbtn_61ed31c084a8448f8ded5cb512aa4e14.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`<!-- File integrity monitoring — add directories to watch -->\n<syscheck>\n  <frequency>43200</frequency>\n  <directories check_all=\"yes\">/etc,/usr/bin,/usr/sbin</directories>\n  <directories check_all=\"yes\" report_changes=\"yes\">/var/www/html</directories>\n</syscheck>\n\n<!-- Log collection — add sources -->\n<localfile>\n  <log_format>syslog</log_format>\n  <location>/var/log/auth.log</location>\n</localfile>\n\n<!-- Windows event log collection (in Windows agent config) -->\n<localfile>\n  <log_format>eventchannel</log_format>\n  <location>Security</location>\n</localfile>\n<localfile>\n  <log_format>eventchannel</log_format>\n  <location>Microsoft-Windows-Sysmon/Operational</location>\n</localfile>\n`);copyBtnbtn_61ed31c084a8448f8ded5cb512aa4e14.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_61ed31c084a8448f8ded5cb512aa4e14.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_3ce2fa3f7ca04a6db26540f85ec33ede=document.querySelector('button[name=btn_3ce2fa3f7ca04a6db26540f85ec33ede]');
+copyBtnbtn_3ce2fa3f7ca04a6db26540f85ec33ede.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`<!-- File integrity monitoring — add directories to watch -->\n<syscheck>\n  <frequency>43200</frequency>\n  <directories check_all=\"yes\">/etc,/usr/bin,/usr/sbin</directories>\n  <directories check_all=\"yes\" report_changes=\"yes\">/var/www/html</directories>\n</syscheck>\n\n<!-- Log collection — add sources -->\n<localfile>\n  <log_format>syslog</log_format>\n  <location>/var/log/auth.log</location>\n</localfile>\n\n<!-- Windows event log collection (in Windows agent config) -->\n<localfile>\n  <log_format>eventchannel</log_format>\n  <location>Security</location>\n</localfile>\n<localfile>\n  <log_format>eventchannel</log_format>\n  <location>Microsoft-Windows-Sysmon/Operational</location>\n</localfile>\n`);copyBtnbtn_3ce2fa3f7ca04a6db26540f85ec33ede.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_3ce2fa3f7ca04a6db26540f85ec33ede.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -1164,9 +1146,9 @@ let res = copyTextToClipboard(`<!-- File integrity monitoring — add directorie
 </div></div>
 </div>
 </div>
-<div id="outline-container-orgdbd18d5" class="outline-2">
-<h2 id="orgdbd18d5">Alert Levels</h2>
-<div class="outline-text-2" id="text-orgdbd18d5">
+<div id="outline-container-org5cb44f4" class="outline-2">
+<h2 id="org5cb44f4">Alert Levels</h2>
+<div class="outline-text-2" id="text-org5cb44f4">
 <p>
 Wazuh uses a numeric severity level 0–15:
 </p>
@@ -1214,19 +1196,19 @@ Wazuh uses a numeric severity level 0–15:
 </table>
 </div>
 </div>
-<div id="outline-container-orgd216369" class="outline-2">
-<h2 id="orgd216369">Custom Rules</h2>
-<div class="outline-text-2" id="text-orgd216369">
+<div id="outline-container-org9c610e6" class="outline-2">
+<h2 id="org9c610e6">Custom Rules</h2>
+<div class="outline-text-2" id="text-org9c610e6">
 <p>
 Rules live in <code>/var/ossec/etc/rules/local_rules.xml</code>:
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>XML</span><button class='copyBtn' name=btn_4c306407334445589596f3e2a288619a>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>XML</span><button class='copyBtn' name=btn_6ac99639e67243c6bbf8796d0f65499a>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_4c306407334445589596f3e2a288619a=document.querySelector('button[name=btn_4c306407334445589596f3e2a288619a]');
-copyBtnbtn_4c306407334445589596f3e2a288619a.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`<!-- Alert on any new user created -->\n<rule id=\"100001\" level=\"10\">\n  <if_sid>5901</if_sid>\n  <description>New user account created</description>\n</rule>\n\n<!-- Alert on SSH login from an unusual country (requires GeoIP) -->\n<rule id=\"100002\" level=\"10\">\n  <if_sid>5715</if_sid>\n  <geoip not_field=\"GeoIP.country_code2\">GB</geoip>\n  <description>SSH login from outside expected country</description>\n</rule>\n`);copyBtnbtn_4c306407334445589596f3e2a288619a.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_4c306407334445589596f3e2a288619a.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_6ac99639e67243c6bbf8796d0f65499a=document.querySelector('button[name=btn_6ac99639e67243c6bbf8796d0f65499a]');
+copyBtnbtn_6ac99639e67243c6bbf8796d0f65499a.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`<!-- Alert on any new user created -->\n<rule id=\"100001\" level=\"10\">\n  <if_sid>5901</if_sid>\n  <description>New user account created</description>\n</rule>\n\n<!-- Alert on SSH login from an unusual country (requires GeoIP) -->\n<rule id=\"100002\" level=\"10\">\n  <if_sid>5715</if_sid>\n  <geoip not_field=\"GeoIP.country_code2\">GB</geoip>\n  <description>SSH login from outside expected country</description>\n</rule>\n`);copyBtnbtn_6ac99639e67243c6bbf8796d0f65499a.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_6ac99639e67243c6bbf8796d0f65499a.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -1246,11 +1228,11 @@ let res = copyTextToClipboard(`<!-- Alert on any new user created -->\n<rule id=
 </div></div>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_ee6a6cf57dc743bb98705aaf0a518a6f>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_4207a213aa044407814011c4efcc3cf7>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_ee6a6cf57dc743bb98705aaf0a518a6f=document.querySelector('button[name=btn_ee6a6cf57dc743bb98705aaf0a518a6f]');
-copyBtnbtn_ee6a6cf57dc743bb98705aaf0a518a6f.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Reload rules without restart\n/var/ossec/bin/ossec-control reload\n\n# Test rules against a log entry\n/var/ossec/bin/ossec-logtest\n`);copyBtnbtn_ee6a6cf57dc743bb98705aaf0a518a6f.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_ee6a6cf57dc743bb98705aaf0a518a6f.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_4207a213aa044407814011c4efcc3cf7=document.querySelector('button[name=btn_4207a213aa044407814011c4efcc3cf7]');
+copyBtnbtn_4207a213aa044407814011c4efcc3cf7.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Reload rules without restart\n/var/ossec/bin/ossec-control reload\n\n# Test rules against a log entry\n/var/ossec/bin/ossec-logtest\n`);copyBtnbtn_4207a213aa044407814011c4efcc3cf7.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_4207a213aa044407814011c4efcc3cf7.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -1263,15 +1245,15 @@ let res = copyTextToClipboard(`# Reload rules without restart\n/var/ossec/bin/os
 </div></div>
 </div>
 </div>
-<div id="outline-container-orgf61baf9" class="outline-2">
-<h2 id="orgf61baf9">Useful CLI Commands</h2>
-<div class="outline-text-2" id="text-orgf61baf9">
+<div id="outline-container-org51cca3d" class="outline-2">
+<h2 id="org51cca3d">Useful CLI Commands</h2>
+<div class="outline-text-2" id="text-org51cca3d">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_801ee098e940408a8913a2638cc8397d>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_e0fba227dcb1497b9c884c64af83a2bb>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_801ee098e940408a8913a2638cc8397d=document.querySelector('button[name=btn_801ee098e940408a8913a2638cc8397d]');
-copyBtnbtn_801ee098e940408a8913a2638cc8397d.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Service management\nsystemctl status wazuh-manager\nsystemctl restart wazuh-manager\n\n# Real-time alert stream\ntail -f /var/ossec/logs/alerts/alerts.log\n\n# JSON alerts (better for parsing)\ntail -f /var/ossec/logs/alerts/alerts.json\n\n# Check manager status\n/var/ossec/bin/ossec-control status\n\n# Run vulnerability scan on all agents\n/var/ossec/bin/agent_groups -l\n\n# Manually trigger FIM scan\n/var/ossec/bin/agent_control -r -a\n`);copyBtnbtn_801ee098e940408a8913a2638cc8397d.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_801ee098e940408a8913a2638cc8397d.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_e0fba227dcb1497b9c884c64af83a2bb=document.querySelector('button[name=btn_e0fba227dcb1497b9c884c64af83a2bb]');
+copyBtnbtn_e0fba227dcb1497b9c884c64af83a2bb.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Service management\nsystemctl status wazuh-manager\nsystemctl restart wazuh-manager\n\n# Real-time alert stream\ntail -f /var/ossec/logs/alerts/alerts.log\n\n# JSON alerts (better for parsing)\ntail -f /var/ossec/logs/alerts/alerts.json\n\n# Check manager status\n/var/ossec/bin/ossec-control status\n\n# Run vulnerability scan on all agents\n/var/ossec/bin/agent_groups -l\n\n# Manually trigger FIM scan\n/var/ossec/bin/agent_control -r -a\n`);copyBtnbtn_e0fba227dcb1497b9c884c64af83a2bb.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_e0fba227dcb1497b9c884c64af83a2bb.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -1297,9 +1279,9 @@ systemctl restart wazuh-manager
 </div></div>
 </div>
 </div>
-<div id="outline-container-org476a3f6" class="outline-2">
-<h2 id="org476a3f6">Tips</h2>
-<div class="outline-text-2" id="text-org476a3f6">
+<div id="outline-container-org73d7e6a" class="outline-2">
+<h2 id="org73d7e6a">Tips</h2>
+<div class="outline-text-2" id="text-org73d7e6a">
 <ul class="org-ul">
 <li>Docker deployment is the fastest way to get the full stack
 running — the native install involves setting up the indexer
@@ -1320,20 +1302,6 @@ deploying it in the home lab</li>
 </div>
 </div>
 <div id="postamble" class="status">
-<div id='generated-footer' class='generated'><footer>
- <nav>
-<div class='separator'></div>
-<a class='nav-author'href='https://gregoryhugaerts.github.io' >
-gregoryhugaerts.github.io
-</a>
-<input id='nav-toggle-bot' class='nav-toggle' type='checkbox'>
-<label class='nav-button' for='nav-toggle-bot'><span/></label>
-<div class='separator menu-sep'></div>
-<ul class='nav-list'>
-</ul>
-</nav>
-</footer>
-</div>
 <script type="text/javascript">
 <!--/*--><![CDATA[/*><!--*/
 if (!document.cookie.split('; ').find(r => r.startsWith('mode'))) {
@@ -1341,7 +1309,6 @@ document.cookie = 'mode=dark'
 }
 document.cookie = 'light=modus-operandi-tinted'
 document.cookie = 'dark=modus-vivendi-tinted'
-document.cookie = 'options=collapsing:t__src-lang:t';
 /*
 ;; nice-org-html.js
 ;;==============================================================================

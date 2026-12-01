@@ -3,11 +3,11 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-07-30 Thu 22:22 -->
+<!-- 2026-08-07 Fri 15:45 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>JA3 Network Fingerprinting</title>
-<meta name="author" content="Gregory Hugaerts" />
+<meta name="author" content="termux" />
 <meta name="generator" content="Org Mode" />
 <link rel="stylesheet" href="style.css" type="text/css"/>
 <style type='text/css'>
@@ -860,24 +860,6 @@ pre {
 </head>
 <body>
 <div id="preamble" class="status">
-<div id='generated-header' class='generated'><header>
- <nav>
-<a class='nav-title'href='/index.html' >
-Gregory Hugaerts
-</a>
-<input id='nav-toggle-top' class='nav-toggle' type='checkbox'>
-<label class='nav-button' for='nav-toggle-top'><span/></label>
-<div class='separator menu-sep'></div>
-<ul class='nav-list'>
-<li class='nav-item'>
-<a class='nav-link' href='/index.html'>
-Knowledge Base</a>
-</li>
-</ul>
-<div class='separator'></div>
-</nav>
-</header>
-</div>
 <div id='view-controls'><div id='toggle-mode' title='Mode'>&#9788;</div><div id='goto-top' title='Top'>&#8963;</div><div id='toggle-toc' title='Contents'>&#9776;</div></div>
 </div>
 <div id="content" class="content">
@@ -886,19 +868,19 @@ Knowledge Base</a>
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgbb16255">How the Hash is Built</a></li>
-<li><a href="#org76e65c5">Blue Team Use Cases</a>
+<li><a href="#org28caf31">How the Hash is Built</a></li>
+<li><a href="#org2bcfb15">Blue Team Use Cases</a>
 <ul>
-<li><a href="#orgc604c5a">Malware Detection</a></li>
-<li><a href="#org7338ed6">Threat Hunting in Wireshark</a></li>
-<li><a href="#orgb89c010">Zeek Detection</a></li>
-<li><a href="#orgae583d2">Detection Rule Integration</a></li>
+<li><a href="#org9c17a67">Malware Detection</a></li>
+<li><a href="#orge146086">Threat Hunting in Wireshark</a></li>
+<li><a href="#org4c74dda">Zeek Detection</a></li>
+<li><a href="#orge9c63df">Detection Rule Integration</a></li>
 </ul>
 </li>
-<li><a href="#org5816715">Red Team Considerations</a></li>
-<li><a href="#org5ad0f09">JA3S — Server Fingerprinting</a></li>
-<li><a href="#org52f34cf">Limitations</a></li>
-<li><a href="#org3d46f31">Tips</a></li>
+<li><a href="#orgdfb0de7">Red Team Considerations</a></li>
+<li><a href="#org77ed03e">JA3S — Server Fingerprinting</a></li>
+<li><a href="#org73e03b1">Limitations</a></li>
+<li><a href="#org79f33b7">Tips</a></li>
 </ul>
 </div>
 </div>
@@ -923,20 +905,20 @@ Related: <a href="20260206T060703--ja4-network-fingerprinting__cybersecurity_net
          <a href="20260213T104035--network-traffic-analysis__concept_cybersecurity.html">Network Traffic Analysis</a>
          <a href="20260213T105110--zeek__cybersecurity_networking_tool.html">Zeek</a>
 </p>
-<div id="outline-container-orgbb16255" class="outline-2">
-<h2 id="orgbb16255">How the Hash is Built</h2>
-<div class="outline-text-2" id="text-orgbb16255">
+<div id="outline-container-org28caf31" class="outline-2">
+<h2 id="org28caf31">How the Hash is Built</h2>
+<div class="outline-text-2" id="text-org28caf31">
 <p>
 JA3 extracts five fields from the TLS ClientHello and concatenates
 them before hashing:
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_9ffaa4784f1647529c6dfe1629e417a6>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_2adb6cf44a1443d484f97704ff630675>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_9ffaa4784f1647529c6dfe1629e417a6=document.querySelector('button[name=btn_9ffaa4784f1647529c6dfe1629e417a6]');
-copyBtnbtn_9ffaa4784f1647529c6dfe1629e417a6.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`Fields extracted:\n1. TLS Version\n2. Cipher Suites (list of all offered, excluding GREASE values)\n3. Extensions (list of extension types)\n4. Elliptic Curves (supported groups)\n5. Elliptic Curve Point Formats\n\nFormat: TLSVersion,CipherSuites,Extensions,EllipticCurves,EllipticCurvePointFormats\nExample: 771,4866-4867-4865-255,0-11-10-35-22-23-13-43-45-51-21,29-23-24-25-256-257,0\n\nFinal step: MD5 hash of the concatenated string\nResult: 772a34cbf875ef9d1b4a8cfd86e5b1be\n`);copyBtnbtn_9ffaa4784f1647529c6dfe1629e417a6.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_9ffaa4784f1647529c6dfe1629e417a6.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_2adb6cf44a1443d484f97704ff630675=document.querySelector('button[name=btn_2adb6cf44a1443d484f97704ff630675]');
+copyBtnbtn_2adb6cf44a1443d484f97704ff630675.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`Fields extracted:\n1. TLS Version\n2. Cipher Suites (list of all offered, excluding GREASE values)\n3. Extensions (list of extension types)\n4. Elliptic Curves (supported groups)\n5. Elliptic Curve Point Formats\n\nFormat: TLSVersion,CipherSuites,Extensions,EllipticCurves,EllipticCurvePointFormats\nExample: 771,4866-4867-4865-255,0-11-10-35-22-23-13-43-45-51-21,29-23-24-25-256-257,0\n\nFinal step: MD5 hash of the concatenated string\nResult: 772a34cbf875ef9d1b4a8cfd86e5b1be\n`);copyBtnbtn_2adb6cf44a1443d484f97704ff630675.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_2adb6cf44a1443d484f97704ff630675.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -962,13 +944,13 @@ that is fingerprinted.
 </p>
 </div>
 </div>
-<div id="outline-container-org76e65c5" class="outline-2">
-<h2 id="org76e65c5">Blue Team Use Cases</h2>
-<div class="outline-text-2" id="text-org76e65c5">
+<div id="outline-container-org2bcfb15" class="outline-2">
+<h2 id="org2bcfb15">Blue Team Use Cases</h2>
+<div class="outline-text-2" id="text-org2bcfb15">
 </div>
-<div id="outline-container-orgc604c5a" class="outline-3">
-<h3 id="orgc604c5a">Malware Detection</h3>
-<div class="outline-text-3" id="text-orgc604c5a">
+<div id="outline-container-org9c17a67" class="outline-3">
+<h3 id="org9c17a67">Malware Detection</h3>
+<div class="outline-text-3" id="text-org9c17a67">
 <p>
 Known malware families have consistent JA3 hashes because their
 TLS implementation does not change between infections. A JA3
@@ -976,11 +958,11 @@ blocklist flags known-bad clients before any payload is inspected.
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_02b595d0240746328c4cec3bb893dd3b>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_7bf695a4693d426d8010a63503dee14c>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_02b595d0240746328c4cec3bb893dd3b=document.querySelector('button[name=btn_02b595d0240746328c4cec3bb893dd3b]');
-copyBtnbtn_02b595d0240746328c4cec3bb893dd3b.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Published JA3 databases and threat intel feeds:\n# — https://sslbl.abuse.ch/ja3-fingerprints/  (abuse.ch blocklist)\n# — Recorded Future, Mandiant, and other threat intel vendors\n#   publish JA3 hashes for known malware families\n`);copyBtnbtn_02b595d0240746328c4cec3bb893dd3b.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_02b595d0240746328c4cec3bb893dd3b.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_7bf695a4693d426d8010a63503dee14c=document.querySelector('button[name=btn_7bf695a4693d426d8010a63503dee14c]');
+copyBtnbtn_7bf695a4693d426d8010a63503dee14c.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Published JA3 databases and threat intel feeds:\n# — https://sslbl.abuse.ch/ja3-fingerprints/  (abuse.ch blocklist)\n# — Recorded Future, Mandiant, and other threat intel vendors\n#   publish JA3 hashes for known malware families\n`);copyBtnbtn_7bf695a4693d426d8010a63503dee14c.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_7bf695a4693d426d8010a63503dee14c.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -992,15 +974,15 @@ let res = copyTextToClipboard(`# Published JA3 databases and threat intel feeds:
 </div></div>
 </div>
 </div>
-<div id="outline-container-org7338ed6" class="outline-3">
-<h3 id="org7338ed6">Threat Hunting in Wireshark</h3>
-<div class="outline-text-3" id="text-org7338ed6">
+<div id="outline-container-orge146086" class="outline-3">
+<h3 id="orge146086">Threat Hunting in Wireshark</h3>
+<div class="outline-text-3" id="text-orge146086">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_02132e8e69884b56bbc1fcdfc6e589b4>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_52a63b650e984d599d47548d883a8474>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_02132e8e69884b56bbc1fcdfc6e589b4=document.querySelector('button[name=btn_02132e8e69884b56bbc1fcdfc6e589b4]');
-copyBtnbtn_02132e8e69884b56bbc1fcdfc6e589b4.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Wireshark JA3 display (requires ja3 plugin or recent version)\n# Filter for a specific hash\ntls.handshake.ja3 == \"772a34cbf875ef9d1b4a8cfd86e5b1be\"\n\n# View JA3 column: right-click column header → Column Preferences\n# → Add → Field: tls.handshake.ja3\n`);copyBtnbtn_02132e8e69884b56bbc1fcdfc6e589b4.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_02132e8e69884b56bbc1fcdfc6e589b4.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_52a63b650e984d599d47548d883a8474=document.querySelector('button[name=btn_52a63b650e984d599d47548d883a8474]');
+copyBtnbtn_52a63b650e984d599d47548d883a8474.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Wireshark JA3 display (requires ja3 plugin or recent version)\n# Filter for a specific hash\ntls.handshake.ja3 == \"772a34cbf875ef9d1b4a8cfd86e5b1be\"\n\n# View JA3 column: right-click column header → Column Preferences\n# → Add → Field: tls.handshake.ja3\n`);copyBtnbtn_52a63b650e984d599d47548d883a8474.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_52a63b650e984d599d47548d883a8474.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -1014,19 +996,19 @@ tls.handshake.ja3 == "772a34cbf875ef9d1b4a8cfd86e5b1be"
 </div></div>
 </div>
 </div>
-<div id="outline-container-orgb89c010" class="outline-3">
-<h3 id="orgb89c010">Zeek Detection</h3>
-<div class="outline-text-3" id="text-orgb89c010">
+<div id="outline-container-org4c74dda" class="outline-3">
+<h3 id="org4c74dda">Zeek Detection</h3>
+<div class="outline-text-3" id="text-org4c74dda">
 <p>
 Zeek extracts JA3 hashes automatically into SSL logs:
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>ZEEK</span><button class='copyBtn' name=btn_e730d7d156a6408dad2271e8fd1c816c>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>ZEEK</span><button class='copyBtn' name=btn_cfee032bcfd443bd8a9e8f49076a16ab>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_e730d7d156a6408dad2271e8fd1c816c=document.querySelector('button[name=btn_e730d7d156a6408dad2271e8fd1c816c]');
-copyBtnbtn_e730d7d156a6408dad2271e8fd1c816c.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# ssl.log contains ja3 and ja3s fields\n# Zeek Intel framework — block known-bad hashes\ncat /opt/zeek/share/zeek/intel/ja3_blocklist.dat\n\n# Query ssl.log for a specific hash\ncat ssl.log | zeek-cut id.orig_h id.resp_h ja3 ja3s \\\n  | grep \"772a34cbf875ef9d1b4a8cfd86e5b1be\"\n`);copyBtnbtn_e730d7d156a6408dad2271e8fd1c816c.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_e730d7d156a6408dad2271e8fd1c816c.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_cfee032bcfd443bd8a9e8f49076a16ab=document.querySelector('button[name=btn_cfee032bcfd443bd8a9e8f49076a16ab]');
+copyBtnbtn_cfee032bcfd443bd8a9e8f49076a16ab.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# ssl.log contains ja3 and ja3s fields\n# Zeek Intel framework — block known-bad hashes\ncat /opt/zeek/share/zeek/intel/ja3_blocklist.dat\n\n# Query ssl.log for a specific hash\ncat ssl.log | zeek-cut id.orig_h id.resp_h ja3 ja3s \\\n  | grep \"772a34cbf875ef9d1b4a8cfd86e5b1be\"\n`);copyBtnbtn_cfee032bcfd443bd8a9e8f49076a16ab.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_cfee032bcfd443bd8a9e8f49076a16ab.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -1041,19 +1023,19 @@ cat ssl.log | zeek-cut id.orig_h id.resp_h ja3 ja3s \
 </div></div>
 </div>
 </div>
-<div id="outline-container-orgae583d2" class="outline-3">
-<h3 id="orgae583d2">Detection Rule Integration</h3>
-<div class="outline-text-3" id="text-orgae583d2">
+<div id="outline-container-orge9c63df" class="outline-3">
+<h3 id="orge9c63df">Detection Rule Integration</h3>
+<div class="outline-text-3" id="text-orge9c63df">
 <p>
 JA3 hashes appear in Suricata and Snort rules:
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_c370ff04a60849ad806a036abc5fcb29>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_2de303c441ea40febfd254b2552f2f0e>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_c370ff04a60849ad806a036abc5fcb29=document.querySelector('button[name=btn_c370ff04a60849ad806a036abc5fcb29]');
-copyBtnbtn_c370ff04a60849ad806a036abc5fcb29.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Suricata rule matching on JA3 hash\nalert tls any any -> any any (\n  msg:\"Known malware JA3 hash\";\n  ja3.hash; content:\"772a34cbf875ef9d1b4a8cfd86e5b1be\";\n  sid:1000001;\n)\n`);copyBtnbtn_c370ff04a60849ad806a036abc5fcb29.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_c370ff04a60849ad806a036abc5fcb29.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_2de303c441ea40febfd254b2552f2f0e=document.querySelector('button[name=btn_2de303c441ea40febfd254b2552f2f0e]');
+copyBtnbtn_2de303c441ea40febfd254b2552f2f0e.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Suricata rule matching on JA3 hash\nalert tls any any -> any any (\n  msg:\"Known malware JA3 hash\";\n  ja3.hash; content:\"772a34cbf875ef9d1b4a8cfd86e5b1be\";\n  sid:1000001;\n)\n`);copyBtnbtn_2de303c441ea40febfd254b2552f2f0e.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_2de303c441ea40febfd254b2552f2f0e.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -1068,20 +1050,20 @@ alert tls any any -&gt; any any (
 </div>
 </div>
 </div>
-<div id="outline-container-org5816715" class="outline-2">
-<h2 id="org5816715">Red Team Considerations</h2>
-<div class="outline-text-2" id="text-org5816715">
+<div id="outline-container-orgdfb0de7" class="outline-2">
+<h2 id="orgdfb0de7">Red Team Considerations</h2>
+<div class="outline-text-2" id="text-orgdfb0de7">
 <p>
 Because JA3 is derived from TLS negotiation parameters,
 defenders may flag specific tool hashes:
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_c061badc602e4462a228448e07e4d58c>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_8806668d7aa143daaa398e28755438c2>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_c061badc602e4462a228448e07e4d58c=document.querySelector('button[name=btn_c061badc602e4462a228448e07e4d58c]');
-copyBtnbtn_c061badc602e4462a228448e07e4d58c.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`Common tool JA3 hashes that may be blocked or logged:\n# Metasploit, Cobalt Strike, curl, Python requests all have\n# characteristic JA3 hashes that appear in threat intel feeds\n\n# Evasion approaches:\n# — Modify TLS cipher suite order in the tool (if configurable)\n# — Route through a legitimate proxy (browser TLS = browser JA3)\n# — Use a framework that randomises TLS negotiation\n`);copyBtnbtn_c061badc602e4462a228448e07e4d58c.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_c061badc602e4462a228448e07e4d58c.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_8806668d7aa143daaa398e28755438c2=document.querySelector('button[name=btn_8806668d7aa143daaa398e28755438c2]');
+copyBtnbtn_8806668d7aa143daaa398e28755438c2.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`Common tool JA3 hashes that may be blocked or logged:\n# Metasploit, Cobalt Strike, curl, Python requests all have\n# characteristic JA3 hashes that appear in threat intel feeds\n\n# Evasion approaches:\n# — Modify TLS cipher suite order in the tool (if configurable)\n# — Route through a legitimate proxy (browser TLS = browser JA3)\n# — Use a framework that randomises TLS negotiation\n`);copyBtnbtn_8806668d7aa143daaa398e28755438c2.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_8806668d7aa143daaa398e28755438c2.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -1104,9 +1086,9 @@ known offensive tool JA3 hashes.
 </p>
 </div>
 </div>
-<div id="outline-container-org5ad0f09" class="outline-2">
-<h2 id="org5ad0f09">JA3S — Server Fingerprinting</h2>
-<div class="outline-text-2" id="text-org5ad0f09">
+<div id="outline-container-org77ed03e" class="outline-2">
+<h2 id="org77ed03e">JA3S — Server Fingerprinting</h2>
+<div class="outline-text-2" id="text-org77ed03e">
 <p>
 The server-side counterpart — hashes fields from the TLS
 ServerHello. Useful for fingerprinting C2 infrastructure from the
@@ -1114,11 +1096,11 @@ server side:
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_40e9e970f57f41f994356a0a1fcdbbab>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_887aaf439fc84a198209e3ba3028790a>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_40e9e970f57f41f994356a0a1fcdbbab=document.querySelector('button[name=btn_40e9e970f57f41f994356a0a1fcdbbab]');
-copyBtnbtn_40e9e970f57f41f994356a0a1fcdbbab.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`JA3S fields:\n1. TLS Version\n2. Cipher Suite (single value, the chosen suite)\n3. Extensions\n\nSame MD5 process as JA3. Combining JA3 + JA3S fingerprints both\nends of a TLS connection — useful for detecting C2 channels where\nboth the implant and the server have consistent TLS behaviour.\n`);copyBtnbtn_40e9e970f57f41f994356a0a1fcdbbab.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_40e9e970f57f41f994356a0a1fcdbbab.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_887aaf439fc84a198209e3ba3028790a=document.querySelector('button[name=btn_887aaf439fc84a198209e3ba3028790a]');
+copyBtnbtn_887aaf439fc84a198209e3ba3028790a.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`JA3S fields:\n1. TLS Version\n2. Cipher Suite (single value, the chosen suite)\n3. Extensions\n\nSame MD5 process as JA3. Combining JA3 + JA3S fingerprints both\nends of a TLS connection — useful for detecting C2 channels where\nboth the implant and the server have consistent TLS behaviour.\n`);copyBtnbtn_887aaf439fc84a198209e3ba3028790a.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_887aaf439fc84a198209e3ba3028790a.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -1134,9 +1116,9 @@ both the implant and the server have consistent TLS behaviour.
 </div></div>
 </div>
 </div>
-<div id="outline-container-org52f34cf" class="outline-2">
-<h2 id="org52f34cf">Limitations</h2>
-<div class="outline-text-2" id="text-org52f34cf">
+<div id="outline-container-org73e03b1" class="outline-2">
+<h2 id="org73e03b1">Limitations</h2>
+<div class="outline-text-2" id="text-org73e03b1">
 <ul class="org-ul">
 <li>Easy to evade — changing cipher order produces a different hash</li>
 <li>Requires TLS traffic — no visibility into encrypted-but-not-TLS
@@ -1151,9 +1133,9 @@ preferred for new detection rules</li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org3d46f31" class="outline-2">
-<h2 id="org3d46f31">Tips</h2>
-<div class="outline-text-2" id="text-org3d46f31">
+<div id="outline-container-org79f33b7" class="outline-2">
+<h2 id="org79f33b7">Tips</h2>
+<div class="outline-text-2" id="text-org79f33b7">
 <ul class="org-ul">
 <li>JA3 is most valuable as part of a detection stack alongside
 other signals — a matching JA3 hash alone is weak evidence
@@ -1170,20 +1152,6 @@ warrants investigation regardless of blocklist status</li>
 </div>
 </div>
 <div id="postamble" class="status">
-<div id='generated-footer' class='generated'><footer>
- <nav>
-<div class='separator'></div>
-<a class='nav-author'href='https://gregoryhugaerts.github.io' >
-gregoryhugaerts.github.io
-</a>
-<input id='nav-toggle-bot' class='nav-toggle' type='checkbox'>
-<label class='nav-button' for='nav-toggle-bot'><span/></label>
-<div class='separator menu-sep'></div>
-<ul class='nav-list'>
-</ul>
-</nav>
-</footer>
-</div>
 <script type="text/javascript">
 <!--/*--><![CDATA[/*><!--*/
 if (!document.cookie.split('; ').find(r => r.startsWith('mode'))) {
@@ -1191,7 +1159,6 @@ document.cookie = 'mode=dark'
 }
 document.cookie = 'light=modus-operandi-tinted'
 document.cookie = 'dark=modus-vivendi-tinted'
-document.cookie = 'options=collapsing:t__src-lang:t';
 /*
 ;; nice-org-html.js
 ;;==============================================================================

@@ -3,11 +3,11 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-07-30 Thu 22:24 -->
+<!-- 2026-08-07 Fri 15:46 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Abstract Syntax Tree</title>
-<meta name="author" content="Gregory Hugaerts" />
+<meta name="author" content="termux" />
 <meta name="generator" content="Org Mode" />
 <link rel="stylesheet" href="style.css" type="text/css"/>
 <style type='text/css'>
@@ -860,24 +860,6 @@ pre {
 </head>
 <body>
 <div id="preamble" class="status">
-<div id='generated-header' class='generated'><header>
- <nav>
-<a class='nav-title'href='/index.html' >
-Gregory Hugaerts
-</a>
-<input id='nav-toggle-top' class='nav-toggle' type='checkbox'>
-<label class='nav-button' for='nav-toggle-top'><span/></label>
-<div class='separator menu-sep'></div>
-<ul class='nav-list'>
-<li class='nav-item'>
-<a class='nav-link' href='/index.html'>
-Knowledge Base</a>
-</li>
-</ul>
-<div class='separator'></div>
-</nav>
-</header>
-</div>
 <div id='view-controls'><div id='toggle-mode' title='Mode'>&#9788;</div><div id='goto-top' title='Top'>&#8963;</div><div id='toggle-toc' title='Contents'>&#9776;</div></div>
 </div>
 <div id="content" class="content">
@@ -886,18 +868,18 @@ Knowledge Base</a>
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orge49d9b5">Parse Tree vs AST</a></li>
-<li><a href="#org09b1bdc">Structure</a></li>
-<li><a href="#org6c5203a">Python's Built-in AST Module</a></li>
-<li><a href="#orgb8601ec">Applications</a>
+<li><a href="#org451e003">Parse Tree vs AST</a></li>
+<li><a href="#org791799d">Structure</a></li>
+<li><a href="#org1d4e6c3">Python's Built-in AST Module</a></li>
+<li><a href="#orgb22a46a">Applications</a>
 <ul>
-<li><a href="#org356d015">Compilers and Interpreters</a></li>
-<li><a href="#org479624c">Linters and Static Analysis</a></li>
-<li><a href="#org503e23b">Macros</a></li>
-<li><a href="#org4232c50">Transpilers</a></li>
+<li><a href="#org3146ef9">Compilers and Interpreters</a></li>
+<li><a href="#org25a15d7">Linters and Static Analysis</a></li>
+<li><a href="#org2d99e8c">Macros</a></li>
+<li><a href="#org4b53128">Transpilers</a></li>
 </ul>
 </li>
-<li><a href="#orgfa7de78">Tips</a></li>
+<li><a href="#org98561cf">Tips</a></li>
 </ul>
 </div>
 </div>
@@ -919,15 +901,15 @@ transpilers, and macro systems all operate on the AST.
 Related: <a href="20260206T060616--metaprogramming__concept_programming.html">Metaprogramming</a>
          <a href="20260206T060511--algorithms__concept_programming.html">Algorithms</a>
 </p>
-<div id="outline-container-orge49d9b5" class="outline-2">
-<h2 id="orge49d9b5">Parse Tree vs AST</h2>
-<div class="outline-text-2" id="text-orge49d9b5">
+<div id="outline-container-org451e003" class="outline-2">
+<h2 id="org451e003">Parse Tree vs AST</h2>
+<div class="outline-text-2" id="text-org451e003">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_d4d63631e4834146ae95e0850dc013c1>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_22582650dee2474593e6e0ca7ec14095>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_d4d63631e4834146ae95e0850dc013c1=document.querySelector('button[name=btn_d4d63631e4834146ae95e0850dc013c1]');
-copyBtnbtn_d4d63631e4834146ae95e0850dc013c1.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`Source:    1 + 2 * 3\n\nParse tree (concrete):     AST (abstract):\n     expr                        +\n    / | \\                       / \\\n  expr + expr                  1   *\n  |      / | \\                    / \\\n  1    expr * expr               2   3\n        |       |\n        2       3\n`);copyBtnbtn_d4d63631e4834146ae95e0850dc013c1.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_d4d63631e4834146ae95e0850dc013c1.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_22582650dee2474593e6e0ca7ec14095=document.querySelector('button[name=btn_22582650dee2474593e6e0ca7ec14095]');
+copyBtnbtn_22582650dee2474593e6e0ca7ec14095.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`Source:    1 + 2 * 3\n\nParse tree (concrete):     AST (abstract):\n     expr                        +\n    / | \\                       / \\\n  expr + expr                  1   *\n  |      / | \\                    / \\\n  1    expr * expr               2   3\n        |       |\n        2       3\n`);copyBtnbtn_22582650dee2474593e6e0ca7ec14095.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_22582650dee2474593e6e0ca7ec14095.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -951,15 +933,15 @@ semantically.
 </p>
 </div>
 </div>
-<div id="outline-container-org09b1bdc" class="outline-2">
-<h2 id="org09b1bdc">Structure</h2>
-<div class="outline-text-2" id="text-org09b1bdc">
+<div id="outline-container-org791799d" class="outline-2">
+<h2 id="org791799d">Structure</h2>
+<div class="outline-text-2" id="text-org791799d">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_f4b8aa30dbfb4aa298fd3154814a1490>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_cbad688eed8e4beda324bb2634c07445>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_f4b8aa30dbfb4aa298fd3154814a1490=document.querySelector('button[name=btn_f4b8aa30dbfb4aa298fd3154814a1490]');
-copyBtnbtn_f4b8aa30dbfb4aa298fd3154814a1490.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# A minimal AST node in Python\nclass BinOp:\n    def __init__(self, left, op, right):\n        self.left  = left    # AST node\n        self.op    = op      # operator string\n        self.right = right   # AST node\n\nclass Num:\n    def __init__(self, value):\n        self.value = value\n\n# AST for: 1 + 2 * 3\ntree = BinOp(\n    left=Num(1),\n    op=\"+\",\n    right=BinOp(\n        left=Num(2),\n        op=\"*\",\n        right=Num(3)\n    )\n)\n`);copyBtnbtn_f4b8aa30dbfb4aa298fd3154814a1490.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_f4b8aa30dbfb4aa298fd3154814a1490.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_cbad688eed8e4beda324bb2634c07445=document.querySelector('button[name=btn_cbad688eed8e4beda324bb2634c07445]');
+copyBtnbtn_cbad688eed8e4beda324bb2634c07445.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# A minimal AST node in Python\nclass BinOp:\n    def __init__(self, left, op, right):\n        self.left  = left    # AST node\n        self.op    = op      # operator string\n        self.right = right   # AST node\n\nclass Num:\n    def __init__(self, value):\n        self.value = value\n\n# AST for: 1 + 2 * 3\ntree = BinOp(\n    left=Num(1),\n    op=\"+\",\n    right=BinOp(\n        left=Num(2),\n        op=\"*\",\n        right=Num(3)\n    )\n)\n`);copyBtnbtn_cbad688eed8e4beda324bb2634c07445.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_cbad688eed8e4beda324bb2634c07445.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -988,15 +970,15 @@ let res = copyTextToClipboard(`# A minimal AST node in Python\nclass BinOp:\n   
 </div></div>
 </div>
 </div>
-<div id="outline-container-org6c5203a" class="outline-2">
-<h2 id="org6c5203a">Python's Built-in AST Module</h2>
-<div class="outline-text-2" id="text-org6c5203a">
+<div id="outline-container-org1d4e6c3" class="outline-2">
+<h2 id="org1d4e6c3">Python's Built-in AST Module</h2>
+<div class="outline-text-2" id="text-org1d4e6c3">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_f76997cde48242f889e9ee4cbd345402>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_2fa75533dc6c4da380ffc75080fdbb69>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_f76997cde48242f889e9ee4cbd345402=document.querySelector('button[name=btn_f76997cde48242f889e9ee4cbd345402]');
-copyBtnbtn_f76997cde48242f889e9ee4cbd345402.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`import ast\n\nsource = \"x = 1 + 2 * 3\"\ntree = ast.parse(source)\n\n# Pretty-print the AST\nprint(ast.dump(tree, indent=2))\n\n# Walk all nodes\nfor node in ast.walk(tree):\n    if isinstance(node, ast.BinOp):\n        print(f\"BinOp: {type(node.op).__name__}\")\n\n# Compile and execute\ncode = compile(tree, \"<string>\", \"exec\")\nexec(code)\n`);copyBtnbtn_f76997cde48242f889e9ee4cbd345402.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_f76997cde48242f889e9ee4cbd345402.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_2fa75533dc6c4da380ffc75080fdbb69=document.querySelector('button[name=btn_2fa75533dc6c4da380ffc75080fdbb69]');
+copyBtnbtn_2fa75533dc6c4da380ffc75080fdbb69.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`import ast\n\nsource = \"x = 1 + 2 * 3\"\ntree = ast.parse(source)\n\n# Pretty-print the AST\nprint(ast.dump(tree, indent=2))\n\n# Walk all nodes\nfor node in ast.walk(tree):\n    if isinstance(node, ast.BinOp):\n        print(f\"BinOp: {type(node.op).__name__}\")\n\n# Compile and execute\ncode = compile(tree, \"<string>\", \"exec\")\nexec(code)\n`);copyBtnbtn_2fa75533dc6c4da380ffc75080fdbb69.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_2fa75533dc6c4da380ffc75080fdbb69.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -1020,11 +1002,11 @@ let res = copyTextToClipboard(`import ast\n\nsource = \"x = 1 + 2 * 3\"\ntree = 
 </div></div>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_436aeb17affe4e7191a4ef0538ce9bac>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_487163f9148c4e8dbc99f058bd2d2974>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_436aeb17affe4e7191a4ef0538ce9bac=document.querySelector('button[name=btn_436aeb17affe4e7191a4ef0538ce9bac]');
-copyBtnbtn_436aeb17affe4e7191a4ef0538ce9bac.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Practical: find all function calls in source code\nimport ast\n\ndef find_calls(source):\n    tree = ast.parse(source)\n    return [\n        node.func.id\n        for node in ast.walk(tree)\n        if isinstance(node, ast.Call)\n        and isinstance(node.func, ast.Name)\n    ]\n\nfind_calls(\"print(len(x))\")   # ['print', 'len']\n`);copyBtnbtn_436aeb17affe4e7191a4ef0538ce9bac.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_436aeb17affe4e7191a4ef0538ce9bac.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_487163f9148c4e8dbc99f058bd2d2974=document.querySelector('button[name=btn_487163f9148c4e8dbc99f058bd2d2974]');
+copyBtnbtn_487163f9148c4e8dbc99f058bd2d2974.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Practical: find all function calls in source code\nimport ast\n\ndef find_calls(source):\n    tree = ast.parse(source)\n    return [\n        node.func.id\n        for node in ast.walk(tree)\n        if isinstance(node, ast.Call)\n        and isinstance(node.func, ast.Name)\n    ]\n\nfind_calls(\"print(len(x))\")   # ['print', 'len']\n`);copyBtnbtn_487163f9148c4e8dbc99f058bd2d2974.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_487163f9148c4e8dbc99f058bd2d2974.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -1045,19 +1027,19 @@ find_calls(<span style="color: var(--clr-string); background-color: var(--bg-str
 </div></div>
 </div>
 </div>
-<div id="outline-container-orgb8601ec" class="outline-2">
-<h2 id="orgb8601ec">Applications</h2>
-<div class="outline-text-2" id="text-orgb8601ec">
+<div id="outline-container-orgb22a46a" class="outline-2">
+<h2 id="orgb22a46a">Applications</h2>
+<div class="outline-text-2" id="text-orgb22a46a">
 </div>
-<div id="outline-container-org356d015" class="outline-3">
-<h3 id="org356d015">Compilers and Interpreters</h3>
-<div class="outline-text-3" id="text-org356d015">
+<div id="outline-container-org3146ef9" class="outline-3">
+<h3 id="org3146ef9">Compilers and Interpreters</h3>
+<div class="outline-text-3" id="text-org3146ef9">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_e57a16a7fe35428ca1eba45a6e0447fa>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_b5373a72af9b4ca19d6a62ac39cf2542>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_e57a16a7fe35428ca1eba45a6e0447fa=document.querySelector('button[name=btn_e57a16a7fe35428ca1eba45a6e0447fa]');
-copyBtnbtn_e57a16a7fe35428ca1eba45a6e0447fa.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`Source text\n    → Lexer (tokenise)\n    → Parser (build AST)\n    → Semantic analysis (type checking, scope resolution)\n    → Optimisation passes (transform the AST)\n    → Code generation (emit bytecode or machine code)\n`);copyBtnbtn_e57a16a7fe35428ca1eba45a6e0447fa.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_e57a16a7fe35428ca1eba45a6e0447fa.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_b5373a72af9b4ca19d6a62ac39cf2542=document.querySelector('button[name=btn_b5373a72af9b4ca19d6a62ac39cf2542]');
+copyBtnbtn_b5373a72af9b4ca19d6a62ac39cf2542.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`Source text\n    → Lexer (tokenise)\n    → Parser (build AST)\n    → Semantic analysis (type checking, scope resolution)\n    → Optimisation passes (transform the AST)\n    → Code generation (emit bytecode or machine code)\n`);copyBtnbtn_b5373a72af9b4ca19d6a62ac39cf2542.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_b5373a72af9b4ca19d6a62ac39cf2542.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -1071,20 +1053,20 @@ let res = copyTextToClipboard(`Source text\n    → Lexer (tokenise)\n    → Pa
 </div></div>
 </div>
 </div>
-<div id="outline-container-org479624c" class="outline-3">
-<h3 id="org479624c">Linters and Static Analysis</h3>
-<div class="outline-text-3" id="text-org479624c">
+<div id="outline-container-org25a15d7" class="outline-3">
+<h3 id="org25a15d7">Linters and Static Analysis</h3>
+<div class="outline-text-3" id="text-org25a15d7">
 <p>
 Tools like Pylint, ESLint, and Clippy traverse the AST and
 flag patterns without executing the code:
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_dffd9878223a4af59c4ddb973c77b617>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_e4b0360151bf4539bfe016199d3b48e3>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_dffd9878223a4af59c4ddb973c77b617=document.querySelector('button[name=btn_dffd9878223a4af59c4ddb973c77b617]');
-copyBtnbtn_dffd9878223a4af59c4ddb973c77b617.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Detect use of eval() — a linter might do this\nfor node in ast.walk(tree):\n    if isinstance(node, ast.Call):\n        if isinstance(node.func, ast.Name) and node.func.id == \"eval\":\n            print(f\"eval() found at line {node.lineno}\")\n`);copyBtnbtn_dffd9878223a4af59c4ddb973c77b617.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_dffd9878223a4af59c4ddb973c77b617.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_e4b0360151bf4539bfe016199d3b48e3=document.querySelector('button[name=btn_e4b0360151bf4539bfe016199d3b48e3]');
+copyBtnbtn_e4b0360151bf4539bfe016199d3b48e3.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Detect use of eval() — a linter might do this\nfor node in ast.walk(tree):\n    if isinstance(node, ast.Call):\n        if isinstance(node.func, ast.Name) and node.func.id == \"eval\":\n            print(f\"eval() found at line {node.lineno}\")\n`);copyBtnbtn_e4b0360151bf4539bfe016199d3b48e3.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_e4b0360151bf4539bfe016199d3b48e3.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -1097,9 +1079,9 @@ let res = copyTextToClipboard(`# Detect use of eval() — a linter might do this
 </div></div>
 </div>
 </div>
-<div id="outline-container-org503e23b" class="outline-3">
-<h3 id="org503e23b">Macros</h3>
-<div class="outline-text-3" id="text-org503e23b">
+<div id="outline-container-org2d99e8c" class="outline-3">
+<h3 id="org2d99e8c">Macros</h3>
+<div class="outline-text-3" id="text-org2d99e8c">
 <p>
 Lisp and Elixir macros transform the AST at compile time —
 code that generates code as a first-class language feature.
@@ -1107,11 +1089,11 @@ See <a href="20260206T060616--metaprogramming__concept_programming.html">Metapro
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>ELIXIR</span><button class='copyBtn' name=btn_ade0ea3177484031b0a9ab0437bec30c>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>ELIXIR</span><button class='copyBtn' name=btn_79cf7f0e09a040458df688c0838892fc>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_ade0ea3177484031b0a9ab0437bec30c=document.querySelector('button[name=btn_ade0ea3177484031b0a9ab0437bec30c]');
-copyBtnbtn_ade0ea3177484031b0a9ab0437bec30c.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Elixir macro — receives and returns AST\ndefmacro unless(condition, do: body) do\n  quote do\n    if !unquote(condition), do: unquote(body)\n  end\nend\n`);copyBtnbtn_ade0ea3177484031b0a9ab0437bec30c.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_ade0ea3177484031b0a9ab0437bec30c.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_79cf7f0e09a040458df688c0838892fc=document.querySelector('button[name=btn_79cf7f0e09a040458df688c0838892fc]');
+copyBtnbtn_79cf7f0e09a040458df688c0838892fc.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Elixir macro — receives and returns AST\ndefmacro unless(condition, do: body) do\n  quote do\n    if !unquote(condition), do: unquote(body)\n  end\nend\n`);copyBtnbtn_79cf7f0e09a040458df688c0838892fc.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_79cf7f0e09a040458df688c0838892fc.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -1125,9 +1107,9 @@ end
 </div></div>
 </div>
 </div>
-<div id="outline-container-org4232c50" class="outline-3">
-<h3 id="org4232c50">Transpilers</h3>
-<div class="outline-text-3" id="text-org4232c50">
+<div id="outline-container-org4b53128" class="outline-3">
+<h3 id="org4b53128">Transpilers</h3>
+<div class="outline-text-3" id="text-org4b53128">
 <p>
 Babel converts modern JavaScript to older versions by parsing
 to an AST, transforming nodes (rewriting arrow functions,
@@ -1137,9 +1119,9 @@ modified tree.
 </div>
 </div>
 </div>
-<div id="outline-container-orgfa7de78" class="outline-2">
-<h2 id="orgfa7de78">Tips</h2>
-<div class="outline-text-2" id="text-orgfa7de78">
+<div id="outline-container-org98561cf" class="outline-2">
+<h2 id="org98561cf">Tips</h2>
+<div class="outline-text-2" id="text-org98561cf">
 <ul class="org-ul">
 <li>Python's <code>ast</code> module is one of the most accessible ways to
 explore ASTs practically — parse any snippet and <code>ast.dump</code>
@@ -1156,20 +1138,6 @@ multi-line calls; an AST walk does not</li>
 </div>
 </div>
 <div id="postamble" class="status">
-<div id='generated-footer' class='generated'><footer>
- <nav>
-<div class='separator'></div>
-<a class='nav-author'href='https://gregoryhugaerts.github.io' >
-gregoryhugaerts.github.io
-</a>
-<input id='nav-toggle-bot' class='nav-toggle' type='checkbox'>
-<label class='nav-button' for='nav-toggle-bot'><span/></label>
-<div class='separator menu-sep'></div>
-<ul class='nav-list'>
-</ul>
-</nav>
-</footer>
-</div>
 <script type="text/javascript">
 <!--/*--><![CDATA[/*><!--*/
 if (!document.cookie.split('; ').find(r => r.startsWith('mode'))) {
@@ -1177,7 +1145,6 @@ document.cookie = 'mode=dark'
 }
 document.cookie = 'light=modus-operandi-tinted'
 document.cookie = 'dark=modus-vivendi-tinted'
-document.cookie = 'options=collapsing:t__src-lang:t';
 /*
 ;; nice-org-html.js
 ;;==============================================================================

@@ -3,11 +3,11 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-07-30 Thu 22:21 -->
+<!-- 2026-08-07 Fri 15:45 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Port Mirroring</title>
-<meta name="author" content="Gregory Hugaerts" />
+<meta name="author" content="termux" />
 <meta name="generator" content="Org Mode" />
 <link rel="stylesheet" href="style.css" type="text/css"/>
 <style type='text/css'>
@@ -860,24 +860,6 @@ pre {
 </head>
 <body>
 <div id="preamble" class="status">
-<div id='generated-header' class='generated'><header>
- <nav>
-<a class='nav-title'href='/index.html' >
-Gregory Hugaerts
-</a>
-<input id='nav-toggle-top' class='nav-toggle' type='checkbox'>
-<label class='nav-button' for='nav-toggle-top'><span/></label>
-<div class='separator menu-sep'></div>
-<ul class='nav-list'>
-<li class='nav-item'>
-<a class='nav-link' href='/index.html'>
-Knowledge Base</a>
-</li>
-</ul>
-<div class='separator'></div>
-</nav>
-</header>
-</div>
 <div id='view-controls'><div id='toggle-mode' title='Mode'>&#9788;</div><div id='goto-top' title='Top'>&#8963;</div><div id='toggle-toc' title='Contents'>&#9776;</div></div>
 </div>
 <div id="content" class="content">
@@ -886,12 +868,12 @@ Knowledge Base</a>
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orge55f926">Terminology</a></li>
-<li><a href="#orgad89c0f">SPAN vs TAP</a></li>
-<li><a href="#org28c9ffb">Cisco SPAN Configuration</a></li>
-<li><a href="#org4cc5599">Use Cases</a></li>
-<li><a href="#orgdd76734">Virtual Switch Port Mirroring</a></li>
-<li><a href="#org8b6a291">Tips</a></li>
+<li><a href="#orgc5452a9">Terminology</a></li>
+<li><a href="#org9c9f5ad">SPAN vs TAP</a></li>
+<li><a href="#org87469db">Cisco SPAN Configuration</a></li>
+<li><a href="#org0c470c7">Use Cases</a></li>
+<li><a href="#org671e4a5">Virtual Switch Port Mirroring</a></li>
+<li><a href="#org886b4eb">Tips</a></li>
 </ul>
 </div>
 </div>
@@ -909,9 +891,9 @@ Related: <a href="20260213T071400--wireshark__cybersecurity_tool.html">Wireshark
          <a href="20260213T104035--network-traffic-analysis__concept_cybersecurity.html">Network Traffic Analysis</a>
          <a href="20260213T072318--intrusion-detection-system__concept_cybersecurity.html">Intrusion Detection System</a>
 </p>
-<div id="outline-container-orge55f926" class="outline-2">
-<h2 id="orge55f926">Terminology</h2>
-<div class="outline-text-2" id="text-orge55f926">
+<div id="outline-container-orgc5452a9" class="outline-2">
+<h2 id="orgc5452a9">Terminology</h2>
+<div class="outline-text-2" id="text-orgc5452a9">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
 
@@ -955,9 +937,9 @@ Related: <a href="20260213T071400--wireshark__cybersecurity_tool.html">Wireshark
 </table>
 </div>
 </div>
-<div id="outline-container-orgad89c0f" class="outline-2">
-<h2 id="orgad89c0f">SPAN vs TAP</h2>
-<div class="outline-text-2" id="text-orgad89c0f">
+<div id="outline-container-org9c9f5ad" class="outline-2">
+<h2 id="org9c9f5ad">SPAN vs TAP</h2>
+<div class="outline-text-2" id="text-org9c9f5ad">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
 
@@ -1014,15 +996,15 @@ are preferred — SPAN can drop packets when the switch is busy.
 </p>
 </div>
 </div>
-<div id="outline-container-org28c9ffb" class="outline-2">
-<h2 id="org28c9ffb">Cisco SPAN Configuration</h2>
-<div class="outline-text-2" id="text-org28c9ffb">
+<div id="outline-container-org87469db" class="outline-2">
+<h2 id="org87469db">Cisco SPAN Configuration</h2>
+<div class="outline-text-2" id="text-org87469db">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_7588c854ef6e4f12802468b7dd4fe92b>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_c0895afb7b6f4c1c86b89009b6d8c624>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_7588c854ef6e4f12802468b7dd4fe92b=document.querySelector('button[name=btn_7588c854ef6e4f12802468b7dd4fe92b]');
-copyBtnbtn_7588c854ef6e4f12802468b7dd4fe92b.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`! Monitor port 1 and 2, send copies to port 24\nSwitch(config)# monitor session 1 source interface Gi0/1 - 2\nSwitch(config)# monitor session 1 destination interface Gi0/24\n\n! Monitor an entire VLAN\nSwitch(config)# monitor session 1 source vlan 10\nSwitch(config)# monitor session 1 destination interface Gi0/24\n\n! Verify\nSwitch# show monitor session 1\n`);copyBtnbtn_7588c854ef6e4f12802468b7dd4fe92b.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_7588c854ef6e4f12802468b7dd4fe92b.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_c0895afb7b6f4c1c86b89009b6d8c624=document.querySelector('button[name=btn_c0895afb7b6f4c1c86b89009b6d8c624]');
+copyBtnbtn_c0895afb7b6f4c1c86b89009b6d8c624.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`! Monitor port 1 and 2, send copies to port 24\nSwitch(config)# monitor session 1 source interface Gi0/1 - 2\nSwitch(config)# monitor session 1 destination interface Gi0/24\n\n! Monitor an entire VLAN\nSwitch(config)# monitor session 1 source vlan 10\nSwitch(config)# monitor session 1 destination interface Gi0/24\n\n! Verify\nSwitch# show monitor session 1\n`);copyBtnbtn_c0895afb7b6f4c1c86b89009b6d8c624.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_c0895afb7b6f4c1c86b89009b6d8c624.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -1040,9 +1022,9 @@ Switch# show monitor session 1
 </div></div>
 </div>
 </div>
-<div id="outline-container-org4cc5599" class="outline-2">
-<h2 id="org4cc5599">Use Cases</h2>
-<div class="outline-text-2" id="text-org4cc5599">
+<div id="outline-container-org0c470c7" class="outline-2">
+<h2 id="org0c470c7">Use Cases</h2>
+<div class="outline-text-2" id="text-org0c470c7">
 <ul class="org-ul">
 <li><b>IDS/IPS</b> — feed mirrored traffic to a detection sensor
 without inline deployment risk</li>
@@ -1057,15 +1039,15 @@ switch (VMware vSwitch, Open vSwitch) for analysis</li>
 </ul>
 </div>
 </div>
-<div id="outline-container-orgdd76734" class="outline-2">
-<h2 id="orgdd76734">Virtual Switch Port Mirroring</h2>
-<div class="outline-text-2" id="text-orgdd76734">
+<div id="outline-container-org671e4a5" class="outline-2">
+<h2 id="org671e4a5">Virtual Switch Port Mirroring</h2>
+<div class="outline-text-2" id="text-org671e4a5">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_0f0dc344dbc84ba2b28c7c1be86b52d8>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_10c4c53b4ae545b290313afd3772de60>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_0f0dc344dbc84ba2b28c7c1be86b52d8=document.querySelector('button[name=btn_0f0dc344dbc84ba2b28c7c1be86b52d8]');
-copyBtnbtn_0f0dc344dbc84ba2b28c7c1be86b52d8.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`VMware vSwitch:\n— vSphere → switch settings → Enable Promiscuous Mode on the\n  portgroup the monitoring VM is connected to\n\nOpen vSwitch (Linux lab):\novs-vsctl add-br br0\novs-vsctl -- set Bridge br0 mirrors=@m \\\n  -- --id=@src get Port eth0 \\\n  -- --id=@dst get Port eth1 \\\n  -- --id=@m create Mirror name=mirror0 \\\n     select-dst-port=@src output-port=@dst\n`);copyBtnbtn_0f0dc344dbc84ba2b28c7c1be86b52d8.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_0f0dc344dbc84ba2b28c7c1be86b52d8.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_10c4c53b4ae545b290313afd3772de60=document.querySelector('button[name=btn_10c4c53b4ae545b290313afd3772de60]');
+copyBtnbtn_10c4c53b4ae545b290313afd3772de60.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`VMware vSwitch:\n— vSphere → switch settings → Enable Promiscuous Mode on the\n  portgroup the monitoring VM is connected to\n\nOpen vSwitch (Linux lab):\novs-vsctl add-br br0\novs-vsctl -- set Bridge br0 mirrors=@m \\\n  -- --id=@src get Port eth0 \\\n  -- --id=@dst get Port eth1 \\\n  -- --id=@m create Mirror name=mirror0 \\\n     select-dst-port=@src output-port=@dst\n`);copyBtnbtn_10c4c53b4ae545b290313afd3772de60.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_10c4c53b4ae545b290313afd3772de60.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -1084,9 +1066,9 @@ ovs-vsctl -- set Bridge br0 mirrors=@m \
 </div></div>
 </div>
 </div>
-<div id="outline-container-org8b6a291" class="outline-2">
-<h2 id="org8b6a291">Tips</h2>
-<div class="outline-text-2" id="text-org8b6a291">
+<div id="outline-container-org886b4eb" class="outline-2">
+<h2 id="org886b4eb">Tips</h2>
+<div class="outline-text-2" id="text-org886b4eb">
 <ul class="org-ul">
 <li>A monitor port receives but should not send — configure it
 as receive-only to avoid the monitoring device accidentally
@@ -1102,20 +1084,6 @@ receiving all north-south traffic for full network visibility</li>
 </div>
 </div>
 <div id="postamble" class="status">
-<div id='generated-footer' class='generated'><footer>
- <nav>
-<div class='separator'></div>
-<a class='nav-author'href='https://gregoryhugaerts.github.io' >
-gregoryhugaerts.github.io
-</a>
-<input id='nav-toggle-bot' class='nav-toggle' type='checkbox'>
-<label class='nav-button' for='nav-toggle-bot'><span/></label>
-<div class='separator menu-sep'></div>
-<ul class='nav-list'>
-</ul>
-</nav>
-</footer>
-</div>
 <script type="text/javascript">
 <!--/*--><![CDATA[/*><!--*/
 if (!document.cookie.split('; ').find(r => r.startsWith('mode'))) {
@@ -1123,7 +1091,6 @@ document.cookie = 'mode=dark'
 }
 document.cookie = 'light=modus-operandi-tinted'
 document.cookie = 'dark=modus-vivendi-tinted'
-document.cookie = 'options=collapsing:t__src-lang:t';
 /*
 ;; nice-org-html.js
 ;;==============================================================================
