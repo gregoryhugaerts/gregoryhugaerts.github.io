@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-08-07 Fri 15:48 -->
+<!-- 2026-12-01 Tue 21:32 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Lambda Calculus</title>
@@ -868,12 +868,12 @@ pre {
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgf2820f8">Three Constructs</a></li>
-<li><a href="#org8c692b4">Beta Reduction</a></li>
-<li><a href="#org8a4d1ff">Church Encoding</a></li>
-<li><a href="#org67b14fc">Influence on Programming Languages</a></li>
-<li><a href="#org98e9e46">Currying</a></li>
-<li><a href="#orgf7f4874">Tips</a></li>
+<li><a href="#org4f8e0e6">Three Constructs</a></li>
+<li><a href="#org8125628">Beta Reduction</a></li>
+<li><a href="#org593d7d6">Church Encoding</a></li>
+<li><a href="#org175b5d6">Influence on Programming Languages</a></li>
+<li><a href="#org74f658d">Currying</a></li>
+<li><a href="#org8ffe725">Tips</a></li>
 </ul>
 </div>
 </div>
@@ -891,9 +891,9 @@ languages that support anonymous functions.
 Related: <a href="20260206T060606--functional-programming__concept_programming.html">Functional Programming</a>
          <a href="20260206T060559--elixir__language_programming.html">Elixir</a>
 </p>
-<div id="outline-container-orgf2820f8" class="outline-2">
-<h2 id="orgf2820f8">Three Constructs</h2>
-<div class="outline-text-2" id="text-orgf2820f8">
+<div id="outline-container-org4f8e0e6" class="outline-2">
+<h2 id="org4f8e0e6">Three Constructs</h2>
+<div class="outline-text-2" id="text-org4f8e0e6">
 <p>
 Everything in lambda calculus is built from only three things:
 </p>
@@ -941,27 +941,27 @@ No types, no numbers, no booleans — just variables and functions.
 </p>
 </div>
 </div>
-<div id="outline-container-org8c692b4" class="outline-2">
-<h2 id="org8c692b4">Beta Reduction</h2>
-<div class="outline-text-2" id="text-org8c692b4">
+<div id="outline-container-org8125628" class="outline-2">
+<h2 id="org8125628">Beta Reduction</h2>
+<div class="outline-text-2" id="text-org8125628">
 <p>
 The computation rule: applying a function substitutes the
 argument for the parameter in the body.
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_0b02901f70314e85bfce8dbc8971b4d8>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_bee8eedaae8b42209824eb56078083f5>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_0b02901f70314e85bfce8dbc8971b4d8=document.querySelector('button[name=btn_0b02901f70314e85bfce8dbc8971b4d8]');
-copyBtnbtn_0b02901f70314e85bfce8dbc8971b4d8.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`(λx.x) y            →  y          identity function\n(λx.x + 1) 5        →  5 + 1      (with arithmetic notation)\n(λx.λy.x) a b       →  a          constant function — ignores b\n`);copyBtnbtn_0b02901f70314e85bfce8dbc8971b4d8.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_0b02901f70314e85bfce8dbc8971b4d8.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_bee8eedaae8b42209824eb56078083f5=document.querySelector('button[name=btn_bee8eedaae8b42209824eb56078083f5]');
+copyBtnbtn_bee8eedaae8b42209824eb56078083f5.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`(λx.x) y            →  y          identity function\n(λx.x + 1) 5        →  5 + 1      (with arithmetic notation)\n(λx.λy.x) a b       →  a          constant function — ignores b\n`);copyBtnbtn_bee8eedaae8b42209824eb56078083f5.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_bee8eedaae8b42209824eb56078083f5.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-text">(&#955;x.x) y            &#8594;  y          identity function
+<pre class="src src-text"><code>(&#955;x.x) y            &#8594;  y          identity function
 (&#955;x.x + 1) 5        &#8594;  5 + 1      (with arithmetic notation)
 (&#955;x.&#955;y.x) a b       &#8594;  a          constant function &#8212; ignores b
-</pre>
+</code></pre>
 </div></div>
 
 <p>
@@ -970,9 +970,9 @@ only computation rule. All of computation reduces to this.
 </p>
 </div>
 </div>
-<div id="outline-container-org8a4d1ff" class="outline-2">
-<h2 id="org8a4d1ff">Church Encoding</h2>
-<div class="outline-text-2" id="text-org8a4d1ff">
+<div id="outline-container-org593d7d6" class="outline-2">
+<h2 id="org593d7d6">Church Encoding</h2>
+<div class="outline-text-2" id="text-org593d7d6">
 <p>
 Numbers, booleans, and data structures can all be represented
 as functions — demonstrating that functions alone are sufficient
@@ -980,15 +980,15 @@ for universal computation:
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_0a128e508f6745a8ac461b844b6e5f3b>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_4c3953ba48594ebf8965d67a188c643e>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_0a128e508f6745a8ac461b844b6e5f3b=document.querySelector('button[name=btn_0a128e508f6745a8ac461b844b6e5f3b]');
-copyBtnbtn_0a128e508f6745a8ac461b844b6e5f3b.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Church numerals — a number n is \"apply f to x, n times\"\n0 = λf.λx.x\n1 = λf.λx.f x\n2 = λf.λx.f (f x)\n3 = λf.λx.f (f (f x))\n\n# Booleans\ntrue  = λx.λy.x    # select first argument\nfalse = λx.λy.y    # select second argument\n\n# if-then-else follows naturally:\nif b then t else e = b t e\n`);copyBtnbtn_0a128e508f6745a8ac461b844b6e5f3b.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_0a128e508f6745a8ac461b844b6e5f3b.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_4c3953ba48594ebf8965d67a188c643e=document.querySelector('button[name=btn_4c3953ba48594ebf8965d67a188c643e]');
+copyBtnbtn_4c3953ba48594ebf8965d67a188c643e.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Church numerals — a number n is \"apply f to x, n times\"\n0 = λf.λx.x\n1 = λf.λx.f x\n2 = λf.λx.f (f x)\n3 = λf.λx.f (f (f x))\n\n# Booleans\ntrue  = λx.λy.x    # select first argument\nfalse = λx.λy.y    # select second argument\n\n# if-then-else follows naturally:\nif b then t else e = b t e\n`);copyBtnbtn_4c3953ba48594ebf8965d67a188c643e.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_4c3953ba48594ebf8965d67a188c643e.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-text"># Church numerals &#8212; a number n is "apply f to x, n times"
+<pre class="src src-text"><code># Church numerals &#8212; a number n is "apply f to x, n times"
 0 = &#955;f.&#955;x.x
 1 = &#955;f.&#955;x.f x
 2 = &#955;f.&#955;x.f (f x)
@@ -1000,69 +1000,69 @@ false = &#955;x.&#955;y.y    # select second argument
 
 # if-then-else follows naturally:
 if b then t else e = b t e
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org67b14fc" class="outline-2">
-<h2 id="org67b14fc">Influence on Programming Languages</h2>
-<div class="outline-text-2" id="text-org67b14fc">
+<div id="outline-container-org175b5d6" class="outline-2">
+<h2 id="org175b5d6">Influence on Programming Languages</h2>
+<div class="outline-text-2" id="text-org175b5d6">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_7f0b60eb0bc64c9f93080db9732df58a>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_4cc364184eb5416fa2f4549cf5a74836>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_7f0b60eb0bc64c9f93080db9732df58a=document.querySelector('button[name=btn_7f0b60eb0bc64c9f93080db9732df58a]');
-copyBtnbtn_7f0b60eb0bc64c9f93080db9732df58a.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Python — lambda keyword directly from lambda calculus\ndouble = lambda x: x * 2\ndouble(5)   # 10\n\n# Equivalent to:\ndef double(x): return x * 2\n`);copyBtnbtn_7f0b60eb0bc64c9f93080db9732df58a.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_7f0b60eb0bc64c9f93080db9732df58a.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_4cc364184eb5416fa2f4549cf5a74836=document.querySelector('button[name=btn_4cc364184eb5416fa2f4549cf5a74836]');
+copyBtnbtn_4cc364184eb5416fa2f4549cf5a74836.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Python — lambda keyword directly from lambda calculus\ndouble = lambda x: x * 2\ndouble(5)   # 10\n\n# Equivalent to:\ndef double(x): return x * 2\n`);copyBtnbtn_4cc364184eb5416fa2f4549cf5a74836.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_4cc364184eb5416fa2f4549cf5a74836.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-python"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Python &#8212; lambda keyword directly from lambda calculus
+<pre class="src src-python"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Python &#8212; lambda keyword directly from lambda calculus
 </span><span style="color: var(--clr-variable); background-color: var(--bg-variable);">double</span> <span style="color: #ffffff;">=</span> <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">lambda</span> x: x <span style="color: #ffffff;">*</span> 2
 double(5)   <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">10
 </span>
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Equivalent to:
 </span><span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">def</span> <span style="color: var(--function-clr-name); background-color: var(--function-bg-name);">double</span>(x): <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">return</span> x <span style="color: #ffffff;">*</span> 2
-</pre>
+</code></pre>
 </div></div>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>HASKELL</span><button class='copyBtn' name=btn_bef557eb8acf48d79f2a689d0a3fe473>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>HASKELL</span><button class='copyBtn' name=btn_d533dd071eaf4542b7010ef57b7f5acc>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_bef557eb8acf48d79f2a689d0a3fe473=document.querySelector('button[name=btn_bef557eb8acf48d79f2a689d0a3fe473]');
-copyBtnbtn_bef557eb8acf48d79f2a689d0a3fe473.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`-- Haskell — anonymous functions use lambda syntax\ndouble = \\x -> x * 2\n\n-- Partial application is lambda calculus currying made practical\nadd = \\x -> \\y -> x + y\nadd3 = add 3    -- a function waiting for the second argument\nadd3 5          -- 8\n`);copyBtnbtn_bef557eb8acf48d79f2a689d0a3fe473.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_bef557eb8acf48d79f2a689d0a3fe473.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_d533dd071eaf4542b7010ef57b7f5acc=document.querySelector('button[name=btn_d533dd071eaf4542b7010ef57b7f5acc]');
+copyBtnbtn_d533dd071eaf4542b7010ef57b7f5acc.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`-- Haskell — anonymous functions use lambda syntax\ndouble = \\x -> x * 2\n\n-- Partial application is lambda calculus currying made practical\nadd = \\x -> \\y -> x + y\nadd3 = add 3    -- a function waiting for the second argument\nadd3 5          -- 8\n`);copyBtnbtn_d533dd071eaf4542b7010ef57b7f5acc.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_d533dd071eaf4542b7010ef57b7f5acc.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-haskell">-- Haskell — anonymous functions use lambda syntax
+<pre class="src src-haskell"><code>-- Haskell — anonymous functions use lambda syntax
 double = \x -&gt; x * 2
 
 -- Partial application is lambda calculus currying made practical
 add = \x -&gt; \y -&gt; x + y
 add3 = add 3    -- a function waiting for the second argument
 add3 5          -- 8
-</pre>
+</code></pre>
 </div></div>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>ELIXIR</span><button class='copyBtn' name=btn_034fb1090a584cd19fd900bb64af44e9>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>ELIXIR</span><button class='copyBtn' name=btn_28fc33536dac4b698c880d991ca96893>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_034fb1090a584cd19fd900bb64af44e9=document.querySelector('button[name=btn_034fb1090a584cd19fd900bb64af44e9]');
-copyBtnbtn_034fb1090a584cd19fd900bb64af44e9.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Elixir — anonymous functions\ndouble = fn x -> x * 2 end\ndouble.(5)   # 10\n`);copyBtnbtn_034fb1090a584cd19fd900bb64af44e9.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_034fb1090a584cd19fd900bb64af44e9.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_28fc33536dac4b698c880d991ca96893=document.querySelector('button[name=btn_28fc33536dac4b698c880d991ca96893]');
+copyBtnbtn_28fc33536dac4b698c880d991ca96893.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Elixir — anonymous functions\ndouble = fn x -> x * 2 end\ndouble.(5)   # 10\n`);copyBtnbtn_28fc33536dac4b698c880d991ca96893.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_28fc33536dac4b698c880d991ca96893.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-elixir"># Elixir — anonymous functions
+<pre class="src src-elixir"><code># Elixir — anonymous functions
 double = fn x -&gt; x * 2 end
 double.(5)   # 10
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org98e9e46" class="outline-2">
-<h2 id="org98e9e46">Currying</h2>
-<div class="outline-text-2" id="text-org98e9e46">
+<div id="outline-container-org74f658d" class="outline-2">
+<h2 id="org74f658d">Currying</h2>
+<div class="outline-text-2" id="text-org74f658d">
 <p>
 Lambda calculus functions take exactly one argument. Multi-
 argument functions are expressed by returning functions —
@@ -1070,21 +1070,21 @@ a technique called currying (after Haskell Curry):
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_9e1cdc092e394aad8bbc1a195e92ef07>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_68d2cb14b0f14e438d2d4eb70362f60c>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_9e1cdc092e394aad8bbc1a195e92ef07=document.querySelector('button[name=btn_9e1cdc092e394aad8bbc1a195e92ef07]');
-copyBtnbtn_9e1cdc092e394aad8bbc1a195e92ef07.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`λx.λy.x + y   is a function that takes x\n               and returns a function that takes y\n               and returns x + y\n\n(λx.λy.x + y) 3       →  λy.3 + y    (partially applied)\n(λx.λy.x + y) 3 5     →  3 + 5 = 8\n`);copyBtnbtn_9e1cdc092e394aad8bbc1a195e92ef07.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_9e1cdc092e394aad8bbc1a195e92ef07.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_68d2cb14b0f14e438d2d4eb70362f60c=document.querySelector('button[name=btn_68d2cb14b0f14e438d2d4eb70362f60c]');
+copyBtnbtn_68d2cb14b0f14e438d2d4eb70362f60c.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`λx.λy.x + y   is a function that takes x\n               and returns a function that takes y\n               and returns x + y\n\n(λx.λy.x + y) 3       →  λy.3 + y    (partially applied)\n(λx.λy.x + y) 3 5     →  3 + 5 = 8\n`);copyBtnbtn_68d2cb14b0f14e438d2d4eb70362f60c.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_68d2cb14b0f14e438d2d4eb70362f60c.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-text">&#955;x.&#955;y.x + y   is a function that takes x
+<pre class="src src-text"><code>&#955;x.&#955;y.x + y   is a function that takes x
                and returns a function that takes y
                and returns x + y
 
 (&#955;x.&#955;y.x + y) 3       &#8594;  &#955;y.3 + y    (partially applied)
 (&#955;x.&#955;y.x + y) 3 5     &#8594;  3 + 5 = 8
-</pre>
+</code></pre>
 </div></div>
 
 <p>
@@ -1093,9 +1093,9 @@ explicitly in Python via <code>functools.partial</code>.
 </p>
 </div>
 </div>
-<div id="outline-container-orgf7f4874" class="outline-2">
-<h2 id="orgf7f4874">Tips</h2>
-<div class="outline-text-2" id="text-orgf7f4874">
+<div id="outline-container-org8ffe725" class="outline-2">
+<h2 id="org8ffe725">Tips</h2>
+<div class="outline-text-2" id="text-org8ffe725">
 <ul class="org-ul">
 <li>The lambda keyword in Python, Rust, Haskell, and most other
 languages is a direct reference to lambda calculus —

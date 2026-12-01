@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-08-07 Fri 15:47 -->
+<!-- 2026-12-01 Tue 21:31 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Binary</title>
@@ -868,29 +868,29 @@ pre {
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org420c4a8">Place Values</a></li>
-<li><a href="#org559f816">Conversion</a>
+<li><a href="#org448b33f">Place Values</a></li>
+<li><a href="#orge5ce129">Conversion</a>
 <ul>
-<li><a href="#org7a701d7">Binary → Decimal</a></li>
-<li><a href="#org2f308d6">Decimal → Binary</a></li>
-<li><a href="#orgbfbffa7">Binary ↔ Hexadecimal</a></li>
-<li><a href="#orgc8b3ebb">Common shell conversions</a></li>
+<li><a href="#org3f573c0">Binary → Decimal</a></li>
+<li><a href="#orgaadd15b">Decimal → Binary</a></li>
+<li><a href="#org9bf8c3b">Binary ↔ Hexadecimal</a></li>
+<li><a href="#orge670852">Common shell conversions</a></li>
 </ul>
 </li>
-<li><a href="#orga7db77e">Bits, Bytes, and Common Sizes</a></li>
-<li><a href="#org7bc82fd">Bitwise Operations</a>
+<li><a href="#org36fb620">Bits, Bytes, and Common Sizes</a></li>
+<li><a href="#orgb37bcbc">Bitwise Operations</a>
 <ul>
-<li><a href="#org3af58f2">Subnet masking (AND)</a></li>
+<li><a href="#orgddca046">Subnet masking (AND)</a></li>
 </ul>
 </li>
-<li><a href="#org72bbf74">Security Relevance</a>
+<li><a href="#orgc47a1f4">Security Relevance</a>
 <ul>
-<li><a href="#org63edea6">File magic bytes (hex/binary signatures)</a></li>
-<li><a href="#org693ee55">XOR encoding</a></li>
-<li><a href="#org6485f6f">Checking bits and flags</a></li>
+<li><a href="#org60908a7">File magic bytes (hex/binary signatures)</a></li>
+<li><a href="#orgc5ad73e">XOR encoding</a></li>
+<li><a href="#orgaddbcc2">Checking bits and flags</a></li>
 </ul>
 </li>
-<li><a href="#org2e51a9d">Tips</a></li>
+<li><a href="#org8aa2107">Tips</a></li>
 </ul>
 </div>
 </div>
@@ -907,74 +907,74 @@ Related: <a href="20260314T005646--hexadecimal__concept_programming.html">Hexade
          <a href="20260314T005702--base64__concept_programming.html">Base64</a>
          <a href="20260314T005759--cyberchef__cybersecurity_tool.html">CyberChef</a>
 </p>
-<div id="outline-container-org420c4a8" class="outline-2">
-<h2 id="org420c4a8">Place Values</h2>
-<div class="outline-text-2" id="text-org420c4a8">
+<div id="outline-container-org448b33f" class="outline-2">
+<h2 id="org448b33f">Place Values</h2>
+<div class="outline-text-2" id="text-org448b33f">
 <p>
 Each bit position represents a power of 2, right to left:
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_3d7eded80605433195bd855ab55e685b>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_f67b1febeed347ce981bc2310d7eca28>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_3d7eded80605433195bd855ab55e685b=document.querySelector('button[name=btn_3d7eded80605433195bd855ab55e685b]');
-copyBtnbtn_3d7eded80605433195bd855ab55e685b.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`Bit position:  7    6    5    4    3    2    1    0\nPower of 2:   128   64   32   16    8    4    2    1\nBinary:         1    0    1    0    1    1    0    1\nDecimal:      128 +  0 + 32 +  0 +  8 +  4 +  0 +  1 = 173\n`);copyBtnbtn_3d7eded80605433195bd855ab55e685b.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_3d7eded80605433195bd855ab55e685b.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_f67b1febeed347ce981bc2310d7eca28=document.querySelector('button[name=btn_f67b1febeed347ce981bc2310d7eca28]');
+copyBtnbtn_f67b1febeed347ce981bc2310d7eca28.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`Bit position:  7    6    5    4    3    2    1    0\nPower of 2:   128   64   32   16    8    4    2    1\nBinary:         1    0    1    0    1    1    0    1\nDecimal:      128 +  0 + 32 +  0 +  8 +  4 +  0 +  1 = 173\n`);copyBtnbtn_f67b1febeed347ce981bc2310d7eca28.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_f67b1febeed347ce981bc2310d7eca28.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-text">Bit position:  7    6    5    4    3    2    1    0
+<pre class="src src-text"><code>Bit position:  7    6    5    4    3    2    1    0
 Power of 2:   128   64   32   16    8    4    2    1
 Binary:         1    0    1    0    1    1    0    1
 Decimal:      128 +  0 + 32 +  0 +  8 +  4 +  0 +  1 = 173
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org559f816" class="outline-2">
-<h2 id="org559f816">Conversion</h2>
-<div class="outline-text-2" id="text-org559f816">
+<div id="outline-container-orge5ce129" class="outline-2">
+<h2 id="orge5ce129">Conversion</h2>
+<div class="outline-text-2" id="text-orge5ce129">
 </div>
-<div id="outline-container-org7a701d7" class="outline-3">
-<h3 id="org7a701d7">Binary → Decimal</h3>
-<div class="outline-text-3" id="text-org7a701d7">
+<div id="outline-container-org3f573c0" class="outline-3">
+<h3 id="org3f573c0">Binary → Decimal</h3>
+<div class="outline-text-3" id="text-org3f573c0">
 <p>
 Sum the place values for every bit that is 1:
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_ee69d7b4a63a464c9e5950aa7819e535>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_9bbfb9b646bc4c169f26051af972d2a5>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_ee69d7b4a63a464c9e5950aa7819e535=document.querySelector('button[name=btn_ee69d7b4a63a464c9e5950aa7819e535]');
-copyBtnbtn_ee69d7b4a63a464c9e5950aa7819e535.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`1010 1101\n= 128 + 0 + 32 + 0 + 8 + 4 + 0 + 1\n= 173\n`);copyBtnbtn_ee69d7b4a63a464c9e5950aa7819e535.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_ee69d7b4a63a464c9e5950aa7819e535.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_9bbfb9b646bc4c169f26051af972d2a5=document.querySelector('button[name=btn_9bbfb9b646bc4c169f26051af972d2a5]');
+copyBtnbtn_9bbfb9b646bc4c169f26051af972d2a5.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`1010 1101\n= 128 + 0 + 32 + 0 + 8 + 4 + 0 + 1\n= 173\n`);copyBtnbtn_9bbfb9b646bc4c169f26051af972d2a5.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_9bbfb9b646bc4c169f26051af972d2a5.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-text">1010 1101
+<pre class="src src-text"><code>1010 1101
 = 128 + 0 + 32 + 0 + 8 + 4 + 0 + 1
 = 173
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org2f308d6" class="outline-3">
-<h3 id="org2f308d6">Decimal → Binary</h3>
-<div class="outline-text-3" id="text-org2f308d6">
+<div id="outline-container-orgaadd15b" class="outline-3">
+<h3 id="orgaadd15b">Decimal → Binary</h3>
+<div class="outline-text-3" id="text-orgaadd15b">
 <p>
 Repeatedly divide by 2, read remainders bottom to top:
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_e730cf5e45b74439a97915df726c66fc>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_c385c7ca794d4e4bbfdf4a24530a2006>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_e730cf5e45b74439a97915df726c66fc=document.querySelector('button[name=btn_e730cf5e45b74439a97915df726c66fc]');
-copyBtnbtn_e730cf5e45b74439a97915df726c66fc.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`173 ÷ 2 = 86 r 1   ↑ (LSB)\n 86 ÷ 2 = 43 r 0   |\n 43 ÷ 2 = 21 r 1   |\n 21 ÷ 2 = 10 r 1   |\n 10 ÷ 2 =  5 r 0   |\n  5 ÷ 2 =  2 r 1   |\n  2 ÷ 2 =  1 r 0   |\n  1 ÷ 2 =  0 r 1   ↓ (MSB)\nResult: 1010 1101\n`);copyBtnbtn_e730cf5e45b74439a97915df726c66fc.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_e730cf5e45b74439a97915df726c66fc.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_c385c7ca794d4e4bbfdf4a24530a2006=document.querySelector('button[name=btn_c385c7ca794d4e4bbfdf4a24530a2006]');
+copyBtnbtn_c385c7ca794d4e4bbfdf4a24530a2006.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`173 ÷ 2 = 86 r 1   ↑ (LSB)\n 86 ÷ 2 = 43 r 0   |\n 43 ÷ 2 = 21 r 1   |\n 21 ÷ 2 = 10 r 1   |\n 10 ÷ 2 =  5 r 0   |\n  5 ÷ 2 =  2 r 1   |\n  2 ÷ 2 =  1 r 0   |\n  1 ÷ 2 =  0 r 1   ↓ (MSB)\nResult: 1010 1101\n`);copyBtnbtn_c385c7ca794d4e4bbfdf4a24530a2006.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_c385c7ca794d4e4bbfdf4a24530a2006.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-text">173 &#247; 2 = 86 r 1   &#8593; (LSB)
+<pre class="src src-text"><code>173 &#247; 2 = 86 r 1   &#8593; (LSB)
  86 &#247; 2 = 43 r 0   |
  43 &#247; 2 = 21 r 1   |
  21 &#247; 2 = 10 r 1   |
@@ -983,49 +983,49 @@ let res = copyTextToClipboard(`173 ÷ 2 = 86 r 1   ↑ (LSB)\n 86 ÷ 2 = 43 r 0 
   2 &#247; 2 =  1 r 0   |
   1 &#247; 2 =  0 r 1   &#8595; (MSB)
 Result: 1010 1101
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-orgbfbffa7" class="outline-3">
-<h3 id="orgbfbffa7">Binary ↔ Hexadecimal</h3>
-<div class="outline-text-3" id="text-orgbfbffa7">
+<div id="outline-container-org9bf8c3b" class="outline-3">
+<h3 id="org9bf8c3b">Binary ↔ Hexadecimal</h3>
+<div class="outline-text-3" id="text-org9bf8c3b">
 <p>
 Group bits into nibbles (4 bits) and convert each:
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_e147be7410464ed18d6a37656a6d3d47>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_ef40d1f7219c434092b5c5808af11177>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_e147be7410464ed18d6a37656a6d3d47=document.querySelector('button[name=btn_e147be7410464ed18d6a37656a6d3d47]');
-copyBtnbtn_e147be7410464ed18d6a37656a6d3d47.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`Binary:  1010  1101\nHex:       A     D\nResult: 0xAD\n\nHex to binary — reverse: each hex digit → 4 bits\n0xAD → 1010 1101\n`);copyBtnbtn_e147be7410464ed18d6a37656a6d3d47.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_e147be7410464ed18d6a37656a6d3d47.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_ef40d1f7219c434092b5c5808af11177=document.querySelector('button[name=btn_ef40d1f7219c434092b5c5808af11177]');
+copyBtnbtn_ef40d1f7219c434092b5c5808af11177.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`Binary:  1010  1101\nHex:       A     D\nResult: 0xAD\n\nHex to binary — reverse: each hex digit → 4 bits\n0xAD → 1010 1101\n`);copyBtnbtn_ef40d1f7219c434092b5c5808af11177.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_ef40d1f7219c434092b5c5808af11177.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-text">Binary:  1010  1101
+<pre class="src src-text"><code>Binary:  1010  1101
 Hex:       A     D
 Result: 0xAD
 
 Hex to binary &#8212; reverse: each hex digit &#8594; 4 bits
 0xAD &#8594; 1010 1101
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-orgc8b3ebb" class="outline-3">
-<h3 id="orgc8b3ebb">Common shell conversions</h3>
-<div class="outline-text-3" id="text-orgc8b3ebb">
+<div id="outline-container-orge670852" class="outline-3">
+<h3 id="orge670852">Common shell conversions</h3>
+<div class="outline-text-3" id="text-orge670852">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_a84fb3675ab649c59c25ccb203a5b884>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_63aa7817fb854d9480966da59e76c539>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_a84fb3675ab649c59c25ccb203a5b884=document.querySelector('button[name=btn_a84fb3675ab649c59c25ccb203a5b884]');
-copyBtnbtn_a84fb3675ab649c59c25ccb203a5b884.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Decimal to binary\npython3 -c \"print(bin(173))\"          # 0b10101101\nprintf \"%08b\\n\" 173                    # 10101101\n\n# Binary to decimal\npython3 -c \"print(int('10101101', 2))\" # 173\n\n# Decimal to hex\npython3 -c \"print(hex(173))\"          # 0xad\nprintf \"%x\\n\" 173                     # ad\n\n# Hex to decimal\npython3 -c \"print(int('ad', 16))\"     # 173\nprintf \"%d\\n\" 0xad                    # 173\n`);copyBtnbtn_a84fb3675ab649c59c25ccb203a5b884.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_a84fb3675ab649c59c25ccb203a5b884.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_63aa7817fb854d9480966da59e76c539=document.querySelector('button[name=btn_63aa7817fb854d9480966da59e76c539]');
+copyBtnbtn_63aa7817fb854d9480966da59e76c539.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Decimal to binary\npython3 -c \"print(bin(173))\"          # 0b10101101\nprintf \"%08b\\n\" 173                    # 10101101\n\n# Binary to decimal\npython3 -c \"print(int('10101101', 2))\" # 173\n\n# Decimal to hex\npython3 -c \"print(hex(173))\"          # 0xad\nprintf \"%x\\n\" 173                     # ad\n\n# Hex to decimal\npython3 -c \"print(int('ad', 16))\"     # 173\nprintf \"%d\\n\" 0xad                    # 173\n`);copyBtnbtn_63aa7817fb854d9480966da59e76c539.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_63aa7817fb854d9480966da59e76c539.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Decimal to binary
+<pre class="src src-shell"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Decimal to binary
 </span>python3 -c <span style="color: var(--clr-string); background-color: var(--bg-string);">"print(bin(173))"</span>          <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">0b10101101
 </span>printf <span style="color: var(--clr-string); background-color: var(--bg-string);">"%08b\n"</span> 173                    <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">10101101
 </span>
@@ -1039,14 +1039,14 @@ let res = copyTextToClipboard(`# Decimal to binary\npython3 -c \"print(bin(173))
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Hex to decimal
 </span>python3 -c <span style="color: var(--clr-string); background-color: var(--bg-string);">"print(int('ad', 16))"</span>     <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">173
 </span>printf <span style="color: var(--clr-string); background-color: var(--bg-string);">"%d\n"</span> 0xad                    <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">173</span>
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
 </div>
-<div id="outline-container-orga7db77e" class="outline-2">
-<h2 id="orga7db77e">Bits, Bytes, and Common Sizes</h2>
-<div class="outline-text-2" id="text-orga7db77e">
+<div id="outline-container-org36fb620" class="outline-2">
+<h2 id="org36fb620">Bits, Bytes, and Common Sizes</h2>
+<div class="outline-text-2" id="text-org36fb620">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
 
@@ -1127,9 +1127,9 @@ let res = copyTextToClipboard(`# Decimal to binary\npython3 -c \"print(bin(173))
 </table>
 </div>
 </div>
-<div id="outline-container-org7bc82fd" class="outline-2">
-<h2 id="org7bc82fd">Bitwise Operations</h2>
-<div class="outline-text-2" id="text-org7bc82fd">
+<div id="outline-container-orgb37bcbc" class="outline-2">
+<h2 id="orgb37bcbc">Bitwise Operations</h2>
+<div class="outline-text-2" id="text-orgb37bcbc">
 <p>
 Used in networking (subnet masks), file permissions, flags,
 and low-level security work.
@@ -1193,15 +1193,15 @@ and low-level security work.
 </table>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_dfe989345bf644aea325e7b52aaad125>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_f4786c1a2b7442d9a61bbf2f235a6851>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_dfe989345bf644aea325e7b52aaad125=document.querySelector('button[name=btn_dfe989345bf644aea325e7b52aaad125]');
-copyBtnbtn_dfe989345bf644aea325e7b52aaad125.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`a = 0b1010   # 10\nb = 0b1100   # 12\n\nprint(bin(a & b))   # 0b1000  (AND  → 8)\nprint(bin(a | b))   # 0b1110  (OR   → 14)\nprint(bin(a ^ b))   # 0b0110  (XOR  → 6)\nprint(bin(~a))      # -0b1011 (NOT  → -11 in two's complement)\nprint(bin(a << 1))  # 0b10100 (×2   → 20)\nprint(bin(a >> 1))  # 0b0101  (÷2   → 5)\n`);copyBtnbtn_dfe989345bf644aea325e7b52aaad125.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_dfe989345bf644aea325e7b52aaad125.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_f4786c1a2b7442d9a61bbf2f235a6851=document.querySelector('button[name=btn_f4786c1a2b7442d9a61bbf2f235a6851]');
+copyBtnbtn_f4786c1a2b7442d9a61bbf2f235a6851.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`a = 0b1010   # 10\nb = 0b1100   # 12\n\nprint(bin(a & b))   # 0b1000  (AND  → 8)\nprint(bin(a | b))   # 0b1110  (OR   → 14)\nprint(bin(a ^ b))   # 0b0110  (XOR  → 6)\nprint(bin(~a))      # -0b1011 (NOT  → -11 in two's complement)\nprint(bin(a << 1))  # 0b10100 (×2   → 20)\nprint(bin(a >> 1))  # 0b0101  (÷2   → 5)\n`);copyBtnbtn_f4786c1a2b7442d9a61bbf2f235a6851.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_f4786c1a2b7442d9a61bbf2f235a6851.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-python"><span style="color: var(--clr-variable); background-color: var(--bg-variable);">a</span> <span style="color: #ffffff;">=</span> 0b1010   <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">10
+<pre class="src src-python"><code><span style="color: var(--clr-variable); background-color: var(--bg-variable);">a</span> <span style="color: #ffffff;">=</span> 0b1010   <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">10
 </span><span style="color: var(--clr-variable); background-color: var(--bg-variable);">b</span> <span style="color: #ffffff;">=</span> 0b1100   <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">12
 </span>
 <span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">print</span>(<span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">bin</span>(a <span style="color: #ffffff;">&amp;</span> b))   <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">0b1000  (AND  &#8594; 8)
@@ -1210,86 +1210,86 @@ let res = copyTextToClipboard(`a = 0b1010   # 10\nb = 0b1100   # 12\n\nprint(bin
 </span><span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">print</span>(<span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">bin</span>(<span style="color: #ffffff;">~</span>a))      <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">-0b1011 (NOT  &#8594; -11 in two's complement)
 </span><span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">print</span>(<span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">bin</span>(a <span style="color: #ffffff;">&lt;&lt;</span> 1))  <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">0b10100 (&#215;2   &#8594; 20)
 </span><span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">print</span>(<span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">bin</span>(a <span style="color: #ffffff;">&gt;&gt;</span> 1))  <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">0b0101  (&#247;2   &#8594; 5)</span>
-</pre>
+</code></pre>
 </div></div>
 </div>
-<div id="outline-container-org3af58f2" class="outline-3">
-<h3 id="org3af58f2">Subnet masking (AND)</h3>
-<div class="outline-text-3" id="text-org3af58f2">
+<div id="outline-container-orgddca046" class="outline-3">
+<h3 id="orgddca046">Subnet masking (AND)</h3>
+<div class="outline-text-3" id="text-orgddca046">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_d238fcecee6a4102bfdf1262030163b0>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_bb2a2817b157470a8f8f0de0cb6f2ac5>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_d238fcecee6a4102bfdf1262030163b0=document.querySelector('button[name=btn_d238fcecee6a4102bfdf1262030163b0]');
-copyBtnbtn_d238fcecee6a4102bfdf1262030163b0.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`IP:   192.168.  1. 10  →  11000000.10101000.00000001.00001010\nMask: 255.255.255.  0  →  11111111.11111111.11111111.00000000\nAND:  192.168.  1.  0  →  11000000.10101000.00000001.00000000\n                           ↑ network address\n`);copyBtnbtn_d238fcecee6a4102bfdf1262030163b0.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_d238fcecee6a4102bfdf1262030163b0.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_bb2a2817b157470a8f8f0de0cb6f2ac5=document.querySelector('button[name=btn_bb2a2817b157470a8f8f0de0cb6f2ac5]');
+copyBtnbtn_bb2a2817b157470a8f8f0de0cb6f2ac5.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`IP:   192.168.  1. 10  →  11000000.10101000.00000001.00001010\nMask: 255.255.255.  0  →  11111111.11111111.11111111.00000000\nAND:  192.168.  1.  0  →  11000000.10101000.00000001.00000000\n                           ↑ network address\n`);copyBtnbtn_bb2a2817b157470a8f8f0de0cb6f2ac5.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_bb2a2817b157470a8f8f0de0cb6f2ac5.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-text">IP:   192.168.  1. 10  &#8594;  11000000.10101000.00000001.00001010
+<pre class="src src-text"><code>IP:   192.168.  1. 10  &#8594;  11000000.10101000.00000001.00001010
 Mask: 255.255.255.  0  &#8594;  11111111.11111111.11111111.00000000
 AND:  192.168.  1.  0  &#8594;  11000000.10101000.00000001.00000000
                            &#8593; network address
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
 </div>
-<div id="outline-container-org72bbf74" class="outline-2">
-<h2 id="org72bbf74">Security Relevance</h2>
-<div class="outline-text-2" id="text-org72bbf74">
+<div id="outline-container-orgc47a1f4" class="outline-2">
+<h2 id="orgc47a1f4">Security Relevance</h2>
+<div class="outline-text-2" id="text-orgc47a1f4">
 </div>
-<div id="outline-container-org63edea6" class="outline-3">
-<h3 id="org63edea6">File magic bytes (hex/binary signatures)</h3>
-<div class="outline-text-3" id="text-org63edea6">
+<div id="outline-container-org60908a7" class="outline-3">
+<h3 id="org60908a7">File magic bytes (hex/binary signatures)</h3>
+<div class="outline-text-3" id="text-org60908a7">
 <p>
 File types are identified by their first bytes, not their
 extension — relevant in file upload bypass and forensics:
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_05a2de8cda53457fa5088a1494a52ed7>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_9e861568d8b747e9b599ce75cff56333>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_05a2de8cda53457fa5088a1494a52ed7=document.querySelector('button[name=btn_05a2de8cda53457fa5088a1494a52ed7]');
-copyBtnbtn_05a2de8cda53457fa5088a1494a52ed7.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`FF D8 FF        → JPEG\n89 50 4E 47     → PNG  (‰PNG)\n47 49 46 38     → GIF  (GIF8)\n4D 5A           → PE/EXE  (MZ)\n25 50 44 46     → PDF  (%PDF)\n50 4B 03 04     → ZIP / docx / jar\n7F 45 4C 46     → ELF (Linux executable)\n`);copyBtnbtn_05a2de8cda53457fa5088a1494a52ed7.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_05a2de8cda53457fa5088a1494a52ed7.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_9e861568d8b747e9b599ce75cff56333=document.querySelector('button[name=btn_9e861568d8b747e9b599ce75cff56333]');
+copyBtnbtn_9e861568d8b747e9b599ce75cff56333.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`FF D8 FF        → JPEG\n89 50 4E 47     → PNG  (‰PNG)\n47 49 46 38     → GIF  (GIF8)\n4D 5A           → PE/EXE  (MZ)\n25 50 44 46     → PDF  (%PDF)\n50 4B 03 04     → ZIP / docx / jar\n7F 45 4C 46     → ELF (Linux executable)\n`);copyBtnbtn_9e861568d8b747e9b599ce75cff56333.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_9e861568d8b747e9b599ce75cff56333.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-text">FF D8 FF        &#8594; JPEG
+<pre class="src src-text"><code>FF D8 FF        &#8594; JPEG
 89 50 4E 47     &#8594; PNG  (&#8240;PNG)
 47 49 46 38     &#8594; GIF  (GIF8)
 4D 5A           &#8594; PE/EXE  (MZ)
 25 50 44 46     &#8594; PDF  (%PDF)
 50 4B 03 04     &#8594; ZIP / docx / jar
 7F 45 4C 46     &#8594; ELF (Linux executable)
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org693ee55" class="outline-3">
-<h3 id="org693ee55">XOR encoding</h3>
-<div class="outline-text-3" id="text-org693ee55">
+<div id="outline-container-orgc5ad73e" class="outline-3">
+<h3 id="orgc5ad73e">XOR encoding</h3>
+<div class="outline-text-3" id="text-orgc5ad73e">
 <p>
 XOR is the simplest obfuscation — XOR with a key, XOR again
 with the same key to recover the original:
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_783b7508bb5f4b12b324171765e82cfa>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_92ed2f63f0ee435db3946008546f13ca>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_783b7508bb5f4b12b324171765e82cfa=document.querySelector('button[name=btn_783b7508bb5f4b12b324171765e82cfa]');
-copyBtnbtn_783b7508bb5f4b12b324171765e82cfa.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`data = b\"hello\"\nkey  = 0x42\n\nencrypted = bytes([b ^ key for b in data])\ndecrypted = bytes([b ^ key for b in encrypted])\n# decrypted == data\n`);copyBtnbtn_783b7508bb5f4b12b324171765e82cfa.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_783b7508bb5f4b12b324171765e82cfa.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_92ed2f63f0ee435db3946008546f13ca=document.querySelector('button[name=btn_92ed2f63f0ee435db3946008546f13ca]');
+copyBtnbtn_92ed2f63f0ee435db3946008546f13ca.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`data = b\"hello\"\nkey  = 0x42\n\nencrypted = bytes([b ^ key for b in data])\ndecrypted = bytes([b ^ key for b in encrypted])\n# decrypted == data\n`);copyBtnbtn_92ed2f63f0ee435db3946008546f13ca.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_92ed2f63f0ee435db3946008546f13ca.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-python"><span style="color: var(--clr-variable); background-color: var(--bg-variable);">data</span> <span style="color: #ffffff;">=</span> b<span style="color: var(--clr-string); background-color: var(--bg-string);">"hello"</span>
+<pre class="src src-python"><code><span style="color: var(--clr-variable); background-color: var(--bg-variable);">data</span> <span style="color: #ffffff;">=</span> b<span style="color: var(--clr-string); background-color: var(--bg-string);">"hello"</span>
 <span style="color: var(--clr-variable); background-color: var(--bg-variable);">key</span>  <span style="color: #ffffff;">=</span> 0x42
 
 <span style="color: var(--clr-variable); background-color: var(--bg-variable);">encrypted</span> <span style="color: #ffffff;">=</span> <span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">bytes</span>([b <span style="color: #ffffff;">^</span> key <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">for</span> b <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">in</span> data])
 <span style="color: var(--clr-variable); background-color: var(--bg-variable);">decrypted</span> <span style="color: #ffffff;">=</span> <span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">bytes</span>([b <span style="color: #ffffff;">^</span> key <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">for</span> b <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">in</span> encrypted])
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">decrypted == data</span>
-</pre>
+</code></pre>
 </div></div>
 
 <p>
@@ -1298,24 +1298,24 @@ encoding challenges.
 </p>
 </div>
 </div>
-<div id="outline-container-org6485f6f" class="outline-3">
-<h3 id="org6485f6f">Checking bits and flags</h3>
-<div class="outline-text-3" id="text-org6485f6f">
+<div id="outline-container-orgaddbcc2" class="outline-3">
+<h3 id="orgaddbcc2">Checking bits and flags</h3>
+<div class="outline-text-3" id="text-orgaddbcc2">
 <p>
 Many security-relevant values are bitfields — each bit
 represents an independent flag:
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_df80e75abd88430a8e0b22e51790353f>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_1982c347686243949ec2685d486b5803>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_df80e75abd88430a8e0b22e51790353f=document.querySelector('button[name=btn_df80e75abd88430a8e0b22e51790353f]');
-copyBtnbtn_df80e75abd88430a8e0b22e51790353f.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Unix file permissions: 755 = 0b111 101 101\nperms = 0o755\nowner_exec = bool(perms & 0o100)   # True\nworld_write = bool(perms & 0o002)  # False\n\n# TCP flags\nSYN = 0x02\nACK = 0x10\nflags = 0x12   # SYN-ACK\nis_syn = bool(flags & SYN)   # True\nis_ack = bool(flags & ACK)   # True\n`);copyBtnbtn_df80e75abd88430a8e0b22e51790353f.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_df80e75abd88430a8e0b22e51790353f.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_1982c347686243949ec2685d486b5803=document.querySelector('button[name=btn_1982c347686243949ec2685d486b5803]');
+copyBtnbtn_1982c347686243949ec2685d486b5803.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Unix file permissions: 755 = 0b111 101 101\nperms = 0o755\nowner_exec = bool(perms & 0o100)   # True\nworld_write = bool(perms & 0o002)  # False\n\n# TCP flags\nSYN = 0x02\nACK = 0x10\nflags = 0x12   # SYN-ACK\nis_syn = bool(flags & SYN)   # True\nis_ack = bool(flags & ACK)   # True\n`);copyBtnbtn_1982c347686243949ec2685d486b5803.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_1982c347686243949ec2685d486b5803.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-python"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Unix file permissions: 755 = 0b111 101 101
+<pre class="src src-python"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Unix file permissions: 755 = 0b111 101 101
 </span><span style="color: var(--clr-variable); background-color: var(--bg-variable);">perms</span> <span style="color: #ffffff;">=</span> 0o755
 <span style="color: var(--clr-variable); background-color: var(--bg-variable);">owner_exec</span> <span style="color: #ffffff;">=</span> <span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">bool</span>(perms <span style="color: #ffffff;">&amp;</span> 0o100)   <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">True
 </span><span style="color: var(--clr-variable); background-color: var(--bg-variable);">world_write</span> <span style="color: #ffffff;">=</span> <span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">bool</span>(perms <span style="color: #ffffff;">&amp;</span> 0o002)  <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">False
@@ -1326,14 +1326,14 @@ let res = copyTextToClipboard(`# Unix file permissions: 755 = 0b111 101 101\nper
 <span style="color: var(--clr-variable); background-color: var(--bg-variable);">flags</span> <span style="color: #ffffff;">=</span> 0x12   <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">SYN-ACK
 </span><span style="color: var(--clr-variable); background-color: var(--bg-variable);">is_syn</span> <span style="color: #ffffff;">=</span> <span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">bool</span>(flags <span style="color: #ffffff;">&amp;</span> SYN)   <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">True
 </span><span style="color: var(--clr-variable); background-color: var(--bg-variable);">is_ack</span> <span style="color: #ffffff;">=</span> <span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">bool</span>(flags <span style="color: #ffffff;">&amp;</span> ACK)   <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">True</span>
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
 </div>
-<div id="outline-container-org2e51a9d" class="outline-2">
-<h2 id="org2e51a9d">Tips</h2>
-<div class="outline-text-2" id="text-org2e51a9d">
+<div id="outline-container-org8aa2107" class="outline-2">
+<h2 id="org8aa2107">Tips</h2>
+<div class="outline-text-2" id="text-org8aa2107">
 <ul class="org-ul">
 <li>Hex is binary in shorthand — every two hex digits is one byte;
 shift between them mentally rather than converting to decimal</li>

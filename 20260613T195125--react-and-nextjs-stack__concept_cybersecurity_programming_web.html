@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-08-07 Fri 15:49 -->
+<!-- 2026-12-01 Tue 21:34 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>React and Next.js Stack</title>
@@ -868,24 +868,24 @@ pre {
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org0cb8f0a">Components</a></li>
-<li><a href="#orgbea0f76">Architecture</a></li>
-<li><a href="#orgb6250e4">Rendering Modes</a></li>
-<li><a href="#orgb0399bf">Attack Surface</a>
+<li><a href="#org5b8c548">Components</a></li>
+<li><a href="#org7034da6">Architecture</a></li>
+<li><a href="#orgd94d20f">Rendering Modes</a></li>
+<li><a href="#org95581c7">Attack Surface</a>
 <ul>
-<li><a href="#org24ea6b9">Server-Side Rendering — SSRF and Injection</a></li>
-<li><a href="#org4ebe863">API Routes — Broken Access Control</a></li>
-<li><a href="#orgffbe56a">Express.js Integration — Middleware Bypass</a></li>
-<li><a href="#org3f81f12">React — XSS via dangerouslySetInnerHTML</a></li>
-<li><a href="#orgbba2d21">Prototype Pollution</a></li>
-<li><a href="#org1badd24">JWT and Session Handling</a></li>
-<li><a href="#orged93c30">Environment Variable Leakage</a></li>
-<li><a href="#org565c475">Source Maps</a></li>
-<li><a href="#org22c6f10">Dependency Vulnerabilities</a></li>
+<li><a href="#orgf9d8098">Server-Side Rendering — SSRF and Injection</a></li>
+<li><a href="#org532ec11">API Routes — Broken Access Control</a></li>
+<li><a href="#org5daba5d">Express.js Integration — Middleware Bypass</a></li>
+<li><a href="#org8b149d0">React — XSS via dangerouslySetInnerHTML</a></li>
+<li><a href="#org81f96eb">Prototype Pollution</a></li>
+<li><a href="#org8cd9069">JWT and Session Handling</a></li>
+<li><a href="#org9966428">Environment Variable Leakage</a></li>
+<li><a href="#orgbc6464e">Source Maps</a></li>
+<li><a href="#orgc7cdb0d">Dependency Vulnerabilities</a></li>
 </ul>
 </li>
-<li><a href="#org274ad20">Enumeration Tips</a></li>
-<li><a href="#org9c1e7bc">Tips</a></li>
+<li><a href="#orgd0c78aa">Enumeration Tips</a></li>
+<li><a href="#org0335cbf">Tips</a></li>
 </ul>
 </div>
 </div>
@@ -904,9 +904,9 @@ Related: <a href="20260613T194006--mern-stack__concept_cybersecurity_programming
          <a href="20260207T065314--cross-site-scripting__cybersecurity_technique.html">XSS</a>
          <a href="20260611T065134--jwt-attacks__cybersecurity_pentesting_technique.html">JWT Attacks</a>
 </p>
-<div id="outline-container-org0cb8f0a" class="outline-2">
-<h2 id="org0cb8f0a">Components</h2>
-<div class="outline-text-2" id="text-org0cb8f0a">
+<div id="outline-container-org5b8c548" class="outline-2">
+<h2 id="org5b8c548">Components</h2>
+<div class="outline-text-2" id="text-org5b8c548">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
 
@@ -958,9 +958,9 @@ Related: <a href="20260613T194006--mern-stack__concept_cybersecurity_programming
 </table>
 </div>
 </div>
-<div id="outline-container-orgbea0f76" class="outline-2">
-<h2 id="orgbea0f76">Architecture</h2>
-<div class="outline-text-2" id="text-orgbea0f76">
+<div id="outline-container-org7034da6" class="outline-2">
+<h2 id="org7034da6">Architecture</h2>
+<div class="outline-text-2" id="text-org7034da6">
 <p>
 Next.js extends React with server-side capabilities. Unlike a
 pure React SPA that renders entirely in the browser, Next.js
@@ -968,7 +968,7 @@ can render pages on the server (SSR), at build time (SSG), or
 on the client depending on configuration.
 </p>
 
-<pre class="example" id="orgaa961e9">
+<pre class="example" id="orge5dc35f">
 Browser → Next.js (SSR/SSG/CSR) → API Routes or Express → Database
 </pre>
 
@@ -980,9 +980,9 @@ Express API.
 </p>
 </div>
 </div>
-<div id="outline-container-orgb6250e4" class="outline-2">
-<h2 id="orgb6250e4">Rendering Modes</h2>
-<div class="outline-text-2" id="text-orgb6250e4">
+<div id="outline-container-orgd94d20f" class="outline-2">
+<h2 id="orgd94d20f">Rendering Modes</h2>
+<div class="outline-text-2" id="text-orgd94d20f">
 <p>
 Understanding the rendering mode matters for testing — it affects
 where data is processed and what the server exposes.
@@ -1033,13 +1033,13 @@ where data is processed and what the server exposes.
 </table>
 </div>
 </div>
-<div id="outline-container-orgb0399bf" class="outline-2">
-<h2 id="orgb0399bf">Attack Surface</h2>
-<div class="outline-text-2" id="text-orgb0399bf">
+<div id="outline-container-org95581c7" class="outline-2">
+<h2 id="org95581c7">Attack Surface</h2>
+<div class="outline-text-2" id="text-org95581c7">
 </div>
-<div id="outline-container-org24ea6b9" class="outline-3">
-<h3 id="org24ea6b9">Server-Side Rendering — SSRF and Injection</h3>
-<div class="outline-text-3" id="text-org24ea6b9">
+<div id="outline-container-orgf9d8098" class="outline-3">
+<h3 id="orgf9d8098">Server-Side Rendering — SSRF and Injection</h3>
+<div class="outline-text-3" id="text-orgf9d8098">
 <p>
 SSR pages fetch data server-side before rendering. If user input
 influences what URLs or queries are made server-side, SSRF and
@@ -1047,17 +1047,17 @@ injection are possible.
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_53efa7ae91cf41138c4ff9bb32ff6bf4>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_24c75a956ea7478cb30725835b2a9978>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_53efa7ae91cf41138c4ff9bb32ff6bf4=document.querySelector('button[name=btn_53efa7ae91cf41138c4ff9bb32ff6bf4]');
-copyBtnbtn_53efa7ae91cf41138c4ff9bb32ff6bf4.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Test for SSRF via a parameter that influences server-side fetching\ncurl \"http://$IP/api/preview?url=http://169.254.169.254/latest/meta-data/\"\n`);copyBtnbtn_53efa7ae91cf41138c4ff9bb32ff6bf4.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_53efa7ae91cf41138c4ff9bb32ff6bf4.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_24c75a956ea7478cb30725835b2a9978=document.querySelector('button[name=btn_24c75a956ea7478cb30725835b2a9978]');
+copyBtnbtn_24c75a956ea7478cb30725835b2a9978.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Test for SSRF via a parameter that influences server-side fetching\ncurl \"http://$IP/api/preview?url=http://169.254.169.254/latest/meta-data/\"\n`);copyBtnbtn_24c75a956ea7478cb30725835b2a9978.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_24c75a956ea7478cb30725835b2a9978.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Test for SSRF via a parameter that influences server-side fetching
+<pre class="src src-shell"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Test for SSRF via a parameter that influences server-side fetching
 </span>curl <span style="color: var(--clr-string); background-color: var(--bg-string);">"http://$IP/api/preview?url=http://169.254.169.254/latest/meta-data/"</span>
-</pre>
+</code></pre>
 </div></div>
 
 <p>
@@ -1066,27 +1066,27 @@ Next.js applications. See <a href="20260207T065427==ssrf--server-side-request-fo
 </p>
 </div>
 </div>
-<div id="outline-container-org4ebe863" class="outline-3">
-<h3 id="org4ebe863">API Routes — Broken Access Control</h3>
-<div class="outline-text-3" id="text-org4ebe863">
+<div id="outline-container-org532ec11" class="outline-3">
+<h3 id="org532ec11">API Routes — Broken Access Control</h3>
+<div class="outline-text-3" id="text-org532ec11">
 <p>
 Next.js API routes under <code>/api/</code> are easy to miss during manual
 browsing since they aren't linked in the UI. Enumerate them:
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_16b5afd9e4174fcd9fe74739432d73ff>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_cd444e0dd5bc4fed87f10f17a5cb7d0e>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_16b5afd9e4174fcd9fe74739432d73ff=document.querySelector('button[name=btn_16b5afd9e4174fcd9fe74739432d73ff]');
-copyBtnbtn_16b5afd9e4174fcd9fe74739432d73ff.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`feroxbuster -u http://$IP/api \\\n  -w /usr/share/wordlists/seclists/Discovery/Web-Content/api/objects.txt \\\n  -x json\n`);copyBtnbtn_16b5afd9e4174fcd9fe74739432d73ff.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_16b5afd9e4174fcd9fe74739432d73ff.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_cd444e0dd5bc4fed87f10f17a5cb7d0e=document.querySelector('button[name=btn_cd444e0dd5bc4fed87f10f17a5cb7d0e]');
+copyBtnbtn_cd444e0dd5bc4fed87f10f17a5cb7d0e.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`feroxbuster -u http://$IP/api \\\n  -w /usr/share/wordlists/seclists/Discovery/Web-Content/api/objects.txt \\\n  -x json\n`);copyBtnbtn_cd444e0dd5bc4fed87f10f17a5cb7d0e.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_cd444e0dd5bc4fed87f10f17a5cb7d0e.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell">feroxbuster -u http://$<span style="color: var(--clr-variable); background-color: var(--bg-variable);">IP</span>/api <span style="color: #2fafff;">\</span>
+<pre class="src src-shell"><code>feroxbuster -u http://$<span style="color: var(--clr-variable); background-color: var(--bg-variable);">IP</span>/api <span style="color: #2fafff;">\</span>
   -w /usr/share/wordlists/seclists/Discovery/Web-Content/api/objects.txt <span style="color: #2fafff;">\</span>
   -x json
-</pre>
+</code></pre>
 </div></div>
 
 <p>
@@ -1099,9 +1099,9 @@ Common misconfigurations:
 </ul>
 </div>
 </div>
-<div id="outline-container-orgffbe56a" class="outline-3">
-<h3 id="orgffbe56a">Express.js Integration — Middleware Bypass</h3>
-<div class="outline-text-3" id="text-orgffbe56a">
+<div id="outline-container-org5daba5d" class="outline-3">
+<h3 id="org5daba5d">Express.js Integration — Middleware Bypass</h3>
+<div class="outline-text-3" id="text-org5daba5d">
 <p>
 When Express sits alongside Next.js, authentication middleware
 applied to Express routes may not cover Next.js API routes and
@@ -1109,15 +1109,15 @@ vice versa. Test both sets of endpoints independently:
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_35aae0dc29d24208b5845d9128785c45>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_d267670ffb6e4a2c96c011f5ac4a519b>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_35aae0dc29d24208b5845d9128785c45=document.querySelector('button[name=btn_35aae0dc29d24208b5845d9128785c45]');
-copyBtnbtn_35aae0dc29d24208b5845d9128785c45.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Next.js API route\ncurl http://$IP/api/users -H \"Authorization: Bearer $TOKEN\"\n\n# Express route\ncurl http://$IP/express/users -H \"Authorization: Bearer $TOKEN\"\n\n# Try without token on both\ncurl http://$IP/api/users\ncurl http://$IP/express/users\n`);copyBtnbtn_35aae0dc29d24208b5845d9128785c45.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_35aae0dc29d24208b5845d9128785c45.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_d267670ffb6e4a2c96c011f5ac4a519b=document.querySelector('button[name=btn_d267670ffb6e4a2c96c011f5ac4a519b]');
+copyBtnbtn_d267670ffb6e4a2c96c011f5ac4a519b.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Next.js API route\ncurl http://$IP/api/users -H \"Authorization: Bearer $TOKEN\"\n\n# Express route\ncurl http://$IP/express/users -H \"Authorization: Bearer $TOKEN\"\n\n# Try without token on both\ncurl http://$IP/api/users\ncurl http://$IP/express/users\n`);copyBtnbtn_d267670ffb6e4a2c96c011f5ac4a519b.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_d267670ffb6e4a2c96c011f5ac4a519b.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Next.js API route
+<pre class="src src-shell"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Next.js API route
 </span>curl http://$<span style="color: var(--clr-variable); background-color: var(--bg-variable);">IP</span>/api/users -H <span style="color: var(--clr-string); background-color: var(--bg-string);">"Authorization: Bearer $TOKEN"</span>
 
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Express route
@@ -1126,19 +1126,19 @@ let res = copyTextToClipboard(`# Next.js API route\ncurl http://$IP/api/users -H
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Try without token on both
 </span>curl http://$<span style="color: var(--clr-variable); background-color: var(--bg-variable);">IP</span>/api/users
 curl http://$<span style="color: var(--clr-variable); background-color: var(--bg-variable);">IP</span>/express/users
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org3f81f12" class="outline-3">
-<h3 id="org3f81f12">React — XSS via dangerouslySetInnerHTML</h3>
-<div class="outline-text-3" id="text-org3f81f12">
+<div id="outline-container-org8b149d0" class="outline-3">
+<h3 id="org8b149d0">React — XSS via dangerouslySetInnerHTML</h3>
+<div class="outline-text-3" id="text-org8b149d0">
 <p>
 React escapes output by default but <code>dangerouslySetInnerHTML</code>
 bypasses this. Search the bundled JavaScript for it:
 </p>
 
-<pre class="example" id="org9124acb">
+<pre class="example" id="org5d5d1d7">
 dangerouslySetInnerHTML={{ __html: userInput }}
 </pre>
 
@@ -1148,9 +1148,9 @@ component if user input reaches it. See <a href="20260207T065314--cross-site-scr
 </p>
 </div>
 </div>
-<div id="outline-container-orgbba2d21" class="outline-3">
-<h3 id="orgbba2d21">Prototype Pollution</h3>
-<div class="outline-text-3" id="text-orgbba2d21">
+<div id="outline-container-org81f96eb" class="outline-3">
+<h3 id="org81f96eb">Prototype Pollution</h3>
+<div class="outline-text-3" id="text-org81f96eb">
 <p>
 Same risk as other Node.js applications — JSON bodies with
 <code>__proto__</code> or <code>constructor.prototype</code> payloads can pollute the
@@ -1158,24 +1158,24 @@ prototype chain.
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_252368abd9af465c8488a0b6fb662344>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_20d7182800604caeb067462e41c451fd>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_252368abd9af465c8488a0b6fb662344=document.querySelector('button[name=btn_252368abd9af465c8488a0b6fb662344]');
-copyBtnbtn_252368abd9af465c8488a0b6fb662344.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`curl -X POST http://$IP/api/data \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"__proto__\":{\"admin\":true}}'\n`);copyBtnbtn_252368abd9af465c8488a0b6fb662344.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_252368abd9af465c8488a0b6fb662344.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_20d7182800604caeb067462e41c451fd=document.querySelector('button[name=btn_20d7182800604caeb067462e41c451fd]');
+copyBtnbtn_20d7182800604caeb067462e41c451fd.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`curl -X POST http://$IP/api/data \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"__proto__\":{\"admin\":true}}'\n`);copyBtnbtn_20d7182800604caeb067462e41c451fd.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_20d7182800604caeb067462e41c451fd.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell">curl -X POST http://$<span style="color: var(--clr-variable); background-color: var(--bg-variable);">IP</span>/api/data <span style="color: #2fafff;">\</span>
+<pre class="src src-shell"><code>curl -X POST http://$<span style="color: var(--clr-variable); background-color: var(--bg-variable);">IP</span>/api/data <span style="color: #2fafff;">\</span>
   -H <span style="color: var(--clr-string); background-color: var(--bg-string);">"Content-Type: application/json"</span> <span style="color: #2fafff;">\</span>
   -d <span style="color: var(--clr-string); background-color: var(--bg-string);">'{"__proto__":{"admin":true}}'</span>
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org1badd24" class="outline-3">
-<h3 id="org1badd24">JWT and Session Handling</h3>
-<div class="outline-text-3" id="text-org1badd24">
+<div id="outline-container-org8cd9069" class="outline-3">
+<h3 id="org8cd9069">JWT and Session Handling</h3>
+<div class="outline-text-3" id="text-org8cd9069">
 <p>
 Next.js applications commonly use <code>next-auth</code> for authentication,
 which wraps JWT or database sessions. Common issues:
@@ -1189,19 +1189,19 @@ weak</li>
 </ul>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_8968627f1b4d42d6a6fd922ad3506465>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_0adb36fe3e564d8184a716a901a0f1f7>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_8968627f1b4d42d6a6fd922ad3506465=document.querySelector('button[name=btn_8968627f1b4d42d6a6fd922ad3506465]');
-copyBtnbtn_8968627f1b4d42d6a6fd922ad3506465.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Check for next-auth endpoints\ncurl http://$IP/api/auth/session\ncurl http://$IP/api/auth/providers\ncurl http://$IP/api/auth/csrf\n`);copyBtnbtn_8968627f1b4d42d6a6fd922ad3506465.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_8968627f1b4d42d6a6fd922ad3506465.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_0adb36fe3e564d8184a716a901a0f1f7=document.querySelector('button[name=btn_0adb36fe3e564d8184a716a901a0f1f7]');
+copyBtnbtn_0adb36fe3e564d8184a716a901a0f1f7.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Check for next-auth endpoints\ncurl http://$IP/api/auth/session\ncurl http://$IP/api/auth/providers\ncurl http://$IP/api/auth/csrf\n`);copyBtnbtn_0adb36fe3e564d8184a716a901a0f1f7.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_0adb36fe3e564d8184a716a901a0f1f7.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Check for next-auth endpoints
+<pre class="src src-shell"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Check for next-auth endpoints
 </span>curl http://$<span style="color: var(--clr-variable); background-color: var(--bg-variable);">IP</span>/api/auth/session
 curl http://$<span style="color: var(--clr-variable); background-color: var(--bg-variable);">IP</span>/api/auth/providers
 curl http://$<span style="color: var(--clr-variable); background-color: var(--bg-variable);">IP</span>/api/auth/csrf
-</pre>
+</code></pre>
 </div></div>
 
 <p>
@@ -1211,9 +1211,9 @@ information exposure.
 </p>
 </div>
 </div>
-<div id="outline-container-orged93c30" class="outline-3">
-<h3 id="orged93c30">Environment Variable Leakage</h3>
-<div class="outline-text-3" id="text-orged93c30">
+<div id="outline-container-org9966428" class="outline-3">
+<h3 id="org9966428">Environment Variable Leakage</h3>
+<div class="outline-text-3" id="text-org9966428">
 <p>
 Next.js has two types of environment variables — server-side only
 and client-side (prefixed <code>NEXT_PUBLIC_</code>). Misconfiguration can
@@ -1224,41 +1224,41 @@ expose secrets to the browser.
 Check the bundled JavaScript for leaked variables:
 </p>
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_8902650fc99948169f2e1aaf208619b3>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_e20bb91efa1046e7b9bb6de090d924a8>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_8902650fc99948169f2e1aaf208619b3=document.querySelector('button[name=btn_8902650fc99948169f2e1aaf208619b3]');
-copyBtnbtn_8902650fc99948169f2e1aaf208619b3.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Download and search the main bundle\ncurl http://$IP/_next/static/chunks/main.js | grep -i \"secret\\|key\\|token\\|password\"\n`);copyBtnbtn_8902650fc99948169f2e1aaf208619b3.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_8902650fc99948169f2e1aaf208619b3.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_e20bb91efa1046e7b9bb6de090d924a8=document.querySelector('button[name=btn_e20bb91efa1046e7b9bb6de090d924a8]');
+copyBtnbtn_e20bb91efa1046e7b9bb6de090d924a8.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Download and search the main bundle\ncurl http://$IP/_next/static/chunks/main.js | grep -i \"secret\\|key\\|token\\|password\"\n`);copyBtnbtn_e20bb91efa1046e7b9bb6de090d924a8.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_e20bb91efa1046e7b9bb6de090d924a8.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Download and search the main bundle
+<pre class="src src-shell"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Download and search the main bundle
 </span>curl http://$<span style="color: var(--clr-variable); background-color: var(--bg-variable);">IP</span>/_next/static/chunks/main.js | grep -i <span style="color: var(--clr-string); background-color: var(--bg-string);">"secret\|key\|token\|password"</span>
-</pre>
+</code></pre>
 </div></div>
 
 <p>
 Also check for exposed <code>.env</code> files:
 </p>
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_1dd25c319311418fa5636cf8cc133cb7>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_cc7fc97349054a4cac0917a2f3f0daf2>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_1dd25c319311418fa5636cf8cc133cb7=document.querySelector('button[name=btn_1dd25c319311418fa5636cf8cc133cb7]');
-copyBtnbtn_1dd25c319311418fa5636cf8cc133cb7.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`curl http://$IP/.env\ncurl http://$IP/.env.local\ncurl http://$IP/.env.production\n`);copyBtnbtn_1dd25c319311418fa5636cf8cc133cb7.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_1dd25c319311418fa5636cf8cc133cb7.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_cc7fc97349054a4cac0917a2f3f0daf2=document.querySelector('button[name=btn_cc7fc97349054a4cac0917a2f3f0daf2]');
+copyBtnbtn_cc7fc97349054a4cac0917a2f3f0daf2.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`curl http://$IP/.env\ncurl http://$IP/.env.local\ncurl http://$IP/.env.production\n`);copyBtnbtn_cc7fc97349054a4cac0917a2f3f0daf2.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_cc7fc97349054a4cac0917a2f3f0daf2.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell">curl http://$<span style="color: var(--clr-variable); background-color: var(--bg-variable);">IP</span>/.env
+<pre class="src src-shell"><code>curl http://$<span style="color: var(--clr-variable); background-color: var(--bg-variable);">IP</span>/.env
 curl http://$<span style="color: var(--clr-variable); background-color: var(--bg-variable);">IP</span>/.env.local
 curl http://$<span style="color: var(--clr-variable); background-color: var(--bg-variable);">IP</span>/.env.production
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org565c475" class="outline-3">
-<h3 id="org565c475">Source Maps</h3>
-<div class="outline-text-3" id="text-org565c475">
+<div id="outline-container-orgbc6464e" class="outline-3">
+<h3 id="orgbc6464e">Source Maps</h3>
+<div class="outline-text-3" id="text-orgbc6464e">
 <p>
 Next.js may expose source maps in production, revealing the
 original unminified source code including business logic and
@@ -1266,17 +1266,17 @@ comments.
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_3f6ac066e8084b53ae14406fff629d48>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_2d742055dc264732a59a6fd51596620a>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_3f6ac066e8084b53ae14406fff629d48=document.querySelector('button[name=btn_3f6ac066e8084b53ae14406fff629d48]');
-copyBtnbtn_3f6ac066e8084b53ae14406fff629d48.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Check for source maps\ncurl http://$IP/_next/static/chunks/main.js.map\n`);copyBtnbtn_3f6ac066e8084b53ae14406fff629d48.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_3f6ac066e8084b53ae14406fff629d48.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_2d742055dc264732a59a6fd51596620a=document.querySelector('button[name=btn_2d742055dc264732a59a6fd51596620a]');
+copyBtnbtn_2d742055dc264732a59a6fd51596620a.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Check for source maps\ncurl http://$IP/_next/static/chunks/main.js.map\n`);copyBtnbtn_2d742055dc264732a59a6fd51596620a.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_2d742055dc264732a59a6fd51596620a.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Check for source maps
+<pre class="src src-shell"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Check for source maps
 </span>curl http://$<span style="color: var(--clr-variable); background-color: var(--bg-variable);">IP</span>/_next/static/chunks/main.js.map
-</pre>
+</code></pre>
 </div></div>
 
 <p>
@@ -1285,25 +1285,25 @@ keys, internal endpoints, and logic flaws.
 </p>
 </div>
 </div>
-<div id="outline-container-org22c6f10" class="outline-3">
-<h3 id="org22c6f10">Dependency Vulnerabilities</h3>
-<div class="outline-text-3" id="text-org22c6f10">
+<div id="outline-container-orgc7cdb0d" class="outline-3">
+<h3 id="orgc7cdb0d">Dependency Vulnerabilities</h3>
+<div class="outline-text-3" id="text-orgc7cdb0d">
 <p>
 Next.js applications pull in large npm dependency trees. If
 <code>package.json</code> is exposed:
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_72c26ea0fb834232a1d5b3a0099f8d6b>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_0b52398a41254f32903e7e1eea116a79>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_72c26ea0fb834232a1d5b3a0099f8d6b=document.querySelector('button[name=btn_72c26ea0fb834232a1d5b3a0099f8d6b]');
-copyBtnbtn_72c26ea0fb834232a1d5b3a0099f8d6b.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`curl http://$IP/package.json\n`);copyBtnbtn_72c26ea0fb834232a1d5b3a0099f8d6b.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_72c26ea0fb834232a1d5b3a0099f8d6b.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_0b52398a41254f32903e7e1eea116a79=document.querySelector('button[name=btn_0b52398a41254f32903e7e1eea116a79]');
+copyBtnbtn_0b52398a41254f32903e7e1eea116a79.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`curl http://$IP/package.json\n`);copyBtnbtn_0b52398a41254f32903e7e1eea116a79.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_0b52398a41254f32903e7e1eea116a79.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell">curl http://$<span style="color: var(--clr-variable); background-color: var(--bg-variable);">IP</span>/package.json
-</pre>
+<pre class="src src-shell"><code>curl http://$<span style="color: var(--clr-variable); background-color: var(--bg-variable);">IP</span>/package.json
+</code></pre>
 </div></div>
 
 <p>
@@ -1314,9 +1314,9 @@ to <code>next</code>, <code>react</code>, <code>next-auth</code>, and any ORM pa
 </div>
 </div>
 </div>
-<div id="outline-container-org274ad20" class="outline-2">
-<h2 id="org274ad20">Enumeration Tips</h2>
-<div class="outline-text-2" id="text-org274ad20">
+<div id="outline-container-orgd0c78aa" class="outline-2">
+<h2 id="orgd0c78aa">Enumeration Tips</h2>
+<div class="outline-text-2" id="text-orgd0c78aa">
 <ul class="org-ul">
 <li>Next.js exposes its version in the <code>X-Powered-By</code> header and
 in <code>/_next/static/</code> paths — check for known CVEs for that version</li>
@@ -1330,9 +1330,9 @@ reading</li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org9c1e7bc" class="outline-2">
-<h2 id="org9c1e7bc">Tips</h2>
-<div class="outline-text-2" id="text-org9c1e7bc">
+<div id="outline-container-org0335cbf" class="outline-2">
+<h2 id="org0335cbf">Tips</h2>
+<div class="outline-text-2" id="text-org0335cbf">
 <ul class="org-ul">
 <li>Always check both <code>/api/</code> Next.js routes and any <code>/express/</code> or
 custom backend routes separately</li>

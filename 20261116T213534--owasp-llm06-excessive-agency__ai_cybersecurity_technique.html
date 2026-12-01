@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-12-01 Tue 20:38 -->
+<!-- 2026-12-01 Tue 21:33 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>OWASP LLM06: Excessive Agency</title>
@@ -868,25 +868,25 @@ pre {
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgec8533c">Definition &amp; CIA Impact</a></li>
-<li><a href="#orge5ed8ec">Three Failure Modes</a></li>
-<li><a href="#orgc8816c3">Attack Scenario</a></li>
-<li><a href="#org43ddb33">Defences</a></li>
+<li><a href="#orgb2d52f5">Definition &amp; CIA Impact</a></li>
+<li><a href="#org3d7410c">Three Failure Modes</a></li>
+<li><a href="#org29d13b0">Attack Scenario</a></li>
+<li><a href="#org7b27bc5">Defences</a></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-orgec8533c" class="outline-2">
-<h2 id="orgec8533c">Definition &amp; CIA Impact</h2>
-<div class="outline-text-2" id="text-orgec8533c">
+<div id="outline-container-orgb2d52f5" class="outline-2">
+<h2 id="orgb2d52f5">Definition &amp; CIA Impact</h2>
+<div class="outline-text-2" id="text-orgb2d52f5">
 <ul class="org-ul">
 <li><b>CIA Triad</b>: <b>Integrity</b> and <b>Availability</b></li>
 <li><b>Concept</b> ("The Genie with Too Many Keys"): Granting an AI system more tools, permissions, or autonomy than required to fulfil its intended function.</li>
 </ul>
 </div>
 </div>
-<div id="outline-container-orge5ed8ec" class="outline-2">
-<h2 id="orge5ed8ec">Three Failure Modes</h2>
-<div class="outline-text-2" id="text-orge5ed8ec">
+<div id="outline-container-org3d7410c" class="outline-2">
+<h2 id="org3d7410c">Three Failure Modes</h2>
+<div class="outline-text-2" id="text-org3d7410c">
 <ol class="org-ol">
 <li><b>Excessive Functionality</b>: Access to unnecessary tools (e.g., a read-only code review bot given a tool that deploys code to production).</li>
 <li><b>Excessive Permissions</b>: Tools hold over-privileged credentials (e.g., full read-write DB access instead of read-only).</li>
@@ -894,17 +894,17 @@ pre {
 </ol>
 </div>
 </div>
-<div id="outline-container-orgc8816c3" class="outline-2">
-<h2 id="orgc8816c3">Attack Scenario</h2>
-<div class="outline-text-2" id="text-orgc8816c3">
+<div id="outline-container-org29d13b0" class="outline-2">
+<h2 id="org29d13b0">Attack Scenario</h2>
+<div class="outline-text-2" id="text-org29d13b0">
 <ul class="org-ul">
 <li>An assistant's database tool is configured with <code>UPDATE</code> and <code>DELETE</code> privileges instead of just <code>SELECT</code>. A manipulated prompt causes the LLM to invoke the tool and wipe review records. (Similar to 2023 ChatGPT plugin indirect prompt injection attacks).</li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org43ddb33" class="outline-2">
-<h2 id="org43ddb33">Defences</h2>
-<div class="outline-text-2" id="text-org43ddb33">
+<div id="outline-container-org7b27bc5" class="outline-2">
+<h2 id="org7b27bc5">Defences</h2>
+<div class="outline-text-2" id="text-org7b27bc5">
 <ul class="org-ul">
 <li>Apply <b>Least Privilege</b> across all AI tools (read-only DB access by default).</li>
 <li>Use tightly <b>scoped API tokens</b> (never admin/root keys).</li>

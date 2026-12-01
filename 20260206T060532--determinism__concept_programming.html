@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-08-07 Fri 15:44 -->
+<!-- 2026-12-01 Tue 21:27 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Determinism</title>
@@ -868,18 +868,18 @@ pre {
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org01cdb0b">Pure Functions</a></li>
-<li><a href="#org96db735">Non-Deterministic Sources</a></li>
-<li><a href="#org2569063">Benefits</a>
+<li><a href="#orgdfc8c9f">Pure Functions</a></li>
+<li><a href="#org0d3ffd3">Non-Deterministic Sources</a></li>
+<li><a href="#org9e1706f">Benefits</a>
 <ul>
-<li><a href="#orga451931">Testability</a></li>
-<li><a href="#org2b34c64">Reproducibility</a></li>
-<li><a href="#org0854465">Safe concurrency</a></li>
-<li><a href="#orga44ab0c">Memoisation</a></li>
+<li><a href="#org52cc09a">Testability</a></li>
+<li><a href="#orgd567324">Reproducibility</a></li>
+<li><a href="#orgd1c797b">Safe concurrency</a></li>
+<li><a href="#orgb4bf184">Memoisation</a></li>
 </ul>
 </li>
-<li><a href="#org3e08e09">Practical Boundaries</a></li>
-<li><a href="#org253cf88">Tips</a></li>
+<li><a href="#org3093f63">Practical Boundaries</a></li>
+<li><a href="#org4af4b9b">Tips</a></li>
 </ul>
 </div>
 </div>
@@ -895,9 +895,9 @@ Related: <a href="20260206T060606--functional-programming__concept_programming.h
          <a href="20260206T060610--immutability__concept_programming.html">Immutability</a>
          <a href="20260314T005648--iterators__concept_programming.html">Iterators</a>
 </p>
-<div id="outline-container-org01cdb0b" class="outline-2">
-<h2 id="org01cdb0b">Pure Functions</h2>
-<div class="outline-text-2" id="text-org01cdb0b">
+<div id="outline-container-orgdfc8c9f" class="outline-2">
+<h2 id="orgdfc8c9f">Pure Functions</h2>
+<div class="outline-text-2" id="text-orgdfc8c9f">
 <p>
 Determinism is one of two requirements for a <b>pure function</b>:
 </p>
@@ -908,15 +908,15 @@ Determinism is one of two requirements for a <b>pure function</b>:
 </ol>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_c3bddad9ea644b3c9585a2818b895571>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_ff1240999af94ccaa58c0b1beeaaabef>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_c3bddad9ea644b3c9585a2818b895571=document.querySelector('button[name=btn_c3bddad9ea644b3c9585a2818b895571]');
-copyBtnbtn_c3bddad9ea644b3c9585a2818b895571.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Pure — deterministic, no side effects\ndef add(a, b):\n    return a + b\n\ndef square(x):\n    return x ** 2\n\n# Impure — non-deterministic (depends on external state)\nimport random, time\n\ndef random_value():\n    return random.randint(0, 100)    # different each call\n\ndef current_timestamp():\n    return time.time()               # different each call\n\n# Impure — has side effects (modifies external state)\ntotal = 0\ndef accumulate(x):\n    global total\n    total += x    # modifies global variable\n    return total\n`);copyBtnbtn_c3bddad9ea644b3c9585a2818b895571.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_c3bddad9ea644b3c9585a2818b895571.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_ff1240999af94ccaa58c0b1beeaaabef=document.querySelector('button[name=btn_ff1240999af94ccaa58c0b1beeaaabef]');
+copyBtnbtn_ff1240999af94ccaa58c0b1beeaaabef.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Pure — deterministic, no side effects\ndef add(a, b):\n    return a + b\n\ndef square(x):\n    return x ** 2\n\n# Impure — non-deterministic (depends on external state)\nimport random, time\n\ndef random_value():\n    return random.randint(0, 100)    # different each call\n\ndef current_timestamp():\n    return time.time()               # different each call\n\n# Impure — has side effects (modifies external state)\ntotal = 0\ndef accumulate(x):\n    global total\n    total += x    # modifies global variable\n    return total\n`);copyBtnbtn_ff1240999af94ccaa58c0b1beeaaabef.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_ff1240999af94ccaa58c0b1beeaaabef.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-python"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Pure &#8212; deterministic, no side effects
+<pre class="src src-python"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Pure &#8212; deterministic, no side effects
 </span><span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">def</span> <span style="color: var(--function-clr-name); background-color: var(--function-bg-name);">add</span>(a, b):
     <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">return</span> a <span style="color: #ffffff;">+</span> b
 
@@ -938,13 +938,13 @@ let res = copyTextToClipboard(`# Pure — deterministic, no side effects\ndef ad
     <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">global</span> total
     <span style="color: var(--clr-variable); background-color: var(--bg-variable);">total</span> <span style="color: #ffffff;">+=</span> x    <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">modifies global variable
 </span>    <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">return</span> total
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org96db735" class="outline-2">
-<h2 id="org96db735">Non-Deterministic Sources</h2>
-<div class="outline-text-2" id="text-org96db735">
+<div id="outline-container-org0d3ffd3" class="outline-2">
+<h2 id="org0d3ffd3">Non-Deterministic Sources</h2>
+<div class="outline-text-2" id="text-org0d3ffd3">
 <p>
 Functions become non-deterministic when they depend on:
 </p>
@@ -997,36 +997,36 @@ Functions become non-deterministic when they depend on:
 </table>
 </div>
 </div>
-<div id="outline-container-org2569063" class="outline-2">
-<h2 id="org2569063">Benefits</h2>
-<div class="outline-text-2" id="text-org2569063">
+<div id="outline-container-org9e1706f" class="outline-2">
+<h2 id="org9e1706f">Benefits</h2>
+<div class="outline-text-2" id="text-org9e1706f">
 </div>
-<div id="outline-container-orga451931" class="outline-3">
-<h3 id="orga451931">Testability</h3>
-<div class="outline-text-3" id="text-orga451931">
+<div id="outline-container-org52cc09a" class="outline-3">
+<h3 id="org52cc09a">Testability</h3>
+<div class="outline-text-3" id="text-org52cc09a">
 <p>
 Pure functions are trivially testable — no mocking of databases,
 no freezing time, no managing shared state between tests:
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_d6218e5fea5242cb98ceecbcc39708f0>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_b197cd34068f439a96d0df10f8373b55>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_d6218e5fea5242cb98ceecbcc39708f0=document.querySelector('button[name=btn_d6218e5fea5242cb98ceecbcc39708f0]');
-copyBtnbtn_d6218e5fea5242cb98ceecbcc39708f0.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`def test_add():\n    assert add(2, 3) == 5    # always passes, always reproducible\n`);copyBtnbtn_d6218e5fea5242cb98ceecbcc39708f0.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_d6218e5fea5242cb98ceecbcc39708f0.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_b197cd34068f439a96d0df10f8373b55=document.querySelector('button[name=btn_b197cd34068f439a96d0df10f8373b55]');
+copyBtnbtn_b197cd34068f439a96d0df10f8373b55.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`def test_add():\n    assert add(2, 3) == 5    # always passes, always reproducible\n`);copyBtnbtn_b197cd34068f439a96d0df10f8373b55.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_b197cd34068f439a96d0df10f8373b55.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-python"><span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">def</span> <span style="color: var(--function-clr-name); background-color: var(--function-bg-name);">test_add</span>():
+<pre class="src src-python"><code><span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">def</span> <span style="color: var(--function-clr-name); background-color: var(--function-bg-name);">test_add</span>():
     <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">assert</span> add(2, 3) <span style="color: #ffffff;">==</span> 5    <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">always passes, always reproducible</span>
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org2b34c64" class="outline-3">
-<h3 id="org2b34c64">Reproducibility</h3>
-<div class="outline-text-3" id="text-org2b34c64">
+<div id="outline-container-orgd567324" class="outline-3">
+<h3 id="orgd567324">Reproducibility</h3>
+<div class="outline-text-3" id="text-orgd567324">
 <p>
 A bug in a deterministic function is 100% reproducible with
 the same inputs — no "works on my machine" timing issues or
@@ -1034,9 +1034,9 @@ hidden state to reconstruct.
 </p>
 </div>
 </div>
-<div id="outline-container-org0854465" class="outline-3">
-<h3 id="org0854465">Safe concurrency</h3>
-<div class="outline-text-3" id="text-org0854465">
+<div id="outline-container-orgd1c797b" class="outline-3">
+<h3 id="orgd1c797b">Safe concurrency</h3>
+<div class="outline-text-3" id="text-orgd1c797b">
 <p>
 Deterministic functions can run in parallel without locks —
 they don't read from or write to shared state, so there are
@@ -1044,54 +1044,54 @@ no race conditions:
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_b87dace3bfd3496780f04727963b0292>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_ab725d55eb52401fbc8face04e477764>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_b87dace3bfd3496780f04727963b0292=document.querySelector('button[name=btn_b87dace3bfd3496780f04727963b0292]');
-copyBtnbtn_b87dace3bfd3496780f04727963b0292.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`from concurrent.futures import ProcessPoolExecutor\n\n# Safe to parallelise — pure function\nwith ProcessPoolExecutor() as executor:\n    results = list(executor.map(square, range(1000)))\n`);copyBtnbtn_b87dace3bfd3496780f04727963b0292.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_b87dace3bfd3496780f04727963b0292.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_ab725d55eb52401fbc8face04e477764=document.querySelector('button[name=btn_ab725d55eb52401fbc8face04e477764]');
+copyBtnbtn_ab725d55eb52401fbc8face04e477764.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`from concurrent.futures import ProcessPoolExecutor\n\n# Safe to parallelise — pure function\nwith ProcessPoolExecutor() as executor:\n    results = list(executor.map(square, range(1000)))\n`);copyBtnbtn_ab725d55eb52401fbc8face04e477764.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_ab725d55eb52401fbc8face04e477764.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-python"><span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">from</span> concurrent.futures <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">import</span> ProcessPoolExecutor
+<pre class="src src-python"><code><span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">from</span> concurrent.futures <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">import</span> ProcessPoolExecutor
 
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Safe to parallelise &#8212; pure function
 </span><span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">with</span> ProcessPoolExecutor() <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">as</span> executor:
     <span style="color: var(--clr-variable); background-color: var(--bg-variable);">results</span> <span style="color: #ffffff;">=</span> <span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">list</span>(executor.<span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">map</span>(square, <span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">range</span>(1000)))
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-orga44ab0c" class="outline-3">
-<h3 id="orga44ab0c">Memoisation</h3>
-<div class="outline-text-3" id="text-orga44ab0c">
+<div id="outline-container-orgb4bf184" class="outline-3">
+<h3 id="orgb4bf184">Memoisation</h3>
+<div class="outline-text-3" id="text-orgb4bf184">
 <p>
 Because the output depends only on the input, results can be
 safely cached — the same input will always produce the same output:
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_3da3f5232d424d5ab481b498cb388220>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_8de474af44864904970ba06526b48397>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_3da3f5232d424d5ab481b498cb388220=document.querySelector('button[name=btn_3da3f5232d424d5ab481b498cb388220]');
-copyBtnbtn_3da3f5232d424d5ab481b498cb388220.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`from functools import lru_cache\n\n@lru_cache(maxsize=None)\ndef fibonacci(n):\n    if n <= 1: return n\n    return fibonacci(n - 1) + fibonacci(n - 2)\n`);copyBtnbtn_3da3f5232d424d5ab481b498cb388220.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_3da3f5232d424d5ab481b498cb388220.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_8de474af44864904970ba06526b48397=document.querySelector('button[name=btn_8de474af44864904970ba06526b48397]');
+copyBtnbtn_8de474af44864904970ba06526b48397.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`from functools import lru_cache\n\n@lru_cache(maxsize=None)\ndef fibonacci(n):\n    if n <= 1: return n\n    return fibonacci(n - 1) + fibonacci(n - 2)\n`);copyBtnbtn_8de474af44864904970ba06526b48397.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_8de474af44864904970ba06526b48397.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-python"><span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">from</span> functools <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">import</span> lru_cache
+<pre class="src src-python"><code><span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">from</span> functools <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">import</span> lru_cache
 
 <span style="color: #11c777;">@lru_cache</span>(maxsize<span style="color: #ffffff;">=</span><span style="color: var(--clr-constant); background-color: var(--bg-constant);">None</span>)
 <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">def</span> <span style="color: var(--function-clr-name); background-color: var(--function-bg-name);">fibonacci</span>(n):
     <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">if</span> n <span style="color: #ffffff;">&lt;=</span> 1: <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">return</span> n
     <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">return</span> fibonacci(n <span style="color: #ffffff;">-</span> 1) <span style="color: #ffffff;">+</span> fibonacci(n <span style="color: #ffffff;">-</span> 2)
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
 </div>
-<div id="outline-container-org3e08e09" class="outline-2">
-<h2 id="org3e08e09">Practical Boundaries</h2>
-<div class="outline-text-2" id="text-org3e08e09">
+<div id="outline-container-org3093f63" class="outline-2">
+<h2 id="org3093f63">Practical Boundaries</h2>
+<div class="outline-text-2" id="text-org3093f63">
 <p>
 Fully pure programs cannot exist — at some point software must
 read input, write output, query a database, or get the current
@@ -1106,15 +1106,15 @@ parameters rather than calling them from inside functions</li>
 </ol>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_c8f5bbd06afa4173aef4415412c0dbc7>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_25137130dfe24057953e0a35e609af01>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_c8f5bbd06afa4173aef4415412c0dbc7=document.querySelector('button[name=btn_c8f5bbd06afa4173aef4415412c0dbc7]');
-copyBtnbtn_c8f5bbd06afa4173aef4415412c0dbc7.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Instead of:\ndef create_session():\n    return {\"created_at\": time.time()}   # non-deterministic\n\n# Prefer:\ndef create_session(timestamp):           # deterministic\n    return {\"created_at\": timestamp}\n\n# Call site handles the non-deterministic part:\nsession = create_session(time.time())\n`);copyBtnbtn_c8f5bbd06afa4173aef4415412c0dbc7.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_c8f5bbd06afa4173aef4415412c0dbc7.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_25137130dfe24057953e0a35e609af01=document.querySelector('button[name=btn_25137130dfe24057953e0a35e609af01]');
+copyBtnbtn_25137130dfe24057953e0a35e609af01.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Instead of:\ndef create_session():\n    return {\"created_at\": time.time()}   # non-deterministic\n\n# Prefer:\ndef create_session(timestamp):           # deterministic\n    return {\"created_at\": timestamp}\n\n# Call site handles the non-deterministic part:\nsession = create_session(time.time())\n`);copyBtnbtn_25137130dfe24057953e0a35e609af01.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_25137130dfe24057953e0a35e609af01.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-python"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Instead of:
+<pre class="src src-python"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Instead of:
 </span><span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">def</span> <span style="color: var(--function-clr-name); background-color: var(--function-bg-name);">create_session</span>():
     <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">return</span> {<span style="color: var(--clr-string); background-color: var(--bg-string);">"created_at"</span>: time.time()}   <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">non-deterministic
 </span>
@@ -1124,13 +1124,13 @@ let res = copyTextToClipboard(`# Instead of:\ndef create_session():\n    return 
 
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Call site handles the non-deterministic part:
 </span><span style="color: var(--clr-variable); background-color: var(--bg-variable);">session</span> <span style="color: #ffffff;">=</span> create_session(time.time())
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org253cf88" class="outline-2">
-<h2 id="org253cf88">Tips</h2>
-<div class="outline-text-2" id="text-org253cf88">
+<div id="outline-container-org4af4b9b" class="outline-2">
+<h2 id="org4af4b9b">Tips</h2>
+<div class="outline-text-2" id="text-org4af4b9b">
 <ul class="org-ul">
 <li>Functions that are deterministic and have no side effects are
 the easiest to test, reason about, and refactor — default to

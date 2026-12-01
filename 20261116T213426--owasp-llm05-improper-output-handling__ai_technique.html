@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-12-01 Tue 20:38 -->
+<!-- 2026-12-01 Tue 21:34 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>OWASP LLM05: Improper Output Handling</title>
@@ -868,25 +868,25 @@ pre {
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org8e66bab">Definition &amp; CIA Impact</a></li>
-<li><a href="#orge52f838">Key Distinction (What is NOT LLM05)</a></li>
-<li><a href="#org07bdc74">Attack Scenario</a></li>
-<li><a href="#org1ee7ace">Defences</a></li>
+<li><a href="#org690952a">Definition &amp; CIA Impact</a></li>
+<li><a href="#orgeebb15f">Key Distinction (What is NOT LLM05)</a></li>
+<li><a href="#org314996a">Attack Scenario</a></li>
+<li><a href="#org6598b8a">Defences</a></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org8e66bab" class="outline-2">
-<h2 id="org8e66bab">Definition &amp; CIA Impact</h2>
-<div class="outline-text-2" id="text-org8e66bab">
+<div id="outline-container-org690952a" class="outline-2">
+<h2 id="org690952a">Definition &amp; CIA Impact</h2>
+<div class="outline-text-2" id="text-org690952a">
 <ul class="org-ul">
 <li><b>CIA Triad</b>: <b>Integrity</b></li>
 <li><b>Concept</b>: Treating LLM-generated text as trusted data and passing it directly into downstream interpreters or systems (SQL databases, shell commands, HTML/JavaScript) without sanitisation or validation.</li>
 </ul>
 </div>
 </div>
-<div id="outline-container-orge52f838" class="outline-2">
-<h2 id="orge52f838">Key Distinction (What is NOT LLM05)</h2>
-<div class="outline-text-2" id="text-orge52f838">
+<div id="outline-container-orgeebb15f" class="outline-2">
+<h2 id="orgeebb15f">Key Distinction (What is NOT LLM05)</h2>
+<div class="outline-text-2" id="text-orgeebb15f">
 <ul class="org-ul">
 <li><b>Chevrolet Chatbot ($1 car)</b>: Prompt Injection (<b>LLM01</b>).</li>
 <li><b>Air Canada Chatbot (invented refund policy)</b>: Misinformation (<b>LLM09</b>).</li>
@@ -894,17 +894,17 @@ pre {
 </ul>
 </div>
 </div>
-<div id="outline-container-org07bdc74" class="outline-2">
-<h2 id="org07bdc74">Attack Scenario</h2>
-<div class="outline-text-2" id="text-org07bdc74">
+<div id="outline-container-org314996a" class="outline-2">
+<h2 id="org314996a">Attack Scenario</h2>
+<div class="outline-text-2" id="text-org314996a">
 <ul class="org-ul">
 <li>A pull request contains <code>'; DROP TABLE users; --</code>. The AI assistant quotes the snippet in its review, and the logging service concatenates that raw output directly into an unparameterised SQL <code>INSERT</code> query, executing the injection.</li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org1ee7ace" class="outline-2">
-<h2 id="org1ee7ace">Defences</h2>
-<div class="outline-text-2" id="text-org1ee7ace">
+<div id="outline-container-org6598b8a" class="outline-2">
+<h2 id="org6598b8a">Defences</h2>
+<div class="outline-text-2" id="text-org6598b8a">
 <ul class="org-ul">
 <li>Never trust LLM output as raw input to another system.</li>
 <li>Use <b>parameterised queries</b> for all database operations.</li>

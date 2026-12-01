@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-08-07 Fri 15:44 -->
+<!-- 2026-12-01 Tue 21:27 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Duck Typing</title>
@@ -868,16 +868,16 @@ pre {
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgdd0278b">Python Examples</a>
+<li><a href="#org8d2d57f">Python Examples</a>
 <ul>
-<li><a href="#org4ee6bac">File-like objects</a></li>
-<li><a href="#orgeef7371">Iteration protocol</a></li>
+<li><a href="#org6d16865">File-like objects</a></li>
+<li><a href="#orge55310c">Iteration protocol</a></li>
 </ul>
 </li>
-<li><a href="#org7cfd791">EAFP vs LBYL</a></li>
-<li><a href="#orgd68d1a1">Structural Typing with Protocol (Python 3.8+)</a></li>
-<li><a href="#org73e4491">Trade-offs</a></li>
-<li><a href="#orgdc6bc5c">Tips</a></li>
+<li><a href="#orga180128">EAFP vs LBYL</a></li>
+<li><a href="#org99d45f3">Structural Typing with Protocol (Python 3.8+)</a></li>
+<li><a href="#org0e5b8d9">Trade-offs</a></li>
+<li><a href="#org4479722">Tips</a></li>
 </ul>
 </div>
 </div>
@@ -894,19 +894,19 @@ Related: <a href="20260206T060557--dynamic-typing__concept_programming.html">Dyn
          <a href="20260206T060645--type-system__concept_programming.html">Type System</a>
          <a href="20260206T060631--python-type-system__concept_programming_python.html">Python Type System</a>
 </p>
-<div id="outline-container-orgdd0278b" class="outline-2">
-<h2 id="orgdd0278b">Python Examples</h2>
-<div class="outline-text-2" id="text-orgdd0278b">
+<div id="outline-container-org8d2d57f" class="outline-2">
+<h2 id="org8d2d57f">Python Examples</h2>
+<div class="outline-text-2" id="text-org8d2d57f">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_4481ade81e70454bbd025d76f0ea9a2f>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_dd9e4d004f424d33a4dff26cb03c494e>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_4481ade81e70454bbd025d76f0ea9a2f=document.querySelector('button[name=btn_4481ade81e70454bbd025d76f0ea9a2f]');
-copyBtnbtn_4481ade81e70454bbd025d76f0ea9a2f.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Any object with a .quack() method works here —\n# no shared base class or interface required\nclass Duck:\n    def quack(self):\n        return \"Quack!\"\n\nclass Person:\n    def quack(self):\n        return \"I'm quacking like a duck!\"\n\nclass RubberDuck:\n    def quack(self):\n        return \"Squeak!\"\n\ndef make_it_quack(thing):\n    print(thing.quack())   # works for any object with .quack()\n\nmake_it_quack(Duck())        # Quack!\nmake_it_quack(Person())      # I'm quacking like a duck!\nmake_it_quack(RubberDuck())  # Squeak!\n`);copyBtnbtn_4481ade81e70454bbd025d76f0ea9a2f.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_4481ade81e70454bbd025d76f0ea9a2f.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_dd9e4d004f424d33a4dff26cb03c494e=document.querySelector('button[name=btn_dd9e4d004f424d33a4dff26cb03c494e]');
+copyBtnbtn_dd9e4d004f424d33a4dff26cb03c494e.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Any object with a .quack() method works here —\n# no shared base class or interface required\nclass Duck:\n    def quack(self):\n        return \"Quack!\"\n\nclass Person:\n    def quack(self):\n        return \"I'm quacking like a duck!\"\n\nclass RubberDuck:\n    def quack(self):\n        return \"Squeak!\"\n\ndef make_it_quack(thing):\n    print(thing.quack())   # works for any object with .quack()\n\nmake_it_quack(Duck())        # Quack!\nmake_it_quack(Person())      # I'm quacking like a duck!\nmake_it_quack(RubberDuck())  # Squeak!\n`);copyBtnbtn_dd9e4d004f424d33a4dff26cb03c494e.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_dd9e4d004f424d33a4dff26cb03c494e.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-python"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Any object with a .quack() method works here &#8212;
+<pre class="src src-python"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Any object with a .quack() method works here &#8212;
 </span><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">no shared base class or interface required
 </span><span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">class</span> <span style="color: #11c777;">Duck</span>:
     <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">def</span> <span style="color: var(--function-clr-name); background-color: var(--function-bg-name);">quack</span>(<span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">self</span>):
@@ -926,58 +926,58 @@ let res = copyTextToClipboard(`# Any object with a .quack() method works here �
 make_it_quack(Duck())        <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Quack!
 </span>make_it_quack(Person())      <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">I'm quacking like a duck!
 </span>make_it_quack(RubberDuck())  <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Squeak!</span>
-</pre>
+</code></pre>
 </div></div>
 </div>
-<div id="outline-container-org4ee6bac" class="outline-3">
-<h3 id="org4ee6bac">File-like objects</h3>
-<div class="outline-text-3" id="text-org4ee6bac">
+<div id="outline-container-org6d16865" class="outline-3">
+<h3 id="org6d16865">File-like objects</h3>
+<div class="outline-text-3" id="text-org6d16865">
 <p>
 The standard library accepts any object that has <code>.read()</code> and
 <code>.write()</code> methods — not just actual <code>File</code> objects:
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_954286d94e3c492cb9bcdfda97065c35>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_ee4eb2d409664a96946bcfa39e7e219c>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_954286d94e3c492cb9bcdfda97065c35=document.querySelector('button[name=btn_954286d94e3c492cb9bcdfda97065c35]');
-copyBtnbtn_954286d94e3c492cb9bcdfda97065c35.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`import io\nimport json\n\n# json.dump() accepts any file-like object\nbuffer = io.StringIO()           # in-memory string buffer, not a file\njson.dump({\"key\": \"value\"}, buffer)\ncontent = buffer.getvalue()\n\n# Same function works with a real file, a StringIO, a network socket,\n# a gzip file — any object that has .write()\n`);copyBtnbtn_954286d94e3c492cb9bcdfda97065c35.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_954286d94e3c492cb9bcdfda97065c35.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_ee4eb2d409664a96946bcfa39e7e219c=document.querySelector('button[name=btn_ee4eb2d409664a96946bcfa39e7e219c]');
+copyBtnbtn_ee4eb2d409664a96946bcfa39e7e219c.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`import io\nimport json\n\n# json.dump() accepts any file-like object\nbuffer = io.StringIO()           # in-memory string buffer, not a file\njson.dump({\"key\": \"value\"}, buffer)\ncontent = buffer.getvalue()\n\n# Same function works with a real file, a StringIO, a network socket,\n# a gzip file — any object that has .write()\n`);copyBtnbtn_ee4eb2d409664a96946bcfa39e7e219c.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_ee4eb2d409664a96946bcfa39e7e219c.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-python"><span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">import</span> io
+<pre class="src src-python"><code><span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">import</span> io
 <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">import</span> json
 
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">json.dump() accepts any file-like object
-</span><span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">buffer</span> <span style="color: #ffffff;">=</span> io.StringIO()           <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">in-memory string buffer, not a file
-</span>json.dump({<span style="color: var(--clr-string); background-color: var(--bg-string);">"key"</span>: <span style="color: var(--clr-string); background-color: var(--bg-string);">"value"</span>}, <span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">buffer</span>)
-<span style="color: var(--clr-variable); background-color: var(--bg-variable);">content</span> <span style="color: #ffffff;">=</span> <span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">buffer</span>.getvalue()
+</span><span style="color: var(--clr-variable); background-color: var(--bg-variable);">buffer</span> <span style="color: #ffffff;">=</span> io.StringIO()           <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">in-memory string buffer, not a file
+</span>json.dump({<span style="color: var(--clr-string); background-color: var(--bg-string);">"key"</span>: <span style="color: var(--clr-string); background-color: var(--bg-string);">"value"</span>}, buffer)
+<span style="color: var(--clr-variable); background-color: var(--bg-variable);">content</span> <span style="color: #ffffff;">=</span> buffer.getvalue()
 
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Same function works with a real file, a StringIO, a network socket,
 </span><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">a gzip file &#8212; any object that has .write()</span>
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-orgeef7371" class="outline-3">
-<h3 id="orgeef7371">Iteration protocol</h3>
-<div class="outline-text-3" id="text-orgeef7371">
+<div id="outline-container-orge55310c" class="outline-3">
+<h3 id="orge55310c">Iteration protocol</h3>
+<div class="outline-text-3" id="text-orge55310c">
 <p>
 <code>for x in thing</code> works on any object implementing <code>__iter__</code>
 and <code>__next__</code> — not just lists or tuples:
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_0c91928d517b41f8aecdc7fc82745d6a>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_da11b1ecdb60419ea25a25246c76bb66>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_0c91928d517b41f8aecdc7fc82745d6a=document.querySelector('button[name=btn_0c91928d517b41f8aecdc7fc82745d6a]');
-copyBtnbtn_0c91928d517b41f8aecdc7fc82745d6a.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`class Countdown:\n    def __init__(self, n):\n        self.n = n\n\n    def __iter__(self):\n        return self\n\n    def __next__(self):\n        if self.n <= 0:\n            raise StopIteration\n        self.n -= 1\n        return self.n + 1\n\nfor n in Countdown(3):\n    print(n)   # 3, 2, 1\n`);copyBtnbtn_0c91928d517b41f8aecdc7fc82745d6a.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_0c91928d517b41f8aecdc7fc82745d6a.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_da11b1ecdb60419ea25a25246c76bb66=document.querySelector('button[name=btn_da11b1ecdb60419ea25a25246c76bb66]');
+copyBtnbtn_da11b1ecdb60419ea25a25246c76bb66.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`class Countdown:\n    def __init__(self, n):\n        self.n = n\n\n    def __iter__(self):\n        return self\n\n    def __next__(self):\n        if self.n <= 0:\n            raise StopIteration\n        self.n -= 1\n        return self.n + 1\n\nfor n in Countdown(3):\n    print(n)   # 3, 2, 1\n`);copyBtnbtn_da11b1ecdb60419ea25a25246c76bb66.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_da11b1ecdb60419ea25a25246c76bb66.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-python"><span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">class</span> <span style="color: #11c777;">Countdown</span>:
+<pre class="src src-python"><code><span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">class</span> <span style="color: #11c777;">Countdown</span>:
     <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">def</span> <span style="color: var(--function-clr-name); background-color: var(--function-bg-name);">__init__</span>(<span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">self</span>, n):
         <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">self</span>.<span style="color: var(--clr-variable); background-color: var(--bg-variable);">n</span> <span style="color: #ffffff;">=</span> n
 
@@ -992,14 +992,14 @@ let res = copyTextToClipboard(`class Countdown:\n    def __init__(self, n):\n   
 
 <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">for</span> n <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">in</span> Countdown(3):
     <span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">print</span>(n)   <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">3, 2, 1</span>
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
 </div>
-<div id="outline-container-org7cfd791" class="outline-2">
-<h2 id="org7cfd791">EAFP vs LBYL</h2>
-<div class="outline-text-2" id="text-org7cfd791">
+<div id="outline-container-orga180128" class="outline-2">
+<h2 id="orga180128">EAFP vs LBYL</h2>
+<div class="outline-text-2" id="text-orga180128">
 <p>
 Duck typing pairs naturally with <b>EAFP</b> (Easier to Ask Forgiveness
 than Permission) — try the operation and handle the failure —
@@ -1007,15 +1007,15 @@ rather than <b>LBYL</b> (Look Before You Leap) — check before acting:
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_d0f41bdbb16444e4a18d975fbaaff7c8>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_dfc370458a3645009fb17c6bf4a52bee>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_d0f41bdbb16444e4a18d975fbaaff7c8=document.querySelector('button[name=btn_d0f41bdbb16444e4a18d975fbaaff7c8]');
-copyBtnbtn_d0f41bdbb16444e4a18d975fbaaff7c8.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# LBYL — check type before using (un-Pythonic)\ndef process(obj):\n    if hasattr(obj, 'read'):\n        data = obj.read()\n\n# EAFP — just try it (Pythonic duck typing)\ndef process(obj):\n    try:\n        data = obj.read()\n    except AttributeError:\n        raise TypeError(f\"Expected file-like object, got {type(obj)}\")\n`);copyBtnbtn_d0f41bdbb16444e4a18d975fbaaff7c8.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_d0f41bdbb16444e4a18d975fbaaff7c8.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_dfc370458a3645009fb17c6bf4a52bee=document.querySelector('button[name=btn_dfc370458a3645009fb17c6bf4a52bee]');
+copyBtnbtn_dfc370458a3645009fb17c6bf4a52bee.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# LBYL — check type before using (un-Pythonic)\ndef process(obj):\n    if hasattr(obj, 'read'):\n        data = obj.read()\n\n# EAFP — just try it (Pythonic duck typing)\ndef process(obj):\n    try:\n        data = obj.read()\n    except AttributeError:\n        raise TypeError(f\"Expected file-like object, got {type(obj)}\")\n`);copyBtnbtn_dfc370458a3645009fb17c6bf4a52bee.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_dfc370458a3645009fb17c6bf4a52bee.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-python"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">LBYL &#8212; check type before using (un-Pythonic)
+<pre class="src src-python"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">LBYL &#8212; check type before using (un-Pythonic)
 </span><span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">def</span> <span style="color: var(--function-clr-name); background-color: var(--function-bg-name);">process</span>(obj):
     <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">if</span> <span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">hasattr</span>(obj, <span style="color: var(--clr-string); background-color: var(--bg-string);">'read'</span>):
         <span style="color: var(--clr-variable); background-color: var(--bg-variable);">data</span> <span style="color: #ffffff;">=</span> obj.read()
@@ -1026,13 +1026,13 @@ let res = copyTextToClipboard(`# LBYL — check type before using (un-Pythonic)\
         <span style="color: var(--clr-variable); background-color: var(--bg-variable);">data</span> <span style="color: #ffffff;">=</span> obj.read()
     <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">except</span> <span style="color: #11c777;">AttributeError</span>:
         <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">raise</span> <span style="color: #11c777;">TypeError</span>(f<span style="color: var(--clr-string); background-color: var(--bg-string);">"Expected file-like object, got </span>{<span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">type</span>(obj)}<span style="color: var(--clr-string); background-color: var(--bg-string);">"</span>)
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-orgd68d1a1" class="outline-2">
-<h2 id="orgd68d1a1">Structural Typing with Protocol (Python 3.8+)</h2>
-<div class="outline-text-2" id="text-orgd68d1a1">
+<div id="outline-container-org99d45f3" class="outline-2">
+<h2 id="org99d45f3">Structural Typing with Protocol (Python 3.8+)</h2>
+<div class="outline-text-2" id="text-org99d45f3">
 <p>
 When type hints are needed but inheritance is not, <code>Protocol</code>
 formalises duck typing statically — the type checker verifies
@@ -1040,15 +1040,15 @@ structural compatibility without requiring explicit inheritance:
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_3c23fcc13e3043cd86a0260e871e2622>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_1fd812200b1e4601a32a2ec3ae7f79b4>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_3c23fcc13e3043cd86a0260e871e2622=document.querySelector('button[name=btn_3c23fcc13e3043cd86a0260e871e2622]');
-copyBtnbtn_3c23fcc13e3043cd86a0260e871e2622.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`from typing import Protocol\n\nclass Quackable(Protocol):\n    def quack(self) -> str: ...\n\nclass Duck:\n    def quack(self) -> str:\n        return \"Quack!\"\n\nclass Person:\n    def quack(self) -> str:\n        return \"I'm quacking!\"\n\ndef make_quack(thing: Quackable) -> None:\n    print(thing.quack())\n\n# Both work — neither inherits from Quackable\nmake_quack(Duck())\nmake_quack(Person())\n`);copyBtnbtn_3c23fcc13e3043cd86a0260e871e2622.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_3c23fcc13e3043cd86a0260e871e2622.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_1fd812200b1e4601a32a2ec3ae7f79b4=document.querySelector('button[name=btn_1fd812200b1e4601a32a2ec3ae7f79b4]');
+copyBtnbtn_1fd812200b1e4601a32a2ec3ae7f79b4.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`from typing import Protocol\n\nclass Quackable(Protocol):\n    def quack(self) -> str: ...\n\nclass Duck:\n    def quack(self) -> str:\n        return \"Quack!\"\n\nclass Person:\n    def quack(self) -> str:\n        return \"I'm quacking!\"\n\ndef make_quack(thing: Quackable) -> None:\n    print(thing.quack())\n\n# Both work — neither inherits from Quackable\nmake_quack(Duck())\nmake_quack(Person())\n`);copyBtnbtn_1fd812200b1e4601a32a2ec3ae7f79b4.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_1fd812200b1e4601a32a2ec3ae7f79b4.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-python"><span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">from</span> typing <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">import</span> Protocol
+<pre class="src src-python"><code><span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">from</span> typing <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">import</span> Protocol
 
 <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">class</span> <span style="color: #11c777;">Quackable</span>(Protocol):
     <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">def</span> <span style="color: var(--function-clr-name); background-color: var(--function-bg-name);">quack</span>(<span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">self</span>) <span style="color: #ffffff;">-&gt;</span> <span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">str</span>: ...
@@ -1067,7 +1067,7 @@ let res = copyTextToClipboard(`from typing import Protocol\n\nclass Quackable(Pr
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Both work &#8212; neither inherits from Quackable
 </span>make_quack(Duck())
 make_quack(Person())
-</pre>
+</code></pre>
 </div></div>
 
 <p>
@@ -1076,9 +1076,9 @@ of both worlds when working in a typed codebase.
 </p>
 </div>
 </div>
-<div id="outline-container-org73e4491" class="outline-2">
-<h2 id="org73e4491">Trade-offs</h2>
-<div class="outline-text-2" id="text-org73e4491">
+<div id="outline-container-org0e5b8d9" class="outline-2">
+<h2 id="org0e5b8d9">Trade-offs</h2>
+<div class="outline-text-2" id="text-org0e5b8d9">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
 
@@ -1117,9 +1117,9 @@ of both worlds when working in a typed codebase.
 </table>
 </div>
 </div>
-<div id="outline-container-orgdc6bc5c" class="outline-2">
-<h2 id="orgdc6bc5c">Tips</h2>
-<div class="outline-text-2" id="text-orgdc6bc5c">
+<div id="outline-container-org4479722" class="outline-2">
+<h2 id="org4479722">Tips</h2>
+<div class="outline-text-2" id="text-org4479722">
 <ul class="org-ul">
 <li><code>Protocol</code> is the modern solution to the "what does this
 function actually need?" problem — document implicit duck

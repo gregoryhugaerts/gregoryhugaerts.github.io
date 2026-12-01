@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-08-07 Fri 15:44 -->
+<!-- 2026-12-01 Tue 21:28 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Enums in Rust</title>
@@ -868,31 +868,31 @@ pre {
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org926e139">Enums in Rust</a>
+<li><a href="#orgd3eb6ed">Enums in Rust</a>
 <ul>
-<li><a href="#orgd0520ae">Core Concepts</a></li>
-<li><a href="#org011be24">Defining an Enum</a></li>
-<li><a href="#org3ce72e8">Instantiating Enum Variants</a></li>
-<li><a href="#orgefac3d0">Using Enums with Match</a></li>
-<li><a href="#org158dc5e">The Option Enum</a></li>
-<li><a href="#org5e98097">The Result&lt;T, E&gt; Enum</a></li>
-<li><a href="#orgd49bc4c">Methods on Enums</a></li>
-<li><a href="#org94f0a71">Key Advantages of Enums</a></li>
+<li><a href="#org2e54337">Core Concepts</a></li>
+<li><a href="#org7fe73c3">Defining an Enum</a></li>
+<li><a href="#org0aab7d9">Instantiating Enum Variants</a></li>
+<li><a href="#orgb35e831">Using Enums with Match</a></li>
+<li><a href="#org1d17d48">The Option Enum</a></li>
+<li><a href="#orgd099f22">The Result&lt;T, E&gt; Enum</a></li>
+<li><a href="#orgde19ccb">Methods on Enums</a></li>
+<li><a href="#orgd4a3ce7">Key Advantages of Enums</a></li>
 </ul>
 </li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org926e139" class="outline-2">
-<h2 id="org926e139">Enums in Rust</h2>
-<div class="outline-text-2" id="text-org926e139">
+<div id="outline-container-orgd3eb6ed" class="outline-2">
+<h2 id="orgd3eb6ed">Enums in Rust</h2>
+<div class="outline-text-2" id="text-orgd3eb6ed">
 <p>
 In Rust, <b>enums</b> (enumerations) are custom data types that allow you to define a type by enumerating its possible values, known as "variants." Unlike structs, which represent a "product type" (an instance has <i>all</i> its defined fields), enums represent a "sum type" (an instance is <i>one of</i> its defined variants). This makes enums incredibly powerful for representing data that can take one of several different forms.
 </p>
 </div>
-<div id="outline-container-orgd0520ae" class="outline-3">
-<h3 id="orgd0520ae">Core Concepts</h3>
-<div class="outline-text-3" id="text-orgd0520ae">
+<div id="outline-container-org2e54337" class="outline-3">
+<h3 id="org2e54337">Core Concepts</h3>
+<div class="outline-text-3" id="text-org2e54337">
 <ul class="org-ul">
 <li><b>Variants:</b> Each possible value an enum can take is called a variant.</li>
 <li><b>Associated Data:</b> Crucially, each enum variant can optionally have data associated with it. This data can be:
@@ -907,70 +907,70 @@ In Rust, <b>enums</b> (enumerations) are custom data types that allow you to def
 </ul>
 </div>
 </div>
-<div id="outline-container-org011be24" class="outline-3">
-<h3 id="org011be24">Defining an Enum</h3>
-<div class="outline-text-3" id="text-org011be24">
+<div id="outline-container-org7fe73c3" class="outline-3">
+<h3 id="org7fe73c3">Defining an Enum</h3>
+<div class="outline-text-3" id="text-org7fe73c3">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_6d8ffc36b4ef404ba9fe2acaaafbb6ec>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_5298e38372be47d1addb232ab78b5864>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_6d8ffc36b4ef404ba9fe2acaaafbb6ec=document.querySelector('button[name=btn_6d8ffc36b4ef404ba9fe2acaaafbb6ec]');
-copyBtnbtn_6d8ffc36b4ef404ba9fe2acaaafbb6ec.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`// Example: A Message enum representing different kinds of messages\nenum Message {\n    Quit, // Unit-like variant (no data)\n    Move { x: i32, y: i32 }, // Struct-like variant (named fields)\n    Write(String), // Tuple-like variant (unnamed data)\n    ChangeColor(i32, i32, i32), // Another tuple-like variant\n}\n`);copyBtnbtn_6d8ffc36b4ef404ba9fe2acaaafbb6ec.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_6d8ffc36b4ef404ba9fe2acaaafbb6ec.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_5298e38372be47d1addb232ab78b5864=document.querySelector('button[name=btn_5298e38372be47d1addb232ab78b5864]');
+copyBtnbtn_5298e38372be47d1addb232ab78b5864.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`// Example: A Message enum representing different kinds of messages\nenum Message {\n    Quit, // Unit-like variant (no data)\n    Move { x: i32, y: i32 }, // Struct-like variant (named fields)\n    Write(String), // Tuple-like variant (unnamed data)\n    ChangeColor(i32, i32, i32), // Another tuple-like variant\n}\n`);copyBtnbtn_5298e38372be47d1addb232ab78b5864.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_5298e38372be47d1addb232ab78b5864.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-rust">// Example: A Message enum representing different kinds of messages
+<pre class="src src-rust"><code>// Example: A Message enum representing different kinds of messages
 enum Message {
     Quit, // Unit-like variant (no data)
     Move { x: i32, y: i32 }, // Struct-like variant (named fields)
     Write(String), // Tuple-like variant (unnamed data)
     ChangeColor(i32, i32, i32), // Another tuple-like variant
 }
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org3ce72e8" class="outline-3">
-<h3 id="org3ce72e8">Instantiating Enum Variants</h3>
-<div class="outline-text-3" id="text-org3ce72e8">
+<div id="outline-container-org0aab7d9" class="outline-3">
+<h3 id="org0aab7d9">Instantiating Enum Variants</h3>
+<div class="outline-text-3" id="text-org0aab7d9">
 <p>
 You create instances of enum variants using the enum name followed by:: and the variant name, along with any associated data.
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_fc5924c36fc949e2abfb6990f137d10a>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_2d32290b09a844a98700d04a770990a1>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_fc5924c36fc949e2abfb6990f137d10a=document.querySelector('button[name=btn_fc5924c36fc949e2abfb6990f137d10a]');
-copyBtnbtn_fc5924c36fc949e2abfb6990f137d10a.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`let m1 = Message::Quit;\nlet m2 = Message::Move { x: 10, y: 20 };\nlet m3 = Message::Write(String::from(\"hello\"));\nlet m4 = Message::ChangeColor(255, 0, 0);\n`);copyBtnbtn_fc5924c36fc949e2abfb6990f137d10a.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_fc5924c36fc949e2abfb6990f137d10a.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_2d32290b09a844a98700d04a770990a1=document.querySelector('button[name=btn_2d32290b09a844a98700d04a770990a1]');
+copyBtnbtn_2d32290b09a844a98700d04a770990a1.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`let m1 = Message::Quit;\nlet m2 = Message::Move { x: 10, y: 20 };\nlet m3 = Message::Write(String::from(\"hello\"));\nlet m4 = Message::ChangeColor(255, 0, 0);\n`);copyBtnbtn_2d32290b09a844a98700d04a770990a1.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_2d32290b09a844a98700d04a770990a1.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-rust">let m1 = Message::Quit;
+<pre class="src src-rust"><code>let m1 = Message::Quit;
 let m2 = Message::Move { x: 10, y: 20 };
 let m3 = Message::Write(String::from("hello"));
 let m4 = Message::ChangeColor(255, 0, 0);
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-orgefac3d0" class="outline-3">
-<h3 id="orgefac3d0">Using Enums with Match</h3>
-<div class="outline-text-3" id="text-orgefac3d0">
+<div id="outline-container-orgb35e831" class="outline-3">
+<h3 id="orgb35e831">Using Enums with Match</h3>
+<div class="outline-text-3" id="text-orgb35e831">
 <p>
 The match expression is the most common way to destructure enum values and execute code based on their variant.
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_7cc9d2c3b8e942c7b592a8de29b49767>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_5d2b8742c2e24ee8b070d4c809f59561>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_7cc9d2c3b8e942c7b592a8de29b49767=document.querySelector('button[name=btn_7cc9d2c3b8e942c7b592a8de29b49767]');
-copyBtnbtn_7cc9d2c3b8e942c7b592a8de29b49767.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`fn process_message(msg: Message) {\n    match msg {\n        Message::Quit => {\n            println!(\"The Quit variant has no data.\");\n        }\n        Message::Move { x, y } => { // Destructure named fields\n            println!(\"Move to x: {}, y: {}\", x, y);\n        }\n        Message::Write(text) => { // Destructure tuple data\n            println!(\"Text message: {}\", text);\n        }\n        Message::ChangeColor(r, g, b) => { // Destructure tuple data\n            println!(\"Change color to R:{}, G:{}, B:{}\", r, g, b);\n        }\n    }\n}\n\n// Example usage:\nprocess_message(Message::Move { x: 5, y: 8 });\nprocess_message(Message::Write(String::from(\"Hello Rust!\")));\n`);copyBtnbtn_7cc9d2c3b8e942c7b592a8de29b49767.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_7cc9d2c3b8e942c7b592a8de29b49767.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_5d2b8742c2e24ee8b070d4c809f59561=document.querySelector('button[name=btn_5d2b8742c2e24ee8b070d4c809f59561]');
+copyBtnbtn_5d2b8742c2e24ee8b070d4c809f59561.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`fn process_message(msg: Message) {\n    match msg {\n        Message::Quit => {\n            println!(\"The Quit variant has no data.\");\n        }\n        Message::Move { x, y } => { // Destructure named fields\n            println!(\"Move to x: {}, y: {}\", x, y);\n        }\n        Message::Write(text) => { // Destructure tuple data\n            println!(\"Text message: {}\", text);\n        }\n        Message::ChangeColor(r, g, b) => { // Destructure tuple data\n            println!(\"Change color to R:{}, G:{}, B:{}\", r, g, b);\n        }\n    }\n}\n\n// Example usage:\nprocess_message(Message::Move { x: 5, y: 8 });\nprocess_message(Message::Write(String::from(\"Hello Rust!\")));\n`);copyBtnbtn_5d2b8742c2e24ee8b070d4c809f59561.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_5d2b8742c2e24ee8b070d4c809f59561.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-rust">fn process_message(msg: Message) {
+<pre class="src src-rust"><code>fn process_message(msg: Message) {
     match msg {
         Message::Quit =&gt; {
             println!("The Quit variant has no data.");
@@ -990,27 +990,27 @@ let res = copyTextToClipboard(`fn process_message(msg: Message) {\n    match msg
 // Example usage:
 process_message(Message::Move { x: 5, y: 8 });
 process_message(Message::Write(String::from("Hello Rust!")));
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org158dc5e" class="outline-3">
-<h3 id="org158dc5e">The Option Enum</h3>
-<div class="outline-text-3" id="text-org158dc5e">
+<div id="outline-container-org1d17d48" class="outline-3">
+<h3 id="org1d17d48">The Option Enum</h3>
+<div class="outline-text-3" id="text-org1d17d48">
 <p>
 One of the most important and frequently used enums in Rust is Option, which handles the presence or absence of a value. It's how Rust explicitly manages nullability, preventing "null pointer dereference" errors common in other languages.
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_5497b8b441ea4dff86e132b581adbe52>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_5efc81fc0fc04dd0880397d167b3badd>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_5497b8b441ea4dff86e132b581adbe52=document.querySelector('button[name=btn_5497b8b441ea4dff86e132b581adbe52]');
-copyBtnbtn_5497b8b441ea4dff86e132b581adbe52.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`enum Option<T> {\n    None, // Represents no value\n    Some(T), // Represents a value of type T\n}\n\n// Example usage:\nlet some_number = Some(5); // An Option holding an integer\nlet some_string = Some(\"a string\"); // An Option holding a string slice\nlet absent_number: Option<i32> = None; // An Option holding no value\n\n// Using match with Option:\nmatch some_number {\n    Some(number) => println!(\"There is a number: {}\", number),\n    None => println!(\"There is no number.\"),\n}\n`);copyBtnbtn_5497b8b441ea4dff86e132b581adbe52.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_5497b8b441ea4dff86e132b581adbe52.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_5efc81fc0fc04dd0880397d167b3badd=document.querySelector('button[name=btn_5efc81fc0fc04dd0880397d167b3badd]');
+copyBtnbtn_5efc81fc0fc04dd0880397d167b3badd.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`enum Option<T> {\n    None, // Represents no value\n    Some(T), // Represents a value of type T\n}\n\n// Example usage:\nlet some_number = Some(5); // An Option holding an integer\nlet some_string = Some(\"a string\"); // An Option holding a string slice\nlet absent_number: Option<i32> = None; // An Option holding no value\n\n// Using match with Option:\nmatch some_number {\n    Some(number) => println!(\"There is a number: {}\", number),\n    None => println!(\"There is no number.\"),\n}\n`);copyBtnbtn_5efc81fc0fc04dd0880397d167b3badd.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_5efc81fc0fc04dd0880397d167b3badd.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-rust">enum Option&lt;T&gt; {
+<pre class="src src-rust"><code>enum Option&lt;T&gt; {
     None, // Represents no value
     Some(T), // Represents a value of type T
 }
@@ -1025,51 +1025,51 @@ match some_number {
     Some(number) =&gt; println!("There is a number: {}", number),
     None =&gt; println!("There is no number."),
 }
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org5e98097" class="outline-3">
-<h3 id="org5e98097">The Result&lt;T, E&gt; Enum</h3>
-<div class="outline-text-3" id="text-org5e98097">
+<div id="outline-container-orgd099f22" class="outline-3">
+<h3 id="orgd099f22">The Result&lt;T, E&gt; Enum</h3>
+<div class="outline-text-3" id="text-orgd099f22">
 <p>
 Another crucial enum is Result&lt;T, E&gt;, used for error handling. It represents either a successful outcome (Ok(T)) or a failure (Err(E)).
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_f5a2f09c701e4123b3b3208deab7560c>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_8ad84dd00bbd4f0a8cb74023372746ab>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_f5a2f09c701e4123b3b3208deab7560c=document.querySelector('button[name=btn_f5a2f09c701e4123b3b3208deab7560c]');
-copyBtnbtn_f5a2f09c701e4123b3b3208deab7560c.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`enum Result<T, E> {\n    Ok(T),    // Represents a successful value of type T\n    Err(E),   // Represents an error value of type E\n}\n`);copyBtnbtn_f5a2f09c701e4123b3b3208deab7560c.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_f5a2f09c701e4123b3b3208deab7560c.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_8ad84dd00bbd4f0a8cb74023372746ab=document.querySelector('button[name=btn_8ad84dd00bbd4f0a8cb74023372746ab]');
+copyBtnbtn_8ad84dd00bbd4f0a8cb74023372746ab.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`enum Result<T, E> {\n    Ok(T),    // Represents a successful value of type T\n    Err(E),   // Represents an error value of type E\n}\n`);copyBtnbtn_8ad84dd00bbd4f0a8cb74023372746ab.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_8ad84dd00bbd4f0a8cb74023372746ab.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-rust">enum Result&lt;T, E&gt; {
+<pre class="src src-rust"><code>enum Result&lt;T, E&gt; {
     Ok(T),    // Represents a successful value of type T
     Err(E),   // Represents an error value of type E
 }
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-orgd49bc4c" class="outline-3">
-<h3 id="orgd49bc4c">Methods on Enums</h3>
-<div class="outline-text-3" id="text-orgd49bc4c">
+<div id="outline-container-orgde19ccb" class="outline-3">
+<h3 id="orgde19ccb">Methods on Enums</h3>
+<div class="outline-text-3" id="text-orgde19ccb">
 <p>
 Like <a href="20260206T060643--structs-in-rust__concept_programming_rust.html">Structs in Rust</a>, enums can have methods defined in an impl block.
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_5152c94baa44423c9da406e79bf8d946>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_a52bd148ba0842a9bdd965b92c456654>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_5152c94baa44423c9da406e79bf8d946=document.querySelector('button[name=btn_5152c94baa44423c9da406e79bf8d946]');
-copyBtnbtn_5152c94baa44423c9da406e79bf8d946.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`impl Message {\n\n    fn call(&self) {\n\n        // Method implementation depends on the variant\n\n        match self {\n\n            Message::Write(text) => println!(\"Calling with text: {}\", text),\n\n            _ => println!(\"Calling with other message type.\"), // Wildcard for other variants\n\n        }\n\n    }\n\n}\n\nlet msg_write = Message::Write(String::from(\"Hello from method!\"));\n\nmsg_write.call();\n`);copyBtnbtn_5152c94baa44423c9da406e79bf8d946.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_5152c94baa44423c9da406e79bf8d946.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_a52bd148ba0842a9bdd965b92c456654=document.querySelector('button[name=btn_a52bd148ba0842a9bdd965b92c456654]');
+copyBtnbtn_a52bd148ba0842a9bdd965b92c456654.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`impl Message {\n\n    fn call(&self) {\n\n        // Method implementation depends on the variant\n\n        match self {\n\n            Message::Write(text) => println!(\"Calling with text: {}\", text),\n\n            _ => println!(\"Calling with other message type.\"), // Wildcard for other variants\n\n        }\n\n    }\n\n}\n\nlet msg_write = Message::Write(String::from(\"Hello from method!\"));\n\nmsg_write.call();\n`);copyBtnbtn_a52bd148ba0842a9bdd965b92c456654.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_a52bd148ba0842a9bdd965b92c456654.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-rust">impl Message {
+<pre class="src src-rust"><code>impl Message {
 
     fn call(&amp;self) {
 
@@ -1090,13 +1090,13 @@ let res = copyTextToClipboard(`impl Message {\n\n    fn call(&self) {\n\n       
 let msg_write = Message::Write(String::from("Hello from method!"));
 
 msg_write.call();
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org94f0a71" class="outline-3">
-<h3 id="org94f0a71">Key Advantages of Enums</h3>
-<div class="outline-text-3" id="text-org94f0a71">
+<div id="outline-container-orgd4a3ce7" class="outline-3">
+<h3 id="orgd4a3ce7">Key Advantages of Enums</h3>
+<div class="outline-text-3" id="text-orgd4a3ce7">
 <ul class="org-ul">
 <li>Type Safety for Diverse Data: Allows a variable to strictly be one of a defined set of values, each potentially carrying different associated data.</li>
 <li>Eliminates Null Pointers (Option): Forces developers to explicitly handle the possibility of a value being absent, making code more robust.</li>

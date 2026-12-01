@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-08-07 Fri 15:45 -->
+<!-- 2026-12-01 Tue 21:29 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>smbclient</title>
@@ -868,15 +868,15 @@ pre {
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org0db7b9f">Enumerating Available Shares</a></li>
-<li><a href="#orgd2f8103">Connecting to a Share</a>
+<li><a href="#org6e183df">Enumerating Available Shares</a></li>
+<li><a href="#org702404b">Connecting to a Share</a>
 <ul>
-<li><a href="#org42fd5b9">Common Interactive Commands</a></li>
+<li><a href="#org4e09e16">Common Interactive Commands</a></li>
 </ul>
 </li>
-<li><a href="#orgff7a902">Non-Interactive / Scripted Usage</a></li>
-<li><a href="#orgd21a8e2">Enumerating with Null Sessions</a></li>
-<li><a href="#org03f6201">Tips</a></li>
+<li><a href="#org3f50059">Non-Interactive / Scripted Usage</a></li>
+<li><a href="#org3b5b779">Enumerating with Null Sessions</a></li>
+<li><a href="#org0fcb4ea">Tips</a></li>
 </ul>
 </div>
 </div>
@@ -894,19 +894,19 @@ Related: <a href="20260327T190647--active-directory__concept.html">Active Direct
          <a href="20260314T005750--snaffler__cybersecurity_tool.html">Snaffler</a>
          <a href="20260611T063829--file-transfers__cybersecurity_pentesting_technique.html">File Transfers</a>
 </p>
-<div id="outline-container-org0db7b9f" class="outline-2">
-<h2 id="org0db7b9f">Enumerating Available Shares</h2>
-<div class="outline-text-2" id="text-org0db7b9f">
+<div id="outline-container-org6e183df" class="outline-2">
+<h2 id="org6e183df">Enumerating Available Shares</h2>
+<div class="outline-text-2" id="text-org6e183df">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_cad7cf1d7ca74046b193255bbfba1da8>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_c8a569e060374760b2522cee9f2c675d>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_cad7cf1d7ca74046b193255bbfba1da8=document.querySelector('button[name=btn_cad7cf1d7ca74046b193255bbfba1da8]');
-copyBtnbtn_cad7cf1d7ca74046b193255bbfba1da8.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# List shares on a target — anonymous/null session\nsmbclient -L //10.10.10.10/ -N\n\n# List shares with credentials\nsmbclient -L //10.10.10.10/ -U 'username%password'\n\n# Against a domain-joined target, specify the domain\nsmbclient -L //10.10.10.10/ -U 'DOMAIN\\username%password'\n`);copyBtnbtn_cad7cf1d7ca74046b193255bbfba1da8.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_cad7cf1d7ca74046b193255bbfba1da8.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_c8a569e060374760b2522cee9f2c675d=document.querySelector('button[name=btn_c8a569e060374760b2522cee9f2c675d]');
+copyBtnbtn_c8a569e060374760b2522cee9f2c675d.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# List shares on a target — anonymous/null session\nsmbclient -L //10.10.10.10/ -N\n\n# List shares with credentials\nsmbclient -L //10.10.10.10/ -U 'username%password'\n\n# Against a domain-joined target, specify the domain\nsmbclient -L //10.10.10.10/ -U 'DOMAIN\\username%password'\n`);copyBtnbtn_c8a569e060374760b2522cee9f2c675d.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_c8a569e060374760b2522cee9f2c675d.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">List shares on a target &#8212; anonymous/null session
+<pre class="src src-shell"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">List shares on a target &#8212; anonymous/null session
 </span>smbclient -L //10.10.10.10/ -N
 
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">List shares with credentials
@@ -914,7 +914,7 @@ let res = copyTextToClipboard(`# List shares on a target — anonymous/null sess
 
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Against a domain-joined target, specify the domain
 </span>smbclient -L //10.10.10.10/ -U <span style="color: var(--clr-string); background-color: var(--bg-string);">'DOMAIN\username%password'</span>
-</pre>
+</code></pre>
 </div></div>
 
 <p>
@@ -924,30 +924,30 @@ since misconfigured anonymous access is a common and fast win.
 </p>
 </div>
 </div>
-<div id="outline-container-orgd2f8103" class="outline-2">
-<h2 id="orgd2f8103">Connecting to a Share</h2>
-<div class="outline-text-2" id="text-orgd2f8103">
+<div id="outline-container-org702404b" class="outline-2">
+<h2 id="org702404b">Connecting to a Share</h2>
+<div class="outline-text-2" id="text-org702404b">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_560de583c2e74a06887d613e29f3dec1>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_55e979243bea457f9f420394b9ebf6b6>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_560de583c2e74a06887d613e29f3dec1=document.querySelector('button[name=btn_560de583c2e74a06887d613e29f3dec1]');
-copyBtnbtn_560de583c2e74a06887d613e29f3dec1.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Connect interactively to a specific share\nsmbclient //10.10.10.10/sharename -N\nsmbclient //10.10.10.10/sharename -U 'username%password'\n\n# Once connected, an interactive prompt accepts FTP-like commands:\n# ls, cd, get <file>, put <file>, mget *, prompt (toggle confirmation)\n`);copyBtnbtn_560de583c2e74a06887d613e29f3dec1.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_560de583c2e74a06887d613e29f3dec1.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_55e979243bea457f9f420394b9ebf6b6=document.querySelector('button[name=btn_55e979243bea457f9f420394b9ebf6b6]');
+copyBtnbtn_55e979243bea457f9f420394b9ebf6b6.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Connect interactively to a specific share\nsmbclient //10.10.10.10/sharename -N\nsmbclient //10.10.10.10/sharename -U 'username%password'\n\n# Once connected, an interactive prompt accepts FTP-like commands:\n# ls, cd, get <file>, put <file>, mget *, prompt (toggle confirmation)\n`);copyBtnbtn_55e979243bea457f9f420394b9ebf6b6.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_55e979243bea457f9f420394b9ebf6b6.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Connect interactively to a specific share
+<pre class="src src-shell"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Connect interactively to a specific share
 </span>smbclient //10.10.10.10/sharename -N
 smbclient //10.10.10.10/sharename -U <span style="color: var(--clr-string); background-color: var(--bg-string);">'username%password'</span>
 
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Once connected, an interactive prompt accepts FTP-like commands:
 </span><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">ls, cd, get &lt;file&gt;, put &lt;file&gt;, mget *, prompt (toggle confirmation)</span>
-</pre>
+</code></pre>
 </div></div>
 </div>
-<div id="outline-container-org42fd5b9" class="outline-3">
-<h3 id="org42fd5b9">Common Interactive Commands</h3>
-<div class="outline-text-3" id="text-org42fd5b9">
+<div id="outline-container-org4e09e16" class="outline-3">
+<h3 id="org4e09e16">Common Interactive Commands</h3>
+<div class="outline-text-3" id="text-org4e09e16">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
 
@@ -1007,24 +1007,24 @@ smbclient //10.10.10.10/sharename -U <span style="color: var(--clr-string); back
 </div>
 </div>
 </div>
-<div id="outline-container-orgff7a902" class="outline-2">
-<h2 id="orgff7a902">Non-Interactive / Scripted Usage</h2>
-<div class="outline-text-2" id="text-orgff7a902">
+<div id="outline-container-org3f50059" class="outline-2">
+<h2 id="org3f50059">Non-Interactive / Scripted Usage</h2>
+<div class="outline-text-2" id="text-org3f50059">
 <p>
 For automation or quick one-off retrieval without entering the
 interactive prompt:
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_41adf1ec4b004a199cb28292f42347c8>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_e4bdc744be3e43fe9a2c4c1cce15b4ab>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_41adf1ec4b004a199cb28292f42347c8=document.querySelector('button[name=btn_41adf1ec4b004a199cb28292f42347c8]');
-copyBtnbtn_41adf1ec4b004a199cb28292f42347c8.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Run a single command non-interactively\nsmbclient //10.10.10.10/sharename -N -c 'ls'\n\n# Download a specific file directly\nsmbclient //10.10.10.10/sharename -N -c 'get flag.txt'\n\n# Recursively download an entire share\nsmbclient //10.10.10.10/sharename -N -c 'prompt OFF; recurse ON; mget *'\n`);copyBtnbtn_41adf1ec4b004a199cb28292f42347c8.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_41adf1ec4b004a199cb28292f42347c8.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_e4bdc744be3e43fe9a2c4c1cce15b4ab=document.querySelector('button[name=btn_e4bdc744be3e43fe9a2c4c1cce15b4ab]');
+copyBtnbtn_e4bdc744be3e43fe9a2c4c1cce15b4ab.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Run a single command non-interactively\nsmbclient //10.10.10.10/sharename -N -c 'ls'\n\n# Download a specific file directly\nsmbclient //10.10.10.10/sharename -N -c 'get flag.txt'\n\n# Recursively download an entire share\nsmbclient //10.10.10.10/sharename -N -c 'prompt OFF; recurse ON; mget *'\n`);copyBtnbtn_e4bdc744be3e43fe9a2c4c1cce15b4ab.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_e4bdc744be3e43fe9a2c4c1cce15b4ab.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Run a single command non-interactively
+<pre class="src src-shell"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Run a single command non-interactively
 </span>smbclient //10.10.10.10/sharename -N -c <span style="color: var(--clr-string); background-color: var(--bg-string);">'ls'</span>
 
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Download a specific file directly
@@ -1032,13 +1032,13 @@ let res = copyTextToClipboard(`# Run a single command non-interactively\nsmbclie
 
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Recursively download an entire share
 </span>smbclient //10.10.10.10/sharename -N -c <span style="color: var(--clr-string); background-color: var(--bg-string);">'prompt OFF; recurse ON; mget *'</span>
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-orgd21a8e2" class="outline-2">
-<h2 id="orgd21a8e2">Enumerating with Null Sessions</h2>
-<div class="outline-text-2" id="text-orgd21a8e2">
+<div id="outline-container-org3b5b779" class="outline-2">
+<h2 id="org3b5b779">Enumerating with Null Sessions</h2>
+<div class="outline-text-2" id="text-org3b5b779">
 <p>
 A null session (no username/password) sometimes grants read access
 to shares that shouldn't be exposed — always worth checking early
@@ -1046,21 +1046,21 @@ in SMB enumeration:
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_cf01fb465591423f88a0b8ba04affc02>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_a92cf6c3ccbb4578b3a1cf11f1cb5f60>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_cf01fb465591423f88a0b8ba04affc02=document.querySelector('button[name=btn_cf01fb465591423f88a0b8ba04affc02]');
-copyBtnbtn_cf01fb465591423f88a0b8ba04affc02.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Full share listing with a null session\nsmbclient -L //10.10.10.10/ -N\n\n# If a share like IPC$ or a named share responds without error,\n# attempt to connect and browse\nsmbclient //10.10.10.10/IPC$ -N\n`);copyBtnbtn_cf01fb465591423f88a0b8ba04affc02.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_cf01fb465591423f88a0b8ba04affc02.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_a92cf6c3ccbb4578b3a1cf11f1cb5f60=document.querySelector('button[name=btn_a92cf6c3ccbb4578b3a1cf11f1cb5f60]');
+copyBtnbtn_a92cf6c3ccbb4578b3a1cf11f1cb5f60.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Full share listing with a null session\nsmbclient -L //10.10.10.10/ -N\n\n# If a share like IPC$ or a named share responds without error,\n# attempt to connect and browse\nsmbclient //10.10.10.10/IPC$ -N\n`);copyBtnbtn_a92cf6c3ccbb4578b3a1cf11f1cb5f60.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_a92cf6c3ccbb4578b3a1cf11f1cb5f60.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Full share listing with a null session
+<pre class="src src-shell"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Full share listing with a null session
 </span>smbclient -L //10.10.10.10/ -N
 
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">If a share like IPC$ or a named share responds without error,
 </span><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">attempt to connect and browse
 </span>smbclient //10.10.10.10/IPC$ -N
-</pre>
+</code></pre>
 </div></div>
 
 <p>
@@ -1070,9 +1070,9 @@ smbclient alone only covers the file-share angle.
 </p>
 </div>
 </div>
-<div id="outline-container-org03f6201" class="outline-2">
-<h2 id="org03f6201">Tips</h2>
-<div class="outline-text-2" id="text-org03f6201">
+<div id="outline-container-org0fcb4ea" class="outline-2">
+<h2 id="org0fcb4ea">Tips</h2>
+<div class="outline-text-2" id="text-org0fcb4ea">
 <ul class="org-ul">
 <li>Always try `-N` (anonymous) first before assuming credentials are
 required — misconfigured shares with anonymous read/write access

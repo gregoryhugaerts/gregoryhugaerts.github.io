@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-12-01 Tue 20:38 -->
+<!-- 2026-12-01 Tue 21:32 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Model Extraction and Model Inversion</title>
@@ -868,19 +868,19 @@ pre {
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org61a128e">Extraction vs. Inversion</a></li>
-<li><a href="#org5197a0a">Practical Execution</a></li>
-<li><a href="#orge75aabc">Defenses</a></li>
-<li><a href="#orgba33de7">Tips</a></li>
+<li><a href="#org731e1fa">Extraction vs. Inversion</a></li>
+<li><a href="#org6457fec">Practical Execution</a></li>
+<li><a href="#orgc75e6c7">Defenses</a></li>
+<li><a href="#orga78e8c6">Tips</a></li>
 </ul>
 </div>
 </div>
 <p>
 Model-based attacks target the intellectual property and encoded representations inside a deployed machine learning model through its inference interface. Model extraction replicates the target model's behavior into an unauthorized surrogate copy, whereas model inversion reconstructs sensitive training attributes or records directly from the model's learned parameters and output responses.
 </p>
-<div id="outline-container-org61a128e" class="outline-2">
-<h2 id="org61a128e">Extraction vs. Inversion</h2>
-<div class="outline-text-2" id="text-org61a128e">
+<div id="outline-container-org731e1fa" class="outline-2">
+<h2 id="org731e1fa">Extraction vs. Inversion</h2>
+<div class="outline-text-2" id="text-org731e1fa">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
 
@@ -924,17 +924,17 @@ Model-based attacks target the intellectual property and encoded representations
 </table>
 </div>
 </div>
-<div id="outline-container-org5197a0a" class="outline-2">
-<h2 id="org5197a0a">Practical Execution</h2>
-<div class="outline-text-2" id="text-org5197a0a">
+<div id="outline-container-org6457fec" class="outline-2">
+<h2 id="org6457fec">Practical Execution</h2>
+<div class="outline-text-2" id="text-org6457fec">
 <p>
 Model extraction operates similarly to knowledge distillation: an adversary systematically queries a proprietary API across diverse task distributions, records the input-output pairs (and token probability distributions if exposed), and trains a smaller open-weights student model on those pairs. For example, researchers demonstrated extracting functional approximations of commercial models into significantly smaller surrogates for roughly fifty dollars in API fees. Conversely, model inversion treats the model as a searchable knowledge store rather than a function to clone—iteratively refining partial prompts or inverting embedding vectors until outputs converge on specific, previously unknown training records such as employee clearance levels or private identifiers.
 </p>
 </div>
 </div>
-<div id="outline-container-orge75aabc" class="outline-2">
-<h2 id="orge75aabc">Defenses</h2>
-<div class="outline-text-2" id="text-orge75aabc">
+<div id="outline-container-orgc75e6c7" class="outline-2">
+<h2 id="orgc75e6c7">Defenses</h2>
+<div class="outline-text-2" id="text-orgc75e6c7">
 <ul class="org-ul">
 <li><b><b>Query Rate and Pattern Monitoring:</b></b> Detect systematic, high-entropy, or synthetic prompt distributions characteristic of automated distillation sweeps.</li>
 <li><b><b>Output Perturbation and Watermarking:</b></b> Inject subtle lexical watermarks or truncate top-k probability distributions to degrade surrogate training quality and prove model lineage.</li>
@@ -942,9 +942,9 @@ Model extraction operates similarly to knowledge distillation: an adversary syst
 </ul>
 </div>
 </div>
-<div id="outline-container-orgba33de7" class="outline-2">
-<h2 id="orgba33de7">Tips</h2>
-<div class="outline-text-2" id="text-orgba33de7">
+<div id="outline-container-orga78e8c6" class="outline-2">
+<h2 id="orga78e8c6">Tips</h2>
+<div class="outline-text-2" id="text-orga78e8c6">
 <ul class="org-ul">
 <li>Monitor API consumers for unusually broad, uniform prompt coverage across unrelated domains, which signals automated dataset harvesting for surrogate training.</li>
 <li>Never expose raw embedding vectors or full logit distributions externally unless strictly required by the application architecture.</li>

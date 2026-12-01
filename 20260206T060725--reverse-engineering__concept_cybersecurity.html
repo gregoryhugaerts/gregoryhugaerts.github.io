@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-08-07 Fri 15:45 -->
+<!-- 2026-12-01 Tue 21:29 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Reverse Engineering</title>
@@ -868,18 +868,18 @@ pre {
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orga4a4f46">Static vs Dynamic Analysis</a></li>
-<li><a href="#org39160d6">Key Techniques</a>
+<li><a href="#org9090b22">Static vs Dynamic Analysis</a></li>
+<li><a href="#org0ba812f">Key Techniques</a>
 <ul>
-<li><a href="#orga9bfe4b">Disassembly</a></li>
-<li><a href="#org5be54ee">Decompilation</a></li>
-<li><a href="#org02630c4">Debugging</a></li>
-<li><a href="#orga8be4fb">Strings Extraction</a></li>
+<li><a href="#org0e9411e">Disassembly</a></li>
+<li><a href="#org3276b59">Decompilation</a></li>
+<li><a href="#orga4bc5b1">Debugging</a></li>
+<li><a href="#org0fa4f7a">Strings Extraction</a></li>
 </ul>
 </li>
-<li><a href="#org2393123">Tools</a></li>
-<li><a href="#org018afe2">Obfuscation and Evasion</a></li>
-<li><a href="#org77b93e0">Tips</a></li>
+<li><a href="#orgc743760">Tools</a></li>
+<li><a href="#org41a0ae4">Obfuscation and Evasion</a></li>
+<li><a href="#org38cb8d1">Tips</a></li>
 </ul>
 </div>
 </div>
@@ -897,9 +897,9 @@ Related: <a href="20260314T005732--malware-analysis__concept_cybersecurity.html"
          <a href="20260213T111606--ghidra__cybersecurity_tool.html">Ghidra</a>
          <a href="20260314T005619--command-and-control-detection__concept_cybersecurity.html">Command and Control Detection</a>
 </p>
-<div id="outline-container-orga4a4f46" class="outline-2">
-<h2 id="orga4a4f46">Static vs Dynamic Analysis</h2>
-<div class="outline-text-2" id="text-orga4a4f46">
+<div id="outline-container-org9090b22" class="outline-2">
+<h2 id="org9090b22">Static vs Dynamic Analysis</h2>
+<div class="outline-text-2" id="text-org9090b22">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
 
@@ -948,38 +948,38 @@ See <a href="20260314T005732--malware-analysis__concept_cybersecurity.html">Malw
 </p>
 </div>
 </div>
-<div id="outline-container-org39160d6" class="outline-2">
-<h2 id="org39160d6">Key Techniques</h2>
-<div class="outline-text-2" id="text-org39160d6">
+<div id="outline-container-org0ba812f" class="outline-2">
+<h2 id="org0ba812f">Key Techniques</h2>
+<div class="outline-text-2" id="text-org0ba812f">
 </div>
-<div id="outline-container-orga9bfe4b" class="outline-3">
-<h3 id="orga9bfe4b">Disassembly</h3>
-<div class="outline-text-3" id="text-orga9bfe4b">
+<div id="outline-container-org0e9411e" class="outline-3">
+<h3 id="org0e9411e">Disassembly</h3>
+<div class="outline-text-3" id="text-org0e9411e">
 <p>
 Convert machine code to assembly language. Reveals the exact
 instructions the CPU executes.
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_b42fc7488d764407913157d462926041>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_c9bedc00eab842dc8e4e5c94dedead99>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_b42fc7488d764407913157d462926041=document.querySelector('button[name=btn_b42fc7488d764407913157d462926041]');
-copyBtnbtn_b42fc7488d764407913157d462926041.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`objdump -d binary           # Linux\n# Output: raw assembly instructions\n# 0x401000: push rbp\n# 0x401001: mov rbp, rsp\n`);copyBtnbtn_b42fc7488d764407913157d462926041.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_b42fc7488d764407913157d462926041.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_c9bedc00eab842dc8e4e5c94dedead99=document.querySelector('button[name=btn_c9bedc00eab842dc8e4e5c94dedead99]');
+copyBtnbtn_c9bedc00eab842dc8e4e5c94dedead99.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`objdump -d binary           # Linux\n# Output: raw assembly instructions\n# 0x401000: push rbp\n# 0x401001: mov rbp, rsp\n`);copyBtnbtn_c9bedc00eab842dc8e4e5c94dedead99.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_c9bedc00eab842dc8e4e5c94dedead99.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-text">objdump -d binary           # Linux
+<pre class="src src-text"><code>objdump -d binary           # Linux
 # Output: raw assembly instructions
 # 0x401000: push rbp
 # 0x401001: mov rbp, rsp
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org5be54ee" class="outline-3">
-<h3 id="org5be54ee">Decompilation</h3>
-<div class="outline-text-3" id="text-org5be54ee">
+<div id="outline-container-org3276b59" class="outline-3">
+<h3 id="org3276b59">Decompilation</h3>
+<div class="outline-text-3" id="text-org3276b59">
 <p>
 Convert assembly to higher-level pseudocode (C-like). Easier
 to read than raw assembly but less accurate than the original.
@@ -987,57 +987,57 @@ Ghidra's decompiler is the standard free tool.
 </p>
 </div>
 </div>
-<div id="outline-container-org02630c4" class="outline-3">
-<h3 id="org02630c4">Debugging</h3>
-<div class="outline-text-3" id="text-org02630c4">
+<div id="outline-container-orga4bc5b1" class="outline-3">
+<h3 id="orga4bc5b1">Debugging</h3>
+<div class="outline-text-3" id="text-orga4bc5b1">
 <p>
 Step through execution to observe register values, memory
 contents, and control flow at each instruction.
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_8cfbbaa29d284211b545e37c822d87c1>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_5919d933ed5a44b3972fecb0468b40ad>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_8cfbbaa29d284211b545e37c822d87c1=document.querySelector('button[name=btn_8cfbbaa29d284211b545e37c822d87c1]');
-copyBtnbtn_8cfbbaa29d284211b545e37c822d87c1.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`x64dbg (Windows) — GUI debugger, good for malware\ngdb (Linux)      — standard debugger\nWinDbg           — kernel-level debugging\n`);copyBtnbtn_8cfbbaa29d284211b545e37c822d87c1.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_8cfbbaa29d284211b545e37c822d87c1.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_5919d933ed5a44b3972fecb0468b40ad=document.querySelector('button[name=btn_5919d933ed5a44b3972fecb0468b40ad]');
+copyBtnbtn_5919d933ed5a44b3972fecb0468b40ad.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`x64dbg (Windows) — GUI debugger, good for malware\ngdb (Linux)      — standard debugger\nWinDbg           — kernel-level debugging\n`);copyBtnbtn_5919d933ed5a44b3972fecb0468b40ad.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_5919d933ed5a44b3972fecb0468b40ad.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-text">x64dbg (Windows) &#8212; GUI debugger, good for malware
+<pre class="src src-text"><code>x64dbg (Windows) &#8212; GUI debugger, good for malware
 gdb (Linux)      &#8212; standard debugger
 WinDbg           &#8212; kernel-level debugging
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-orga8be4fb" class="outline-3">
-<h3 id="orga8be4fb">Strings Extraction</h3>
-<div class="outline-text-3" id="text-orga8be4fb">
+<div id="outline-container-org0fa4f7a" class="outline-3">
+<h3 id="org0fa4f7a">Strings Extraction</h3>
+<div class="outline-text-3" id="text-org0fa4f7a">
 <p>
 Fast initial triage — reveals readable strings without
 executing the binary:
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_c6a1af538df14fb0b8bd6d3693c789f0>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_bebead575ddf46f5b15f9a0d5141c132>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_c6a1af538df14fb0b8bd6d3693c789f0=document.querySelector('button[name=btn_c6a1af538df14fb0b8bd6d3693c789f0]');
-copyBtnbtn_c6a1af538df14fb0b8bd6d3693c789f0.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`strings binary.exe | grep -Ei \"http|\\.exe|cmd|powershell|registry\"\nfloss binary.exe          # handles obfuscated/stack strings\n`);copyBtnbtn_c6a1af538df14fb0b8bd6d3693c789f0.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_c6a1af538df14fb0b8bd6d3693c789f0.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_bebead575ddf46f5b15f9a0d5141c132=document.querySelector('button[name=btn_bebead575ddf46f5b15f9a0d5141c132]');
+copyBtnbtn_bebead575ddf46f5b15f9a0d5141c132.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`strings binary.exe | grep -Ei \"http|\\.exe|cmd|powershell|registry\"\nfloss binary.exe          # handles obfuscated/stack strings\n`);copyBtnbtn_bebead575ddf46f5b15f9a0d5141c132.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_bebead575ddf46f5b15f9a0d5141c132.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell">strings binary.exe | grep -Ei <span style="color: var(--clr-string); background-color: var(--bg-string);">"http|\.exe|cmd|powershell|registry"</span>
+<pre class="src src-shell"><code>strings binary.exe | grep -Ei <span style="color: var(--clr-string); background-color: var(--bg-string);">"http|\.exe|cmd|powershell|registry"</span>
 floss binary.exe          <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">handles obfuscated/stack strings</span>
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
 </div>
-<div id="outline-container-org2393123" class="outline-2">
-<h2 id="org2393123">Tools</h2>
-<div class="outline-text-2" id="text-org2393123">
+<div id="outline-container-orgc743760" class="outline-2">
+<h2 id="orgc743760">Tools</h2>
+<div class="outline-text-2" id="text-orgc743760">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
 
@@ -1107,28 +1107,28 @@ floss binary.exe          <span style="color: var(--clr-comment-delimiter); back
 </table>
 </div>
 </div>
-<div id="outline-container-org018afe2" class="outline-2">
-<h2 id="org018afe2">Obfuscation and Evasion</h2>
-<div class="outline-text-2" id="text-org018afe2">
+<div id="outline-container-org41a0ae4" class="outline-2">
+<h2 id="org41a0ae4">Obfuscation and Evasion</h2>
+<div class="outline-text-2" id="text-org41a0ae4">
 <p>
 Malware authors deliberately hinder reverse engineering:
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_5d7e8232d7f44ad282cd92c912b193db>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_f11c6aecf0bd4cc188d00e850d23bb57>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_5d7e8232d7f44ad282cd92c912b193db=document.querySelector('button[name=btn_5d7e8232d7f44ad282cd92c912b193db]');
-copyBtnbtn_5d7e8232d7f44ad282cd92c912b193db.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`Packers — compress and encrypt payload; unpacks at runtime\nString encryption — XOR or AES-encrypt all readable strings\nAnti-debugging — detect debugger presence and alter behaviour\nCode virtualisation — replace native code with custom VM bytecode\nControl flow obfuscation — add junk jumps and dead code\n`);copyBtnbtn_5d7e8232d7f44ad282cd92c912b193db.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_5d7e8232d7f44ad282cd92c912b193db.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_f11c6aecf0bd4cc188d00e850d23bb57=document.querySelector('button[name=btn_f11c6aecf0bd4cc188d00e850d23bb57]');
+copyBtnbtn_f11c6aecf0bd4cc188d00e850d23bb57.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`Packers — compress and encrypt payload; unpacks at runtime\nString encryption — XOR or AES-encrypt all readable strings\nAnti-debugging — detect debugger presence and alter behaviour\nCode virtualisation — replace native code with custom VM bytecode\nControl flow obfuscation — add junk jumps and dead code\n`);copyBtnbtn_f11c6aecf0bd4cc188d00e850d23bb57.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_f11c6aecf0bd4cc188d00e850d23bb57.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-text">Packers &#8212; compress and encrypt payload; unpacks at runtime
+<pre class="src src-text"><code>Packers &#8212; compress and encrypt payload; unpacks at runtime
 String encryption &#8212; XOR or AES-encrypt all readable strings
 Anti-debugging &#8212; detect debugger presence and alter behaviour
 Code virtualisation &#8212; replace native code with custom VM bytecode
 Control flow obfuscation &#8212; add junk jumps and dead code
-</pre>
+</code></pre>
 </div></div>
 
 <p>
@@ -1142,9 +1142,9 @@ Counter-techniques:
 </ul>
 </div>
 </div>
-<div id="outline-container-org77b93e0" class="outline-2">
-<h2 id="org77b93e0">Tips</h2>
-<div class="outline-text-2" id="text-org77b93e0">
+<div id="outline-container-org38cb8d1" class="outline-2">
+<h2 id="org38cb8d1">Tips</h2>
+<div class="outline-text-2" id="text-org38cb8d1">
 <ul class="org-ul">
 <li>Start with strings and PE headers (PeStudio) — often enough
 to identify the malware family without deeper analysis</li>

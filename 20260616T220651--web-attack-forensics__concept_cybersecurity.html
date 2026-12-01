@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-08-07 Fri 15:48 -->
+<!-- 2026-12-01 Tue 21:32 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Web Attack Forensics Web Attack Forensics</title>
@@ -868,32 +868,32 @@ pre {
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org78de551">1. Evidence Sources</a></li>
-<li><a href="#org3044ecb">2. Web Server Log Formats</a>
+<li><a href="#org3163ad4">1. Evidence Sources</a></li>
+<li><a href="#org8ac1e1d">2. Web Server Log Formats</a>
 <ul>
-<li><a href="#org5187349">Apache / Nginx — Combined Log Format</a></li>
-<li><a href="#org862bc0c">IIS — W3C Extended Log Format</a></li>
+<li><a href="#org0814939">Apache / Nginx — Combined Log Format</a></li>
+<li><a href="#org4930725">IIS — W3C Extended Log Format</a></li>
 </ul>
 </li>
-<li><a href="#org2f38632">3. Attack Signatures in Logs</a>
+<li><a href="#org15d0252">3. Attack Signatures in Logs</a>
 <ul>
-<li><a href="#org4cb7414">SQL Injection</a></li>
-<li><a href="#orgfc479a2">Webshell Upload and Execution</a></li>
-<li><a href="#org34a5965">Directory Traversal and LFI</a></li>
-<li><a href="#orgc38d58b">IDOR / BOLA — Sequential Enumeration</a></li>
-<li><a href="#org3d099ea">Scanning and Reconnaissance</a></li>
-<li><a href="#orgd9da9fb">Brute Force / Credential Stuffing</a></li>
+<li><a href="#orgd3aa5ac">SQL Injection</a></li>
+<li><a href="#org3b57e1d">Webshell Upload and Execution</a></li>
+<li><a href="#orgff1eb04">Directory Traversal and LFI</a></li>
+<li><a href="#org111617b">IDOR / BOLA — Sequential Enumeration</a></li>
+<li><a href="#org5e31dde">Scanning and Reconnaissance</a></li>
+<li><a href="#orgf3f29ba">Brute Force / Credential Stuffing</a></li>
 </ul>
 </li>
-<li><a href="#orgbff3d37">4. Post-Exploitation Indicators in OS Logs</a>
+<li><a href="#org39452bd">4. Post-Exploitation Indicators in OS Logs</a>
 <ul>
-<li><a href="#org7b22a2d">IIS / Windows Server</a></li>
-<li><a href="#org9d6b671">File System Integrity</a></li>
+<li><a href="#org4d3c9e8">IIS / Windows Server</a></li>
+<li><a href="#org4bdd6dd">File System Integrity</a></li>
 </ul>
 </li>
-<li><a href="#org55fc34f">5. Log Analysis Workflow</a></li>
-<li><a href="#orge5e5778">6. Building an Attack Timeline</a></li>
-<li><a href="#org247174b">Tips</a></li>
+<li><a href="#orgcff7079">5. Log Analysis Workflow</a></li>
+<li><a href="#orge4763b0">6. Building an Attack Timeline</a></li>
+<li><a href="#org09f5fb8">Tips</a></li>
 </ul>
 </div>
 </div>
@@ -904,9 +904,9 @@ Related: <a href="20260616T220417--windows-client-dfir__concept_cybersecurity.ht
          <a href="20260614T002010--pt1-vulnerability-classification-cheat-sheet__comparison_cybersecurity_pentesting_reference.html">PT1 Vulnerability Classification Cheat Sheet</a>
          <a href="20260206T060740--windows-event-logs__concept_cybersecurity.html">Windows Event Logs</a>
 </p>
-<div id="outline-container-org78de551" class="outline-2">
-<h2 id="org78de551">1. Evidence Sources</h2>
-<div class="outline-text-2" id="text-org78de551">
+<div id="outline-container-org3163ad4" class="outline-2">
+<h2 id="org3163ad4">1. Evidence Sources</h2>
+<div class="outline-text-2" id="text-org3163ad4">
 <p>
 In order of investigation priority:
 </p>
@@ -923,24 +923,24 @@ server process, file system changes, user logins</li>
 </ol>
 </div>
 </div>
-<div id="outline-container-org3044ecb" class="outline-2">
-<h2 id="org3044ecb">2. Web Server Log Formats</h2>
-<div class="outline-text-2" id="text-org3044ecb">
+<div id="outline-container-org8ac1e1d" class="outline-2">
+<h2 id="org8ac1e1d">2. Web Server Log Formats</h2>
+<div class="outline-text-2" id="text-org8ac1e1d">
 </div>
-<div id="outline-container-org5187349" class="outline-3">
-<h3 id="org5187349">Apache / Nginx — Combined Log Format</h3>
-<div class="outline-text-3" id="text-org5187349">
-<pre class="example" id="org2a2c394">
+<div id="outline-container-org0814939" class="outline-3">
+<h3 id="org0814939">Apache / Nginx — Combined Log Format</h3>
+<div class="outline-text-3" id="text-org0814939">
+<pre class="example" id="org81f7463">
 &lt;IP&gt; - &lt;user&gt; [&lt;timestamp&gt;] "&lt;method&gt; &lt;uri&gt; &lt;protocol&gt;" &lt;status&gt; &lt;bytes&gt; "&lt;referer&gt;" "&lt;user-agent&gt;"
 
 192.168.1.5 - - [15/Dec/2025:10:30:45 +0000] "GET /index.php HTTP/1.1" 200 1234 "-" "Mozilla/5.0"
 </pre>
 </div>
 </div>
-<div id="outline-container-org862bc0c" class="outline-3">
-<h3 id="org862bc0c">IIS — W3C Extended Log Format</h3>
-<div class="outline-text-3" id="text-org862bc0c">
-<pre class="example" id="orgc98d31d">
+<div id="outline-container-org4930725" class="outline-3">
+<h3 id="org4930725">IIS — W3C Extended Log Format</h3>
+<div class="outline-text-3" id="text-org4930725">
+<pre class="example" id="orgf6284c7">
 # Fields: date time s-ip cs-method cs-uri-stem cs-uri-query s-port cs-username c-ip cs-version sc-status sc-bytes
 2025-12-15 10:30:45 10.0.0.1 GET /index.aspx - 443 - 192.168.1.5 HTTP/1.1 200 1234
 </pre>
@@ -951,14 +951,14 @@ IIS log location: <code>C:\inetpub\logs\LogFiles\W3SVC1\</code>
 </div>
 </div>
 </div>
-<div id="outline-container-org2f38632" class="outline-2">
-<h2 id="org2f38632">3. Attack Signatures in Logs</h2>
-<div class="outline-text-2" id="text-org2f38632">
+<div id="outline-container-org15d0252" class="outline-2">
+<h2 id="org15d0252">3. Attack Signatures in Logs</h2>
+<div class="outline-text-2" id="text-org15d0252">
 </div>
-<div id="outline-container-org4cb7414" class="outline-3">
-<h3 id="org4cb7414">SQL Injection</h3>
-<div class="outline-text-3" id="text-org4cb7414">
-<pre class="example" id="org1ea0157">
+<div id="outline-container-orgd3aa5ac" class="outline-3">
+<h3 id="orgd3aa5ac">SQL Injection</h3>
+<div class="outline-text-3" id="text-orgd3aa5ac">
+<pre class="example" id="org54e2ba1">
 # URL-encoded payloads in GET parameters
 GET /search?q=%27+OR+1%3D1--  HTTP/1.1        ← ' OR 1=1--
 GET /page?id=1+UNION+SELECT+NULL,NULL--  HTTP/1.1
@@ -970,15 +970,15 @@ GET /page?id=1;DROP+TABLE+users--  HTTP/1.1
 </pre>
 </div>
 </div>
-<div id="outline-container-orgfc479a2" class="outline-3">
-<h3 id="orgfc479a2">Webshell Upload and Execution</h3>
-<div class="outline-text-3" id="text-orgfc479a2">
+<div id="outline-container-org3b57e1d" class="outline-3">
+<h3 id="org3b57e1d">Webshell Upload and Execution</h3>
+<div class="outline-text-3" id="text-org3b57e1d">
 <p>
 The key pattern: a POST to an upload endpoint followed within
 seconds by a GET to the newly created file with a command parameter.
 </p>
 
-<pre class="example" id="org2b954d4">
+<pre class="example" id="org372abac">
 # Upload
 192.168.1.5 - - [15/Dec/2025:10:30:45 +0000] "POST /upload.php HTTP/1.1" 200 15
 # Execution — 5 seconds later
@@ -995,20 +995,20 @@ account (<code>IUSR</code>, <code>IIS APPPOOL\DefaultAppPool</code>, <code>www-d
 </p>
 </div>
 </div>
-<div id="outline-container-org34a5965" class="outline-3">
-<h3 id="org34a5965">Directory Traversal and LFI</h3>
-<div class="outline-text-3" id="text-org34a5965">
-<pre class="example" id="org19aa1d9">
+<div id="outline-container-orgff1eb04" class="outline-3">
+<h3 id="orgff1eb04">Directory Traversal and LFI</h3>
+<div class="outline-text-3" id="text-orgff1eb04">
+<pre class="example" id="orga825387">
 GET /page?file=../../../../windows/system32/drivers/etc/hosts HTTP/1.1
 GET /page?file=..%2F..%2F..%2Fetc%2Fpasswd HTTP/1.1
 GET /page?template=%2e%2e%2f%2e%2e%2fwindows%2fwin.ini HTTP/1.1
 </pre>
 </div>
 </div>
-<div id="outline-container-orgc38d58b" class="outline-3">
-<h3 id="orgc38d58b">IDOR / BOLA — Sequential Enumeration</h3>
-<div class="outline-text-3" id="text-orgc38d58b">
-<pre class="example" id="orgb5e28c9">
+<div id="outline-container-org111617b" class="outline-3">
+<h3 id="org111617b">IDOR / BOLA — Sequential Enumeration</h3>
+<div class="outline-text-3" id="text-org111617b">
+<pre class="example" id="orge16ca49">
 # Authenticated user cycling through IDs they should not access
 GET /api/users/1001 HTTP/1.1  200
 GET /api/users/1002 HTTP/1.1  200
@@ -1020,10 +1020,10 @@ GET /api/users/1004 HTTP/1.1  200
 </pre>
 </div>
 </div>
-<div id="outline-container-org3d099ea" class="outline-3">
-<h3 id="org3d099ea">Scanning and Reconnaissance</h3>
-<div class="outline-text-3" id="text-org3d099ea">
-<pre class="example" id="org67268b2">
+<div id="outline-container-org5e31dde" class="outline-3">
+<h3 id="org5e31dde">Scanning and Reconnaissance</h3>
+<div class="outline-text-3" id="text-org5e31dde">
+<pre class="example" id="orga201b56">
 # High volume of 404s from same IP in short time window
 # Directory brute-forcing pattern
 192.168.1.5 - - [15/Dec/2025:10:00:01] "GET /admin HTTP/1.1" 404
@@ -1038,10 +1038,10 @@ GET /api/users/1004 HTTP/1.1  200
 </pre>
 </div>
 </div>
-<div id="outline-container-orgd9da9fb" class="outline-3">
-<h3 id="orgd9da9fb">Brute Force / Credential Stuffing</h3>
-<div class="outline-text-3" id="text-orgd9da9fb">
-<pre class="example" id="orge09bfa3">
+<div id="outline-container-orgf3f29ba" class="outline-3">
+<h3 id="orgf3f29ba">Brute Force / Credential Stuffing</h3>
+<div class="outline-text-3" id="text-orgf3f29ba">
+<pre class="example" id="orgf2ffd3f">
 # Many POST requests to login endpoint, same IP, 401 responses
 192.168.1.5 - - [15/Dec/2025:10:00:01] "POST /login HTTP/1.1" 401
 192.168.1.5 - - [15/Dec/2025:10:00:02] "POST /login HTTP/1.1" 401
@@ -1056,18 +1056,18 @@ web application authenticates against Active Directory.
 </div>
 </div>
 </div>
-<div id="outline-container-orgbff3d37" class="outline-2">
-<h2 id="orgbff3d37">4. Post-Exploitation Indicators in OS Logs</h2>
-<div class="outline-text-2" id="text-orgbff3d37">
+<div id="outline-container-org39452bd" class="outline-2">
+<h2 id="org39452bd">4. Post-Exploitation Indicators in OS Logs</h2>
+<div class="outline-text-2" id="text-org39452bd">
 <p>
 After confirming initial access via web logs, check OS-level
 evidence of what happened next.
 </p>
 </div>
-<div id="outline-container-org7b22a2d" class="outline-3">
-<h3 id="org7b22a2d">IIS / Windows Server</h3>
-<div class="outline-text-3" id="text-org7b22a2d">
-<pre class="example" id="orgc0d95bd">
+<div id="outline-container-org4d3c9e8" class="outline-3">
+<h3 id="org4d3c9e8">IIS / Windows Server</h3>
+<div class="outline-text-3" id="text-org4d3c9e8">
+<pre class="example" id="orgefb15b5">
 # IIS worker process (w3wp.exe) spawning cmd.exe or PowerShell
 # Check Windows Security log and Sysmon if deployed
 
@@ -1080,47 +1080,47 @@ dir /tc C:\inetpub\wwwroot\         ← sort by creation time
 </pre>
 </div>
 </div>
-<div id="outline-container-org9d6b671" class="outline-3">
-<h3 id="org9d6b671">File System Integrity</h3>
-<div class="outline-text-3" id="text-org9d6b671">
+<div id="outline-container-org4bdd6dd" class="outline-3">
+<h3 id="org4bdd6dd">File System Integrity</h3>
+<div class="outline-text-3" id="text-org4bdd6dd">
 <p>
 Check for new or modified files in the web root around the
 time of the incident:
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_4578d7b0415e40beaff687edeb54741b>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_1da42562ba7148d6afb313f13831728c>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_4578d7b0415e40beaff687edeb54741b=document.querySelector('button[name=btn_4578d7b0415e40beaff687edeb54741b]');
-copyBtnbtn_4578d7b0415e40beaff687edeb54741b.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Windows — files created in last N days in web root\nforfiles /p C:\\inetpub\\wwwroot /s /d -1 /c \"cmd /c echo @path @fdate @ftime\"\n\n# Hash all files in web root and compare to baseline\nGet-ChildItem -Recurse C:\\inetpub\\wwwroot | Get-FileHash | Export-Csv hashes.csv\n# Compare against known-good baseline hashes\n`);copyBtnbtn_4578d7b0415e40beaff687edeb54741b.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_4578d7b0415e40beaff687edeb54741b.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_1da42562ba7148d6afb313f13831728c=document.querySelector('button[name=btn_1da42562ba7148d6afb313f13831728c]');
+copyBtnbtn_1da42562ba7148d6afb313f13831728c.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Windows — files created in last N days in web root\nforfiles /p C:\\inetpub\\wwwroot /s /d -1 /c \"cmd /c echo @path @fdate @ftime\"\n\n# Hash all files in web root and compare to baseline\nGet-ChildItem -Recurse C:\\inetpub\\wwwroot | Get-FileHash | Export-Csv hashes.csv\n# Compare against known-good baseline hashes\n`);copyBtnbtn_1da42562ba7148d6afb313f13831728c.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_1da42562ba7148d6afb313f13831728c.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Windows &#8212; files created in last N days in web root
+<pre class="src src-shell"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Windows &#8212; files created in last N days in web root
 </span>forfiles /p C:\inetpub\wwwroot /s /d -1 /c <span style="color: var(--clr-string); background-color: var(--bg-string);">"cmd /c echo @path @fdate @ftime"</span>
 
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Hash all files in web root and compare to baseline
 </span>Get-ChildItem -Recurse C:\inetpub\wwwroot | Get-FileHash | Export-Csv hashes.csv
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Compare against known-good baseline hashes</span>
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
 </div>
-<div id="outline-container-org55fc34f" class="outline-2">
-<h2 id="org55fc34f">5. Log Analysis Workflow</h2>
-<div class="outline-text-2" id="text-org55fc34f">
+<div id="outline-container-orgcff7079" class="outline-2">
+<h2 id="orgcff7079">5. Log Analysis Workflow</h2>
+<div class="outline-text-2" id="text-orgcff7079">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_cf540a81ad2344598a898cd748dee8ad>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_45b47237f5794d5b94c2542b9d03a58b>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_cf540a81ad2344598a898cd748dee8ad=document.querySelector('button[name=btn_cf540a81ad2344598a898cd748dee8ad]');
-copyBtnbtn_cf540a81ad2344598a898cd748dee8ad.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Extract all requests from a specific IP\ngrep \"192.168.1.5\" access.log\n\n# Find all POST requests (uploads, form submissions)\ngrep \"POST\" access.log | grep \" 200 \"\n\n# Find requests to newly discovered webshell\ngrep \"shell.php\\|shell.aspx\" access.log\n\n# Find scanning — IPs with high 404 count\nawk '{print $1, $9}' access.log | grep 404 | sort | uniq -c | sort -rn | head -20\n\n# Find all unique IPs that POSTed successfully\nawk '$6 == \"\\\"POST\" && $9 == \"200\"' access.log | awk '{print $1}' | sort -u\n\n# Extract requests in time window\nawk -F'[' '$2 >= \"15/Dec/2025:10:00:00\" && $2 <= \"15/Dec/2025:11:00:00\"' access.log\n\n# IIS log — find all non-200 responses\nSelect-String -Path \"*.log\" -Pattern \" [45][0-9][0-9] \"\n\n# PowerShell — parse IIS logs for POST requests\nGet-Content u_ex251215.log | Where-Object { $_ -match \"POST\" -and $_ -match \" 200 \" }\n`);copyBtnbtn_cf540a81ad2344598a898cd748dee8ad.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_cf540a81ad2344598a898cd748dee8ad.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_45b47237f5794d5b94c2542b9d03a58b=document.querySelector('button[name=btn_45b47237f5794d5b94c2542b9d03a58b]');
+copyBtnbtn_45b47237f5794d5b94c2542b9d03a58b.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Extract all requests from a specific IP\ngrep \"192.168.1.5\" access.log\n\n# Find all POST requests (uploads, form submissions)\ngrep \"POST\" access.log | grep \" 200 \"\n\n# Find requests to newly discovered webshell\ngrep \"shell.php\\|shell.aspx\" access.log\n\n# Find scanning — IPs with high 404 count\nawk '{print $1, $9}' access.log | grep 404 | sort | uniq -c | sort -rn | head -20\n\n# Find all unique IPs that POSTed successfully\nawk '$6 == \"\\\"POST\" && $9 == \"200\"' access.log | awk '{print $1}' | sort -u\n\n# Extract requests in time window\nawk -F'[' '$2 >= \"15/Dec/2025:10:00:00\" && $2 <= \"15/Dec/2025:11:00:00\"' access.log\n\n# IIS log — find all non-200 responses\nSelect-String -Path \"*.log\" -Pattern \" [45][0-9][0-9] \"\n\n# PowerShell — parse IIS logs for POST requests\nGet-Content u_ex251215.log | Where-Object { $_ -match \"POST\" -and $_ -match \" 200 \" }\n`);copyBtnbtn_45b47237f5794d5b94c2542b9d03a58b.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_45b47237f5794d5b94c2542b9d03a58b.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Extract all requests from a specific IP
+<pre class="src src-shell"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Extract all requests from a specific IP
 </span>grep <span style="color: var(--clr-string); background-color: var(--bg-string);">"192.168.1.5"</span> access.log
 
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Find all POST requests (uploads, form submissions)
@@ -1143,13 +1143,13 @@ let res = copyTextToClipboard(`# Extract all requests from a specific IP\ngrep \
 
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">PowerShell &#8212; parse IIS logs for POST requests
 </span>Get-Content u_ex251215.log | Where-Object { $<span style="color: var(--clr-variable); background-color: var(--bg-variable);">_</span> -match <span style="color: var(--clr-string); background-color: var(--bg-string);">"POST"</span> -and $<span style="color: var(--clr-variable); background-color: var(--bg-variable);">_</span> -match <span style="color: var(--clr-string); background-color: var(--bg-string);">" 200 "</span> }
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-orge5e5778" class="outline-2">
-<h2 id="orge5e5778">6. Building an Attack Timeline</h2>
-<div class="outline-text-2" id="text-orge5e5778">
+<div id="outline-container-orge4763b0" class="outline-2">
+<h2 id="orge4763b0">6. Building an Attack Timeline</h2>
+<div class="outline-text-2" id="text-orge4763b0">
 <p>
 Correlate across all log sources into a single chronological view:
 </p>
@@ -1213,16 +1213,16 @@ Correlate across all log sources into a single chronological view:
 <tr>
 <td class="org-right">10:20</td>
 <td class="org-left">access.log</td>
-<td class="org-left">GET shell.php?cmd=powershell&#x2026; 200</td>
+<td class="org-left">GET shell.php?cmd=powershell&hellip; 200</td>
 <td class="org-left">Reverse shell attempt</td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
-<div id="outline-container-org247174b" class="outline-2">
-<h2 id="org247174b">Tips</h2>
-<div class="outline-text-2" id="text-org247174b">
+<div id="outline-container-org09f5fb8" class="outline-2">
+<h2 id="org09f5fb8">Tips</h2>
+<div class="outline-text-2" id="text-org09f5fb8">
 <ul class="org-ul">
 <li>IIS logs are in UTC by default — confirm before correlating
 with Windows event logs which are also UTC</li>

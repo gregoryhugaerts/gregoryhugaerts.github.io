@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-08-07 Fri 15:48 -->
+<!-- 2026-12-01 Tue 21:33 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Netexec</title>
@@ -868,19 +868,19 @@ pre {
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgf46d7ba">Installation</a></li>
-<li><a href="#org326ba9e">Core Syntax</a></li>
-<li><a href="#org7266269">Common Workflows</a>
+<li><a href="#orgc9d1f30">Installation</a></li>
+<li><a href="#orgb3ed5f4">Core Syntax</a></li>
+<li><a href="#orge6e744e">Common Workflows</a>
 <ul>
-<li><a href="#org9830d17">Null/guest session enumeration</a></li>
-<li><a href="#org5c83973">Share enumeration</a></li>
-<li><a href="#org1d5996e">RID brute force (user enumeration)</a></li>
-<li><a href="#org331f320">Credential validation / spray</a></li>
-<li><a href="#orga419366">Command execution (once local admin creds/hash held)</a></li>
-<li><a href="#org2d56147">Modules</a></li>
+<li><a href="#orgb58a60a">Null/guest session enumeration</a></li>
+<li><a href="#org809f9bb">Share enumeration</a></li>
+<li><a href="#orgcd36cfc">RID brute force (user enumeration)</a></li>
+<li><a href="#org3f30a95">Credential validation / spray</a></li>
+<li><a href="#orgba8edf6">Command execution (once local admin creds/hash held)</a></li>
+<li><a href="#org52caaa5">Modules</a></li>
 </ul>
 </li>
-<li><a href="#org516cc67">Tips</a></li>
+<li><a href="#orge89caf2">Tips</a></li>
 </ul>
 </div>
 </div>
@@ -897,39 +897,39 @@ Related: <a href="20260213T071359--bloodhound__cybersecurity_tool.html">BloodHou
          <a href="20260327T190647--active-directory__concept.html">Active Directory</a>
          <a href="pentest/20260721T183858--proxy-ctf__ctf.html">Proxy CTF</a>
 </p>
-<div id="outline-container-orgf46d7ba" class="outline-2">
-<h2 id="orgf46d7ba">Installation</h2>
-<div class="outline-text-2" id="text-orgf46d7ba">
+<div id="outline-container-orgc9d1f30" class="outline-2">
+<h2 id="orgc9d1f30">Installation</h2>
+<div class="outline-text-2" id="text-orgc9d1f30">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_077a137bf7af4bf4b03747118495f51b>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_63b51d51dc384f608970a95a682f277a>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_077a137bf7af4bf4b03747118495f51b=document.querySelector('button[name=btn_077a137bf7af4bf4b03747118495f51b]');
-copyBtnbtn_077a137bf7af4bf4b03747118495f51b.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`pipx install netexec\n# or\npip install netexec --break-system-packages\n`);copyBtnbtn_077a137bf7af4bf4b03747118495f51b.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_077a137bf7af4bf4b03747118495f51b.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_63b51d51dc384f608970a95a682f277a=document.querySelector('button[name=btn_63b51d51dc384f608970a95a682f277a]');
+copyBtnbtn_63b51d51dc384f608970a95a682f277a.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`pipx install netexec\n# or\npip install netexec --break-system-packages\n`);copyBtnbtn_63b51d51dc384f608970a95a682f277a.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_63b51d51dc384f608970a95a682f277a.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell">pipx install netexec
+<pre class="src src-shell"><code>pipx install netexec
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">or
 </span>pip install netexec --break-system-packages
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org326ba9e" class="outline-2">
-<h2 id="org326ba9e">Core Syntax</h2>
-<div class="outline-text-2" id="text-org326ba9e">
+<div id="outline-container-orgb3ed5f4" class="outline-2">
+<h2 id="orgb3ed5f4">Core Syntax</h2>
+<div class="outline-text-2" id="text-orgb3ed5f4">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_892afc2510504d7db83a781dabe69472>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_9d6ac8f47a0a4588b962f71f0b9ff3fb>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_892afc2510504d7db83a781dabe69472=document.querySelector('button[name=btn_892afc2510504d7db83a781dabe69472]');
-copyBtnbtn_892afc2510504d7db83a781dabe69472.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`nxc <protocol> <target> -u <user> -p <password> [module/flag]\n`);copyBtnbtn_892afc2510504d7db83a781dabe69472.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_892afc2510504d7db83a781dabe69472.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_9d6ac8f47a0a4588b962f71f0b9ff3fb=document.querySelector('button[name=btn_9d6ac8f47a0a4588b962f71f0b9ff3fb]');
+copyBtnbtn_9d6ac8f47a0a4588b962f71f0b9ff3fb.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`nxc <protocol> <target> -u <user> -p <password> [module/flag]\n`);copyBtnbtn_9d6ac8f47a0a4588b962f71f0b9ff3fb.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_9d6ac8f47a0a4588b962f71f0b9ff3fb.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell">nxc &lt;protocol&gt; &lt;target&gt; -u &lt;user&gt; -p &lt;password&gt; [module/flag]
-</pre>
+<pre class="src src-shell"><code>nxc &lt;protocol&gt; &lt;target&gt; -u &lt;user&gt; -p &lt;password&gt; [module/flag]
+</code></pre>
 </div></div>
 
 <p>
@@ -938,121 +938,121 @@ Protocols: <code>smb</code>, <code>ldap</code>, <code>winrm</code>, <code>mssql<
 </p>
 </div>
 </div>
-<div id="outline-container-org7266269" class="outline-2">
-<h2 id="org7266269">Common Workflows</h2>
-<div class="outline-text-2" id="text-org7266269">
+<div id="outline-container-orge6e744e" class="outline-2">
+<h2 id="orge6e744e">Common Workflows</h2>
+<div class="outline-text-2" id="text-orge6e744e">
 </div>
-<div id="outline-container-org9830d17" class="outline-3">
-<h3 id="org9830d17">Null/guest session enumeration</h3>
-<div class="outline-text-3" id="text-org9830d17">
+<div id="outline-container-orgb58a60a" class="outline-3">
+<h3 id="orgb58a60a">Null/guest session enumeration</h3>
+<div class="outline-text-3" id="text-orgb58a60a">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_04fefbcda48b4f98ac530c3b74179f5b>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_870dd40bfb9542e2b6b4f09529e367b5>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_04fefbcda48b4f98ac530c3b74179f5b=document.querySelector('button[name=btn_04fefbcda48b4f98ac530c3b74179f5b]');
-copyBtnbtn_04fefbcda48b4f98ac530c3b74179f5b.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`nxc smb $IP -u 'guest' -p '' --shares\nnxc smb $IP -u '' -p '' --shares\n`);copyBtnbtn_04fefbcda48b4f98ac530c3b74179f5b.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_04fefbcda48b4f98ac530c3b74179f5b.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_870dd40bfb9542e2b6b4f09529e367b5=document.querySelector('button[name=btn_870dd40bfb9542e2b6b4f09529e367b5]');
+copyBtnbtn_870dd40bfb9542e2b6b4f09529e367b5.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`nxc smb $IP -u 'guest' -p '' --shares\nnxc smb $IP -u '' -p '' --shares\n`);copyBtnbtn_870dd40bfb9542e2b6b4f09529e367b5.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_870dd40bfb9542e2b6b4f09529e367b5.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell">nxc smb $<span style="color: var(--clr-variable); background-color: var(--bg-variable);">IP</span> -u <span style="color: var(--clr-string); background-color: var(--bg-string);">'guest'</span> -p <span style="color: var(--clr-string); background-color: var(--bg-string);">''</span> --shares
+<pre class="src src-shell"><code>nxc smb $<span style="color: var(--clr-variable); background-color: var(--bg-variable);">IP</span> -u <span style="color: var(--clr-string); background-color: var(--bg-string);">'guest'</span> -p <span style="color: var(--clr-string); background-color: var(--bg-string);">''</span> --shares
 nxc smb $<span style="color: var(--clr-variable); background-color: var(--bg-variable);">IP</span> -u <span style="color: var(--clr-string); background-color: var(--bg-string);">''</span> -p <span style="color: var(--clr-string); background-color: var(--bg-string);">''</span> --shares
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org5c83973" class="outline-3">
-<h3 id="org5c83973">Share enumeration</h3>
-<div class="outline-text-3" id="text-org5c83973">
+<div id="outline-container-org809f9bb" class="outline-3">
+<h3 id="org809f9bb">Share enumeration</h3>
+<div class="outline-text-3" id="text-org809f9bb">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_90a79ddf0ee846f0a7b0abb245160aff>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_4b90a0befebd413fa693665eba636be1>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_90a79ddf0ee846f0a7b0abb245160aff=document.querySelector('button[name=btn_90a79ddf0ee846f0a7b0abb245160aff]');
-copyBtnbtn_90a79ddf0ee846f0a7b0abb245160aff.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`nxc smb $IP -u <user> -p <password> --shares\n`);copyBtnbtn_90a79ddf0ee846f0a7b0abb245160aff.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_90a79ddf0ee846f0a7b0abb245160aff.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_4b90a0befebd413fa693665eba636be1=document.querySelector('button[name=btn_4b90a0befebd413fa693665eba636be1]');
+copyBtnbtn_4b90a0befebd413fa693665eba636be1.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`nxc smb $IP -u <user> -p <password> --shares\n`);copyBtnbtn_4b90a0befebd413fa693665eba636be1.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_4b90a0befebd413fa693665eba636be1.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell">nxc smb $<span style="color: var(--clr-variable); background-color: var(--bg-variable);">IP</span> -u &lt;user&gt; -p &lt;password&gt; --shares
-</pre>
+<pre class="src src-shell"><code>nxc smb $<span style="color: var(--clr-variable); background-color: var(--bg-variable);">IP</span> -u &lt;user&gt; -p &lt;password&gt; --shares
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org1d5996e" class="outline-3">
-<h3 id="org1d5996e">RID brute force (user enumeration)</h3>
-<div class="outline-text-3" id="text-org1d5996e">
+<div id="outline-container-orgcd36cfc" class="outline-3">
+<h3 id="orgcd36cfc">RID brute force (user enumeration)</h3>
+<div class="outline-text-3" id="text-orgcd36cfc">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_a68dc246beea43fbb690733419456e50>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_4701638020534678b0122524cd8ef714>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_a68dc246beea43fbb690733419456e50=document.querySelector('button[name=btn_a68dc246beea43fbb690733419456e50]');
-copyBtnbtn_a68dc246beea43fbb690733419456e50.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`nxc smb $IP -u <user> -p <password> --rid\n`);copyBtnbtn_a68dc246beea43fbb690733419456e50.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_a68dc246beea43fbb690733419456e50.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_4701638020534678b0122524cd8ef714=document.querySelector('button[name=btn_4701638020534678b0122524cd8ef714]');
+copyBtnbtn_4701638020534678b0122524cd8ef714.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`nxc smb $IP -u <user> -p <password> --rid\n`);copyBtnbtn_4701638020534678b0122524cd8ef714.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_4701638020534678b0122524cd8ef714.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell">nxc smb $<span style="color: var(--clr-variable); background-color: var(--bg-variable);">IP</span> -u &lt;user&gt; -p &lt;password&gt; --rid
-</pre>
+<pre class="src src-shell"><code>nxc smb $<span style="color: var(--clr-variable); background-color: var(--bg-variable);">IP</span> -u &lt;user&gt; -p &lt;password&gt; --rid
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org331f320" class="outline-3">
-<h3 id="org331f320">Credential validation / spray</h3>
-<div class="outline-text-3" id="text-org331f320">
+<div id="outline-container-org3f30a95" class="outline-3">
+<h3 id="org3f30a95">Credential validation / spray</h3>
+<div class="outline-text-3" id="text-org3f30a95">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_2fd2d7a02d2f47a89846e2bae227e000>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_6f7aca6e375247c7a4b3d2ea7cdf80cb>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_2fd2d7a02d2f47a89846e2bae227e000=document.querySelector('button[name=btn_2fd2d7a02d2f47a89846e2bae227e000]');
-copyBtnbtn_2fd2d7a02d2f47a89846e2bae227e000.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`nxc smb $IP -u users.txt -p passwords.txt --continue-on-success\nnxc smb $IP -u <user> -H <ntlm_hash>   # pass the hash\n`);copyBtnbtn_2fd2d7a02d2f47a89846e2bae227e000.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_2fd2d7a02d2f47a89846e2bae227e000.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_6f7aca6e375247c7a4b3d2ea7cdf80cb=document.querySelector('button[name=btn_6f7aca6e375247c7a4b3d2ea7cdf80cb]');
+copyBtnbtn_6f7aca6e375247c7a4b3d2ea7cdf80cb.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`nxc smb $IP -u users.txt -p passwords.txt --continue-on-success\nnxc smb $IP -u <user> -H <ntlm_hash>   # pass the hash\n`);copyBtnbtn_6f7aca6e375247c7a4b3d2ea7cdf80cb.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_6f7aca6e375247c7a4b3d2ea7cdf80cb.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell">nxc smb $<span style="color: var(--clr-variable); background-color: var(--bg-variable);">IP</span> -u users.txt -p passwords.txt --continue-on-success
+<pre class="src src-shell"><code>nxc smb $<span style="color: var(--clr-variable); background-color: var(--bg-variable);">IP</span> -u users.txt -p passwords.txt --continue-on-success
 nxc smb $<span style="color: var(--clr-variable); background-color: var(--bg-variable);">IP</span> -u &lt;user&gt; -H &lt;ntlm_hash&gt;   <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">pass the hash</span>
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-orga419366" class="outline-3">
-<h3 id="orga419366">Command execution (once local admin creds/hash held)</h3>
-<div class="outline-text-3" id="text-orga419366">
+<div id="outline-container-orgba8edf6" class="outline-3">
+<h3 id="orgba8edf6">Command execution (once local admin creds/hash held)</h3>
+<div class="outline-text-3" id="text-orgba8edf6">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_e652b59502e54f4baf980c690f323c6f>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_8d014686fbc34fb2af1e43e9ba999b8c>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_e652b59502e54f4baf980c690f323c6f=document.querySelector('button[name=btn_e652b59502e54f4baf980c690f323c6f]');
-copyBtnbtn_e652b59502e54f4baf980c690f323c6f.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`nxc smb $IP -u <user> -p <password> -x 'whoami'\nnxc smb $IP -u <user> -p <password> -X 'whoami'   # PowerShell\n`);copyBtnbtn_e652b59502e54f4baf980c690f323c6f.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_e652b59502e54f4baf980c690f323c6f.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_8d014686fbc34fb2af1e43e9ba999b8c=document.querySelector('button[name=btn_8d014686fbc34fb2af1e43e9ba999b8c]');
+copyBtnbtn_8d014686fbc34fb2af1e43e9ba999b8c.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`nxc smb $IP -u <user> -p <password> -x 'whoami'\nnxc smb $IP -u <user> -p <password> -X 'whoami'   # PowerShell\n`);copyBtnbtn_8d014686fbc34fb2af1e43e9ba999b8c.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_8d014686fbc34fb2af1e43e9ba999b8c.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell">nxc smb $<span style="color: var(--clr-variable); background-color: var(--bg-variable);">IP</span> -u &lt;user&gt; -p &lt;password&gt; -x <span style="color: var(--clr-string); background-color: var(--bg-string);">'whoami'</span>
+<pre class="src src-shell"><code>nxc smb $<span style="color: var(--clr-variable); background-color: var(--bg-variable);">IP</span> -u &lt;user&gt; -p &lt;password&gt; -x <span style="color: var(--clr-string); background-color: var(--bg-string);">'whoami'</span>
 nxc smb $<span style="color: var(--clr-variable); background-color: var(--bg-variable);">IP</span> -u &lt;user&gt; -p &lt;password&gt; -X <span style="color: var(--clr-string); background-color: var(--bg-string);">'whoami'</span>   <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">PowerShell</span>
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org2d56147" class="outline-3">
-<h3 id="org2d56147">Modules</h3>
-<div class="outline-text-3" id="text-org2d56147">
+<div id="outline-container-org52caaa5" class="outline-3">
+<h3 id="org52caaa5">Modules</h3>
+<div class="outline-text-3" id="text-org52caaa5">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_083b1201809545a39cc68332c8312395>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_eeabbd8378e44b5d88f1d195625fba77>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_083b1201809545a39cc68332c8312395=document.querySelector('button[name=btn_083b1201809545a39cc68332c8312395]');
-copyBtnbtn_083b1201809545a39cc68332c8312395.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`nxc smb $IP -u <user> -p <password> -M spider_plus   # crawl all shares\nnxc smb $IP -u <user> -p <password> -M zerologon\nnxc ldap $IP -u <user> -p <password> --bloodhound -c All --dns-server $IP\n`);copyBtnbtn_083b1201809545a39cc68332c8312395.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_083b1201809545a39cc68332c8312395.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_eeabbd8378e44b5d88f1d195625fba77=document.querySelector('button[name=btn_eeabbd8378e44b5d88f1d195625fba77]');
+copyBtnbtn_eeabbd8378e44b5d88f1d195625fba77.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`nxc smb $IP -u <user> -p <password> -M spider_plus   # crawl all shares\nnxc smb $IP -u <user> -p <password> -M zerologon\nnxc ldap $IP -u <user> -p <password> --bloodhound -c All --dns-server $IP\n`);copyBtnbtn_eeabbd8378e44b5d88f1d195625fba77.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_eeabbd8378e44b5d88f1d195625fba77.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell">nxc smb $<span style="color: var(--clr-variable); background-color: var(--bg-variable);">IP</span> -u &lt;user&gt; -p &lt;password&gt; -M spider_plus   <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">crawl all shares
+<pre class="src src-shell"><code>nxc smb $<span style="color: var(--clr-variable); background-color: var(--bg-variable);">IP</span> -u &lt;user&gt; -p &lt;password&gt; -M spider_plus   <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">crawl all shares
 </span>nxc smb $<span style="color: var(--clr-variable); background-color: var(--bg-variable);">IP</span> -u &lt;user&gt; -p &lt;password&gt; -M zerologon
 nxc ldap $<span style="color: var(--clr-variable); background-color: var(--bg-variable);">IP</span> -u &lt;user&gt; -p &lt;password&gt; --bloodhound -c All --dns-server $<span style="color: var(--clr-variable); background-color: var(--bg-variable);">IP</span>
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
 </div>
-<div id="outline-container-org516cc67" class="outline-2">
-<h2 id="org516cc67">Tips</h2>
-<div class="outline-text-2" id="text-org516cc67">
+<div id="outline-container-orge89caf2" class="outline-2">
+<h2 id="orge89caf2">Tips</h2>
+<div class="outline-text-2" id="text-orge89caf2">
 <ul class="org-ul">
 <li><code>-u '' -p ''</code> and <code>-u 'guest' -p ''</code> are both worth trying —
 behaviour can differ between anonymous and guest sessions

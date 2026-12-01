@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-12-01 Tue 20:38 -->
+<!-- 2026-12-01 Tue 21:33 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>LLM Sampling Mechanics and Nondeterminism</title>
@@ -868,21 +868,21 @@ pre {
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org3646063">Tokens</a></li>
-<li><a href="#org078187a">Nondeterminism</a>
+<li><a href="#org3085911">Tokens</a></li>
+<li><a href="#orgce31470">Nondeterminism</a>
 <ul>
-<li><a href="#org9c24074">Security Implication</a></li>
+<li><a href="#org5c797b5">Security Implication</a></li>
 </ul>
 </li>
-<li><a href="#org8af6689">Sampling Parameters</a>
+<li><a href="#orga4f5695">Sampling Parameters</a>
 <ul>
-<li><a href="#org2cf5949">Temperature — the Randomness Dial</a></li>
-<li><a href="#org4333bb2">Max Tokens — the Length Limiter</a></li>
-<li><a href="#orgdf26664">Top-P — Nucleus Sampling</a></li>
-<li><a href="#org8c0a816">Context Window — the Memory Limit</a></li>
+<li><a href="#org5d0b5b2">Temperature — the Randomness Dial</a></li>
+<li><a href="#org6c9e1e8">Max Tokens — the Length Limiter</a></li>
+<li><a href="#orga436af9">Top-P — Nucleus Sampling</a></li>
+<li><a href="#org827da48">Context Window — the Memory Limit</a></li>
 </ul>
 </li>
-<li><a href="#orga301930">Practical Note</a></li>
+<li><a href="#org988ecb5">Practical Note</a></li>
 </ul>
 </div>
 </div>
@@ -894,9 +894,9 @@ pre {
 <p>
 Introduced in TryHackMe AI1 — Prompt Engineering (Room 4, Task 2).
 </p>
-<div id="outline-container-org3646063" class="outline-2">
-<h2 id="org3646063">Tokens</h2>
-<div class="outline-text-2" id="text-org3646063">
+<div id="outline-container-org3085911" class="outline-2">
+<h2 id="org3085911">Tokens</h2>
+<div class="outline-text-2" id="text-org3085911">
 <p>
 Smallest unit an LLM operates on — not the same as "words." Roughly
 3-4 characters per token; short/common words become single tokens,
@@ -913,9 +913,9 @@ cost/length estimation across providers.
 </p>
 </div>
 </div>
-<div id="outline-container-org078187a" class="outline-2">
-<h2 id="org078187a">Nondeterminism</h2>
-<div class="outline-text-2" id="text-org078187a">
+<div id="outline-container-orgce31470" class="outline-2">
+<h2 id="orgce31470">Nondeterminism</h2>
+<div class="outline-text-2" id="text-orgce31470">
 <p>
 Unlike traditional software (same input → same output, always), LLMs
 introduce randomness at the next-token-prediction step, so identical
@@ -924,9 +924,9 @@ parameters (below) can reduce this but <b>no setting eliminates it
 entirely</b> — acknowledged even by major providers.
 </p>
 </div>
-<div id="outline-container-org9c24074" class="outline-3">
-<h3 id="org9c24074">Security Implication</h3>
-<div class="outline-text-3" id="text-org9c24074">
+<div id="outline-container-org5c797b5" class="outline-3">
+<h3 id="org5c797b5">Security Implication</h3>
+<div class="outline-text-3" id="text-org5c797b5">
 <p>
 This is one of the more consequential distinctions for security work
 specifically: malicious code executes identically every time; a
@@ -940,13 +940,13 @@ attack.
 </div>
 </div>
 </div>
-<div id="outline-container-org8af6689" class="outline-2">
-<h2 id="org8af6689">Sampling Parameters</h2>
-<div class="outline-text-2" id="text-org8af6689">
+<div id="outline-container-orga4f5695" class="outline-2">
+<h2 id="orga4f5695">Sampling Parameters</h2>
+<div class="outline-text-2" id="text-orga4f5695">
 </div>
-<div id="outline-container-org2cf5949" class="outline-3">
-<h3 id="org2cf5949">Temperature — the Randomness Dial</h3>
-<div class="outline-text-3" id="text-org2cf5949">
+<div id="outline-container-org5d0b5b2" class="outline-3">
+<h3 id="org5d0b5b2">Temperature — the Randomness Dial</h3>
+<div class="outline-text-3" id="text-org5d0b5b2">
 <p>
 Typically 0.0-2.0 (provider-dependent). Controls how "adventurous"
 token selection is.
@@ -997,9 +997,9 @@ token selection is.
 </table>
 </div>
 </div>
-<div id="outline-container-org4333bb2" class="outline-3">
-<h3 id="org4333bb2">Max Tokens — the Length Limiter</h3>
-<div class="outline-text-3" id="text-org4333bb2">
+<div id="outline-container-org6c9e1e8" class="outline-3">
+<h3 id="org6c9e1e8">Max Tokens — the Length Limiter</h3>
+<div class="outline-text-3" id="text-org6c9e1e8">
 <p>
 Caps response length. ~1 token ≈ 0.75 English words (100 tokens ≈ 75
 words). A ceiling, not a target — the model won't necessarily use the
@@ -1013,9 +1013,9 @@ consumer/paid API plans that charge per token.
 </dl>
 </div>
 </div>
-<div id="outline-container-orgdf26664" class="outline-3">
-<h3 id="orgdf26664">Top-P — Nucleus Sampling</h3>
-<div class="outline-text-3" id="text-orgdf26664">
+<div id="outline-container-orga436af9" class="outline-3">
+<h3 id="orga436af9">Top-P — Nucleus Sampling</h3>
+<div class="outline-text-3" id="text-orga436af9">
 <p>
 Alternative to temperature. Instead of scaling randomness across all
 possible tokens, sets a probability-mass shortlist: top-p 0.9 means
@@ -1032,9 +1032,9 @@ where creativity should adapt to context.
 </p>
 </div>
 </div>
-<div id="outline-container-org8c0a816" class="outline-3">
-<h3 id="org8c0a816">Context Window — the Memory Limit</h3>
-<div class="outline-text-3" id="text-org8c0a816">
+<div id="outline-container-org827da48" class="outline-3">
+<h3 id="org827da48">Context Window — the Memory Limit</h3>
+<div class="outline-text-3" id="text-org827da48">
 <p>
 Maximum "working memory" measured in tokens. Ranges widely across
 models — 8k (older GPT-3.5) up to 1M+ (Gemini 1.5 Pro); Claude 3.5
@@ -1045,9 +1045,9 @@ forgets the start of the conversation without any error or warning.
 </div>
 </div>
 </div>
-<div id="outline-container-orga301930" class="outline-2">
-<h2 id="orga301930">Practical Note</h2>
-<div class="outline-text-2" id="text-orga301930">
+<div id="outline-container-org988ecb5" class="outline-2">
+<h2 id="org988ecb5">Practical Note</h2>
+<div class="outline-text-2" id="text-org988ecb5">
 <p>
 These parameters change <b>how</b> the model expresses what it knows, not
 <b>what</b> it knows — same underlying knowledge, different expression

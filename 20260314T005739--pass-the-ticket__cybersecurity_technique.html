@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-08-07 Fri 15:48 -->
+<!-- 2026-12-01 Tue 21:32 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Pass-the-Ticket</title>
@@ -868,19 +868,19 @@ pre {
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgdc3b005">Pass-the-Ticket</a>
+<li><a href="#org2bcaaf9">Pass-the-Ticket</a>
 <ul>
-<li><a href="#org2132522">Description</a>
+<li><a href="#orgf833916">Description</a>
 <ul>
-<li><a href="#orgbb5def3">How it Works</a></li>
-<li><a href="#org78cd101">Key Advantages for Attackers</a></li>
+<li><a href="#org8fb2d8c">How it Works</a></li>
+<li><a href="#orgcb563db">Key Advantages for Attackers</a></li>
 </ul>
 </li>
-<li><a href="#orgab4efbb">Examples</a>
+<li><a href="#orgd4685d4">Examples</a>
 <ul>
-<li><a href="#org1afc367">1. Exporting Tickets with Mimikatz</a></li>
-<li><a href="#org7f69919">2. Injecting a Ticket</a></li>
-<li><a href="#orgbc7333e">3. Golden Ticket Attack</a></li>
+<li><a href="#org1926b8a">1. Exporting Tickets with Mimikatz</a></li>
+<li><a href="#org1bac081">2. Injecting a Ticket</a></li>
+<li><a href="#org385c10a">3. Golden Ticket Attack</a></li>
 </ul>
 </li>
 </ul>
@@ -888,20 +888,20 @@ pre {
 </ul>
 </div>
 </div>
-<div id="outline-container-orgdc3b005" class="outline-2">
-<h2 id="orgdc3b005">Pass-the-Ticket</h2>
-<div class="outline-text-2" id="text-orgdc3b005">
+<div id="outline-container-org2bcaaf9" class="outline-2">
+<h2 id="org2bcaaf9">Pass-the-Ticket</h2>
+<div class="outline-text-2" id="text-org2bcaaf9">
 </div>
-<div id="outline-container-org2132522" class="outline-3">
-<h3 id="org2132522">Description</h3>
-<div class="outline-text-3" id="text-org2132522">
+<div id="outline-container-orgf833916" class="outline-3">
+<h3 id="orgf833916">Description</h3>
+<div class="outline-text-3" id="text-orgf833916">
 <p>
 Unlike <a href="20260314T005738--pass-the-hash__cybersecurity_technique.html">Pass-the-Hash</a>, which targets the NTLM authentication protocol, <b>Pass-the-Ticket</b> targets the <b>Kerberos</b> protocol, which is the default authentication method in modern Active Directory environments.
 </p>
 </div>
-<div id="outline-container-orgbb5def3" class="outline-4">
-<h4 id="orgbb5def3">How it Works</h4>
-<div class="outline-text-4" id="text-orgbb5def3">
+<div id="outline-container-org8fb2d8c" class="outline-4">
+<h4 id="org8fb2d8c">How it Works</h4>
+<div class="outline-text-4" id="text-org8fb2d8c">
 <p>
 In a Kerberos environment, when a user logs in, they receive a <b>Ticket-Granting Ticket (TGT)</b>. This ticket is stored in the memory of the LSASS process. When the user wants to access a resource (like a file share), their system presents the TGT to the Domain Controller to get a <b>Service Ticket</b>.
 </p>
@@ -917,9 +917,9 @@ In a Pass-the-Ticket attack:
 </ol>
 </div>
 </div>
-<div id="outline-container-org78cd101" class="outline-4">
-<h4 id="org78cd101">Key Advantages for Attackers</h4>
-<div class="outline-text-4" id="text-org78cd101">
+<div id="outline-container-orgcb563db" class="outline-4">
+<h4 id="orgcb563db">Key Advantages for Attackers</h4>
+<div class="outline-text-4" id="text-orgcb563db">
 <ul class="org-ul">
 <li><b>Bypasses MFA:</b> Since the ticket is generated <i>after</i> initial authentication, injecting a valid ticket bypasses the need for multi-factor authentication.</li>
 <li><b>No Password/Hash Required:</b> The attacker never needs to see the user's actual credentials or NTLM hashes.</li>
@@ -930,73 +930,73 @@ In a Pass-the-Ticket attack:
 </div>
 </div>
 </div>
-<div id="outline-container-orgab4efbb" class="outline-3">
-<h3 id="orgab4efbb">Examples</h3>
-<div class="outline-text-3" id="text-orgab4efbb">
+<div id="outline-container-orgd4685d4" class="outline-3">
+<h3 id="orgd4685d4">Examples</h3>
+<div class="outline-text-3" id="text-orgd4685d4">
 </div>
-<div id="outline-container-org1afc367" class="outline-4">
-<h4 id="org1afc367">1. Exporting Tickets with Mimikatz</h4>
-<div class="outline-text-4" id="text-org1afc367">
+<div id="outline-container-org1926b8a" class="outline-4">
+<h4 id="org1926b8a">1. Exporting Tickets with Mimikatz</h4>
+<div class="outline-text-4" id="text-org1926b8a">
 <p>
 To perform PtT, the attacker first harvests existing tickets from a machine where a high-value user (like a Domain Admin) has recently logged in.
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>POWERSHELL</span><button class='copyBtn' name=btn_5708a84a504147ffad37b83049cce291>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>POWERSHELL</span><button class='copyBtn' name=btn_3fb721b64a684b7fb18c4db42cb63bac>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_5708a84a504147ffad37b83049cce291=document.querySelector('button[name=btn_5708a84a504147ffad37b83049cce291]');
-copyBtnbtn_5708a84a504147ffad37b83049cce291.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Export all Kerberos tickets from memory to disk (.kirbi files)\nsekurlsa::tickets /export\n`);copyBtnbtn_5708a84a504147ffad37b83049cce291.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_5708a84a504147ffad37b83049cce291.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_3fb721b64a684b7fb18c4db42cb63bac=document.querySelector('button[name=btn_3fb721b64a684b7fb18c4db42cb63bac]');
+copyBtnbtn_3fb721b64a684b7fb18c4db42cb63bac.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Export all Kerberos tickets from memory to disk (.kirbi files)\nsekurlsa::tickets /export\n`);copyBtnbtn_3fb721b64a684b7fb18c4db42cb63bac.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_3fb721b64a684b7fb18c4db42cb63bac.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-powershell"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Export all Kerberos tickets from memory to disk (.kirbi files)
+<pre class="src src-powershell"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Export all Kerberos tickets from memory to disk (.kirbi files)
 </span>sekurlsa::tickets /export
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org7f69919" class="outline-4">
-<h4 id="org7f69919">2. Injecting a Ticket</h4>
-<div class="outline-text-4" id="text-org7f69919">
+<div id="outline-container-org1bac081" class="outline-4">
+<h4 id="org1bac081">2. Injecting a Ticket</h4>
+<div class="outline-text-4" id="text-org1bac081">
 <p>
 Once a .kirbi file is obtained, the attacker can use it on any other machine in the domain to impersonate that user.
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>POWERSHELL</span><button class='copyBtn' name=btn_efb6c348015c424a8e03e5235606d4b9>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>POWERSHELL</span><button class='copyBtn' name=btn_354740fc498449b6b2c674cc6884ffd8>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_efb6c348015c424a8e03e5235606d4b9=document.querySelector('button[name=btn_efb6c348015c424a8e03e5235606d4b9]');
-copyBtnbtn_efb6c348015c424a8e03e5235606d4b9.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Inject a specific stolen TGT into the current session\nkerberos::ptt [0;12d34]-krbtgt-DOMAIN.LOCAL@DOMAIN.LOCAL.kirbi\n`);copyBtnbtn_efb6c348015c424a8e03e5235606d4b9.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_efb6c348015c424a8e03e5235606d4b9.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_354740fc498449b6b2c674cc6884ffd8=document.querySelector('button[name=btn_354740fc498449b6b2c674cc6884ffd8]');
+copyBtnbtn_354740fc498449b6b2c674cc6884ffd8.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Inject a specific stolen TGT into the current session\nkerberos::ptt [0;12d34]-krbtgt-DOMAIN.LOCAL@DOMAIN.LOCAL.kirbi\n`);copyBtnbtn_354740fc498449b6b2c674cc6884ffd8.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_354740fc498449b6b2c674cc6884ffd8.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-powershell"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Inject a specific stolen TGT into the current session
+<pre class="src src-powershell"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Inject a specific stolen TGT into the current session
 </span>kerberos::ptt [0;12d34]-krbtgt-DOMAIN.LOCAL@DOMAIN.LOCAL.kirbi
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-orgbc7333e" class="outline-4">
-<h4 id="orgbc7333e">3. Golden Ticket Attack</h4>
-<div class="outline-text-4" id="text-orgbc7333e">
+<div id="outline-container-org385c10a" class="outline-4">
+<h4 id="org385c10a">3. Golden Ticket Attack</h4>
+<div class="outline-text-4" id="text-org385c10a">
 <p>
 A "Golden Ticket" is a special, forged TGT. By stealing the NTLM hash of the krbtgt account (the service account for Kerberos), an attacker can create a ticket for any user with any permissions, usually lasting for 10 years.
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>POWERSHELL</span><button class='copyBtn' name=btn_eeaebac7600449e09f719395e9aeb3c6>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>POWERSHELL</span><button class='copyBtn' name=btn_4642b154d71b4d159f07f7272bbb8bba>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_eeaebac7600449e09f719395e9aeb3c6=document.querySelector('button[name=btn_eeaebac7600449e09f719395e9aeb3c6]');
-copyBtnbtn_eeaebac7600449e09f719395e9aeb3c6.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Creating a Golden Ticket for a fake 'Administrator'\nkerberos::golden /user:Administrator /domain:contoso.local /sid:S-1-5-21-12345678-12345678-12345678 /krbtgt:ff11223344556677889900aabbccdd /id:500\n`);copyBtnbtn_eeaebac7600449e09f719395e9aeb3c6.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_eeaebac7600449e09f719395e9aeb3c6.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_4642b154d71b4d159f07f7272bbb8bba=document.querySelector('button[name=btn_4642b154d71b4d159f07f7272bbb8bba]');
+copyBtnbtn_4642b154d71b4d159f07f7272bbb8bba.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Creating a Golden Ticket for a fake 'Administrator'\nkerberos::golden /user:Administrator /domain:contoso.local /sid:S-1-5-21-12345678-12345678-12345678 /krbtgt:ff11223344556677889900aabbccdd /id:500\n`);copyBtnbtn_4642b154d71b4d159f07f7272bbb8bba.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_4642b154d71b4d159f07f7272bbb8bba.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-powershell"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Creating a Golden Ticket for a fake 'Administrator'
+<pre class="src src-powershell"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Creating a Golden Ticket for a fake 'Administrator'
 </span>kerberos::golden /user:Administrator /domain:contoso.local /sid:S-1-5-21-12345678-12345678-12345678 /krbtgt:ff11223344556677889900aabbccdd /id:500
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>

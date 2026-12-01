@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-08-07 Fri 15:45 -->
+<!-- 2026-12-01 Tue 21:28 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Side Effects</title>
@@ -868,16 +868,16 @@ pre {
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org0712e23">What Counts as a Side Effect</a></li>
-<li><a href="#orga397b31">Why They Are a Concern</a>
+<li><a href="#org2c55818">What Counts as a Side Effect</a></li>
+<li><a href="#org5c5535e">Why They Are a Concern</a>
 <ul>
-<li><a href="#orgaffd13e">Hard to test</a></li>
-<li><a href="#orgeef2f7c">Spooky action at a distance</a></li>
-<li><a href="#org329a72b">Concurrency hazards</a></li>
+<li><a href="#orgf533029">Hard to test</a></li>
+<li><a href="#org4c5a1bf">Spooky action at a distance</a></li>
+<li><a href="#orgd614e6d">Concurrency hazards</a></li>
 </ul>
 </li>
-<li><a href="#org540e9a6">Managing Side Effects</a></li>
-<li><a href="#orga17afea">Tips</a></li>
+<li><a href="#org4182d90">Managing Side Effects</a></li>
+<li><a href="#org13f41c0">Tips</a></li>
 </ul>
 </div>
 </div>
@@ -895,19 +895,19 @@ Related: <a href="20260206T060606--functional-programming__concept_programming.h
          <a href="20260314T005654--pure-function__concept_programming.html">Pure Functions</a>
          <a href="20260206T060610--immutability__concept_programming.html">Immutability</a>
 </p>
-<div id="outline-container-org0712e23" class="outline-2">
-<h2 id="org0712e23">What Counts as a Side Effect</h2>
-<div class="outline-text-2" id="text-org0712e23">
+<div id="outline-container-org2c55818" class="outline-2">
+<h2 id="org2c55818">What Counts as a Side Effect</h2>
+<div class="outline-text-2" id="text-org2c55818">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_8e270b293d564b3baee90b0985997bdd>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_d71cb92a58754225b3905355902a9a0a>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_8e270b293d564b3baee90b0985997bdd=document.querySelector('button[name=btn_8e270b293d564b3baee90b0985997bdd]');
-copyBtnbtn_8e270b293d564b3baee90b0985997bdd.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Modifying a global variable\ntotal = 0\ndef add_to_total(x):\n    global total\n    total += x           # side effect: modifies external state\n\n# Mutating an argument\ndef append_item(lst, item):\n    lst.append(item)     # side effect: mutates the caller's list\n\n# I/O\ndef log(message):\n    print(message)       # side effect: writes to stdout\n\ndef save(data, path):\n    with open(path, \"w\") as f:\n        f.write(data)    # side effect: writes to disk\n\n# Database write\ndef create_user(name):\n    db.insert(\"users\", {\"name\": name})   # side effect: external state change\n\n# Network call\ndef notify(url, payload):\n    requests.post(url, json=payload)     # side effect: external system call\n`);copyBtnbtn_8e270b293d564b3baee90b0985997bdd.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_8e270b293d564b3baee90b0985997bdd.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_d71cb92a58754225b3905355902a9a0a=document.querySelector('button[name=btn_d71cb92a58754225b3905355902a9a0a]');
+copyBtnbtn_d71cb92a58754225b3905355902a9a0a.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Modifying a global variable\ntotal = 0\ndef add_to_total(x):\n    global total\n    total += x           # side effect: modifies external state\n\n# Mutating an argument\ndef append_item(lst, item):\n    lst.append(item)     # side effect: mutates the caller's list\n\n# I/O\ndef log(message):\n    print(message)       # side effect: writes to stdout\n\ndef save(data, path):\n    with open(path, \"w\") as f:\n        f.write(data)    # side effect: writes to disk\n\n# Database write\ndef create_user(name):\n    db.insert(\"users\", {\"name\": name})   # side effect: external state change\n\n# Network call\ndef notify(url, payload):\n    requests.post(url, json=payload)     # side effect: external system call\n`);copyBtnbtn_d71cb92a58754225b3905355902a9a0a.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_d71cb92a58754225b3905355902a9a0a.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-python"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Modifying a global variable
+<pre class="src src-python"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Modifying a global variable
 </span><span style="color: var(--clr-variable); background-color: var(--bg-variable);">total</span> <span style="color: #ffffff;">=</span> 0
 <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">def</span> <span style="color: var(--function-clr-name); background-color: var(--function-bg-name);">add_to_total</span>(x):
     <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">global</span> total
@@ -932,17 +932,17 @@ let res = copyTextToClipboard(`# Modifying a global variable\ntotal = 0\ndef add
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Network call
 </span><span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">def</span> <span style="color: var(--function-clr-name); background-color: var(--function-bg-name);">notify</span>(url, payload):
     requests.post(url, json<span style="color: #ffffff;">=</span>payload)     <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">side effect: external system call</span>
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-orga397b31" class="outline-2">
-<h2 id="orga397b31">Why They Are a Concern</h2>
-<div class="outline-text-2" id="text-orga397b31">
+<div id="outline-container-org5c5535e" class="outline-2">
+<h2 id="org5c5535e">Why They Are a Concern</h2>
+<div class="outline-text-2" id="text-org5c5535e">
 </div>
-<div id="outline-container-orgaffd13e" class="outline-3">
-<h3 id="orgaffd13e">Hard to test</h3>
-<div class="outline-text-3" id="text-orgaffd13e">
+<div id="outline-container-orgf533029" class="outline-3">
+<h3 id="orgf533029">Hard to test</h3>
+<div class="outline-text-3" id="text-orgf533029">
 <p>
 A function with side effects requires setup and teardown —
 mocking databases, patching globals, capturing stdout. A pure
@@ -950,15 +950,15 @@ function requires only inputs and assertions:
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_ca1b41e4bef74bb1ad4f43debe41c546>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_5ae7acdad9f749c196c63e7e02ce57ad>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_ca1b41e4bef74bb1ad4f43debe41c546=document.querySelector('button[name=btn_ca1b41e4bef74bb1ad4f43debe41c546]');
-copyBtnbtn_ca1b41e4bef74bb1ad4f43debe41c546.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Hard to test — depends on and modifies global\ndef process():\n    global result\n    result = compute_something()\n\n# Easy to test — all inputs explicit, no external state\ndef process(data):\n    return compute_something(data)\n`);copyBtnbtn_ca1b41e4bef74bb1ad4f43debe41c546.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_ca1b41e4bef74bb1ad4f43debe41c546.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_5ae7acdad9f749c196c63e7e02ce57ad=document.querySelector('button[name=btn_5ae7acdad9f749c196c63e7e02ce57ad]');
+copyBtnbtn_5ae7acdad9f749c196c63e7e02ce57ad.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Hard to test — depends on and modifies global\ndef process():\n    global result\n    result = compute_something()\n\n# Easy to test — all inputs explicit, no external state\ndef process(data):\n    return compute_something(data)\n`);copyBtnbtn_5ae7acdad9f749c196c63e7e02ce57ad.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_5ae7acdad9f749c196c63e7e02ce57ad.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-python"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Hard to test &#8212; depends on and modifies global
+<pre class="src src-python"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Hard to test &#8212; depends on and modifies global
 </span><span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">def</span> <span style="color: var(--function-clr-name); background-color: var(--function-bg-name);">process</span>():
     <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">global</span> result
     <span style="color: var(--clr-variable); background-color: var(--bg-variable);">result</span> <span style="color: #ffffff;">=</span> compute_something()
@@ -966,13 +966,13 @@ let res = copyTextToClipboard(`# Hard to test — depends on and modifies global
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Easy to test &#8212; all inputs explicit, no external state
 </span><span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">def</span> <span style="color: var(--function-clr-name); background-color: var(--function-bg-name);">process</span>(data):
     <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">return</span> compute_something(data)
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-orgeef2f7c" class="outline-3">
-<h3 id="orgeef2f7c">Spooky action at a distance</h3>
-<div class="outline-text-3" id="text-orgeef2f7c">
+<div id="outline-container-org4c5a1bf" class="outline-3">
+<h3 id="org4c5a1bf">Spooky action at a distance</h3>
+<div class="outline-text-3" id="text-org4c5a1bf">
 <p>
 A change in one function unexpectedly breaks another because
 both share mutable state. The bug in B is caused by A, but
@@ -980,43 +980,43 @@ A and B appear unrelated:
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_bb7958bbb21249a192a678eea678282f>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_795efcb348b7457c8216ad7519c22be2>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_bb7958bbb21249a192a678eea678282f=document.querySelector('button[name=btn_bb7958bbb21249a192a678eea678282f]');
-copyBtnbtn_bb7958bbb21249a192a678eea678282f.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`shared_list = [1, 2, 3]\n\ndef function_a():\n    shared_list.append(4)    # mutates shared state\n\ndef function_b():\n    return sum(shared_list)  # result depends on whether A ran first\n`);copyBtnbtn_bb7958bbb21249a192a678eea678282f.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_bb7958bbb21249a192a678eea678282f.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_795efcb348b7457c8216ad7519c22be2=document.querySelector('button[name=btn_795efcb348b7457c8216ad7519c22be2]');
+copyBtnbtn_795efcb348b7457c8216ad7519c22be2.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`shared_list = [1, 2, 3]\n\ndef function_a():\n    shared_list.append(4)    # mutates shared state\n\ndef function_b():\n    return sum(shared_list)  # result depends on whether A ran first\n`);copyBtnbtn_795efcb348b7457c8216ad7519c22be2.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_795efcb348b7457c8216ad7519c22be2.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-python"><span style="color: var(--clr-variable); background-color: var(--bg-variable);">shared_list</span> <span style="color: #ffffff;">=</span> [1, 2, 3]
+<pre class="src src-python"><code><span style="color: var(--clr-variable); background-color: var(--bg-variable);">shared_list</span> <span style="color: #ffffff;">=</span> [1, 2, 3]
 
 <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">def</span> <span style="color: var(--function-clr-name); background-color: var(--function-bg-name);">function_a</span>():
     shared_list.append(4)    <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">mutates shared state
 </span>
 <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">def</span> <span style="color: var(--function-clr-name); background-color: var(--function-bg-name);">function_b</span>():
     <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">return</span> <span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">sum</span>(shared_list)  <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">result depends on whether A ran first</span>
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org329a72b" class="outline-3">
-<h3 id="org329a72b">Concurrency hazards</h3>
-<div class="outline-text-3" id="text-org329a72b">
+<div id="outline-container-orgd614e6d" class="outline-3">
+<h3 id="orgd614e6d">Concurrency hazards</h3>
+<div class="outline-text-3" id="text-orgd614e6d">
 <p>
 Side effects on shared state cause race conditions when
 functions run in parallel:
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_27277c0229e440abbdc898b077c4277f>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_4968da4e09fb486880056470f4cb42fe>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_27277c0229e440abbdc898b077c4277f=document.querySelector('button[name=btn_27277c0229e440abbdc898b077c4277f]');
-copyBtnbtn_27277c0229e440abbdc898b077c4277f.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`import threading\n\ncounter = 0\n\ndef increment():\n    global counter\n    counter += 1   # read-modify-write — not atomic, race condition\n\nthreads = [threading.Thread(target=increment) for _ in range(100)]\n# counter may not be 100 after all threads finish\n`);copyBtnbtn_27277c0229e440abbdc898b077c4277f.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_27277c0229e440abbdc898b077c4277f.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_4968da4e09fb486880056470f4cb42fe=document.querySelector('button[name=btn_4968da4e09fb486880056470f4cb42fe]');
+copyBtnbtn_4968da4e09fb486880056470f4cb42fe.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`import threading\n\ncounter = 0\n\ndef increment():\n    global counter\n    counter += 1   # read-modify-write — not atomic, race condition\n\nthreads = [threading.Thread(target=increment) for _ in range(100)]\n# counter may not be 100 after all threads finish\n`);copyBtnbtn_4968da4e09fb486880056470f4cb42fe.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_4968da4e09fb486880056470f4cb42fe.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-python"><span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">import</span> threading
+<pre class="src src-python"><code><span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">import</span> threading
 
 <span style="color: var(--clr-variable); background-color: var(--bg-variable);">counter</span> <span style="color: #ffffff;">=</span> 0
 
@@ -1026,29 +1026,29 @@ let res = copyTextToClipboard(`import threading\n\ncounter = 0\n\ndef increment(
 </span>
 <span style="color: var(--clr-variable); background-color: var(--bg-variable);">threads</span> <span style="color: #ffffff;">=</span> [threading.Thread(target<span style="color: #ffffff;">=</span>increment) <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">for</span> _ <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">in</span> <span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">range</span>(100)]
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">counter may not be 100 after all threads finish</span>
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
 </div>
-<div id="outline-container-org540e9a6" class="outline-2">
-<h2 id="org540e9a6">Managing Side Effects</h2>
-<div class="outline-text-2" id="text-org540e9a6">
+<div id="outline-container-org4182d90" class="outline-2">
+<h2 id="org4182d90">Managing Side Effects</h2>
+<div class="outline-text-2" id="text-org4182d90">
 <p>
 The practical goal is not to eliminate side effects — programs
 must eventually do I/O — but to isolate them:
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_8e778ed64b0c456c8686f5b8189d604f>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_fd8bb35385964fd292a57cc2afa2b86b>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_8e778ed64b0c456c8686f5b8189d604f=document.querySelector('button[name=btn_8e778ed64b0c456c8686f5b8189d604f]');
-copyBtnbtn_8e778ed64b0c456c8686f5b8189d604f.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Push side effects to the edges; keep core logic pure\n\n# Pure core — easy to test, reason about, parallelise\ndef calculate_total(items: list[dict]) -> float:\n    return sum(item[\"price\"] * item[\"quantity\"] for item in items)\n\n# Side effect isolated at the boundary\ndef process_order(order_id: int) -> None:\n    items = db.fetch_order_items(order_id)   # side effect: I/O\n    total = calculate_total(items)           # pure\n    db.save_total(order_id, total)           # side effect: I/O\n`);copyBtnbtn_8e778ed64b0c456c8686f5b8189d604f.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_8e778ed64b0c456c8686f5b8189d604f.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_fd8bb35385964fd292a57cc2afa2b86b=document.querySelector('button[name=btn_fd8bb35385964fd292a57cc2afa2b86b]');
+copyBtnbtn_fd8bb35385964fd292a57cc2afa2b86b.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Push side effects to the edges; keep core logic pure\n\n# Pure core — easy to test, reason about, parallelise\ndef calculate_total(items: list[dict]) -> float:\n    return sum(item[\"price\"] * item[\"quantity\"] for item in items)\n\n# Side effect isolated at the boundary\ndef process_order(order_id: int) -> None:\n    items = db.fetch_order_items(order_id)   # side effect: I/O\n    total = calculate_total(items)           # pure\n    db.save_total(order_id, total)           # side effect: I/O\n`);copyBtnbtn_fd8bb35385964fd292a57cc2afa2b86b.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_fd8bb35385964fd292a57cc2afa2b86b.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-python"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Push side effects to the edges; keep core logic pure
+<pre class="src src-python"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Push side effects to the edges; keep core logic pure
 </span>
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Pure core &#8212; easy to test, reason about, parallelise
 </span><span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">def</span> <span style="color: var(--function-clr-name); background-color: var(--function-bg-name);">calculate_total</span>(items: <span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">list</span>[<span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">dict</span>]) <span style="color: #ffffff;">-&gt;</span> <span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">float</span>:
@@ -1059,13 +1059,13 @@ let res = copyTextToClipboard(`# Push side effects to the edges; keep core logic
     <span style="color: var(--clr-variable); background-color: var(--bg-variable);">items</span> <span style="color: #ffffff;">=</span> db.fetch_order_items(order_id)   <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">side effect: I/O
 </span>    <span style="color: var(--clr-variable); background-color: var(--bg-variable);">total</span> <span style="color: #ffffff;">=</span> calculate_total(items)           <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">pure
 </span>    db.save_total(order_id, total)           <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">side effect: I/O</span>
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-orga17afea" class="outline-2">
-<h2 id="orga17afea">Tips</h2>
-<div class="outline-text-2" id="text-orga17afea">
+<div id="outline-container-org13f41c0" class="outline-2">
+<h2 id="org13f41c0">Tips</h2>
+<div class="outline-text-2" id="text-org13f41c0">
 <ul class="org-ul">
 <li>Mutation of arguments is a particularly surprising side effect
 — callers rarely expect their data to change; prefer returning

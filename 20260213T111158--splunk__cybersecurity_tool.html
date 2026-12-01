@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-08-07 Fri 15:46 -->
+<!-- 2026-12-01 Tue 21:29 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Splunk</title>
@@ -868,25 +868,25 @@ pre {
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgd12201c">Architecture</a></li>
-<li><a href="#orgcd35405">Installation (Linux)</a></li>
-<li><a href="#org2ee6135">Universal Forwarder Deployment</a>
+<li><a href="#orgc4c9c43">Architecture</a></li>
+<li><a href="#org6945f93">Installation (Linux)</a></li>
+<li><a href="#org8a79759">Universal Forwarder Deployment</a>
 <ul>
-<li><a href="#org9712259">inputs.conf (forwarder configuration)</a></li>
+<li><a href="#org0f4f38c">inputs.conf (forwarder configuration)</a></li>
 </ul>
 </li>
-<li><a href="#orga727b4b">Core Configuration Files</a>
+<li><a href="#orgaef01af">Core Configuration Files</a>
 <ul>
-<li><a href="#org4d62380">Creating a custom index</a></li>
+<li><a href="#org5975af7">Creating a custom index</a></li>
 </ul>
 </li>
-<li><a href="#orgf49f9a0">SPL — Search Processing Language</a></li>
-<li><a href="#orgc115e36">Alerts</a></li>
-<li><a href="#org391c4ee">Dashboards</a></li>
-<li><a href="#org474c719">Splunk Apps for Security</a></li>
-<li><a href="#org06b7808">Useful CLI Commands</a></li>
-<li><a href="#org22ab575">Splunk Python SDK</a></li>
-<li><a href="#org5975fdf">Tips</a></li>
+<li><a href="#orga2f7f24">SPL — Search Processing Language</a></li>
+<li><a href="#orgeaff366">Alerts</a></li>
+<li><a href="#org1b511b5">Dashboards</a></li>
+<li><a href="#orgaaf89c7">Splunk Apps for Security</a></li>
+<li><a href="#orgbf08e46">Useful CLI Commands</a></li>
+<li><a href="#org3c193ba">Splunk Python SDK</a></li>
+<li><a href="#org9e697ad">Tips</a></li>
 </ul>
 </div>
 </div>
@@ -908,19 +908,19 @@ Related: <a href="20260206T060731--splunk-query-language__cybersecurity_language
          <a href="20260314T005749==siem--security-information-and-event-management__concept_cybersecurity.html">SIEM</a>
          <a href="20260206T060740--windows-event-logs__concept_cybersecurity.html">Windows Event Logs</a>
 </p>
-<div id="outline-container-orgd12201c" class="outline-2">
-<h2 id="orgd12201c">Architecture</h2>
-<div class="outline-text-2" id="text-orgd12201c">
+<div id="outline-container-orgc4c9c43" class="outline-2">
+<h2 id="orgc4c9c43">Architecture</h2>
+<div class="outline-text-2" id="text-orgc4c9c43">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_80e0bd1d36114b1bb830f63518518fb8>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_f423c3d469ec4b4fa1fa17c233f9a3ea>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_80e0bd1d36114b1bb830f63518518fb8=document.querySelector('button[name=btn_80e0bd1d36114b1bb830f63518518fb8]');
-copyBtnbtn_80e0bd1d36114b1bb830f63518518fb8.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`Forwarder (on endpoints) → Indexer (stores data) → Search Head (query/UI)\n\nComponents:\n— Universal Forwarder: lightweight agent, collects and forwards logs\n— Heavy Forwarder: parses/filters data before forwarding\n— Indexer: receives, indexes, and stores data in indexes\n— Search Head: provides the web UI and search interface\n— Deployment Server: manages forwarder configuration at scale\n\nAll-in-one (single instance) is standard for small deployments\nand home lab — one process handles all roles.\n`);copyBtnbtn_80e0bd1d36114b1bb830f63518518fb8.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_80e0bd1d36114b1bb830f63518518fb8.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_f423c3d469ec4b4fa1fa17c233f9a3ea=document.querySelector('button[name=btn_f423c3d469ec4b4fa1fa17c233f9a3ea]');
+copyBtnbtn_f423c3d469ec4b4fa1fa17c233f9a3ea.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`Forwarder (on endpoints) → Indexer (stores data) → Search Head (query/UI)\n\nComponents:\n— Universal Forwarder: lightweight agent, collects and forwards logs\n— Heavy Forwarder: parses/filters data before forwarding\n— Indexer: receives, indexes, and stores data in indexes\n— Search Head: provides the web UI and search interface\n— Deployment Server: manages forwarder configuration at scale\n\nAll-in-one (single instance) is standard for small deployments\nand home lab — one process handles all roles.\n`);copyBtnbtn_f423c3d469ec4b4fa1fa17c233f9a3ea.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_f423c3d469ec4b4fa1fa17c233f9a3ea.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-text">Forwarder (on endpoints) &#8594; Indexer (stores data) &#8594; Search Head (query/UI)
+<pre class="src src-text"><code>Forwarder (on endpoints) &#8594; Indexer (stores data) &#8594; Search Head (query/UI)
 
 Components:
 &#8212; Universal Forwarder: lightweight agent, collects and forwards logs
@@ -931,23 +931,23 @@ Components:
 
 All-in-one (single instance) is standard for small deployments
 and home lab &#8212; one process handles all roles.
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-orgcd35405" class="outline-2">
-<h2 id="orgcd35405">Installation (Linux)</h2>
-<div class="outline-text-2" id="text-orgcd35405">
+<div id="outline-container-org6945f93" class="outline-2">
+<h2 id="org6945f93">Installation (Linux)</h2>
+<div class="outline-text-2" id="text-org6945f93">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_c1752ee3f0174198a7f02a717c5846c0>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_5d5bc5adf1344762b79e884418fe2a26>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_c1752ee3f0174198a7f02a717c5846c0=document.querySelector('button[name=btn_c1752ee3f0174198a7f02a717c5846c0]');
-copyBtnbtn_c1752ee3f0174198a7f02a717c5846c0.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Download .deb or .rpm from https://www.splunk.com/en_us/download.html\n\n# Debian/Ubuntu\nsudo dpkg -i splunk-<version>-linux-<architecture>.deb\n\n# Start and accept license\nsudo /opt/splunk/bin/splunk start --accept-license\n\n# Enable on boot\nsudo /opt/splunk/bin/splunk enable boot-start\n\n# Access web UI\n# http://localhost:8000 (admin / password set on first start)\n`);copyBtnbtn_c1752ee3f0174198a7f02a717c5846c0.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_c1752ee3f0174198a7f02a717c5846c0.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_5d5bc5adf1344762b79e884418fe2a26=document.querySelector('button[name=btn_5d5bc5adf1344762b79e884418fe2a26]');
+copyBtnbtn_5d5bc5adf1344762b79e884418fe2a26.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Download .deb or .rpm from https://www.splunk.com/en_us/download.html\n\n# Debian/Ubuntu\nsudo dpkg -i splunk-<version>-linux-<architecture>.deb\n\n# Start and accept license\nsudo /opt/splunk/bin/splunk start --accept-license\n\n# Enable on boot\nsudo /opt/splunk/bin/splunk enable boot-start\n\n# Access web UI\n# http://localhost:8000 (admin / password set on first start)\n`);copyBtnbtn_5d5bc5adf1344762b79e884418fe2a26.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_5d5bc5adf1344762b79e884418fe2a26.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Download .deb or .rpm from https://www.splunk.com/en_us/download.html
+<pre class="src src-shell"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Download .deb or .rpm from https://www.splunk.com/en_us/download.html
 </span>
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Debian/Ubuntu
 </span>sudo dpkg -i splunk-&lt;version&gt;-linux-&lt;architecture&gt;.deb
@@ -960,27 +960,27 @@ let res = copyTextToClipboard(`# Download .deb or .rpm from https://www.splunk.c
 
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Access web UI
 </span><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">http://localhost:8000 (admin / password set on first start)</span>
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org2ee6135" class="outline-2">
-<h2 id="org2ee6135">Universal Forwarder Deployment</h2>
-<div class="outline-text-2" id="text-org2ee6135">
+<div id="outline-container-org8a79759" class="outline-2">
+<h2 id="org8a79759">Universal Forwarder Deployment</h2>
+<div class="outline-text-2" id="text-org8a79759">
 <p>
 Run on endpoints to ship logs to the indexer.
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_c640a818bc254f81a0313309863afef7>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_b963d294348a443ea9185936ec0ae08d>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_c640a818bc254f81a0313309863afef7=document.querySelector('button[name=btn_c640a818bc254f81a0313309863afef7]');
-copyBtnbtn_c640a818bc254f81a0313309863afef7.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Install forwarder (separate package from full Splunk)\nsudo dpkg -i splunkforwarder-<version>-linux-amd64.deb\n\n# Configure the receiving indexer\nsudo /opt/splunkforwarder/bin/splunk add forward-server $INDEXER_IP:9997\n\n# Monitor a log file\nsudo /opt/splunkforwarder/bin/splunk add monitor /var/log/syslog\n\n# Monitor Windows Event Log (on Windows)\n# Set in inputs.conf or via Deployment Server\n\n# Start forwarder\nsudo /opt/splunkforwarder/bin/splunk start\n`);copyBtnbtn_c640a818bc254f81a0313309863afef7.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_c640a818bc254f81a0313309863afef7.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_b963d294348a443ea9185936ec0ae08d=document.querySelector('button[name=btn_b963d294348a443ea9185936ec0ae08d]');
+copyBtnbtn_b963d294348a443ea9185936ec0ae08d.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Install forwarder (separate package from full Splunk)\nsudo dpkg -i splunkforwarder-<version>-linux-amd64.deb\n\n# Configure the receiving indexer\nsudo /opt/splunkforwarder/bin/splunk add forward-server $INDEXER_IP:9997\n\n# Monitor a log file\nsudo /opt/splunkforwarder/bin/splunk add monitor /var/log/syslog\n\n# Monitor Windows Event Log (on Windows)\n# Set in inputs.conf or via Deployment Server\n\n# Start forwarder\nsudo /opt/splunkforwarder/bin/splunk start\n`);copyBtnbtn_b963d294348a443ea9185936ec0ae08d.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_b963d294348a443ea9185936ec0ae08d.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Install forwarder (separate package from full Splunk)
+<pre class="src src-shell"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Install forwarder (separate package from full Splunk)
 </span>sudo dpkg -i splunkforwarder-&lt;version&gt;-linux-amd64.deb
 
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Configure the receiving indexer
@@ -994,22 +994,22 @@ let res = copyTextToClipboard(`# Install forwarder (separate package from full S
 </span>
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Start forwarder
 </span>sudo /opt/splunkforwarder/bin/splunk start
-</pre>
+</code></pre>
 </div></div>
 </div>
-<div id="outline-container-org9712259" class="outline-3">
-<h3 id="org9712259">inputs.conf (forwarder configuration)</h3>
-<div class="outline-text-3" id="text-org9712259">
+<div id="outline-container-org0f4f38c" class="outline-3">
+<h3 id="org0f4f38c">inputs.conf (forwarder configuration)</h3>
+<div class="outline-text-3" id="text-org0f4f38c">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>INI</span><button class='copyBtn' name=btn_532c5d002a77453faf89f6a77c4ccfbb>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>INI</span><button class='copyBtn' name=btn_6b08499d01ca458f8ade448d20ce20a3>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_532c5d002a77453faf89f6a77c4ccfbb=document.querySelector('button[name=btn_532c5d002a77453faf89f6a77c4ccfbb]');
-copyBtnbtn_532c5d002a77453faf89f6a77c4ccfbb.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# /opt/splunkforwarder/etc/system/local/inputs.conf\n\n# Monitor a log file\n[monitor:///var/log/auth.log]\nindex = linux_logs\nsourcetype = linux_secure\n\n# Monitor all files in a directory\n[monitor:///var/log/apache2/]\nindex = web\nsourcetype = access_combined\n\n# Windows Event Log (on Windows forwarder)\n[WinEventLog://Security]\nindex = wineventlog\ndisabled = false\n\n[WinEventLog://System]\nindex = wineventlog\ndisabled = false\n\n[WinEventLog://Microsoft-Windows-Sysmon/Operational]\nindex = sysmon\ndisabled = false\n`);copyBtnbtn_532c5d002a77453faf89f6a77c4ccfbb.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_532c5d002a77453faf89f6a77c4ccfbb.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_6b08499d01ca458f8ade448d20ce20a3=document.querySelector('button[name=btn_6b08499d01ca458f8ade448d20ce20a3]');
+copyBtnbtn_6b08499d01ca458f8ade448d20ce20a3.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# /opt/splunkforwarder/etc/system/local/inputs.conf\n\n# Monitor a log file\n[monitor:///var/log/auth.log]\nindex = linux_logs\nsourcetype = linux_secure\n\n# Monitor all files in a directory\n[monitor:///var/log/apache2/]\nindex = web\nsourcetype = access_combined\n\n# Windows Event Log (on Windows forwarder)\n[WinEventLog://Security]\nindex = wineventlog\ndisabled = false\n\n[WinEventLog://System]\nindex = wineventlog\ndisabled = false\n\n[WinEventLog://Microsoft-Windows-Sysmon/Operational]\nindex = sysmon\ndisabled = false\n`);copyBtnbtn_6b08499d01ca458f8ade448d20ce20a3.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_6b08499d01ca458f8ade448d20ce20a3.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-ini"># /opt/splunkforwarder/etc/system/local/inputs.conf
+<pre class="src src-ini"><code># /opt/splunkforwarder/etc/system/local/inputs.conf
 
 # Monitor a log file
 [monitor:///var/log/auth.log]
@@ -1033,14 +1033,14 @@ disabled = false
 [WinEventLog://Microsoft-Windows-Sysmon/Operational]
 index = sysmon
 disabled = false
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
 </div>
-<div id="outline-container-orga727b4b" class="outline-2">
-<h2 id="orga727b4b">Core Configuration Files</h2>
-<div class="outline-text-2" id="text-orga727b4b">
+<div id="outline-container-orgaef01af" class="outline-2">
+<h2 id="orgaef01af">Core Configuration Files</h2>
+<div class="outline-text-2" id="text-orgaef01af">
 <p>
 All in <code>/opt/splunk/etc/system/local/</code> (or per-app in
 <code>/opt/splunk/etc/apps/&lt;appname&gt;/local/</code>):
@@ -1093,48 +1093,48 @@ All in <code>/opt/splunk/etc/system/local/</code> (or per-app in
 </tbody>
 </table>
 </div>
-<div id="outline-container-org4d62380" class="outline-3">
-<h3 id="org4d62380">Creating a custom index</h3>
-<div class="outline-text-3" id="text-org4d62380">
+<div id="outline-container-org5975af7" class="outline-3">
+<h3 id="org5975af7">Creating a custom index</h3>
+<div class="outline-text-3" id="text-org5975af7">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>INI</span><button class='copyBtn' name=btn_41261cf514724f43b3850ec6a31e8e82>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>INI</span><button class='copyBtn' name=btn_3cc381a6750b4cd4abf16a7c719100b9>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_41261cf514724f43b3850ec6a31e8e82=document.querySelector('button[name=btn_41261cf514724f43b3850ec6a31e8e82]');
-copyBtnbtn_41261cf514724f43b3850ec6a31e8e82.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# /opt/splunk/etc/system/local/indexes.conf\n[my_security_index]\nhomePath   = $SPLUNK_DB/my_security_index/db\ncoldPath   = $SPLUNK_DB/my_security_index/colddb\nthawedPath = $SPLUNK_DB/my_security_index/thaweddb\nmaxDataSize = auto_high_volume\nmaxTotalDataSizeMB = 10240\n`);copyBtnbtn_41261cf514724f43b3850ec6a31e8e82.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_41261cf514724f43b3850ec6a31e8e82.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_3cc381a6750b4cd4abf16a7c719100b9=document.querySelector('button[name=btn_3cc381a6750b4cd4abf16a7c719100b9]');
+copyBtnbtn_3cc381a6750b4cd4abf16a7c719100b9.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# /opt/splunk/etc/system/local/indexes.conf\n[my_security_index]\nhomePath   = $SPLUNK_DB/my_security_index/db\ncoldPath   = $SPLUNK_DB/my_security_index/colddb\nthawedPath = $SPLUNK_DB/my_security_index/thaweddb\nmaxDataSize = auto_high_volume\nmaxTotalDataSizeMB = 10240\n`);copyBtnbtn_3cc381a6750b4cd4abf16a7c719100b9.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_3cc381a6750b4cd4abf16a7c719100b9.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-ini"># /opt/splunk/etc/system/local/indexes.conf
+<pre class="src src-ini"><code># /opt/splunk/etc/system/local/indexes.conf
 [my_security_index]
 homePath   = $SPLUNK_DB/my_security_index/db
 coldPath   = $SPLUNK_DB/my_security_index/colddb
 thawedPath = $SPLUNK_DB/my_security_index/thaweddb
 maxDataSize = auto_high_volume
 maxTotalDataSizeMB = 10240
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
 </div>
-<div id="outline-container-orgf49f9a0" class="outline-2">
-<h2 id="orgf49f9a0">SPL — Search Processing Language</h2>
-<div class="outline-text-2" id="text-orgf49f9a0">
+<div id="outline-container-orga2f7f24" class="outline-2">
+<h2 id="orga2f7f24">SPL — Search Processing Language</h2>
+<div class="outline-text-2" id="text-orga2f7f24">
 <p>
 See <a href="20260206T060731--splunk-query-language__cybersecurity_language.html">Splunk Query Language</a> for full SPL reference. Quick
 examples for security work:
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SPLUNK</span><button class='copyBtn' name=btn_d23d2815b08d4bf4ad200e49805c7ff4>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SPLUNK</span><button class='copyBtn' name=btn_ecad736d6a444e4ea5a58ad71df6d3cd>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_d23d2815b08d4bf4ad200e49805c7ff4=document.querySelector('button[name=btn_d23d2815b08d4bf4ad200e49805c7ff4]');
-copyBtnbtn_d23d2815b08d4bf4ad200e49805c7ff4.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`| Search all indexes\nindex=* | head 20\n\n| Windows failed logons\nindex=wineventlog EventCode=4625\n| stats count by Account_Name, Source_Network_Address\n| sort -count\n\n| Brute force detection\nindex=wineventlog EventCode=4625\n| bucket _time span=5m\n| stats count by _time, Account_Name\n| where count > 10\n\n| Top sources by event volume\nindex=* | stats count by host, sourcetype | sort -count | head 20\n\n| Sysmon process creation\nindex=sysmon EventCode=1\n| table _time, ComputerName, ParentCommandLine, CommandLine, User\n\n| Search for PowerShell download cradles\nindex=sysmon EventCode=1 CommandLine=\"*DownloadString*\" OR CommandLine=\"*WebClient*\"\n| table _time, ComputerName, User, CommandLine\n`);copyBtnbtn_d23d2815b08d4bf4ad200e49805c7ff4.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_d23d2815b08d4bf4ad200e49805c7ff4.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_ecad736d6a444e4ea5a58ad71df6d3cd=document.querySelector('button[name=btn_ecad736d6a444e4ea5a58ad71df6d3cd]');
+copyBtnbtn_ecad736d6a444e4ea5a58ad71df6d3cd.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`| Search all indexes\nindex=* | head 20\n\n| Windows failed logons\nindex=wineventlog EventCode=4625\n| stats count by Account_Name, Source_Network_Address\n| sort -count\n\n| Brute force detection\nindex=wineventlog EventCode=4625\n| bucket _time span=5m\n| stats count by _time, Account_Name\n| where count > 10\n\n| Top sources by event volume\nindex=* | stats count by host, sourcetype | sort -count | head 20\n\n| Sysmon process creation\nindex=sysmon EventCode=1\n| table _time, ComputerName, ParentCommandLine, CommandLine, User\n\n| Search for PowerShell download cradles\nindex=sysmon EventCode=1 CommandLine=\"*DownloadString*\" OR CommandLine=\"*WebClient*\"\n| table _time, ComputerName, User, CommandLine\n`);copyBtnbtn_ecad736d6a444e4ea5a58ad71df6d3cd.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_ecad736d6a444e4ea5a58ad71df6d3cd.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-splunk">| Search all indexes
+<pre class="src src-splunk"><code>| Search all indexes
 index=* | head 20
 
 | Windows failed logons
@@ -1158,46 +1158,46 @@ index=sysmon EventCode=1
 | Search for PowerShell download cradles
 index=sysmon EventCode=1 CommandLine="*DownloadString*" OR CommandLine="*WebClient*"
 | table _time, ComputerName, User, CommandLine
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-orgc115e36" class="outline-2">
-<h2 id="orgc115e36">Alerts</h2>
-<div class="outline-text-2" id="text-orgc115e36">
+<div id="outline-container-orgeaff366" class="outline-2">
+<h2 id="orgeaff366">Alerts</h2>
+<div class="outline-text-2" id="text-orgeaff366">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_cba27ebcf0b845b09b90327b50641ecb>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_00a186adb7a8488aa736b407278c34db>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_cba27ebcf0b845b09b90327b50641ecb=document.querySelector('button[name=btn_cba27ebcf0b845b09b90327b50641ecb]');
-copyBtnbtn_cba27ebcf0b845b09b90327b50641ecb.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`Search → Save As → Alert\n— Schedule: run every N minutes/hours\n— Trigger conditions: number of results > 0\n— Actions: send email, run script, webhook (e.g. to Slack)\n\nAlert throttling: suppress duplicate alerts for a time window\n— prevents alert fatigue on noisy conditions\n`);copyBtnbtn_cba27ebcf0b845b09b90327b50641ecb.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_cba27ebcf0b845b09b90327b50641ecb.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_00a186adb7a8488aa736b407278c34db=document.querySelector('button[name=btn_00a186adb7a8488aa736b407278c34db]');
+copyBtnbtn_00a186adb7a8488aa736b407278c34db.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`Search → Save As → Alert\n— Schedule: run every N minutes/hours\n— Trigger conditions: number of results > 0\n— Actions: send email, run script, webhook (e.g. to Slack)\n\nAlert throttling: suppress duplicate alerts for a time window\n— prevents alert fatigue on noisy conditions\n`);copyBtnbtn_00a186adb7a8488aa736b407278c34db.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_00a186adb7a8488aa736b407278c34db.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-text">Search &#8594; Save As &#8594; Alert
+<pre class="src src-text"><code>Search &#8594; Save As &#8594; Alert
 &#8212; Schedule: run every N minutes/hours
 &#8212; Trigger conditions: number of results &gt; 0
 &#8212; Actions: send email, run script, webhook (e.g. to Slack)
 
 Alert throttling: suppress duplicate alerts for a time window
 &#8212; prevents alert fatigue on noisy conditions
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org391c4ee" class="outline-2">
-<h2 id="org391c4ee">Dashboards</h2>
-<div class="outline-text-2" id="text-org391c4ee">
+<div id="outline-container-org1b511b5" class="outline-2">
+<h2 id="org1b511b5">Dashboards</h2>
+<div class="outline-text-2" id="text-org1b511b5">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_15d98e0dffe9451aa75a13f39e357be9>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_453a4a50234348b2951a98ce26610af0>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_15d98e0dffe9451aa75a13f39e357be9=document.querySelector('button[name=btn_15d98e0dffe9451aa75a13f39e357be9]');
-copyBtnbtn_15d98e0dffe9451aa75a13f39e357be9.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`Dashboards → Create New Dashboard\n— Add panels: search results, charts, single value, maps\n— Panels can share a time range control\n— Export as PDF or set up scheduled delivery\n\nUseful security dashboard panels:\n— Failed login count (sparkline trend)\n— Top source IPs for failed logins\n— Event volume by index over time\n— Sysmon process creation events by host\n`);copyBtnbtn_15d98e0dffe9451aa75a13f39e357be9.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_15d98e0dffe9451aa75a13f39e357be9.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_453a4a50234348b2951a98ce26610af0=document.querySelector('button[name=btn_453a4a50234348b2951a98ce26610af0]');
+copyBtnbtn_453a4a50234348b2951a98ce26610af0.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`Dashboards → Create New Dashboard\n— Add panels: search results, charts, single value, maps\n— Panels can share a time range control\n— Export as PDF or set up scheduled delivery\n\nUseful security dashboard panels:\n— Failed login count (sparkline trend)\n— Top source IPs for failed logins\n— Event volume by index over time\n— Sysmon process creation events by host\n`);copyBtnbtn_453a4a50234348b2951a98ce26610af0.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_453a4a50234348b2951a98ce26610af0.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-text">Dashboards &#8594; Create New Dashboard
+<pre class="src src-text"><code>Dashboards &#8594; Create New Dashboard
 &#8212; Add panels: search results, charts, single value, maps
 &#8212; Panels can share a time range control
 &#8212; Export as PDF or set up scheduled delivery
@@ -1207,46 +1207,46 @@ Useful security dashboard panels:
 &#8212; Top source IPs for failed logins
 &#8212; Event volume by index over time
 &#8212; Sysmon process creation events by host
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org474c719" class="outline-2">
-<h2 id="org474c719">Splunk Apps for Security</h2>
-<div class="outline-text-2" id="text-org474c719">
+<div id="outline-container-orgaaf89c7" class="outline-2">
+<h2 id="orgaaf89c7">Splunk Apps for Security</h2>
+<div class="outline-text-2" id="text-orgaaf89c7">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_4d7268286f414a88bb9f1f2e0478cc67>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_d0cb41b9e0054c5796efef20abf7feb3>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_4d7268286f414a88bb9f1f2e0478cc67=document.querySelector('button[name=btn_4d7268286f414a88bb9f1f2e0478cc67]');
-copyBtnbtn_4d7268286f414a88bb9f1f2e0478cc67.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`Splunkbase (https://splunkbase.splunk.com) — official app marketplace\n\nKey security apps:\n— Splunk Security Essentials: pre-built detections and content\n— Splunk App for Windows Infrastructure: Windows log analysis\n— Splunk MITRE ATT&CK App: map detections to ATT&CK techniques\n— Lookup File Editor: manage lookup tables via UI\n`);copyBtnbtn_4d7268286f414a88bb9f1f2e0478cc67.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_4d7268286f414a88bb9f1f2e0478cc67.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_d0cb41b9e0054c5796efef20abf7feb3=document.querySelector('button[name=btn_d0cb41b9e0054c5796efef20abf7feb3]');
+copyBtnbtn_d0cb41b9e0054c5796efef20abf7feb3.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`Splunkbase (https://splunkbase.splunk.com) — official app marketplace\n\nKey security apps:\n— Splunk Security Essentials: pre-built detections and content\n— Splunk App for Windows Infrastructure: Windows log analysis\n— Splunk MITRE ATT&CK App: map detections to ATT&CK techniques\n— Lookup File Editor: manage lookup tables via UI\n`);copyBtnbtn_d0cb41b9e0054c5796efef20abf7feb3.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_d0cb41b9e0054c5796efef20abf7feb3.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-text">Splunkbase (https://splunkbase.splunk.com) &#8212; official app marketplace
+<pre class="src src-text"><code>Splunkbase (https://splunkbase.splunk.com) &#8212; official app marketplace
 
 Key security apps:
 &#8212; Splunk Security Essentials: pre-built detections and content
 &#8212; Splunk App for Windows Infrastructure: Windows log analysis
 &#8212; Splunk MITRE ATT&amp;CK App: map detections to ATT&amp;CK techniques
 &#8212; Lookup File Editor: manage lookup tables via UI
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org06b7808" class="outline-2">
-<h2 id="org06b7808">Useful CLI Commands</h2>
-<div class="outline-text-2" id="text-org06b7808">
+<div id="outline-container-orgbf08e46" class="outline-2">
+<h2 id="orgbf08e46">Useful CLI Commands</h2>
+<div class="outline-text-2" id="text-orgbf08e46">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_d3bd4b0f0ecd461fbc0951e91397e151>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_3e3a9acda2c448409f38f582c75ebcbf>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_d3bd4b0f0ecd461fbc0951e91397e151=document.querySelector('button[name=btn_d3bd4b0f0ecd461fbc0951e91397e151]');
-copyBtnbtn_d3bd4b0f0ecd461fbc0951e91397e151.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Start / stop / restart\nsudo /opt/splunk/bin/splunk start\nsudo /opt/splunk/bin/splunk stop\nsudo /opt/splunk/bin/splunk restart\n\n# Check status\nsudo /opt/splunk/bin/splunk status\n\n# Search from CLI\nsudo /opt/splunk/bin/splunk search \"index=* | head 10\" -auth admin:password\n\n# List indexes\nsudo /opt/splunk/bin/splunk list index\n\n# Show forwarder connections (on indexer)\nsudo /opt/splunk/bin/splunk list forward-server\n`);copyBtnbtn_d3bd4b0f0ecd461fbc0951e91397e151.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_d3bd4b0f0ecd461fbc0951e91397e151.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_3e3a9acda2c448409f38f582c75ebcbf=document.querySelector('button[name=btn_3e3a9acda2c448409f38f582c75ebcbf]');
+copyBtnbtn_3e3a9acda2c448409f38f582c75ebcbf.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Start / stop / restart\nsudo /opt/splunk/bin/splunk start\nsudo /opt/splunk/bin/splunk stop\nsudo /opt/splunk/bin/splunk restart\n\n# Check status\nsudo /opt/splunk/bin/splunk status\n\n# Search from CLI\nsudo /opt/splunk/bin/splunk search \"index=* | head 10\" -auth admin:password\n\n# List indexes\nsudo /opt/splunk/bin/splunk list index\n\n# Show forwarder connections (on indexer)\nsudo /opt/splunk/bin/splunk list forward-server\n`);copyBtnbtn_3e3a9acda2c448409f38f582c75ebcbf.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_3e3a9acda2c448409f38f582c75ebcbf.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Start / stop / restart
+<pre class="src src-shell"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Start / stop / restart
 </span>sudo /opt/splunk/bin/splunk start
 sudo /opt/splunk/bin/splunk stop
 sudo /opt/splunk/bin/splunk restart
@@ -1262,23 +1262,23 @@ sudo /opt/splunk/bin/splunk restart
 
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Show forwarder connections (on indexer)
 </span>sudo /opt/splunk/bin/splunk list forward-server
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org22ab575" class="outline-2">
-<h2 id="org22ab575">Splunk Python SDK</h2>
-<div class="outline-text-2" id="text-org22ab575">
+<div id="outline-container-org3c193ba" class="outline-2">
+<h2 id="org3c193ba">Splunk Python SDK</h2>
+<div class="outline-text-2" id="text-org3c193ba">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_20d9436e14ba418cb4c5343c29feb809>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_a662c5f419f1449780ffecb8ce1ab827>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_20d9436e14ba418cb4c5343c29feb809=document.querySelector('button[name=btn_20d9436e14ba418cb4c5343c29feb809]');
-copyBtnbtn_20d9436e14ba418cb4c5343c29feb809.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`import splunklib.client as client\n\n# Connect\nservice = client.connect(\n    host=\"localhost\",\n    port=8089,\n    username=\"admin\",\n    password=\"password\"\n)\n\n# Run a search\njob = service.jobs.create(\n    \"search index=wineventlog EventCode=4625 | stats count by Account_Name\",\n    exec_mode=\"blocking\"\n)\n\n# Get results\nimport splunklib.results as results\nfor result in results.JSONResultsReader(job.results(output_mode=\"json\")):\n    print(result)\n`);copyBtnbtn_20d9436e14ba418cb4c5343c29feb809.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_20d9436e14ba418cb4c5343c29feb809.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_a662c5f419f1449780ffecb8ce1ab827=document.querySelector('button[name=btn_a662c5f419f1449780ffecb8ce1ab827]');
+copyBtnbtn_a662c5f419f1449780ffecb8ce1ab827.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`import splunklib.client as client\n\n# Connect\nservice = client.connect(\n    host=\"localhost\",\n    port=8089,\n    username=\"admin\",\n    password=\"password\"\n)\n\n# Run a search\njob = service.jobs.create(\n    \"search index=wineventlog EventCode=4625 | stats count by Account_Name\",\n    exec_mode=\"blocking\"\n)\n\n# Get results\nimport splunklib.results as results\nfor result in results.JSONResultsReader(job.results(output_mode=\"json\")):\n    print(result)\n`);copyBtnbtn_a662c5f419f1449780ffecb8ce1ab827.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_a662c5f419f1449780ffecb8ce1ab827.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-python"><span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">import</span> splunklib.client <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">as</span> client
+<pre class="src src-python"><code><span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">import</span> splunklib.client <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">as</span> client
 
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Connect
 </span><span style="color: var(--clr-variable); background-color: var(--bg-variable);">service</span> <span style="color: #ffffff;">=</span> client.connect(
@@ -1298,26 +1298,26 @@ let res = copyTextToClipboard(`import splunklib.client as client\n\n# Connect\ns
 </span><span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">import</span> splunklib.results <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">as</span> results
 <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">for</span> result <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">in</span> results.JSONResultsReader(job.results(output_mode<span style="color: #ffffff;">=</span><span style="color: var(--clr-string); background-color: var(--bg-string);">"json"</span>)):
     <span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">print</span>(result)
-</pre>
+</code></pre>
 </div></div>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_890cc5c844514cd9b202a4330ca2a54f>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_8fdc0fa7824b475e938e2044cdbab53d>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_890cc5c844514cd9b202a4330ca2a54f=document.querySelector('button[name=btn_890cc5c844514cd9b202a4330ca2a54f]');
-copyBtnbtn_890cc5c844514cd9b202a4330ca2a54f.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`pip install splunk-sdk --break-system-packages\n`);copyBtnbtn_890cc5c844514cd9b202a4330ca2a54f.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_890cc5c844514cd9b202a4330ca2a54f.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_8fdc0fa7824b475e938e2044cdbab53d=document.querySelector('button[name=btn_8fdc0fa7824b475e938e2044cdbab53d]');
+copyBtnbtn_8fdc0fa7824b475e938e2044cdbab53d.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`pip install splunk-sdk --break-system-packages\n`);copyBtnbtn_8fdc0fa7824b475e938e2044cdbab53d.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_8fdc0fa7824b475e938e2044cdbab53d.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell">pip install splunk-sdk --break-system-packages
-</pre>
+<pre class="src src-shell"><code>pip install splunk-sdk --break-system-packages
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org5975fdf" class="outline-2">
-<h2 id="org5975fdf">Tips</h2>
-<div class="outline-text-2" id="text-org5975fdf">
+<div id="outline-container-org9e697ad" class="outline-2">
+<h2 id="org9e697ad">Tips</h2>
+<div class="outline-text-2" id="text-org9e697ad">
 <ul class="org-ul">
 <li>Always use a dedicated index per data source type — mixing
 everything into the default index makes searching slower and

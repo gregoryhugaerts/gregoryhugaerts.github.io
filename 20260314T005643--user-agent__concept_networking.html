@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-08-07 Fri 15:47 -->
+<!-- 2026-12-01 Tue 21:31 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>User-Agent</title>
@@ -868,24 +868,24 @@ pre {
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org65f23a7">Structure</a></li>
-<li><a href="#org7d67d0a">Common User-Agent Patterns</a>
+<li><a href="#orgbd60ae4">Structure</a></li>
+<li><a href="#orgbc9d8db">Common User-Agent Patterns</a>
 <ul>
-<li><a href="#org5681fb5">Legitimate browsers</a></li>
-<li><a href="#org6ad4f5f">Tool and script default strings (suspicious in web logs)</a></li>
-<li><a href="#orgce1aedb">Malware / C2 framework indicators</a></li>
+<li><a href="#org40f8992">Legitimate browsers</a></li>
+<li><a href="#org120658f">Tool and script default strings (suspicious in web logs)</a></li>
+<li><a href="#org4badc33">Malware / C2 framework indicators</a></li>
 </ul>
 </li>
-<li><a href="#orge71c2cc">Security Uses</a>
+<li><a href="#org696382f">Security Uses</a>
 <ul>
-<li><a href="#orgac9be31">Detection in logs (web server / proxy)</a></li>
-<li><a href="#org0f2e164">Detection in Splunk (SPL)</a></li>
-<li><a href="#org4243964">Detection in KQL (Microsoft Sentinel)</a></li>
+<li><a href="#org459431b">Detection in logs (web server / proxy)</a></li>
+<li><a href="#org06e6982">Detection in Splunk (SPL)</a></li>
+<li><a href="#org0f9e5f1">Detection in KQL (Microsoft Sentinel)</a></li>
 </ul>
 </li>
-<li><a href="#orgf74fb11">User-Agent Spoofing</a></li>
-<li><a href="#orge8815e3">Reliability as an IOC</a></li>
-<li><a href="#orgefbf3c8">Tips</a></li>
+<li><a href="#orga5a6b00">User-Agent Spoofing</a></li>
+<li><a href="#org59db534">Reliability as an IOC</a></li>
+<li><a href="#org56d1a22">Tips</a></li>
 </ul>
 </div>
 </div>
@@ -905,19 +905,19 @@ Related: <a href="20260207T064917==http--hypertext-transfer-protocol__networking
          <a href="20260206T060734--user-agent-spoofing__cybersecurity_technique.html">User-Agent Spoofing</a>
          <a href="20260213T104035--network-traffic-analysis__concept_cybersecurity.html">Network Traffic Analysis</a>
 </p>
-<div id="outline-container-org65f23a7" class="outline-2">
-<h2 id="org65f23a7">Structure</h2>
-<div class="outline-text-2" id="text-org65f23a7">
+<div id="outline-container-orgbd60ae4" class="outline-2">
+<h2 id="orgbd60ae4">Structure</h2>
+<div class="outline-text-2" id="text-orgbd60ae4">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_6de872bfa1ad4dbf8e66875cd6172cd5>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_10010d2ce9394eed892e92c0fc3a8fa0>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_6de872bfa1ad4dbf8e66875cd6172cd5=document.querySelector('button[name=btn_6de872bfa1ad4dbf8e66875cd6172cd5]');
-copyBtnbtn_6de872bfa1ad4dbf8e66875cd6172cd5.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/127.0.0.0 Safari/537.36\n\nComponents:\n— Mozilla/5.0         historical artefact, present in almost all browsers\n— (Windows NT 10.0; Win64; x64)  OS and architecture\n— AppleWebKit/537.36  rendering engine\n— (KHTML, like Gecko) compatibility token\n— Chrome/127.0.0.0    actual browser and version\n— Safari/537.36       compatibility token\n`);copyBtnbtn_6de872bfa1ad4dbf8e66875cd6172cd5.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_6de872bfa1ad4dbf8e66875cd6172cd5.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_10010d2ce9394eed892e92c0fc3a8fa0=document.querySelector('button[name=btn_10010d2ce9394eed892e92c0fc3a8fa0]');
+copyBtnbtn_10010d2ce9394eed892e92c0fc3a8fa0.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/127.0.0.0 Safari/537.36\n\nComponents:\n— Mozilla/5.0         historical artefact, present in almost all browsers\n— (Windows NT 10.0; Win64; x64)  OS and architecture\n— AppleWebKit/537.36  rendering engine\n— (KHTML, like Gecko) compatibility token\n— Chrome/127.0.0.0    actual browser and version\n— Safari/537.36       compatibility token\n`);copyBtnbtn_10010d2ce9394eed892e92c0fc3a8fa0.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_10010d2ce9394eed892e92c0fc3a8fa0.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-text">Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/127.0.0.0 Safari/537.36
+<pre class="src src-text"><code>Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/127.0.0.0 Safari/537.36
 
 Components:
 &#8212; Mozilla/5.0         historical artefact, present in almost all browsers
@@ -926,7 +926,7 @@ Components:
 &#8212; (KHTML, like Gecko) compatibility token
 &#8212; Chrome/127.0.0.0    actual browser and version
 &#8212; Safari/537.36       compatibility token
-</pre>
+</code></pre>
 </div></div>
 
 <p>
@@ -936,23 +936,23 @@ every previous browser for compatibility.
 </p>
 </div>
 </div>
-<div id="outline-container-org7d67d0a" class="outline-2">
-<h2 id="org7d67d0a">Common User-Agent Patterns</h2>
-<div class="outline-text-2" id="text-org7d67d0a">
+<div id="outline-container-orgbc9d8db" class="outline-2">
+<h2 id="orgbc9d8db">Common User-Agent Patterns</h2>
+<div class="outline-text-2" id="text-orgbc9d8db">
 </div>
-<div id="outline-container-org5681fb5" class="outline-3">
-<h3 id="org5681fb5">Legitimate browsers</h3>
-<div class="outline-text-3" id="text-org5681fb5">
+<div id="outline-container-org40f8992" class="outline-3">
+<h3 id="org40f8992">Legitimate browsers</h3>
+<div class="outline-text-3" id="text-org40f8992">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_e015529604af42f6a4c1541bd9e50578>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_0a0bad67c8c648b6b08856cf8a65aa9b>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_e015529604af42f6a4c1541bd9e50578=document.querySelector('button[name=btn_e015529604af42f6a4c1541bd9e50578]');
-copyBtnbtn_e015529604af42f6a4c1541bd9e50578.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Chrome (Windows)\nMozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/127.0.0.0 Safari/537.36\n\n# Firefox (Linux)\nMozilla/5.0 (X11; Linux x86_64; rv:128.0) Gecko/20100101 Firefox/128.0\n\n# Safari (macOS)\nMozilla/5.0 (Macintosh; Intel Mac OS X 14_5) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Safari/605.1.15\n`);copyBtnbtn_e015529604af42f6a4c1541bd9e50578.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_e015529604af42f6a4c1541bd9e50578.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_0a0bad67c8c648b6b08856cf8a65aa9b=document.querySelector('button[name=btn_0a0bad67c8c648b6b08856cf8a65aa9b]');
+copyBtnbtn_0a0bad67c8c648b6b08856cf8a65aa9b.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Chrome (Windows)\nMozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/127.0.0.0 Safari/537.36\n\n# Firefox (Linux)\nMozilla/5.0 (X11; Linux x86_64; rv:128.0) Gecko/20100101 Firefox/128.0\n\n# Safari (macOS)\nMozilla/5.0 (Macintosh; Intel Mac OS X 14_5) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Safari/605.1.15\n`);copyBtnbtn_0a0bad67c8c648b6b08856cf8a65aa9b.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_0a0bad67c8c648b6b08856cf8a65aa9b.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-text"># Chrome (Windows)
+<pre class="src src-text"><code># Chrome (Windows)
 Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/127.0.0.0 Safari/537.36
 
 # Firefox (Linux)
@@ -960,23 +960,23 @@ Mozilla/5.0 (X11; Linux x86_64; rv:128.0) Gecko/20100101 Firefox/128.0
 
 # Safari (macOS)
 Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Safari/605.1.15
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org6ad4f5f" class="outline-3">
-<h3 id="org6ad4f5f">Tool and script default strings (suspicious in web logs)</h3>
-<div class="outline-text-3" id="text-org6ad4f5f">
+<div id="outline-container-org120658f" class="outline-3">
+<h3 id="org120658f">Tool and script default strings (suspicious in web logs)</h3>
+<div class="outline-text-3" id="text-org120658f">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_541d212473ab4ba1b758de73e720abd6>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_83d034a398264150977b46ebe7d4bc57>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_541d212473ab4ba1b758de73e720abd6=document.querySelector('button[name=btn_541d212473ab4ba1b758de73e720abd6]');
-copyBtnbtn_541d212473ab4ba1b758de73e720abd6.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`python-requests/2.31.0\npython-urllib3/1.26.18\nGo-http-client/1.1\ncurl/8.6.0\nWget/1.21.3\nJava/17.0.8\nnikto\nsqlmap/1.7\nmasscan/1.0\nnmap scripting engine\n`);copyBtnbtn_541d212473ab4ba1b758de73e720abd6.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_541d212473ab4ba1b758de73e720abd6.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_83d034a398264150977b46ebe7d4bc57=document.querySelector('button[name=btn_83d034a398264150977b46ebe7d4bc57]');
+copyBtnbtn_83d034a398264150977b46ebe7d4bc57.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`python-requests/2.31.0\npython-urllib3/1.26.18\nGo-http-client/1.1\ncurl/8.6.0\nWget/1.21.3\nJava/17.0.8\nnikto\nsqlmap/1.7\nmasscan/1.0\nnmap scripting engine\n`);copyBtnbtn_83d034a398264150977b46ebe7d4bc57.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_83d034a398264150977b46ebe7d4bc57.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-text">python-requests/2.31.0
+<pre class="src src-text"><code>python-requests/2.31.0
 python-urllib3/1.26.18
 Go-http-client/1.1
 curl/8.6.0
@@ -986,23 +986,23 @@ nikto
 sqlmap/1.7
 masscan/1.0
 nmap scripting engine
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-orgce1aedb" class="outline-3">
-<h3 id="orgce1aedb">Malware / C2 framework indicators</h3>
-<div class="outline-text-3" id="text-orgce1aedb">
+<div id="outline-container-org4badc33" class="outline-3">
+<h3 id="org4badc33">Malware / C2 framework indicators</h3>
+<div class="outline-text-3" id="text-org4badc33">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_b19fdccf3988491eabf17d17f06efb7c>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_dad5c457b3ae4f5f96f00097c005d29f>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_b19fdccf3988491eabf17d17f06efb7c=document.querySelector('button[name=btn_b19fdccf3988491eabf17d17f06efb7c]');
-copyBtnbtn_b19fdccf3988491eabf17d17f06efb7c.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Cobalt Strike default (before operators change it)\nMozilla/5.0 (compatible; MSIE 9.0; Windows NT 6.1; Trident/5.0; 125LA; .NET CLR 2.0.50727)\n\n# Metasploit Meterpreter\nMozilla/4.0 (compatible; MSIE 6.1; Windows NT)\n\n# Raccoon Stealer\nMozilla/5.0 (Windows NT 6.0) AppleWebKit/537.36\n\n# Empty or absent User-Agent\n# (tools sending raw HTTP without setting a UA)\n`);copyBtnbtn_b19fdccf3988491eabf17d17f06efb7c.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_b19fdccf3988491eabf17d17f06efb7c.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_dad5c457b3ae4f5f96f00097c005d29f=document.querySelector('button[name=btn_dad5c457b3ae4f5f96f00097c005d29f]');
+copyBtnbtn_dad5c457b3ae4f5f96f00097c005d29f.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Cobalt Strike default (before operators change it)\nMozilla/5.0 (compatible; MSIE 9.0; Windows NT 6.1; Trident/5.0; 125LA; .NET CLR 2.0.50727)\n\n# Metasploit Meterpreter\nMozilla/4.0 (compatible; MSIE 6.1; Windows NT)\n\n# Raccoon Stealer\nMozilla/5.0 (Windows NT 6.0) AppleWebKit/537.36\n\n# Empty or absent User-Agent\n# (tools sending raw HTTP without setting a UA)\n`);copyBtnbtn_dad5c457b3ae4f5f96f00097c005d29f.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_dad5c457b3ae4f5f96f00097c005d29f.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-text"># Cobalt Strike default (before operators change it)
+<pre class="src src-text"><code># Cobalt Strike default (before operators change it)
 Mozilla/5.0 (compatible; MSIE 9.0; Windows NT 6.1; Trident/5.0; 125LA; .NET CLR 2.0.50727)
 
 # Metasploit Meterpreter
@@ -1013,7 +1013,7 @@ Mozilla/5.0 (Windows NT 6.0) AppleWebKit/537.36
 
 # Empty or absent User-Agent
 # (tools sending raw HTTP without setting a UA)
-</pre>
+</code></pre>
 </div></div>
 
 <p>
@@ -1023,23 +1023,23 @@ these are starting points for hunting, not definitive signatures.
 </div>
 </div>
 </div>
-<div id="outline-container-orge71c2cc" class="outline-2">
-<h2 id="orge71c2cc">Security Uses</h2>
-<div class="outline-text-2" id="text-orge71c2cc">
+<div id="outline-container-org696382f" class="outline-2">
+<h2 id="org696382f">Security Uses</h2>
+<div class="outline-text-2" id="text-org696382f">
 </div>
-<div id="outline-container-orgac9be31" class="outline-3">
-<h3 id="orgac9be31">Detection in logs (web server / proxy)</h3>
-<div class="outline-text-3" id="text-orgac9be31">
+<div id="outline-container-org459431b" class="outline-3">
+<h3 id="org459431b">Detection in logs (web server / proxy)</h3>
+<div class="outline-text-3" id="text-org459431b">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_65bdde36d337446c8ed723ecd26987e9>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_d0ae4b4899014ea185193292ad9850a5>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_65bdde36d337446c8ed723ecd26987e9=document.querySelector('button[name=btn_65bdde36d337446c8ed723ecd26987e9]');
-copyBtnbtn_65bdde36d337446c8ed723ecd26987e9.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Apache/Nginx — find tool signatures in access logs\ngrep -iE \"sqlmap|nikto|masscan|python-requests|curl|wget\" /var/log/nginx/access.log\n\n# Find empty User-Agent (unusual for browsers)\ngrep '\"\" ' /var/log/nginx/access.log\n\n# Find non-browser UAs with high request rates\nawk '{print $12}' access.log | sort | uniq -c | sort -rn | head -20\n`);copyBtnbtn_65bdde36d337446c8ed723ecd26987e9.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_65bdde36d337446c8ed723ecd26987e9.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_d0ae4b4899014ea185193292ad9850a5=document.querySelector('button[name=btn_d0ae4b4899014ea185193292ad9850a5]');
+copyBtnbtn_d0ae4b4899014ea185193292ad9850a5.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Apache/Nginx — find tool signatures in access logs\ngrep -iE \"sqlmap|nikto|masscan|python-requests|curl|wget\" /var/log/nginx/access.log\n\n# Find empty User-Agent (unusual for browsers)\ngrep '\"\" ' /var/log/nginx/access.log\n\n# Find non-browser UAs with high request rates\nawk '{print $12}' access.log | sort | uniq -c | sort -rn | head -20\n`);copyBtnbtn_d0ae4b4899014ea185193292ad9850a5.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_d0ae4b4899014ea185193292ad9850a5.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Apache/Nginx &#8212; find tool signatures in access logs
+<pre class="src src-shell"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Apache/Nginx &#8212; find tool signatures in access logs
 </span>grep -iE <span style="color: var(--clr-string); background-color: var(--bg-string);">"sqlmap|nikto|masscan|python-requests|curl|wget"</span> /var/log/nginx/access.log
 
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Find empty User-Agent (unusual for browsers)
@@ -1047,71 +1047,71 @@ let res = copyTextToClipboard(`# Apache/Nginx — find tool signatures in access
 
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Find non-browser UAs with high request rates
 </span>awk <span style="color: var(--clr-string); background-color: var(--bg-string);">'{print $12}'</span> access.log | sort | uniq -c | sort -rn | head -20
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org0f2e164" class="outline-3">
-<h3 id="org0f2e164">Detection in Splunk (SPL)</h3>
-<div class="outline-text-3" id="text-org0f2e164">
+<div id="outline-container-org06e6982" class="outline-3">
+<h3 id="org06e6982">Detection in Splunk (SPL)</h3>
+<div class="outline-text-3" id="text-org06e6982">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SPLUNK</span><button class='copyBtn' name=btn_89e448bb9b394554837c336bcebf8149>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SPLUNK</span><button class='copyBtn' name=btn_97545e68852c465aa153236470ef945e>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_89e448bb9b394554837c336bcebf8149=document.querySelector('button[name=btn_89e448bb9b394554837c336bcebf8149]');
-copyBtnbtn_89e448bb9b394554837c336bcebf8149.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`index=web\n| stats count by http_user_agent\n| where count > 100\n| where NOT match(http_user_agent, \"Mozilla|Chrome|Safari|Firefox|Edge\")\n| sort -count\n`);copyBtnbtn_89e448bb9b394554837c336bcebf8149.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_89e448bb9b394554837c336bcebf8149.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_97545e68852c465aa153236470ef945e=document.querySelector('button[name=btn_97545e68852c465aa153236470ef945e]');
+copyBtnbtn_97545e68852c465aa153236470ef945e.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`index=web\n| stats count by http_user_agent\n| where count > 100\n| where NOT match(http_user_agent, \"Mozilla|Chrome|Safari|Firefox|Edge\")\n| sort -count\n`);copyBtnbtn_97545e68852c465aa153236470ef945e.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_97545e68852c465aa153236470ef945e.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-splunk">index=web
+<pre class="src src-splunk"><code>index=web
 | stats count by http_user_agent
 | where count &gt; 100
 | where NOT match(http_user_agent, "Mozilla|Chrome|Safari|Firefox|Edge")
 | sort -count
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org4243964" class="outline-3">
-<h3 id="org4243964">Detection in KQL (Microsoft Sentinel)</h3>
-<div class="outline-text-3" id="text-org4243964">
+<div id="outline-container-org0f9e5f1" class="outline-3">
+<h3 id="org0f9e5f1">Detection in KQL (Microsoft Sentinel)</h3>
+<div class="outline-text-3" id="text-org0f9e5f1">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>KQL</span><button class='copyBtn' name=btn_a759c29f79aa49cb94d758f5b9c3a6f8>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>KQL</span><button class='copyBtn' name=btn_6b6b981c8fe14d8ebab1f0aac797d6bb>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_a759c29f79aa49cb94d758f5b9c3a6f8=document.querySelector('button[name=btn_a759c29f79aa49cb94d758f5b9c3a6f8]');
-copyBtnbtn_a759c29f79aa49cb94d758f5b9c3a6f8.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`AzureDiagnostics\n| where Category == \"ApplicationGatewayAccessLog\"\n| where userAgent_s !startswith \"Mozilla\"\n| summarize count() by userAgent_s\n| where count_ > 10\n| order by count_ desc\n`);copyBtnbtn_a759c29f79aa49cb94d758f5b9c3a6f8.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_a759c29f79aa49cb94d758f5b9c3a6f8.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_6b6b981c8fe14d8ebab1f0aac797d6bb=document.querySelector('button[name=btn_6b6b981c8fe14d8ebab1f0aac797d6bb]');
+copyBtnbtn_6b6b981c8fe14d8ebab1f0aac797d6bb.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`AzureDiagnostics\n| where Category == \"ApplicationGatewayAccessLog\"\n| where userAgent_s !startswith \"Mozilla\"\n| summarize count() by userAgent_s\n| where count_ > 10\n| order by count_ desc\n`);copyBtnbtn_6b6b981c8fe14d8ebab1f0aac797d6bb.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_6b6b981c8fe14d8ebab1f0aac797d6bb.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-kql">AzureDiagnostics
+<pre class="src src-kql"><code>AzureDiagnostics
 | <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">where</span> Category <span style="color: #d0bc00;">==</span> <span style="color: var(--clr-string); background-color: var(--bg-string);">"ApplicationGatewayAccessLog"</span>
 | <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">where</span> userAgent_s <span style="color: #d0bc00;">!</span>startswith <span style="color: var(--clr-string); background-color: var(--bg-string);">"Mozilla"</span>
 | <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">summarize</span> <span style="color: var(--function-clr-name); background-color: var(--function-bg-name);">count(</span>) <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">by</span> userAgent_s
 | <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">where</span> count_ <span style="color: #d0bc00;">&gt;</span> 10
 | <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">order by</span> count_ <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">desc</span>
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
 </div>
-<div id="outline-container-orgf74fb11" class="outline-2">
-<h2 id="orgf74fb11">User-Agent Spoofing</h2>
-<div class="outline-text-2" id="text-orgf74fb11">
+<div id="outline-container-orga5a6b00" class="outline-2">
+<h2 id="orga5a6b00">User-Agent Spoofing</h2>
+<div class="outline-text-2" id="text-orga5a6b00">
 <p>
 Attackers change their UA to blend in or exploit parsing:
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_df180e7e86a74a96ab0ab136edd4d0ba>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_2b2b2c38c97e455e8fb9ae71f20c1601>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_df180e7e86a74a96ab0ab136edd4d0ba=document.querySelector('button[name=btn_df180e7e86a74a96ab0ab136edd4d0ba]');
-copyBtnbtn_df180e7e86a74a96ab0ab136edd4d0ba.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`import requests\n\n# Impersonate a browser\nheaders = {\n    \"User-Agent\": \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) \"\n                  \"AppleWebKit/537.36 (KHTML, like Gecko) \"\n                  \"Chrome/127.0.0.0 Safari/537.36\"\n}\nresponse = requests.get(\"https://target.com\", headers=headers)\n`);copyBtnbtn_df180e7e86a74a96ab0ab136edd4d0ba.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_df180e7e86a74a96ab0ab136edd4d0ba.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_2b2b2c38c97e455e8fb9ae71f20c1601=document.querySelector('button[name=btn_2b2b2c38c97e455e8fb9ae71f20c1601]');
+copyBtnbtn_2b2b2c38c97e455e8fb9ae71f20c1601.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`import requests\n\n# Impersonate a browser\nheaders = {\n    \"User-Agent\": \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) \"\n                  \"AppleWebKit/537.36 (KHTML, like Gecko) \"\n                  \"Chrome/127.0.0.0 Safari/537.36\"\n}\nresponse = requests.get(\"https://target.com\", headers=headers)\n`);copyBtnbtn_2b2b2c38c97e455e8fb9ae71f20c1601.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_2b2b2c38c97e455e8fb9ae71f20c1601.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-python"><span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">import</span> requests
+<pre class="src src-python"><code><span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">import</span> requests
 
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Impersonate a browser
 </span><span style="color: var(--clr-variable); background-color: var(--bg-variable);">headers</span> <span style="color: #ffffff;">=</span> {
@@ -1120,21 +1120,21 @@ let res = copyTextToClipboard(`import requests\n\n# Impersonate a browser\nheade
                   <span style="color: var(--clr-string); background-color: var(--bg-string);">"Chrome/127.0.0.0 Safari/537.36"</span>
 }
 <span style="color: var(--clr-variable); background-color: var(--bg-variable);">response</span> <span style="color: #ffffff;">=</span> requests.get(<span style="color: var(--clr-string); background-color: var(--bg-string);">"https://target.com"</span>, headers<span style="color: #ffffff;">=</span>headers)
-</pre>
+</code></pre>
 </div></div>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_32a21dd5827b414ab220a968e5d5688c>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_10638b4b094b4994872860afec901fff>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_32a21dd5827b414ab220a968e5d5688c=document.querySelector('button[name=btn_32a21dd5827b414ab220a968e5d5688c]');
-copyBtnbtn_32a21dd5827b414ab220a968e5d5688c.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# curl with spoofed UA\ncurl -A \"Mozilla/5.0 (Windows NT 10.0; Win64; x64)\" https://target.com\n`);copyBtnbtn_32a21dd5827b414ab220a968e5d5688c.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_32a21dd5827b414ab220a968e5d5688c.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_10638b4b094b4994872860afec901fff=document.querySelector('button[name=btn_10638b4b094b4994872860afec901fff]');
+copyBtnbtn_10638b4b094b4994872860afec901fff.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# curl with spoofed UA\ncurl -A \"Mozilla/5.0 (Windows NT 10.0; Win64; x64)\" https://target.com\n`);copyBtnbtn_10638b4b094b4994872860afec901fff.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_10638b4b094b4994872860afec901fff.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">curl with spoofed UA
+<pre class="src src-shell"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">curl with spoofed UA
 </span>curl -A <span style="color: var(--clr-string); background-color: var(--bg-string);">"Mozilla/5.0 (Windows NT 10.0; Win64; x64)"</span> https://target.com
-</pre>
+</code></pre>
 </div></div>
 
 <p>
@@ -1142,9 +1142,9 @@ See <a href="20260206T060734--user-agent-spoofing__cybersecurity_technique.html"
 </p>
 </div>
 </div>
-<div id="outline-container-orge8815e3" class="outline-2">
-<h2 id="orge8815e3">Reliability as an IOC</h2>
-<div class="outline-text-2" id="text-orge8815e3">
+<div id="outline-container-org59db534" class="outline-2">
+<h2 id="org59db534">Reliability as an IOC</h2>
+<div class="outline-text-2" id="text-org59db534">
 <p>
 User-Agent strings are easily changed — they are:
 </p>
@@ -1165,9 +1165,9 @@ automated and commodity attacks.
 </p>
 </div>
 </div>
-<div id="outline-container-orgefbf3c8" class="outline-2">
-<h2 id="orgefbf3c8">Tips</h2>
-<div class="outline-text-2" id="text-orgefbf3c8">
+<div id="outline-container-org56d1a22" class="outline-2">
+<h2 id="org56d1a22">Tips</h2>
+<div class="outline-text-2" id="text-org56d1a22">
 <ul class="org-ul">
 <li>Log User-Agents at every layer that touches HTTP traffic —
 WAF, reverse proxy, web server, and application logs may

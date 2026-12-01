@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-08-07 Fri 15:48 -->
+<!-- 2026-12-01 Tue 21:33 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>windows client DFIR</title>
@@ -868,35 +868,35 @@ pre {
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgf43588c">1. First Response — Live System</a>
+<li><a href="#org0214757">1. First Response — Live System</a>
 <ul>
-<li><a href="#orge71784b">Memory Acquisition</a></li>
-<li><a href="#org24c77e9">Artifact Collection</a></li>
+<li><a href="#orgfd6f0f8">Memory Acquisition</a></li>
+<li><a href="#org888fc0c">Artifact Collection</a></li>
 </ul>
 </li>
-<li><a href="#org86a8221">2. Key Artifact Locations</a>
+<li><a href="#org15dadb5">2. Key Artifact Locations</a>
 <ul>
-<li><a href="#org2f05aab">Event Logs</a></li>
-<li><a href="#org108f123">Prefetch</a></li>
-<li><a href="#org05289f1">Registry — User Activity</a></li>
-<li><a href="#orgf7c2ee6">Registry — System and Persistence</a></li>
-<li><a href="#org2bea8e2">Shimcache and Amcache</a></li>
-<li><a href="#org9b8add0">Jump Lists and LNK Files</a></li>
-<li><a href="#org3bde4e1">Browser Artifacts</a></li>
-<li><a href="#orgc7e1880">USB History</a></li>
+<li><a href="#org46b7be5">Event Logs</a></li>
+<li><a href="#orgf95bb93">Prefetch</a></li>
+<li><a href="#orgeabd6ba">Registry — User Activity</a></li>
+<li><a href="#org4c288b0">Registry — System and Persistence</a></li>
+<li><a href="#orge47d19e">Shimcache and Amcache</a></li>
+<li><a href="#org5ed8079">Jump Lists and LNK Files</a></li>
+<li><a href="#orgd49e771">Browser Artifacts</a></li>
+<li><a href="#orgb89311a">USB History</a></li>
 </ul>
 </li>
-<li><a href="#orgd0e517e">3. Timeline Reconstruction</a></li>
-<li><a href="#orgb8fefd9">4. Common Incident Patterns</a>
+<li><a href="#orgf79fd97">3. Timeline Reconstruction</a></li>
+<li><a href="#orgcf68a20">4. Common Incident Patterns</a>
 <ul>
-<li><a href="#orgb33d7a8">Malware Execution</a></li>
-<li><a href="#orgdb71667">Credential Theft</a></li>
-<li><a href="#orga454fe6">Persistence</a></li>
-<li><a href="#org4b33736">Lateral Movement</a></li>
+<li><a href="#org4ba84e2">Malware Execution</a></li>
+<li><a href="#org0cf0ef7">Credential Theft</a></li>
+<li><a href="#org9e31e0f">Persistence</a></li>
+<li><a href="#orgbdeb051">Lateral Movement</a></li>
 </ul>
 </li>
-<li><a href="#org897adb9">5. Eric Zimmerman Tools Reference</a></li>
-<li><a href="#orgb00ab65">Tips</a></li>
+<li><a href="#org6d5bae9">5. Eric Zimmerman Tools Reference</a></li>
+<li><a href="#org93d7bbf">Tips</a></li>
 </ul>
 </div>
 </div>
@@ -917,24 +917,24 @@ Related: <a href="20260212T065120==dfir--digital-forensics-and-incidence-respons
          <a href="20260213T110733--volatility__cybersecurity_tool.html">Volatility</a>
          <a href="20260212T065120==dfir--digital-forensics-and-incidence-response__concept_cybersecurity.html">dfir  Digital Forensics and Incidence response</a>
 </p>
-<div id="outline-container-orgf43588c" class="outline-2">
-<h2 id="orgf43588c">1. First Response — Live System</h2>
-<div class="outline-text-2" id="text-orgf43588c">
+<div id="outline-container-org0214757" class="outline-2">
+<h2 id="org0214757">1. First Response — Live System</h2>
+<div class="outline-text-2" id="text-org0214757">
 <p>
 Before touching anything document the system state. Note the
 system time first — everything else is relative to it.
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_d551ed9fa0bf4ad5afd2e60268b75452>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_152c68b323834e3086270d2a9e97d746>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_d551ed9fa0bf4ad5afd2e60268b75452=document.querySelector('button[name=btn_d551ed9fa0bf4ad5afd2e60268b75452]');
-copyBtnbtn_d551ed9fa0bf4ad5afd2e60268b75452.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Time and identity\ndate /t & time /t\nhostname\nquery user\nwhoami\n\n# Volatile state — capture before anything changes\ntasklist /svc                           # running processes\nnetstat -ano                            # active connections\nnet use                                 # mapped drives\nnet share                               # active shares\nwmic startup list full                  # startup items\nipconfig /all                           # network config\n`);copyBtnbtn_d551ed9fa0bf4ad5afd2e60268b75452.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_d551ed9fa0bf4ad5afd2e60268b75452.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_152c68b323834e3086270d2a9e97d746=document.querySelector('button[name=btn_152c68b323834e3086270d2a9e97d746]');
+copyBtnbtn_152c68b323834e3086270d2a9e97d746.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Time and identity\ndate /t & time /t\nhostname\nquery user\nwhoami\n\n# Volatile state — capture before anything changes\ntasklist /svc                           # running processes\nnetstat -ano                            # active connections\nnet use                                 # mapped drives\nnet share                               # active shares\nwmic startup list full                  # startup items\nipconfig /all                           # network config\n`);copyBtnbtn_152c68b323834e3086270d2a9e97d746.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_152c68b323834e3086270d2a9e97d746.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Time and identity
+<pre class="src src-shell"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Time and identity
 </span>date /t &amp; <span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">time</span> /t
 hostname
 query user
@@ -947,87 +947,87 @@ whoami
 </span>net share                               <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">active shares
 </span>wmic startup list full                  <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">startup items
 </span>ipconfig /all                           <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">network config</span>
-</pre>
+</code></pre>
 </div></div>
 </div>
-<div id="outline-container-orge71784b" class="outline-3">
-<h3 id="orge71784b">Memory Acquisition</h3>
-<div class="outline-text-3" id="text-orge71784b">
+<div id="outline-container-orgfd6f0f8" class="outline-3">
+<h3 id="orgfd6f0f8">Memory Acquisition</h3>
+<div class="outline-text-3" id="text-orgfd6f0f8">
 <p>
 Capture RAM before rebooting or shutting down. Lost on restart.
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_55c11d31eee14a9dbcb5fef80cddca72>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_bb065eacf76d4c8eac2373143e76ed29>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_55c11d31eee14a9dbcb5fef80cddca72=document.querySelector('button[name=btn_55c11d31eee14a9dbcb5fef80cddca72]');
-copyBtnbtn_55c11d31eee14a9dbcb5fef80cddca72.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Magnet RAM Capture — GUI, save to external drive\n# Winpmem — command line\nwinpmem_mini_x64.exe memory.raw\n\n# RamCapture x64 — GUI alternative\n# Always save to external drive — never write to suspect system\n`);copyBtnbtn_55c11d31eee14a9dbcb5fef80cddca72.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_55c11d31eee14a9dbcb5fef80cddca72.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_bb065eacf76d4c8eac2373143e76ed29=document.querySelector('button[name=btn_bb065eacf76d4c8eac2373143e76ed29]');
+copyBtnbtn_bb065eacf76d4c8eac2373143e76ed29.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Magnet RAM Capture — GUI, save to external drive\n# Winpmem — command line\nwinpmem_mini_x64.exe memory.raw\n\n# RamCapture x64 — GUI alternative\n# Always save to external drive — never write to suspect system\n`);copyBtnbtn_bb065eacf76d4c8eac2373143e76ed29.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_bb065eacf76d4c8eac2373143e76ed29.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Magnet RAM Capture &#8212; GUI, save to external drive
+<pre class="src src-shell"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Magnet RAM Capture &#8212; GUI, save to external drive
 </span><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Winpmem &#8212; command line
 </span>winpmem_mini_x64.exe memory.raw
 
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">RamCapture x64 &#8212; GUI alternative
 </span><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Always save to external drive &#8212; never write to suspect system</span>
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org24c77e9" class="outline-3">
-<h3 id="org24c77e9">Artifact Collection</h3>
-<div class="outline-text-3" id="text-org24c77e9">
+<div id="outline-container-org888fc0c" class="outline-3">
+<h3 id="org888fc0c">Artifact Collection</h3>
+<div class="outline-text-3" id="text-org888fc0c">
 <p>
 KAPE is the fastest way to collect a consistent artifact set
 from a live system:
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_845745305d6c4f0c9028327640e70cfe>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_c24143f17ba743c0b1ab9b94efd21a47>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_845745305d6c4f0c9028327640e70cfe=document.querySelector('button[name=btn_845745305d6c4f0c9028327640e70cfe]');
-copyBtnbtn_845745305d6c4f0c9028327640e70cfe.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Gkape — GUI\n# Select Target: !BasicCollection or !SANS_Triage\n# Select Module: as appropriate\n# Output to external drive\n\n# Command line\nkape.exe --tsource C: --tdest E:\\output --target !BasicCollection\n`);copyBtnbtn_845745305d6c4f0c9028327640e70cfe.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_845745305d6c4f0c9028327640e70cfe.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_c24143f17ba743c0b1ab9b94efd21a47=document.querySelector('button[name=btn_c24143f17ba743c0b1ab9b94efd21a47]');
+copyBtnbtn_c24143f17ba743c0b1ab9b94efd21a47.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Gkape — GUI\n# Select Target: !BasicCollection or !SANS_Triage\n# Select Module: as appropriate\n# Output to external drive\n\n# Command line\nkape.exe --tsource C: --tdest E:\\output --target !BasicCollection\n`);copyBtnbtn_c24143f17ba743c0b1ab9b94efd21a47.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_c24143f17ba743c0b1ab9b94efd21a47.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Gkape &#8212; GUI
+<pre class="src src-shell"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Gkape &#8212; GUI
 </span><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Select Target: !BasicCollection or !SANS_Triage
 </span><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Select Module: as appropriate
 </span><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Output to external drive
 </span>
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Command line
 </span>kape.exe --tsource C: --tdest E:\output --target !BasicCollection
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
 </div>
-<div id="outline-container-org86a8221" class="outline-2">
-<h2 id="org86a8221">2. Key Artifact Locations</h2>
-<div class="outline-text-2" id="text-org86a8221">
+<div id="outline-container-org15dadb5" class="outline-2">
+<h2 id="org15dadb5">2. Key Artifact Locations</h2>
+<div class="outline-text-2" id="text-org15dadb5">
 </div>
-<div id="outline-container-org2f05aab" class="outline-3">
-<h3 id="org2f05aab">Event Logs</h3>
-<div class="outline-text-3" id="text-org2f05aab">
+<div id="outline-container-org46b7be5" class="outline-3">
+<h3 id="org46b7be5">Event Logs</h3>
+<div class="outline-text-3" id="text-org46b7be5">
 <p>
 Primary source for user and system activity.
 See <a href="20260206T060740--windows-event-logs__concept_cybersecurity.html">Windows Event Logs</a> for full Event ID reference.
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_d2d1dce569354d81839f897f13f9216c>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_4eb2176d6d9847c8bda0f19c4f84f8c6>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_d2d1dce569354d81839f897f13f9216c=document.querySelector('button[name=btn_d2d1dce569354d81839f897f13f9216c]');
-copyBtnbtn_d2d1dce569354d81839f897f13f9216c.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`C:\\Windows\\System32\\winevt\\Logs\\\n`);copyBtnbtn_d2d1dce569354d81839f897f13f9216c.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_d2d1dce569354d81839f897f13f9216c.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_4eb2176d6d9847c8bda0f19c4f84f8c6=document.querySelector('button[name=btn_4eb2176d6d9847c8bda0f19c4f84f8c6]');
+copyBtnbtn_4eb2176d6d9847c8bda0f19c4f84f8c6.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`C:\\Windows\\System32\\winevt\\Logs\\\n`);copyBtnbtn_4eb2176d6d9847c8bda0f19c4f84f8c6.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_4eb2176d6d9847c8bda0f19c4f84f8c6.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-text">C:\Windows\System32\winevt\Logs\
-</pre>
+<pre class="src src-text"><code>C:\Windows\System32\winevt\Logs\
+</code></pre>
 </div></div>
 
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
@@ -1083,37 +1083,37 @@ let res = copyTextToClipboard(`C:\\Windows\\System32\\winevt\\Logs\\\n`);copyBtn
 </table>
 </div>
 </div>
-<div id="outline-container-org108f123" class="outline-3">
-<h3 id="org108f123">Prefetch</h3>
-<div class="outline-text-3" id="text-org108f123">
+<div id="outline-container-orgf95bb93" class="outline-3">
+<h3 id="orgf95bb93">Prefetch</h3>
+<div class="outline-text-3" id="text-orgf95bb93">
 <p>
 Proves execution — file name, run count, first and last run time.
 Survives executable deletion.
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_d6d678ec9aef4e5fa24701f56b3880f7>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_79a3ccea67b442de8b77cf1ca3b996e9>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_d6d678ec9aef4e5fa24701f56b3880f7=document.querySelector('button[name=btn_d6d678ec9aef4e5fa24701f56b3880f7]');
-copyBtnbtn_d6d678ec9aef4e5fa24701f56b3880f7.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`C:\\Windows\\Prefetch\\*.pf\n`);copyBtnbtn_d6d678ec9aef4e5fa24701f56b3880f7.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_d6d678ec9aef4e5fa24701f56b3880f7.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_79a3ccea67b442de8b77cf1ca3b996e9=document.querySelector('button[name=btn_79a3ccea67b442de8b77cf1ca3b996e9]');
+copyBtnbtn_79a3ccea67b442de8b77cf1ca3b996e9.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`C:\\Windows\\Prefetch\\*.pf\n`);copyBtnbtn_79a3ccea67b442de8b77cf1ca3b996e9.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_79a3ccea67b442de8b77cf1ca3b996e9.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-text">C:\Windows\Prefetch\*.pf
-</pre>
+<pre class="src src-text"><code>C:\Windows\Prefetch\*.pf
+</code></pre>
 </div></div>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_d12f5f786ed74e61ab8e3bd35c02d5db>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_d47f6af5d3e14aab8d0a64e16d305ead>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_d12f5f786ed74e61ab8e3bd35c02d5db=document.querySelector('button[name=btn_d12f5f786ed74e61ab8e3bd35c02d5db]');
-copyBtnbtn_d12f5f786ed74e61ab8e3bd35c02d5db.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Parse with PECmd (Eric Zimmerman)\nPECmd.exe -d C:\\Windows\\Prefetch --csv output\\\nPECmd.exe -f C:\\Windows\\Prefetch\\MALWARE.EXE-XXXXXXXX.pf\n\n# Look for:\n# — Executables run from \\Temp\\, \\AppData\\, \\Downloads\\\n# — Suspicious names: random strings, mimicking system processes\n# — Execution timestamps for timeline\n`);copyBtnbtn_d12f5f786ed74e61ab8e3bd35c02d5db.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_d12f5f786ed74e61ab8e3bd35c02d5db.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_d47f6af5d3e14aab8d0a64e16d305ead=document.querySelector('button[name=btn_d47f6af5d3e14aab8d0a64e16d305ead]');
+copyBtnbtn_d47f6af5d3e14aab8d0a64e16d305ead.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Parse with PECmd (Eric Zimmerman)\nPECmd.exe -d C:\\Windows\\Prefetch --csv output\\\nPECmd.exe -f C:\\Windows\\Prefetch\\MALWARE.EXE-XXXXXXXX.pf\n\n# Look for:\n# — Executables run from \\Temp\\, \\AppData\\, \\Downloads\\\n# — Suspicious names: random strings, mimicking system processes\n# — Execution timestamps for timeline\n`);copyBtnbtn_d47f6af5d3e14aab8d0a64e16d305ead.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_d47f6af5d3e14aab8d0a64e16d305ead.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Parse with PECmd (Eric Zimmerman)
+<pre class="src src-shell"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Parse with PECmd (Eric Zimmerman)
 </span>PECmd.exe -d C:\Windows\Prefetch --csv output<span style="color: #2fafff;">\</span>
 PECmd.exe -f C:\Windows\Prefetch\MALWARE.EXE-XXXXXXXX.pf
 
@@ -1121,23 +1121,23 @@ PECmd.exe -f C:\Windows\Prefetch\MALWARE.EXE-XXXXXXXX.pf
 </span><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">&#8212; Executables run from \Temp\, \AppData\, \Downloads\
 </span><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">&#8212; Suspicious names: random strings, mimicking system processes
 </span><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">&#8212; Execution timestamps for timeline</span>
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org05289f1" class="outline-3">
-<h3 id="org05289f1">Registry — User Activity</h3>
-<div class="outline-text-3" id="text-org05289f1">
+<div id="outline-container-orgeabd6ba" class="outline-3">
+<h3 id="orgeabd6ba">Registry — User Activity</h3>
+<div class="outline-text-3" id="text-orgeabd6ba">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_a6e2f29f54804fea842209eadf5ca86c>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_1e436e5314234c90bfc8cf7b68417575>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_a6e2f29f54804fea842209eadf5ca86c=document.querySelector('button[name=btn_a6e2f29f54804fea842209eadf5ca86c]');
-copyBtnbtn_a6e2f29f54804fea842209eadf5ca86c.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Per-user hive\nC:\\Users\\<user>\\NTUSER.DAT\n\n# Key locations within NTUSER.DAT:\nHKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\RecentDocs\n  → recently opened files by extension\n\nHKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\UserAssist\n  → GUI application execution with run count and last run time\n  → values are ROT13-encoded\n\nHKCU\\Software\\Microsoft\\Windows\\Shell\\Bags\n  → folder browsing history (ShellBags)\n  → persists even for deleted folders and removable media\n\nHKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\RunMRU\n  → commands run via Win+R (Run dialog)\n\nHKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\TypedPaths\n  → paths typed directly into Explorer address bar\n`);copyBtnbtn_a6e2f29f54804fea842209eadf5ca86c.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_a6e2f29f54804fea842209eadf5ca86c.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_1e436e5314234c90bfc8cf7b68417575=document.querySelector('button[name=btn_1e436e5314234c90bfc8cf7b68417575]');
+copyBtnbtn_1e436e5314234c90bfc8cf7b68417575.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Per-user hive\nC:\\Users\\<user>\\NTUSER.DAT\n\n# Key locations within NTUSER.DAT:\nHKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\RecentDocs\n  → recently opened files by extension\n\nHKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\UserAssist\n  → GUI application execution with run count and last run time\n  → values are ROT13-encoded\n\nHKCU\\Software\\Microsoft\\Windows\\Shell\\Bags\n  → folder browsing history (ShellBags)\n  → persists even for deleted folders and removable media\n\nHKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\RunMRU\n  → commands run via Win+R (Run dialog)\n\nHKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\TypedPaths\n  → paths typed directly into Explorer address bar\n`);copyBtnbtn_1e436e5314234c90bfc8cf7b68417575.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_1e436e5314234c90bfc8cf7b68417575.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-text"># Per-user hive
+<pre class="src src-text"><code># Per-user hive
 C:\Users\&lt;user&gt;\NTUSER.DAT
 
 # Key locations within NTUSER.DAT:
@@ -1157,23 +1157,23 @@ HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\RunMRU
 
 HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\TypedPaths
   &#8594; paths typed directly into Explorer address bar
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-orgf7c2ee6" class="outline-3">
-<h3 id="orgf7c2ee6">Registry — System and Persistence</h3>
-<div class="outline-text-3" id="text-orgf7c2ee6">
+<div id="outline-container-org4c288b0" class="outline-3">
+<h3 id="org4c288b0">Registry — System and Persistence</h3>
+<div class="outline-text-3" id="text-org4c288b0">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_9797b1ac49b04ee7863786b155a8aefc>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_230b2f6b85f149b7a58d4a40976bb6b2>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_9797b1ac49b04ee7863786b155a8aefc=document.querySelector('button[name=btn_9797b1ac49b04ee7863786b155a8aefc]');
-copyBtnbtn_9797b1ac49b04ee7863786b155a8aefc.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Autorun / persistence locations\nHKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\nHKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\nHKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\RunOnce\nHKLM\\System\\CurrentControlSet\\Services\n  → malware frequently registers as a service\n\n# Installed software\nHKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\n\n# USB devices ever connected\nHKLM\\System\\CurrentControlSet\\Enum\\USBSTOR\n  → device type, vendor, product, serial number\n\n# Network interfaces and recent connections\nHKLM\\Software\\Microsoft\\Windows NT\\CurrentVersion\\NetworkList\\Profiles\n`);copyBtnbtn_9797b1ac49b04ee7863786b155a8aefc.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_9797b1ac49b04ee7863786b155a8aefc.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_230b2f6b85f149b7a58d4a40976bb6b2=document.querySelector('button[name=btn_230b2f6b85f149b7a58d4a40976bb6b2]');
+copyBtnbtn_230b2f6b85f149b7a58d4a40976bb6b2.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Autorun / persistence locations\nHKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\nHKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\nHKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\RunOnce\nHKLM\\System\\CurrentControlSet\\Services\n  → malware frequently registers as a service\n\n# Installed software\nHKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\n\n# USB devices ever connected\nHKLM\\System\\CurrentControlSet\\Enum\\USBSTOR\n  → device type, vendor, product, serial number\n\n# Network interfaces and recent connections\nHKLM\\Software\\Microsoft\\Windows NT\\CurrentVersion\\NetworkList\\Profiles\n`);copyBtnbtn_230b2f6b85f149b7a58d4a40976bb6b2.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_230b2f6b85f149b7a58d4a40976bb6b2.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-text"># Autorun / persistence locations
+<pre class="src src-text"><code># Autorun / persistence locations
 HKLM\Software\Microsoft\Windows\CurrentVersion\Run
 HKCU\Software\Microsoft\Windows\CurrentVersion\Run
 HKLM\Software\Microsoft\Windows\CurrentVersion\RunOnce
@@ -1189,7 +1189,7 @@ HKLM\System\CurrentControlSet\Enum\USBSTOR
 
 # Network interfaces and recent connections
 HKLM\Software\Microsoft\Windows NT\CurrentVersion\NetworkList\Profiles
-</pre>
+</code></pre>
 </div></div>
 
 <p>
@@ -1197,24 +1197,24 @@ Parse hives with Registry Explorer or RegRipper (Eric Zimmerman).
 </p>
 </div>
 </div>
-<div id="outline-container-org2bea8e2" class="outline-3">
-<h3 id="org2bea8e2">Shimcache and Amcache</h3>
-<div class="outline-text-3" id="text-org2bea8e2">
+<div id="outline-container-orge47d19e" class="outline-3">
+<h3 id="orge47d19e">Shimcache and Amcache</h3>
+<div class="outline-text-3" id="text-orge47d19e">
 <p>
 Prove a file existed on the system and was executed — even after
 deletion.
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_6ea73a130a7445cda99065b48979ab11>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_e9930e2c7cd84c44a185c759c6394b7a>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_6ea73a130a7445cda99065b48979ab11=document.querySelector('button[name=btn_6ea73a130a7445cda99065b48979ab11]');
-copyBtnbtn_6ea73a130a7445cda99065b48979ab11.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Shimcache — execution evidence, no timestamps in Win11\nHKLM\\System\\CurrentControlSet\\Control\\Session Manager\\AppCompatCache\n\n# Amcache — richer: SHA1 hash, file path, first execution time\nC:\\Windows\\AppCompat\\Programs\\Amcache.hve\n\n# Parse with AppCompatCacheParser and AmcacheParser (Eric Zimmerman)\nAppCompatCacheParser.exe -f SYSTEM --csv output\\\nAmcacheParser.exe -f Amcache.hve --csv output\\\n`);copyBtnbtn_6ea73a130a7445cda99065b48979ab11.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_6ea73a130a7445cda99065b48979ab11.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_e9930e2c7cd84c44a185c759c6394b7a=document.querySelector('button[name=btn_e9930e2c7cd84c44a185c759c6394b7a]');
+copyBtnbtn_e9930e2c7cd84c44a185c759c6394b7a.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Shimcache — execution evidence, no timestamps in Win11\nHKLM\\System\\CurrentControlSet\\Control\\Session Manager\\AppCompatCache\n\n# Amcache — richer: SHA1 hash, file path, first execution time\nC:\\Windows\\AppCompat\\Programs\\Amcache.hve\n\n# Parse with AppCompatCacheParser and AmcacheParser (Eric Zimmerman)\nAppCompatCacheParser.exe -f SYSTEM --csv output\\\nAmcacheParser.exe -f Amcache.hve --csv output\\\n`);copyBtnbtn_e9930e2c7cd84c44a185c759c6394b7a.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_e9930e2c7cd84c44a185c759c6394b7a.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-text"># Shimcache &#8212; execution evidence, no timestamps in Win11
+<pre class="src src-text"><code># Shimcache &#8212; execution evidence, no timestamps in Win11
 HKLM\System\CurrentControlSet\Control\Session Manager\AppCompatCache
 
 # Amcache &#8212; richer: SHA1 hash, file path, first execution time
@@ -1223,28 +1223,28 @@ C:\Windows\AppCompat\Programs\Amcache.hve
 # Parse with AppCompatCacheParser and AmcacheParser (Eric Zimmerman)
 AppCompatCacheParser.exe -f SYSTEM --csv output\
 AmcacheParser.exe -f Amcache.hve --csv output\
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org9b8add0" class="outline-3">
-<h3 id="org9b8add0">Jump Lists and LNK Files</h3>
-<div class="outline-text-3" id="text-org9b8add0">
+<div id="outline-container-org5ed8079" class="outline-3">
+<h3 id="org5ed8079">Jump Lists and LNK Files</h3>
+<div class="outline-text-3" id="text-org5ed8079">
 <p>
 Jump Lists: recently opened files per application
 LNK files: shortcut files auto-created when files are opened
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_76cd7d4ff1e248a2bc8d3f2e3dd2d06c>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_7f6de38955db47c09baf2db8e4376cd6>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_76cd7d4ff1e248a2bc8d3f2e3dd2d06c=document.querySelector('button[name=btn_76cd7d4ff1e248a2bc8d3f2e3dd2d06c]');
-copyBtnbtn_76cd7d4ff1e248a2bc8d3f2e3dd2d06c.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Jump Lists\nC:\\Users\\<user>\\AppData\\Roaming\\Microsoft\\Windows\\Recent\\AutomaticDestinations\\\nC:\\Users\\<user>\\AppData\\Roaming\\Microsoft\\Windows\\Recent\\CustomDestinations\\\n\n# LNK files\nC:\\Users\\<user>\\AppData\\Roaming\\Microsoft\\Windows\\Recent\\\n\n# LNK files contain: original path, timestamps, volume serial\n# number, host MAC address — useful for proving file access and\n# identifying other machines files were accessed from\n\n# Parse with LECmd and JLECmd (Eric Zimmerman)\nLECmd.exe -d \"C:\\Users\\user\\AppData\\Roaming\\Microsoft\\Windows\\Recent\\\" --csv output\\\nJLECmd.exe -d \"C:\\Users\\user\\AppData\\Roaming\\Microsoft\\Windows\\Recent\\AutomaticDestinations\\\" --csv output\\\n`);copyBtnbtn_76cd7d4ff1e248a2bc8d3f2e3dd2d06c.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_76cd7d4ff1e248a2bc8d3f2e3dd2d06c.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_7f6de38955db47c09baf2db8e4376cd6=document.querySelector('button[name=btn_7f6de38955db47c09baf2db8e4376cd6]');
+copyBtnbtn_7f6de38955db47c09baf2db8e4376cd6.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Jump Lists\nC:\\Users\\<user>\\AppData\\Roaming\\Microsoft\\Windows\\Recent\\AutomaticDestinations\\\nC:\\Users\\<user>\\AppData\\Roaming\\Microsoft\\Windows\\Recent\\CustomDestinations\\\n\n# LNK files\nC:\\Users\\<user>\\AppData\\Roaming\\Microsoft\\Windows\\Recent\\\n\n# LNK files contain: original path, timestamps, volume serial\n# number, host MAC address — useful for proving file access and\n# identifying other machines files were accessed from\n\n# Parse with LECmd and JLECmd (Eric Zimmerman)\nLECmd.exe -d \"C:\\Users\\user\\AppData\\Roaming\\Microsoft\\Windows\\Recent\\\" --csv output\\\nJLECmd.exe -d \"C:\\Users\\user\\AppData\\Roaming\\Microsoft\\Windows\\Recent\\AutomaticDestinations\\\" --csv output\\\n`);copyBtnbtn_7f6de38955db47c09baf2db8e4376cd6.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_7f6de38955db47c09baf2db8e4376cd6.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-text"># Jump Lists
+<pre class="src src-text"><code># Jump Lists
 C:\Users\&lt;user&gt;\AppData\Roaming\Microsoft\Windows\Recent\AutomaticDestinations\
 C:\Users\&lt;user&gt;\AppData\Roaming\Microsoft\Windows\Recent\CustomDestinations\
 
@@ -1258,23 +1258,23 @@ C:\Users\&lt;user&gt;\AppData\Roaming\Microsoft\Windows\Recent\
 # Parse with LECmd and JLECmd (Eric Zimmerman)
 LECmd.exe -d "C:\Users\user\AppData\Roaming\Microsoft\Windows\Recent\" --csv output\
 JLECmd.exe -d "C:\Users\user\AppData\Roaming\Microsoft\Windows\Recent\AutomaticDestinations\" --csv output\
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org3bde4e1" class="outline-3">
-<h3 id="org3bde4e1">Browser Artifacts</h3>
-<div class="outline-text-3" id="text-org3bde4e1">
+<div id="outline-container-orgd49e771" class="outline-3">
+<h3 id="orgd49e771">Browser Artifacts</h3>
+<div class="outline-text-3" id="text-orgd49e771">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_ddfbd7c246eb45c984ce0876f6d88013>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_46ea3515784746f194fc8a337ba6c2c0>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_ddfbd7c246eb45c984ce0876f6d88013=document.querySelector('button[name=btn_ddfbd7c246eb45c984ce0876f6d88013]');
-copyBtnbtn_ddfbd7c246eb45c984ce0876f6d88013.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Chrome / Edge (Chromium-based)\nC:\\Users\\<user>\\AppData\\Local\\Google\\Chrome\\User Data\\Default\\History\nC:\\Users\\<user>\\AppData\\Local\\Microsoft\\Edge\\User Data\\Default\\History\n  → SQLite databases — open with DB Browser for SQLite or NirSoft tools\n\n# Firefox\nC:\\Users\\<user>\\AppData\\Roaming\\Mozilla\\Firefox\\Profiles\\*.default-release\\\n  → places.sqlite (history and bookmarks)\n  → downloads.sqlite (download history)\n\n# Key tables in Chrome/Edge History SQLite:\n# urls — visited URLs with visit count and last visit time\n# downloads — downloaded files with source URL and local path\n`);copyBtnbtn_ddfbd7c246eb45c984ce0876f6d88013.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_ddfbd7c246eb45c984ce0876f6d88013.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_46ea3515784746f194fc8a337ba6c2c0=document.querySelector('button[name=btn_46ea3515784746f194fc8a337ba6c2c0]');
+copyBtnbtn_46ea3515784746f194fc8a337ba6c2c0.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Chrome / Edge (Chromium-based)\nC:\\Users\\<user>\\AppData\\Local\\Google\\Chrome\\User Data\\Default\\History\nC:\\Users\\<user>\\AppData\\Local\\Microsoft\\Edge\\User Data\\Default\\History\n  → SQLite databases — open with DB Browser for SQLite or NirSoft tools\n\n# Firefox\nC:\\Users\\<user>\\AppData\\Roaming\\Mozilla\\Firefox\\Profiles\\*.default-release\\\n  → places.sqlite (history and bookmarks)\n  → downloads.sqlite (download history)\n\n# Key tables in Chrome/Edge History SQLite:\n# urls — visited URLs with visit count and last visit time\n# downloads — downloaded files with source URL and local path\n`);copyBtnbtn_46ea3515784746f194fc8a337ba6c2c0.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_46ea3515784746f194fc8a337ba6c2c0.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-text"># Chrome / Edge (Chromium-based)
+<pre class="src src-text"><code># Chrome / Edge (Chromium-based)
 C:\Users\&lt;user&gt;\AppData\Local\Google\Chrome\User Data\Default\History
 C:\Users\&lt;user&gt;\AppData\Local\Microsoft\Edge\User Data\Default\History
   &#8594; SQLite databases &#8212; open with DB Browser for SQLite or NirSoft tools
@@ -1287,23 +1287,23 @@ C:\Users\&lt;user&gt;\AppData\Roaming\Mozilla\Firefox\Profiles\*.default-release
 # Key tables in Chrome/Edge History SQLite:
 # urls &#8212; visited URLs with visit count and last visit time
 # downloads &#8212; downloaded files with source URL and local path
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-orgc7e1880" class="outline-3">
-<h3 id="orgc7e1880">USB History</h3>
-<div class="outline-text-3" id="text-orgc7e1880">
+<div id="outline-container-orgb89311a" class="outline-3">
+<h3 id="orgb89311a">USB History</h3>
+<div class="outline-text-3" id="text-orgb89311a">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_bc5dddd3793e44979800588b3f8c3e10>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_04d8280b5317439caf7c229b74035162>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_bc5dddd3793e44979800588b3f8c3e10=document.querySelector('button[name=btn_bc5dddd3793e44979800588b3f8c3e10]');
-copyBtnbtn_bc5dddd3793e44979800588b3f8c3e10.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Devices connected\nHKLM\\System\\CurrentControlSet\\Enum\\USBSTOR\n  → VID/PID, serial number, friendly name\n\n# First connection time\nC:\\Windows\\inf\\setupapi.dev.log\n  → search for device serial number\n\n# Last connection / removal times\nHKLM\\System\\CurrentControlSet\\Enum\\USB (timestamps)\nHKLM\\Software\\Microsoft\\Windows NT\\CurrentVersion\\EMDMgmt\n\n# Drive letter assigned\nHKLM\\System\\MountedDevices\n`);copyBtnbtn_bc5dddd3793e44979800588b3f8c3e10.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_bc5dddd3793e44979800588b3f8c3e10.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_04d8280b5317439caf7c229b74035162=document.querySelector('button[name=btn_04d8280b5317439caf7c229b74035162]');
+copyBtnbtn_04d8280b5317439caf7c229b74035162.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Devices connected\nHKLM\\System\\CurrentControlSet\\Enum\\USBSTOR\n  → VID/PID, serial number, friendly name\n\n# First connection time\nC:\\Windows\\inf\\setupapi.dev.log\n  → search for device serial number\n\n# Last connection / removal times\nHKLM\\System\\CurrentControlSet\\Enum\\USB (timestamps)\nHKLM\\Software\\Microsoft\\Windows NT\\CurrentVersion\\EMDMgmt\n\n# Drive letter assigned\nHKLM\\System\\MountedDevices\n`);copyBtnbtn_04d8280b5317439caf7c229b74035162.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_04d8280b5317439caf7c229b74035162.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-text"># Devices connected
+<pre class="src src-text"><code># Devices connected
 HKLM\System\CurrentControlSet\Enum\USBSTOR
   &#8594; VID/PID, serial number, friendly name
 
@@ -1317,14 +1317,14 @@ HKLM\Software\Microsoft\Windows NT\CurrentVersion\EMDMgmt
 
 # Drive letter assigned
 HKLM\System\MountedDevices
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
 </div>
-<div id="outline-container-orgd0e517e" class="outline-2">
-<h2 id="orgd0e517e">3. Timeline Reconstruction</h2>
-<div class="outline-text-2" id="text-orgd0e517e">
+<div id="outline-container-orgf79fd97" class="outline-2">
+<h2 id="orgf79fd97">3. Timeline Reconstruction</h2>
+<div class="outline-text-2" id="text-orgf79fd97">
 <p>
 Build a timeline by correlating timestamps across artifact sources.
 Use a spreadsheet or timeline tool (e.g. Plaso / log2timeline).
@@ -1443,23 +1443,23 @@ Note: NTFS timestamps can be manipulated by attackers
 </p>
 </div>
 </div>
-<div id="outline-container-orgb8fefd9" class="outline-2">
-<h2 id="orgb8fefd9">4. Common Incident Patterns</h2>
-<div class="outline-text-2" id="text-orgb8fefd9">
+<div id="outline-container-orgcf68a20" class="outline-2">
+<h2 id="orgcf68a20">4. Common Incident Patterns</h2>
+<div class="outline-text-2" id="text-orgcf68a20">
 </div>
-<div id="outline-container-orgb33d7a8" class="outline-3">
-<h3 id="orgb33d7a8">Malware Execution</h3>
-<div class="outline-text-3" id="text-orgb33d7a8">
+<div id="outline-container-org4ba84e2" class="outline-3">
+<h3 id="org4ba84e2">Malware Execution</h3>
+<div class="outline-text-3" id="text-org4ba84e2">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_c578d8953a1942fb805d81ed5ad24ef3>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_d12a0ba9243744c4b2559bb0b7e3d007>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_c578d8953a1942fb805d81ed5ad24ef3=document.querySelector('button[name=btn_c578d8953a1942fb805d81ed5ad24ef3]');
-copyBtnbtn_c578d8953a1942fb805d81ed5ad24ef3.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`Indicators:\n— Prefetch entry for unknown executable in \\Temp\\ or \\AppData\\\n— Amcache entry with no corresponding installed software\n— New service or Run key pointing to unusual path\n— Scheduled task created at time of execution\n— UserAssist entry for executable not in Program Files\n\nEvent IDs to check:\n— 4688: Process creation (if auditing enabled)\n— 7045: New service installed\n— 4698: Scheduled task created\n— Sysmon 1: Process creation (if Sysmon deployed)\n`);copyBtnbtn_c578d8953a1942fb805d81ed5ad24ef3.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_c578d8953a1942fb805d81ed5ad24ef3.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_d12a0ba9243744c4b2559bb0b7e3d007=document.querySelector('button[name=btn_d12a0ba9243744c4b2559bb0b7e3d007]');
+copyBtnbtn_d12a0ba9243744c4b2559bb0b7e3d007.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`Indicators:\n— Prefetch entry for unknown executable in \\Temp\\ or \\AppData\\\n— Amcache entry with no corresponding installed software\n— New service or Run key pointing to unusual path\n— Scheduled task created at time of execution\n— UserAssist entry for executable not in Program Files\n\nEvent IDs to check:\n— 4688: Process creation (if auditing enabled)\n— 7045: New service installed\n— 4698: Scheduled task created\n— Sysmon 1: Process creation (if Sysmon deployed)\n`);copyBtnbtn_d12a0ba9243744c4b2559bb0b7e3d007.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_d12a0ba9243744c4b2559bb0b7e3d007.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-text">Indicators:
+<pre class="src src-text"><code>Indicators:
 &#8212; Prefetch entry for unknown executable in \Temp\ or \AppData\
 &#8212; Amcache entry with no corresponding installed software
 &#8212; New service or Run key pointing to unusual path
@@ -1471,23 +1471,23 @@ Event IDs to check:
 &#8212; 7045: New service installed
 &#8212; 4698: Scheduled task created
 &#8212; Sysmon 1: Process creation (if Sysmon deployed)
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-orgdb71667" class="outline-3">
-<h3 id="orgdb71667">Credential Theft</h3>
-<div class="outline-text-3" id="text-orgdb71667">
+<div id="outline-container-org0cf0ef7" class="outline-3">
+<h3 id="org0cf0ef7">Credential Theft</h3>
+<div class="outline-text-3" id="text-org0cf0ef7">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_3f145e235b9644f1b1b0d973c2a5a4be>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_0eaa21b1435444c89f799b3d3a2587f3>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_3f145e235b9644f1b1b0d973c2a5a4be=document.querySelector('button[name=btn_3f145e235b9644f1b1b0d973c2a5a4be]');
-copyBtnbtn_3f145e235b9644f1b1b0d973c2a5a4be.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`Indicators:\n— Mimikatz or known credential dumper in Prefetch / Amcache\n— lsass.exe accessed by non-system process (Sysmon Event 10)\n— SAM / SYSTEM hive accessed or copied\n— Security event 4656: Handle to SAM requested\n— LSASS dump file in temp directory\n\nEvent IDs to check:\n— 4648: Logon with explicit credentials (Pass-the-Hash indicator)\n— 4672: Special privileges assigned (admin token)\n— 4624 type 3: Network logon (lateral movement)\n`);copyBtnbtn_3f145e235b9644f1b1b0d973c2a5a4be.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_3f145e235b9644f1b1b0d973c2a5a4be.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_0eaa21b1435444c89f799b3d3a2587f3=document.querySelector('button[name=btn_0eaa21b1435444c89f799b3d3a2587f3]');
+copyBtnbtn_0eaa21b1435444c89f799b3d3a2587f3.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`Indicators:\n— Mimikatz or known credential dumper in Prefetch / Amcache\n— lsass.exe accessed by non-system process (Sysmon Event 10)\n— SAM / SYSTEM hive accessed or copied\n— Security event 4656: Handle to SAM requested\n— LSASS dump file in temp directory\n\nEvent IDs to check:\n— 4648: Logon with explicit credentials (Pass-the-Hash indicator)\n— 4672: Special privileges assigned (admin token)\n— 4624 type 3: Network logon (lateral movement)\n`);copyBtnbtn_0eaa21b1435444c89f799b3d3a2587f3.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_0eaa21b1435444c89f799b3d3a2587f3.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-text">Indicators:
+<pre class="src src-text"><code>Indicators:
 &#8212; Mimikatz or known credential dumper in Prefetch / Amcache
 &#8212; lsass.exe accessed by non-system process (Sysmon Event 10)
 &#8212; SAM / SYSTEM hive accessed or copied
@@ -1498,23 +1498,23 @@ Event IDs to check:
 &#8212; 4648: Logon with explicit credentials (Pass-the-Hash indicator)
 &#8212; 4672: Special privileges assigned (admin token)
 &#8212; 4624 type 3: Network logon (lateral movement)
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-orga454fe6" class="outline-3">
-<h3 id="orga454fe6">Persistence</h3>
-<div class="outline-text-3" id="text-orga454fe6">
+<div id="outline-container-org9e31e0f" class="outline-3">
+<h3 id="org9e31e0f">Persistence</h3>
+<div class="outline-text-3" id="text-org9e31e0f">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_9316b1905ec54de5824018f3b06fad9f>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_5ef44252002e4c89a81f9f8110c09d03>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_9316b1905ec54de5824018f3b06fad9f=document.querySelector('button[name=btn_9316b1905ec54de5824018f3b06fad9f]');
-copyBtnbtn_9316b1905ec54de5824018f3b06fad9f.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`Indicators:\n— New Run / RunOnce registry key pointing to unusual binary\n— New service with suspicious binary path\n— New scheduled task (Event 4698)\n— LNK file or startup folder entry for unknown executable\n— Modified hosts file: C:\\Windows\\System32\\drivers\\etc\\hosts\n\nEvent IDs to check:\n— 7045: Service installed\n— 4698 / 4702: Task created / modified\n— 4657: Registry value modified\n`);copyBtnbtn_9316b1905ec54de5824018f3b06fad9f.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_9316b1905ec54de5824018f3b06fad9f.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_5ef44252002e4c89a81f9f8110c09d03=document.querySelector('button[name=btn_5ef44252002e4c89a81f9f8110c09d03]');
+copyBtnbtn_5ef44252002e4c89a81f9f8110c09d03.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`Indicators:\n— New Run / RunOnce registry key pointing to unusual binary\n— New service with suspicious binary path\n— New scheduled task (Event 4698)\n— LNK file or startup folder entry for unknown executable\n— Modified hosts file: C:\\Windows\\System32\\drivers\\etc\\hosts\n\nEvent IDs to check:\n— 7045: Service installed\n— 4698 / 4702: Task created / modified\n— 4657: Registry value modified\n`);copyBtnbtn_5ef44252002e4c89a81f9f8110c09d03.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_5ef44252002e4c89a81f9f8110c09d03.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-text">Indicators:
+<pre class="src src-text"><code>Indicators:
 &#8212; New Run / RunOnce registry key pointing to unusual binary
 &#8212; New service with suspicious binary path
 &#8212; New scheduled task (Event 4698)
@@ -1525,23 +1525,23 @@ Event IDs to check:
 &#8212; 7045: Service installed
 &#8212; 4698 / 4702: Task created / modified
 &#8212; 4657: Registry value modified
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org4b33736" class="outline-3">
-<h3 id="org4b33736">Lateral Movement</h3>
-<div class="outline-text-3" id="text-org4b33736">
+<div id="outline-container-orgbdeb051" class="outline-3">
+<h3 id="orgbdeb051">Lateral Movement</h3>
+<div class="outline-text-3" id="text-orgbdeb051">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_bb80c1fbe8424f6986164e63cd8ffabe>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_23cc98b2680c44609ae85fd3be7daf92>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_bb80c1fbe8424f6986164e63cd8ffabe=document.querySelector('button[name=btn_bb80c1fbe8424f6986164e63cd8ffabe]');
-copyBtnbtn_bb80c1fbe8424f6986164e63cd8ffabe.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`Indicators:\n— Event 4624 type 3 (network logon) from unexpected source IP\n— Event 4648: Explicit credential logon\n— PsExec in Prefetch (PSEXEC.EXE or PSEXESVC.EXE)\n— WMI activity: wmiprvse.exe spawning child processes (Sysmon 1)\n— New admin share connections in event log\n\nEvent IDs to check:\n— 4624 / 4625: Successful / failed logon\n— 4776: Credential validation (NTLM)\n— 4768 / 4769: Kerberos ticket requested\n`);copyBtnbtn_bb80c1fbe8424f6986164e63cd8ffabe.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_bb80c1fbe8424f6986164e63cd8ffabe.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_23cc98b2680c44609ae85fd3be7daf92=document.querySelector('button[name=btn_23cc98b2680c44609ae85fd3be7daf92]');
+copyBtnbtn_23cc98b2680c44609ae85fd3be7daf92.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`Indicators:\n— Event 4624 type 3 (network logon) from unexpected source IP\n— Event 4648: Explicit credential logon\n— PsExec in Prefetch (PSEXEC.EXE or PSEXESVC.EXE)\n— WMI activity: wmiprvse.exe spawning child processes (Sysmon 1)\n— New admin share connections in event log\n\nEvent IDs to check:\n— 4624 / 4625: Successful / failed logon\n— 4776: Credential validation (NTLM)\n— 4768 / 4769: Kerberos ticket requested\n`);copyBtnbtn_23cc98b2680c44609ae85fd3be7daf92.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_23cc98b2680c44609ae85fd3be7daf92.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-text">Indicators:
+<pre class="src src-text"><code>Indicators:
 &#8212; Event 4624 type 3 (network logon) from unexpected source IP
 &#8212; Event 4648: Explicit credential logon
 &#8212; PsExec in Prefetch (PSEXEC.EXE or PSEXESVC.EXE)
@@ -1552,14 +1552,14 @@ Event IDs to check:
 &#8212; 4624 / 4625: Successful / failed logon
 &#8212; 4776: Credential validation (NTLM)
 &#8212; 4768 / 4769: Kerberos ticket requested
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
 </div>
-<div id="outline-container-org897adb9" class="outline-2">
-<h2 id="org897adb9">5. Eric Zimmerman Tools Reference</h2>
-<div class="outline-text-2" id="text-org897adb9">
+<div id="outline-container-org6d5bae9" class="outline-2">
+<h2 id="org6d5bae9">5. Eric Zimmerman Tools Reference</h2>
+<div class="outline-text-2" id="text-org6d5bae9">
 <p>
 The EZ tools are the standard for parsing Windows artifacts offline.
 All output to CSV for easy filtering.
@@ -1637,9 +1637,9 @@ Download: <a href="https://ericzimmerman.github.io">https://ericzimmerman.github
 </p>
 </div>
 </div>
-<div id="outline-container-orgb00ab65" class="outline-2">
-<h2 id="orgb00ab65">Tips</h2>
-<div class="outline-text-2" id="text-orgb00ab65">
+<div id="outline-container-org93d7bbf" class="outline-2">
+<h2 id="org93d7bbf">Tips</h2>
+<div class="outline-text-2" id="text-org93d7bbf">
 <ul class="org-ul">
 <li>Always note the system timezone before pulling timestamps —
 event logs are UTC but some artifacts use local time</li>

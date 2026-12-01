@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-08-07 Fri 15:44 -->
+<!-- 2026-12-01 Tue 21:28 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Iterators in Rust</title>
@@ -868,42 +868,42 @@ pre {
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org9ce8d8c">Iterators in Rust</a>
+<li><a href="#org4b9ad61">Iterators in Rust</a>
 <ul>
-<li><a href="#orgf183679">Core Concepts</a></li>
-<li><a href="#orgbafc47a">Iterator Adaptors (Transforming Iterators)</a></li>
-<li><a href="#orge2491c7">Consuming Adaptors (Executing the Iteration)</a></li>
-<li><a href="#orgbe61eee">Why Iterators Are Important in Rust</a></li>
+<li><a href="#org1b75ba9">Core Concepts</a></li>
+<li><a href="#org05be571">Iterator Adaptors (Transforming Iterators)</a></li>
+<li><a href="#org7cc7112">Consuming Adaptors (Executing the Iteration)</a></li>
+<li><a href="#org5875146">Why Iterators Are Important in Rust</a></li>
 </ul>
 </li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org9ce8d8c" class="outline-2">
-<h2 id="org9ce8d8c">Iterators in Rust</h2>
-<div class="outline-text-2" id="text-org9ce8d8c">
+<div id="outline-container-org4b9ad61" class="outline-2">
+<h2 id="org4b9ad61">Iterators in Rust</h2>
+<div class="outline-text-2" id="text-org4b9ad61">
 <p>
 In Rust, <b>iterators</b> are a powerful and efficient way to process sequences of data. They provide a standardized, lazy, and often zero-cost abstraction for working with collections (like <code>Vec</code>, <code>HashMap</code>, <code>String</code>) and other sequences. Iterators are central to Rust's idiomatic style, promoting Functional Programming patterns and highly optimized code.
 </p>
 </div>
-<div id="outline-container-orgf183679" class="outline-3">
-<h3 id="orgf183679">Core Concepts</h3>
-<div class="outline-text-3" id="text-orgf183679">
+<div id="outline-container-org1b75ba9" class="outline-3">
+<h3 id="org1b75ba9">Core Concepts</h3>
+<div class="outline-text-3" id="text-org1b75ba9">
 <ul class="org-ul">
 <li><p>
 <b>The <code>Iterator</code> Trait:</b> The heart of Rust's iterator system is the <code>Iterator</code> trait, defined in the standard library. Any type that wants to be an iterator must implement this trait.
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_2bfc1881320c4c99acab9eaf17b919eb>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_50f47cbe79504379bf0cbc247973f368>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_2bfc1881320c4c99acab9eaf17b919eb=document.querySelector('button[name=btn_2bfc1881320c4c99acab9eaf17b919eb]');
-copyBtnbtn_2bfc1881320c4c99acab9eaf17b919eb.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`pub trait Iterator {\n    type Item; // Associated type: the type of the items produced by the iterator\n\n    // The core method: attempts to return the next item.\n    // Returns \`Some(item)\` if there's an item, \`None\` if the iteration is complete.\n    fn next(&mut self) -> Option<Self::Item>;\n\n    // Many other default methods are provided on the trait (e.g., map, filter, collect, for_each)\n    // that use \`next\` internally and provide convenient transformations.\n}\n`);copyBtnbtn_2bfc1881320c4c99acab9eaf17b919eb.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_2bfc1881320c4c99acab9eaf17b919eb.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_50f47cbe79504379bf0cbc247973f368=document.querySelector('button[name=btn_50f47cbe79504379bf0cbc247973f368]');
+copyBtnbtn_50f47cbe79504379bf0cbc247973f368.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`pub trait Iterator {\n    type Item; // Associated type: the type of the items produced by the iterator\n\n    // The core method: attempts to return the next item.\n    // Returns \`Some(item)\` if there's an item, \`None\` if the iteration is complete.\n    fn next(&mut self) -> Option<Self::Item>;\n\n    // Many other default methods are provided on the trait (e.g., map, filter, collect, for_each)\n    // that use \`next\` internally and provide convenient transformations.\n}\n`);copyBtnbtn_50f47cbe79504379bf0cbc247973f368.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_50f47cbe79504379bf0cbc247973f368.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-rust">pub trait Iterator {
+<pre class="src src-rust"><code>pub trait Iterator {
     type Item; // Associated type: the type of the items produced by the iterator
 
     // The core method: attempts to return the next item.
@@ -913,7 +913,7 @@ let res = copyTextToClipboard(`pub trait Iterator {\n    type Item; // Associate
     // Many other default methods are provided on the trait (e.g., map, filter, collect, for_each)
     // that use `next` internally and provide convenient transformations.
 }
-</pre>
+</code></pre>
 </div></div></li>
 
 <li><b>Lazy Evaluation:</b> Iterators in Rust are <b>lazy</b>. This means that calling methods like <code>map</code> or <code>filter</code> on an iterator does <i>not</i> immediately perform the operations. Instead, they return <i>new iterators</i> that represent the transformation. The actual work (consuming items and applying transformations) only happens when a <b>consuming adaptor</b> (like <code>collect()</code>, <code>for_each()</code>, <code>sum()</code>) is called. This can lead to very efficient code.</li>
@@ -928,17 +928,17 @@ let res = copyTextToClipboard(`pub trait Iterator {\n    type Item; // Associate
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_8c4cd99cf27b4e8596588be21c4eedc1>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_fa8417a5c14c417195708a40b3edd235>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_8c4cd99cf27b4e8596588be21c4eedc1=document.querySelector('button[name=btn_8c4cd99cf27b4e8596588be21c4eedc1]');
-copyBtnbtn_8c4cd99cf27b4e8596588be21c4eedc1.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`let v = vec![1, 2, 3];\nlet iter = v.iter(); // yields &i32\n`);copyBtnbtn_8c4cd99cf27b4e8596588be21c4eedc1.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_8c4cd99cf27b4e8596588be21c4eedc1.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_fa8417a5c14c417195708a40b3edd235=document.querySelector('button[name=btn_fa8417a5c14c417195708a40b3edd235]');
+copyBtnbtn_fa8417a5c14c417195708a40b3edd235.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`let v = vec![1, 2, 3];\nlet iter = v.iter(); // yields &i32\n`);copyBtnbtn_fa8417a5c14c417195708a40b3edd235.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_fa8417a5c14c417195708a40b3edd235.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-rust">let v = vec![1, 2, 3];
+<pre class="src src-rust"><code>let v = vec![1, 2, 3];
 let iter = v.iter(); // yields &amp;i32
-</pre>
+</code></pre>
 </div></div></li>
 
 <li><p>
@@ -946,17 +946,17 @@ let iter = v.iter(); // yields &amp;i32
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_290458a0829c4f14b7b62fcede6fdcda>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_f56b765a6fe54ec3b2053180754b5971>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_290458a0829c4f14b7b62fcede6fdcda=document.querySelector('button[name=btn_290458a0829c4f14b7b62fcede6fdcda]');
-copyBtnbtn_290458a0829c4f14b7b62fcede6fdcda.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`let mut v = vec![1, 2, 3];\nlet iter_mut = v.iter_mut(); // yields &mut i32\n`);copyBtnbtn_290458a0829c4f14b7b62fcede6fdcda.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_290458a0829c4f14b7b62fcede6fdcda.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_f56b765a6fe54ec3b2053180754b5971=document.querySelector('button[name=btn_f56b765a6fe54ec3b2053180754b5971]');
+copyBtnbtn_f56b765a6fe54ec3b2053180754b5971.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`let mut v = vec![1, 2, 3];\nlet iter_mut = v.iter_mut(); // yields &mut i32\n`);copyBtnbtn_f56b765a6fe54ec3b2053180754b5971.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_f56b765a6fe54ec3b2053180754b5971.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-rust">let mut v = vec![1, 2, 3];
+<pre class="src src-rust"><code>let mut v = vec![1, 2, 3];
 let iter_mut = v.iter_mut(); // yields &amp;mut i32
-</pre>
+</code></pre>
 </div></div></li>
 
 <li><p>
@@ -964,25 +964,25 @@ let iter_mut = v.iter_mut(); // yields &amp;mut i32
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_c800902d2d7a4d5fb5ac0bbbc882a429>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_f340e20ab3b24f4b956bc92fcfbd2607>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_c800902d2d7a4d5fb5ac0bbbc882a429=document.querySelector('button[name=btn_c800902d2d7a4d5fb5ac0bbbc882a429]');
-copyBtnbtn_c800902d2d7a4d5fb5ac0bbbc882a429.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`let v = vec![1, 2, 3];\nlet into_iter = v.into_iter(); // yields i32, consumes v\n`);copyBtnbtn_c800902d2d7a4d5fb5ac0bbbc882a429.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_c800902d2d7a4d5fb5ac0bbbc882a429.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_f340e20ab3b24f4b956bc92fcfbd2607=document.querySelector('button[name=btn_f340e20ab3b24f4b956bc92fcfbd2607]');
+copyBtnbtn_f340e20ab3b24f4b956bc92fcfbd2607.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`let v = vec![1, 2, 3];\nlet into_iter = v.into_iter(); // yields i32, consumes v\n`);copyBtnbtn_f340e20ab3b24f4b956bc92fcfbd2607.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_f340e20ab3b24f4b956bc92fcfbd2607.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-rust">let v = vec![1, 2, 3];
+<pre class="src src-rust"><code>let v = vec![1, 2, 3];
 let into_iter = v.into_iter(); // yields i32, consumes v
-</pre>
+</code></pre>
 </div></div></li>
 </ol></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-orgbafc47a" class="outline-3">
-<h3 id="orgbafc47a">Iterator Adaptors (Transforming Iterators)</h3>
-<div class="outline-text-3" id="text-orgbafc47a">
+<div id="outline-container-org05be571" class="outline-3">
+<h3 id="org05be571">Iterator Adaptors (Transforming Iterators)</h3>
+<div class="outline-text-3" id="text-org05be571">
 <p>
 Iterator adaptors are methods defined on the <code>Iterator</code> trait that consume one iterator and produce another, transformed iterator. They are lazy.
 </p>
@@ -993,17 +993,17 @@ Iterator adaptors are methods defined on the <code>Iterator</code> trait that co
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_3032964aba724e97aff0bfc085156aeb>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_5ed6b130927f46fdb4c6e83e4c32966f>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_3032964aba724e97aff0bfc085156aeb=document.querySelector('button[name=btn_3032964aba724e97aff0bfc085156aeb]');
-copyBtnbtn_3032964aba724e97aff0bfc085156aeb.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`let numbers = vec![1, 2, 3];\nlet doubled: Vec<i32> = numbers.iter().map(|x| x * 2).collect(); // [2, 4, 6]\n`);copyBtnbtn_3032964aba724e97aff0bfc085156aeb.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_3032964aba724e97aff0bfc085156aeb.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_5ed6b130927f46fdb4c6e83e4c32966f=document.querySelector('button[name=btn_5ed6b130927f46fdb4c6e83e4c32966f]');
+copyBtnbtn_5ed6b130927f46fdb4c6e83e4c32966f.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`let numbers = vec![1, 2, 3];\nlet doubled: Vec<i32> = numbers.iter().map(|x| x * 2).collect(); // [2, 4, 6]\n`);copyBtnbtn_5ed6b130927f46fdb4c6e83e4c32966f.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_5ed6b130927f46fdb4c6e83e4c32966f.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-rust">let numbers = vec![1, 2, 3];
+<pre class="src src-rust"><code>let numbers = vec![1, 2, 3];
 let doubled: Vec&lt;i32&gt; = numbers.iter().map(|x| x * 2).collect(); // [2, 4, 6]
-</pre>
+</code></pre>
 </div></div></li>
 
 <li><p>
@@ -1011,18 +1011,18 @@ let doubled: Vec&lt;i32&gt; = numbers.iter().map(|x| x * 2).collect(); // [2, 4,
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_80f8668254ea4d3594d1eefc6cbf1da2>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_8d4c63b0e97a4165951a9bc853a94550>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_80f8668254ea4d3594d1eefc6cbf1da2=document.querySelector('button[name=btn_80f8668254ea4d3594d1eefc6cbf1da2]');
-copyBtnbtn_80f8668254ea4d3594d1eefc6cbf1da2.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`let numbers = vec![1, 2, 3, 4, 5];\nlet evens: Vec<i32> = numbers.iter().filter(|&&x| x % 2 == 0).cloned().collect(); // [2, 4]\n// Note: filter on \`&i32\`, so we dereference twice \`&&x\` and then clone to get owned i32s.\n`);copyBtnbtn_80f8668254ea4d3594d1eefc6cbf1da2.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_80f8668254ea4d3594d1eefc6cbf1da2.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_8d4c63b0e97a4165951a9bc853a94550=document.querySelector('button[name=btn_8d4c63b0e97a4165951a9bc853a94550]');
+copyBtnbtn_8d4c63b0e97a4165951a9bc853a94550.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`let numbers = vec![1, 2, 3, 4, 5];\nlet evens: Vec<i32> = numbers.iter().filter(|&&x| x % 2 == 0).cloned().collect(); // [2, 4]\n// Note: filter on \`&i32\`, so we dereference twice \`&&x\` and then clone to get owned i32s.\n`);copyBtnbtn_8d4c63b0e97a4165951a9bc853a94550.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_8d4c63b0e97a4165951a9bc853a94550.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-rust">let numbers = vec![1, 2, 3, 4, 5];
+<pre class="src src-rust"><code>let numbers = vec![1, 2, 3, 4, 5];
 let evens: Vec&lt;i32&gt; = numbers.iter().filter(|&amp;&amp;x| x % 2 == 0).cloned().collect(); // [2, 4]
 // Note: filter on `&amp;i32`, so we dereference twice `&amp;&amp;x` and then clone to get owned i32s.
-</pre>
+</code></pre>
 </div></div></li>
 
 <li><p>
@@ -1030,20 +1030,20 @@ let evens: Vec&lt;i32&gt; = numbers.iter().filter(|&amp;&amp;x| x % 2 == 0).clon
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_bf6070ae99c1456aa89865e234862e85>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_19aa9ca6ccab4eb3a36fc431971b4353>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_bf6070ae99c1456aa89865e234862e85=document.querySelector('button[name=btn_bf6070ae99c1456aa89865e234862e85]');
-copyBtnbtn_bf6070ae99c1456aa89865e234862e85.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`let a = [1, 2, 3];\nlet b = ['a', 'b', 'c'];\nfor (num, char) in a.iter().zip(b.iter()) {\n    println!(\"{}: {}\", num, char);\n}\n`);copyBtnbtn_bf6070ae99c1456aa89865e234862e85.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_bf6070ae99c1456aa89865e234862e85.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_19aa9ca6ccab4eb3a36fc431971b4353=document.querySelector('button[name=btn_19aa9ca6ccab4eb3a36fc431971b4353]');
+copyBtnbtn_19aa9ca6ccab4eb3a36fc431971b4353.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`let a = [1, 2, 3];\nlet b = ['a', 'b', 'c'];\nfor (num, char) in a.iter().zip(b.iter()) {\n    println!(\"{}: {}\", num, char);\n}\n`);copyBtnbtn_19aa9ca6ccab4eb3a36fc431971b4353.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_19aa9ca6ccab4eb3a36fc431971b4353.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-rust">let a = [1, 2, 3];
+<pre class="src src-rust"><code>let a = [1, 2, 3];
 let b = ['a', 'b', 'c'];
 for (num, char) in a.iter().zip(b.iter()) {
     println!("{}: {}", num, char);
 }
-</pre>
+</code></pre>
 </div></div></li>
 
 <li><p>
@@ -1051,26 +1051,26 @@ for (num, char) in a.iter().zip(b.iter()) {
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_89091d8c637e400898a68c45b8e0f372>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_ddac2f5737064f7bac6bbb3358bd8ab8>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_89091d8c637e400898a68c45b8e0f372=document.querySelector('button[name=btn_89091d8c637e400898a68c45b8e0f372]');
-copyBtnbtn_89091d8c637e400898a68c45b8e0f372.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`let words = vec![\"hello\", \"world\"];\nlet chars: Vec<char> = words.into_iter().flat_map(|s| s.chars()).collect(); // ['h', 'e', 'l', 'l', 'o', 'w', 'o', 'r', 'l', 'd']\n`);copyBtnbtn_89091d8c637e400898a68c45b8e0f372.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_89091d8c637e400898a68c45b8e0f372.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_ddac2f5737064f7bac6bbb3358bd8ab8=document.querySelector('button[name=btn_ddac2f5737064f7bac6bbb3358bd8ab8]');
+copyBtnbtn_ddac2f5737064f7bac6bbb3358bd8ab8.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`let words = vec![\"hello\", \"world\"];\nlet chars: Vec<char> = words.into_iter().flat_map(|s| s.chars()).collect(); // ['h', 'e', 'l', 'l', 'o', 'w', 'o', 'r', 'l', 'd']\n`);copyBtnbtn_ddac2f5737064f7bac6bbb3358bd8ab8.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_ddac2f5737064f7bac6bbb3358bd8ab8.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-rust">let words = vec!["hello", "world"];
+<pre class="src src-rust"><code>let words = vec!["hello", "world"];
 let chars: Vec&lt;char&gt; = words.into_iter().flat_map(|s| s.chars()).collect(); // ['h', 'e', 'l', 'l', 'o', 'w', 'o', 'r', 'l', 'd']
-</pre>
+</code></pre>
 </div></div></li>
 
 <li><b><code>skip()</code>, <code>take()</code>, <code>peekable()</code>, <code>enumerate()</code>, <code>fold()</code></b>, etc.</li>
 </ul>
 </div>
 </div>
-<div id="outline-container-orge2491c7" class="outline-3">
-<h3 id="orge2491c7">Consuming Adaptors (Executing the Iteration)</h3>
-<div class="outline-text-3" id="text-orge2491c7">
+<div id="outline-container-org7cc7112" class="outline-3">
+<h3 id="org7cc7112">Consuming Adaptors (Executing the Iteration)</h3>
+<div class="outline-text-3" id="text-org7cc7112">
 <p>
 Consuming adaptors are methods that consume the iterator (by calling <code>next()</code> repeatedly) and produce a final result. They trigger the lazy evaluation.
 </p>
@@ -1081,17 +1081,17 @@ Consuming adaptors are methods that consume the iterator (by calling <code>next(
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_18481e3fcdd34facb51d7d9a13ab0529>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_453dfae4de7b42b08bd26ede2105592c>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_18481e3fcdd34facb51d7d9a13ab0529=document.querySelector('button[name=btn_18481e3fcdd34facb51d7d9a13ab0529]');
-copyBtnbtn_18481e3fcdd34facb51d7d9a13ab0529.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`let s = \"hello world\";\nlet chars: Vec<char> = s.chars().collect();\n`);copyBtnbtn_18481e3fcdd34facb51d7d9a13ab0529.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_18481e3fcdd34facb51d7d9a13ab0529.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_453dfae4de7b42b08bd26ede2105592c=document.querySelector('button[name=btn_453dfae4de7b42b08bd26ede2105592c]');
+copyBtnbtn_453dfae4de7b42b08bd26ede2105592c.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`let s = \"hello world\";\nlet chars: Vec<char> = s.chars().collect();\n`);copyBtnbtn_453dfae4de7b42b08bd26ede2105592c.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_453dfae4de7b42b08bd26ede2105592c.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-rust">let s = "hello world";
+<pre class="src src-rust"><code>let s = "hello world";
 let chars: Vec&lt;char&gt; = s.chars().collect();
-</pre>
+</code></pre>
 </div></div></li>
 
 <li><p>
@@ -1099,17 +1099,17 @@ let chars: Vec&lt;char&gt; = s.chars().collect();
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_40afe6c79a8a417cb7dd28a2dbdd7cb7>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_f515ad1f99034cab8863bf160b34b98f>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_40afe6c79a8a417cb7dd28a2dbdd7cb7=document.querySelector('button[name=btn_40afe6c79a8a417cb7dd28a2dbdd7cb7]');
-copyBtnbtn_40afe6c79a8a417cb7dd28a2dbdd7cb7.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`let numbers = vec![1, 2, 3];\nnumbers.iter().for_each(|x| println!(\"{}\", x));\n`);copyBtnbtn_40afe6c79a8a417cb7dd28a2dbdd7cb7.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_40afe6c79a8a417cb7dd28a2dbdd7cb7.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_f515ad1f99034cab8863bf160b34b98f=document.querySelector('button[name=btn_f515ad1f99034cab8863bf160b34b98f]');
+copyBtnbtn_f515ad1f99034cab8863bf160b34b98f.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`let numbers = vec![1, 2, 3];\nnumbers.iter().for_each(|x| println!(\"{}\", x));\n`);copyBtnbtn_f515ad1f99034cab8863bf160b34b98f.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_f515ad1f99034cab8863bf160b34b98f.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-rust">let numbers = vec![1, 2, 3];
+<pre class="src src-rust"><code>let numbers = vec![1, 2, 3];
 numbers.iter().for_each(|x| println!("{}", x));
-</pre>
+</code></pre>
 </div></div></li>
 
 <li><p>
@@ -1117,17 +1117,17 @@ numbers.iter().for_each(|x| println!("{}", x));
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_d5b6e7b9e8d344bb80758182d2b4dced>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_00e566f14c85442dbb19cadc31f6125b>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_d5b6e7b9e8d344bb80758182d2b4dced=document.querySelector('button[name=btn_d5b6e7b9e8d344bb80758182d2b4dced]');
-copyBtnbtn_d5b6e7b9e8d344bb80758182d2b4dced.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`let numbers = vec![1, 2, 3, 4];\nlet total: i32 = numbers.iter().sum(); // 10\n`);copyBtnbtn_d5b6e7b9e8d344bb80758182d2b4dced.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_d5b6e7b9e8d344bb80758182d2b4dced.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_00e566f14c85442dbb19cadc31f6125b=document.querySelector('button[name=btn_00e566f14c85442dbb19cadc31f6125b]');
+copyBtnbtn_00e566f14c85442dbb19cadc31f6125b.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`let numbers = vec![1, 2, 3, 4];\nlet total: i32 = numbers.iter().sum(); // 10\n`);copyBtnbtn_00e566f14c85442dbb19cadc31f6125b.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_00e566f14c85442dbb19cadc31f6125b.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-rust">let numbers = vec![1, 2, 3, 4];
+<pre class="src src-rust"><code>let numbers = vec![1, 2, 3, 4];
 let total: i32 = numbers.iter().sum(); // 10
-</pre>
+</code></pre>
 </div></div></li>
 
 <li><b><code>count()</code>:</b> Returns the number of items in the iterator.</li>
@@ -1140,9 +1140,9 @@ let total: i32 = numbers.iter().sum(); // 10
 </ul>
 </div>
 </div>
-<div id="outline-container-orgbe61eee" class="outline-3">
-<h3 id="orgbe61eee">Why Iterators Are Important in Rust</h3>
-<div class="outline-text-3" id="text-orgbe61eee">
+<div id="outline-container-org5875146" class="outline-3">
+<h3 id="org5875146">Why Iterators Are Important in Rust</h3>
+<div class="outline-text-3" id="text-org5875146">
 <ul class="org-ul">
 <li><b>Performance:</b> Due to lazy evaluation and compiler optimizations (often "zero-cost abstractions"), Rust iterators can be as fast as, or even faster than, hand-written loops. The compiler can often unroll loops and optimize the chain of adaptor calls.</li>
 <li><b>Readability and Expressiveness:</b> They promote a functional style, making code more concise and easier to understand, especially for complex data transformations.</li>

@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-12-01 Tue 20:37 -->
+<!-- 2026-12-01 Tue 21:32 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Model Provenance and Artifact Verification</title>
@@ -868,18 +868,18 @@ pre {
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orge5caa5b">Serialization Format Risks</a></li>
-<li><a href="#org8e98a3b">Verification Controls</a></li>
-<li><a href="#org7622997">Tips</a></li>
+<li><a href="#orgad2b37c">Serialization Format Risks</a></li>
+<li><a href="#orgee99923">Verification Controls</a></li>
+<li><a href="#orgbaf021c">Tips</a></li>
 </ul>
 </div>
 </div>
 <p>
 Model provenance and artifact verification ensure that pre-trained weights, fine-tuned adapters, and tokenizers originate from a trusted publisher (Authenticity) and have not been altered or embedded with malicious code (Integrity). Because machine learning models often rely on serialization formats capable of arbitrary code execution upon loading, verifying artifacts before deployment is a primary defense against OWASP LLM03 (Supply Chain Vulnerabilities).
 </p>
-<div id="outline-container-orge5caa5b" class="outline-2">
-<h2 id="orge5caa5b">Serialization Format Risks</h2>
-<div class="outline-text-2" id="text-orge5caa5b">
+<div id="outline-container-orgad2b37c" class="outline-2">
+<h2 id="orgad2b37c">Serialization Format Risks</h2>
+<div class="outline-text-2" id="text-orgad2b37c">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
 
@@ -932,9 +932,9 @@ Model provenance and artifact verification ensure that pre-trained weights, fine
 </table>
 </div>
 </div>
-<div id="outline-container-org8e98a3b" class="outline-2">
-<h2 id="org8e98a3b">Verification Controls</h2>
-<div class="outline-text-2" id="text-org8e98a3b">
+<div id="outline-container-orgee99923" class="outline-2">
+<h2 id="orgee99923">Verification Controls</h2>
+<div class="outline-text-2" id="text-orgee99923">
 <ul class="org-ul">
 <li><b><b>Enforce Safe Serialization:</b></b> Configure model loaders (e.g., Hugging Face `transformers`) to require `.safetensors` and explicitly disable `trust<sub>remote</sub><sub>code</sub>=True` unless the repository's custom Python modeling scripts have been audited and pinned to a specific commit hash.</li>
 <li><b><b>Cryptographic Pinning:</b></b> Verify SHA-256 checksums and cryptographic signatures (such as Sigstore) against known-good manifests in CI/CD pipelines before loading artifacts into inference environments.</li>
@@ -943,9 +943,9 @@ Model provenance and artifact verification ensure that pre-trained weights, fine
 </ul>
 </div>
 </div>
-<div id="outline-container-org7622997" class="outline-2">
-<h2 id="org7622997">Tips</h2>
-<div class="outline-text-2" id="text-org7622997">
+<div id="outline-container-orgbaf021c" class="outline-2">
+<h2 id="orgbaf021c">Tips</h2>
+<div class="outline-text-2" id="text-orgbaf021c">
 <ul class="org-ul">
 <li>Never load `.pt` or `.bin` weights from untrusted sources outside an isolated sandbox, as payload execution happens inside `torch.load()` before inference even begins.</li>
 <li>Pin third-party model downloads to immutable Git commit hashes rather than mutable branch names like `main`, preventing silent upstream tampering.</li>

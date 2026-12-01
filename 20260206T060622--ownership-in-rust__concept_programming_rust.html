@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-08-07 Fri 15:45 -->
+<!-- 2026-12-01 Tue 21:28 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Ownership in Rust</title>
@@ -868,33 +868,33 @@ pre {
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org77701bb">Ownership in Rust</a>
+<li><a href="#org1f5e322">Ownership in Rust</a>
 <ul>
-<li><a href="#org9ab65e5">Core Rules of Ownership</a></li>
-<li><a href="#org9220686">How Ownership Works in Practice</a>
+<li><a href="#org58e6a30">Core Rules of Ownership</a></li>
+<li><a href="#org8c8b6d5">How Ownership Works in Practice</a>
 <ul>
-<li><a href="#orgff25716">. Variables and Scope</a></li>
-<li><a href="#orgbefb274">2. Move Semantics (Ownership Transfer)</a></li>
-<li><a href="#org239f4ff">3. Copy Semantics (for <code>Copy</code> Types)</a></li>
-<li><a href="#org77d9d7b">4. Ownership with Functions</a></li>
+<li><a href="#orgd7b13f8">. Variables and Scope</a></li>
+<li><a href="#org7adf63d">2. Move Semantics (Ownership Transfer)</a></li>
+<li><a href="#org5a1b682">3. Copy Semantics (for <code>Copy</code> Types)</a></li>
+<li><a href="#org620971d">4. Ownership with Functions</a></li>
 </ul>
 </li>
-<li><a href="#org14894b4">Why Ownership is Important</a></li>
+<li><a href="#org8a6df0c">Why Ownership is Important</a></li>
 </ul>
 </li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org77701bb" class="outline-2">
-<h2 id="org77701bb">Ownership in Rust</h2>
-<div class="outline-text-2" id="text-org77701bb">
+<div id="outline-container-org1f5e322" class="outline-2">
+<h2 id="org1f5e322">Ownership in Rust</h2>
+<div class="outline-text-2" id="text-org1f5e322">
 <p>
 Ownership is Rust's most unique and fundamental concept, central to its promise of <b>memory safety without a garbage collector</b>. It's a set of rules that govern how a program manages memory, enforced by the compiler at compile time. By adhering to these rules, Rust eliminates entire classes of bugs like double-free errors, use-after-free, and data races in concurrent programming.
 </p>
 </div>
-<div id="outline-container-org9ab65e5" class="outline-3">
-<h3 id="org9ab65e5">Core Rules of Ownership</h3>
-<div class="outline-text-3" id="text-org9ab65e5">
+<div id="outline-container-org58e6a30" class="outline-3">
+<h3 id="org58e6a30">Core Rules of Ownership</h3>
+<div class="outline-text-3" id="text-org58e6a30">
 <ol class="org-ol">
 <li><b>Each value in Rust has an owner.</b> When you declare a variable and assign a value, that variable is the owner of the value.</li>
 
@@ -904,18 +904,18 @@ Ownership is Rust's most unique and fundamental concept, central to its promise 
 </ol>
 </div>
 </div>
-<div id="outline-container-org9220686" class="outline-3">
-<h3 id="org9220686">How Ownership Works in Practice</h3>
-<div class="outline-text-3" id="text-org9220686">
+<div id="outline-container-org8c8b6d5" class="outline-3">
+<h3 id="org8c8b6d5">How Ownership Works in Practice</h3>
+<div class="outline-text-3" id="text-org8c8b6d5">
 </div>
-<div id="outline-container-orgff25716" class="outline-4">
-<h4 id="orgff25716">. Variables and Scope</h4>
-<div class="outline-text-4" id="text-orgff25716">
+<div id="outline-container-orgd7b13f8" class="outline-4">
+<h4 id="orgd7b13f8">. Variables and Scope</h4>
+<div class="outline-text-4" id="text-orgd7b13f8">
 <p>
 The range within a program for which an item is valid. In Rust, values are valid from the point they are declared until the end of their current scope (typically defined by curly braces <code>{}</code>).
 </p>
 
-<pre class="example" id="orgae44378">
+<pre class="example" id="org7ae365c">
 ```rust
 { // s is not valid here, it's not yet declared
     let s = String::from("hello"); // s is valid from this point onward
@@ -926,9 +926,9 @@ The range within a program for which an item is valid. In Rust, values are valid
 </pre>
 </div>
 </div>
-<div id="outline-container-orgbefb274" class="outline-4">
-<h4 id="orgbefb274">2. Move Semantics (Ownership Transfer)</h4>
-<div class="outline-text-4" id="text-orgbefb274">
+<div id="outline-container-org7adf63d" class="outline-4">
+<h4 id="org7adf63d">2. Move Semantics (Ownership Transfer)</h4>
+<div class="outline-text-4" id="text-org7adf63d">
 <ul class="org-ul">
 <li>When you assign a value from one variable to another, or pass a value to a function, Rust's default behavior for types that implement the <code>Drop</code> trait (like <code>String</code>, <code>Vec&lt;T&gt;</code>) is a <b>move</b>.</li>
 
@@ -937,29 +937,29 @@ A move means ownership is <i>transferred</i> to the new variable/function, and t
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_2f00de7d01a24100a2944a6f2c752923>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_a500a8852dc64c069ca9bb2487d5ec54>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_2f00de7d01a24100a2944a6f2c752923=document.querySelector('button[name=btn_2f00de7d01a24100a2944a6f2c752923]');
-copyBtnbtn_2f00de7d01a24100a2944a6f2c752923.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`let s1 = String::from(\"hello\");\nlet s2 = s1; // Ownership of \"hello\" is moved from s1 to s2.\n             // s1 is now invalid and cannot be used.\n\n// println!(\"{}\", s1); // This would cause a compile-time error!\n\nprintln!(\"{}\", s2); // This is fine.\n`);copyBtnbtn_2f00de7d01a24100a2944a6f2c752923.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_2f00de7d01a24100a2944a6f2c752923.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_a500a8852dc64c069ca9bb2487d5ec54=document.querySelector('button[name=btn_a500a8852dc64c069ca9bb2487d5ec54]');
+copyBtnbtn_a500a8852dc64c069ca9bb2487d5ec54.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`let s1 = String::from(\"hello\");\nlet s2 = s1; // Ownership of \"hello\" is moved from s1 to s2.\n             // s1 is now invalid and cannot be used.\n\n// println!(\"{}\", s1); // This would cause a compile-time error!\n\nprintln!(\"{}\", s2); // This is fine.\n`);copyBtnbtn_a500a8852dc64c069ca9bb2487d5ec54.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_a500a8852dc64c069ca9bb2487d5ec54.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-rust">let s1 = String::from("hello");
+<pre class="src src-rust"><code>let s1 = String::from("hello");
 let s2 = s1; // Ownership of "hello" is moved from s1 to s2.
              // s1 is now invalid and cannot be used.
 
 // println!("{}", s1); // This would cause a compile-time error!
 
 println!("{}", s2); // This is fine.
-</pre>
+</code></pre>
 </div></div></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org239f4ff" class="outline-4">
-<h4 id="org239f4ff">3. Copy Semantics (for <code>Copy</code> Types)</h4>
-<div class="outline-text-4" id="text-org239f4ff">
+<div id="outline-container-org5a1b682" class="outline-4">
+<h4 id="org5a1b682">3. Copy Semantics (for <code>Copy</code> Types)</h4>
+<div class="outline-text-4" id="text-org5a1b682">
 <ul class="org-ul">
 <li>For certain simple types that have a known size at compile time and don't have special <code>drop</code> logic (e.g., integers, booleans, floating-point numbers, characters, tuples of <code>Copy</code> types), Rust performs a <b>copy</b> instead of a move. These types implement the <code>Copy</code> trait.</li>
 
@@ -968,26 +968,26 @@ When a copy occurs, both variables are valid.
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_dee1c78641d44103862240dfe0c752f4>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_efa55b64533c4e3ba679d2705debf7a0>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_dee1c78641d44103862240dfe0c752f4=document.querySelector('button[name=btn_dee1c78641d44103862240dfe0c752f4]');
-copyBtnbtn_dee1c78641d44103862240dfe0c752f4.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`let x = 5;\nlet y = x; // 5 is copied. Both x and y are valid.\n\nprintln!(\"x = {}, y = {}\", x, y); // Output: x = 5, y = 5\n`);copyBtnbtn_dee1c78641d44103862240dfe0c752f4.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_dee1c78641d44103862240dfe0c752f4.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_efa55b64533c4e3ba679d2705debf7a0=document.querySelector('button[name=btn_efa55b64533c4e3ba679d2705debf7a0]');
+copyBtnbtn_efa55b64533c4e3ba679d2705debf7a0.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`let x = 5;\nlet y = x; // 5 is copied. Both x and y are valid.\n\nprintln!(\"x = {}, y = {}\", x, y); // Output: x = 5, y = 5\n`);copyBtnbtn_efa55b64533c4e3ba679d2705debf7a0.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_efa55b64533c4e3ba679d2705debf7a0.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-rust">let x = 5;
+<pre class="src src-rust"><code>let x = 5;
 let y = x; // 5 is copied. Both x and y are valid.
 
 println!("x = {}, y = {}", x, y); // Output: x = 5, y = 5
-</pre>
+</code></pre>
 </div></div></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org77d9d7b" class="outline-4">
-<h4 id="org77d9d7b">4. Ownership with Functions</h4>
-<div class="outline-text-4" id="text-org77d9d7b">
+<div id="outline-container-org620971d" class="outline-4">
+<h4 id="org620971d">4. Ownership with Functions</h4>
+<div class="outline-text-4" id="text-org620971d">
 <ul class="org-ul">
 <li>Passing a value to a function works like assignment: it moves ownership.</li>
 
@@ -996,15 +996,15 @@ Returning a value from a function also moves ownership.
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_4fcdb2e1305044dea84729c419c7a7f7>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_29107f76eea14e78a09272651f12b3e7>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_4fcdb2e1305044dea84729c419c7a7f7=document.querySelector('button[name=btn_4fcdb2e1305044dea84729c419c7a7f7]');
-copyBtnbtn_4fcdb2e1305044dea84729c419c7a7f7.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`fn takes_ownership(some_string: String) { // some_string comes into scope\n    println!(\"{}\", some_string);\n} // some_string goes out of scope and \`drop\` is called.\n\nfn makes_copy(some_integer: i32) { // some_integer comes into scope\n    println!(\"{}\", some_integer);\n} // some_integer goes out of scope. Nothing special happens as it's Copy.\n\nlet s = String::from(\"world\");\ntakes_ownership(s); // s's value moves into the function.\n                    // s is now invalid.\n\n// println!(\"{}\", s); // Compile-time error!\n\nlet x = 5;\nmakes_copy(x); // x's value copies into the function.\n               // x is still valid.\n\nprintln!(\"{}\", x); // This is fine.\n`);copyBtnbtn_4fcdb2e1305044dea84729c419c7a7f7.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_4fcdb2e1305044dea84729c419c7a7f7.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_29107f76eea14e78a09272651f12b3e7=document.querySelector('button[name=btn_29107f76eea14e78a09272651f12b3e7]');
+copyBtnbtn_29107f76eea14e78a09272651f12b3e7.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`fn takes_ownership(some_string: String) { // some_string comes into scope\n    println!(\"{}\", some_string);\n} // some_string goes out of scope and \`drop\` is called.\n\nfn makes_copy(some_integer: i32) { // some_integer comes into scope\n    println!(\"{}\", some_integer);\n} // some_integer goes out of scope. Nothing special happens as it's Copy.\n\nlet s = String::from(\"world\");\ntakes_ownership(s); // s's value moves into the function.\n                    // s is now invalid.\n\n// println!(\"{}\", s); // Compile-time error!\n\nlet x = 5;\nmakes_copy(x); // x's value copies into the function.\n               // x is still valid.\n\nprintln!(\"{}\", x); // This is fine.\n`);copyBtnbtn_29107f76eea14e78a09272651f12b3e7.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_29107f76eea14e78a09272651f12b3e7.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-rust">fn takes_ownership(some_string: String) { // some_string comes into scope
+<pre class="src src-rust"><code>fn takes_ownership(some_string: String) { // some_string comes into scope
     println!("{}", some_string);
 } // some_string goes out of scope and `drop` is called.
 
@@ -1023,15 +1023,15 @@ makes_copy(x); // x's value copies into the function.
                // x is still valid.
 
 println!("{}", x); // This is fine.
-</pre>
+</code></pre>
 </div></div></li>
 </ul>
 </div>
 </div>
 </div>
-<div id="outline-container-org14894b4" class="outline-3">
-<h3 id="org14894b4">Why Ownership is Important</h3>
-<div class="outline-text-3" id="text-org14894b4">
+<div id="outline-container-org8a6df0c" class="outline-3">
+<h3 id="org8a6df0c">Why Ownership is Important</h3>
+<div class="outline-text-3" id="text-org8a6df0c">
 <ul class="org-ul">
 <li><b>Memory Safety:</b> It's the primary mechanism Rust uses to guarantee memory safety without a garbage collector. By enforcing a single owner and automatic dropping, it prevents issues like use-after-free.</li>
 <li><b>Concurrency Safety:</b> When combined with Rust's <b>borrowing</b> rules (specifically, having only one mutable reference or multiple immutable references at a time), ownership prevents data races, making concurrent programming "fearless."</li>

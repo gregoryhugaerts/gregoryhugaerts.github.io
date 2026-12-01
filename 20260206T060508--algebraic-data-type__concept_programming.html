@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-08-07 Fri 15:44 -->
+<!-- 2026-12-01 Tue 21:27 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Algebraic Data Type</title>
@@ -868,17 +868,17 @@ pre {
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgc75518a">Product Types</a></li>
-<li><a href="#orgec94826">Sum Types</a></li>
-<li><a href="#orgd81bb67">The Two Most Important ADTs</a>
+<li><a href="#orgf46be2f">Product Types</a></li>
+<li><a href="#org01e9cfa">Sum Types</a></li>
+<li><a href="#orge1c0ad3">The Two Most Important ADTs</a>
 <ul>
-<li><a href="#orgdd84e3e">Option / Maybe</a></li>
-<li><a href="#org9f49d33">Result / Either</a></li>
+<li><a href="#orge25877c">Option / Maybe</a></li>
+<li><a href="#org7e720de">Result / Either</a></li>
 </ul>
 </li>
-<li><a href="#orgf881751">Pattern Matching and Exhaustiveness</a></li>
-<li><a href="#org468224d">Recursive ADTs</a></li>
-<li><a href="#orgaa2a956">Tips</a></li>
+<li><a href="#org8ca7fd3">Pattern Matching and Exhaustiveness</a></li>
+<li><a href="#org7ef3bbc">Recursive ADTs</a></li>
+<li><a href="#orge4b5ed4">Tips</a></li>
 </ul>
 </div>
 </div>
@@ -897,49 +897,49 @@ Related: <a href="20260206T060606--functional-programming__concept_programming.h
          <a href="20260206T060602--enums-in-rust__concept_programming_rust.html">Enums in Rust</a>
          <a href="20260206T060645--type-system__concept_programming.html">Type System</a>
 </p>
-<div id="outline-container-orgc75518a" class="outline-2">
-<h2 id="orgc75518a">Product Types</h2>
-<div class="outline-text-2" id="text-orgc75518a">
+<div id="outline-container-orgf46be2f" class="outline-2">
+<h2 id="orgf46be2f">Product Types</h2>
+<div class="outline-text-2" id="text-orgf46be2f">
 <p>
 All fields must be present simultaneously. The number of
 possible values is the <b>product</b> of each field's possible values.
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_619558f27ab7414dac4e0889295a8ea6>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_624bd06d3e82460f83c57b97b34e7afe>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_619558f27ab7414dac4e0889295a8ea6=document.querySelector('button[name=btn_619558f27ab7414dac4e0889295a8ea6]');
-copyBtnbtn_619558f27ab7414dac4e0889295a8ea6.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`// Rust struct — product type\nstruct Point { x: f64, y: f64 }\n// Possible values = f64 × f64\n\nstruct User { name: String, age: u32, active: bool }\n// Possible values = String × u32 × bool\n`);copyBtnbtn_619558f27ab7414dac4e0889295a8ea6.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_619558f27ab7414dac4e0889295a8ea6.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_624bd06d3e82460f83c57b97b34e7afe=document.querySelector('button[name=btn_624bd06d3e82460f83c57b97b34e7afe]');
+copyBtnbtn_624bd06d3e82460f83c57b97b34e7afe.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`// Rust struct — product type\nstruct Point { x: f64, y: f64 }\n// Possible values = f64 × f64\n\nstruct User { name: String, age: u32, active: bool }\n// Possible values = String × u32 × bool\n`);copyBtnbtn_624bd06d3e82460f83c57b97b34e7afe.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_624bd06d3e82460f83c57b97b34e7afe.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-rust">// Rust struct — product type
+<pre class="src src-rust"><code>// Rust struct — product type
 struct Point { x: f64, y: f64 }
 // Possible values = f64 × f64
 
 struct User { name: String, age: u32, active: bool }
 // Possible values = String × u32 × bool
-</pre>
+</code></pre>
 </div></div>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_24d7138515b0424aa72d5c0481abd4cc>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_1013e7d4c540486bbe9b560022b56c05>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_24d7138515b0424aa72d5c0481abd4cc=document.querySelector('button[name=btn_24d7138515b0424aa72d5c0481abd4cc]');
-copyBtnbtn_24d7138515b0424aa72d5c0481abd4cc.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Python dataclass — equivalent\nfrom dataclasses import dataclass\n\n@dataclass\nclass Point:\n    x: float\n    y: float\n`);copyBtnbtn_24d7138515b0424aa72d5c0481abd4cc.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_24d7138515b0424aa72d5c0481abd4cc.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_1013e7d4c540486bbe9b560022b56c05=document.querySelector('button[name=btn_1013e7d4c540486bbe9b560022b56c05]');
+copyBtnbtn_1013e7d4c540486bbe9b560022b56c05.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Python dataclass — equivalent\nfrom dataclasses import dataclass\n\n@dataclass\nclass Point:\n    x: float\n    y: float\n`);copyBtnbtn_1013e7d4c540486bbe9b560022b56c05.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_1013e7d4c540486bbe9b560022b56c05.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-python"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Python dataclass &#8212; equivalent
+<pre class="src src-python"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Python dataclass &#8212; equivalent
 </span><span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">from</span> dataclasses <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">import</span> dataclass
 
 <span style="color: #11c777;">@dataclass</span>
 <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">class</span> <span style="color: #11c777;">Point</span>:
     x: <span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">float</span>
     y: <span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">float</span>
-</pre>
+</code></pre>
 </div></div>
 
 <p>
@@ -948,57 +948,57 @@ Tuples are anonymous product types: <code>(i32, bool)</code> has
 </p>
 </div>
 </div>
-<div id="outline-container-orgec94826" class="outline-2">
-<h2 id="orgec94826">Sum Types</h2>
-<div class="outline-text-2" id="text-orgec94826">
+<div id="outline-container-org01e9cfa" class="outline-2">
+<h2 id="org01e9cfa">Sum Types</h2>
+<div class="outline-text-2" id="text-org01e9cfa">
 <p>
 Exactly one variant is present at a time. The number of
 possible values is the <b>sum</b> of each variant's possible values.
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_f415fa5442e544dca831e87d4b3fe778>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_40402a92960c42528ca84bf876a02438>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_f415fa5442e544dca831e87d4b3fe778=document.querySelector('button[name=btn_f415fa5442e544dca831e87d4b3fe778]');
-copyBtnbtn_f415fa5442e544dca831e87d4b3fe778.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`// Rust enum — sum type\nenum Shape {\n    Circle(f64),              // contains one f64\n    Rectangle(f64, f64),      // contains two f64s\n    Triangle { base: f64, height: f64 },  // named fields\n}\n// A Shape is Circle OR Rectangle OR Triangle — never more than one\n`);copyBtnbtn_f415fa5442e544dca831e87d4b3fe778.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_f415fa5442e544dca831e87d4b3fe778.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_40402a92960c42528ca84bf876a02438=document.querySelector('button[name=btn_40402a92960c42528ca84bf876a02438]');
+copyBtnbtn_40402a92960c42528ca84bf876a02438.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`// Rust enum — sum type\nenum Shape {\n    Circle(f64),              // contains one f64\n    Rectangle(f64, f64),      // contains two f64s\n    Triangle { base: f64, height: f64 },  // named fields\n}\n// A Shape is Circle OR Rectangle OR Triangle — never more than one\n`);copyBtnbtn_40402a92960c42528ca84bf876a02438.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_40402a92960c42528ca84bf876a02438.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-rust">// Rust enum — sum type
+<pre class="src src-rust"><code>// Rust enum — sum type
 enum Shape {
     Circle(f64),              // contains one f64
     Rectangle(f64, f64),      // contains two f64s
     Triangle { base: f64, height: f64 },  // named fields
 }
 // A Shape is Circle OR Rectangle OR Triangle — never more than one
-</pre>
+</code></pre>
 </div></div>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>HASKELL</span><button class='copyBtn' name=btn_f2ef534857ee42c9820ab09ed066663f>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>HASKELL</span><button class='copyBtn' name=btn_adff34cfefd54d58b73b9262ef699458>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_f2ef534857ee42c9820ab09ed066663f=document.querySelector('button[name=btn_f2ef534857ee42c9820ab09ed066663f]');
-copyBtnbtn_f2ef534857ee42c9820ab09ed066663f.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`-- Haskell — algebraic data types\ndata Shape = Circle Double\n           | Rectangle Double Double\n           | Triangle Double Double\n`);copyBtnbtn_f2ef534857ee42c9820ab09ed066663f.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_f2ef534857ee42c9820ab09ed066663f.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_adff34cfefd54d58b73b9262ef699458=document.querySelector('button[name=btn_adff34cfefd54d58b73b9262ef699458]');
+copyBtnbtn_adff34cfefd54d58b73b9262ef699458.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`-- Haskell — algebraic data types\ndata Shape = Circle Double\n           | Rectangle Double Double\n           | Triangle Double Double\n`);copyBtnbtn_adff34cfefd54d58b73b9262ef699458.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_adff34cfefd54d58b73b9262ef699458.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-haskell">-- Haskell — algebraic data types
+<pre class="src src-haskell"><code>-- Haskell — algebraic data types
 data Shape = Circle Double
            | Rectangle Double Double
            | Triangle Double Double
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-orgd81bb67" class="outline-2">
-<h2 id="orgd81bb67">The Two Most Important ADTs</h2>
-<div class="outline-text-2" id="text-orgd81bb67">
+<div id="outline-container-orge1c0ad3" class="outline-2">
+<h2 id="orge1c0ad3">The Two Most Important ADTs</h2>
+<div class="outline-text-2" id="text-orge1c0ad3">
 </div>
-<div id="outline-container-orgdd84e3e" class="outline-3">
-<h3 id="orgdd84e3e">Option / Maybe</h3>
-<div class="outline-text-3" id="text-orgdd84e3e">
+<div id="outline-container-orge25877c" class="outline-3">
+<h3 id="orge25877c">Option / Maybe</h3>
+<div class="outline-text-3" id="text-orge25877c">
 <p>
 Represents a value that may or may not be present. Replaces
 null — you cannot use the value without explicitly handling
@@ -1006,15 +1006,15 @@ the absent case.
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_035b3de3acb346a08c3930bb255d240d>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_b6c7f5f28e274c99a923d3c0936e0cc0>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_035b3de3acb346a08c3930bb255d240d=document.querySelector('button[name=btn_035b3de3acb346a08c3930bb255d240d]');
-copyBtnbtn_035b3de3acb346a08c3930bb255d240d.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`enum Option<T> { Some(T), None }\n\nlet name: Option<String> = Some(\"Alice\".to_string());\n\n// Compiler forces you to handle both cases\nmatch name {\n    Some(n) => println!(\"Hello, {n}\"),\n    None    => println!(\"No name\"),\n}\n\n// Convenience methods\nname.unwrap_or(\"unknown\".to_string())\nname.map(|n| n.to_uppercase())\n`);copyBtnbtn_035b3de3acb346a08c3930bb255d240d.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_035b3de3acb346a08c3930bb255d240d.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_b6c7f5f28e274c99a923d3c0936e0cc0=document.querySelector('button[name=btn_b6c7f5f28e274c99a923d3c0936e0cc0]');
+copyBtnbtn_b6c7f5f28e274c99a923d3c0936e0cc0.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`enum Option<T> { Some(T), None }\n\nlet name: Option<String> = Some(\"Alice\".to_string());\n\n// Compiler forces you to handle both cases\nmatch name {\n    Some(n) => println!(\"Hello, {n}\"),\n    None    => println!(\"No name\"),\n}\n\n// Convenience methods\nname.unwrap_or(\"unknown\".to_string())\nname.map(|n| n.to_uppercase())\n`);copyBtnbtn_b6c7f5f28e274c99a923d3c0936e0cc0.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_b6c7f5f28e274c99a923d3c0936e0cc0.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-rust">enum Option&lt;T&gt; { Some(T), None }
+<pre class="src src-rust"><code>enum Option&lt;T&gt; { Some(T), None }
 
 let name: Option&lt;String&gt; = Some("Alice".to_string());
 
@@ -1027,28 +1027,28 @@ match name {
 // Convenience methods
 name.unwrap_or("unknown".to_string())
 name.map(|n| n.to_uppercase())
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org9f49d33" class="outline-3">
-<h3 id="org9f49d33">Result / Either</h3>
-<div class="outline-text-3" id="text-org9f49d33">
+<div id="outline-container-org7e720de" class="outline-3">
+<h3 id="org7e720de">Result / Either</h3>
+<div class="outline-text-3" id="text-org7e720de">
 <p>
 Represents success or failure. Replaces exceptions — errors
 are values that must be handled.
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_aa17409b7bc7450196a2f43b3211bae2>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_63407d3b17f94df798dd12e26cab6083>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_aa17409b7bc7450196a2f43b3211bae2=document.querySelector('button[name=btn_aa17409b7bc7450196a2f43b3211bae2]');
-copyBtnbtn_aa17409b7bc7450196a2f43b3211bae2.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`enum Result<T, E> { Ok(T), Err(E) }\n\nfn parse_age(s: &str) -> Result<u32, String> {\n    s.parse::<u32>().map_err(|e| e.to_string())\n}\n\nmatch parse_age(\"42\") {\n    Ok(age) => println!(\"Age: {age}\"),\n    Err(e)  => println!(\"Error: {e}\"),\n}\n\n// Propagate errors with ?\nfn process(input: &str) -> Result<String, String> {\n    let age = parse_age(input)?;   // returns Err early if parse fails\n    Ok(format!(\"Valid age: {age}\"))\n}\n`);copyBtnbtn_aa17409b7bc7450196a2f43b3211bae2.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_aa17409b7bc7450196a2f43b3211bae2.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_63407d3b17f94df798dd12e26cab6083=document.querySelector('button[name=btn_63407d3b17f94df798dd12e26cab6083]');
+copyBtnbtn_63407d3b17f94df798dd12e26cab6083.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`enum Result<T, E> { Ok(T), Err(E) }\n\nfn parse_age(s: &str) -> Result<u32, String> {\n    s.parse::<u32>().map_err(|e| e.to_string())\n}\n\nmatch parse_age(\"42\") {\n    Ok(age) => println!(\"Age: {age}\"),\n    Err(e)  => println!(\"Error: {e}\"),\n}\n\n// Propagate errors with ?\nfn process(input: &str) -> Result<String, String> {\n    let age = parse_age(input)?;   // returns Err early if parse fails\n    Ok(format!(\"Valid age: {age}\"))\n}\n`);copyBtnbtn_63407d3b17f94df798dd12e26cab6083.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_63407d3b17f94df798dd12e26cab6083.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-rust">enum Result&lt;T, E&gt; { Ok(T), Err(E) }
+<pre class="src src-rust"><code>enum Result&lt;T, E&gt; { Ok(T), Err(E) }
 
 fn parse_age(s: &amp;str) -&gt; Result&lt;u32, String&gt; {
     s.parse::&lt;u32&gt;().map_err(|e| e.to_string())
@@ -1064,14 +1064,14 @@ fn process(input: &amp;str) -&gt; Result&lt;String, String&gt; {
     let age = parse_age(input)?;   // returns Err early if parse fails
     Ok(format!("Valid age: {age}"))
 }
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
 </div>
-<div id="outline-container-orgf881751" class="outline-2">
-<h2 id="orgf881751">Pattern Matching and Exhaustiveness</h2>
-<div class="outline-text-2" id="text-orgf881751">
+<div id="outline-container-org8ca7fd3" class="outline-2">
+<h2 id="org8ca7fd3">Pattern Matching and Exhaustiveness</h2>
+<div class="outline-text-2" id="text-org8ca7fd3">
 <p>
 The compiler verifies that every variant is handled —
 adding a new variant to an enum causes compile errors at
@@ -1079,15 +1079,15 @@ every match that doesn't cover it:
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_a592fff80f4e4d9fa88f13f16a45b079>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_bab164041865477baf6043c2ea1ac048>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_a592fff80f4e4d9fa88f13f16a45b079=document.querySelector('button[name=btn_a592fff80f4e4d9fa88f13f16a45b079]');
-copyBtnbtn_a592fff80f4e4d9fa88f13f16a45b079.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`fn area(shape: Shape) -> f64 {\n    match shape {\n        Shape::Circle(r)            => std::f64::consts::PI * r * r,\n        Shape::Rectangle(w, h)     => w * h,\n        Shape::Triangle { base, height } => 0.5 * base * height,\n        // Forgetting a variant = compile error\n    }\n}\n`);copyBtnbtn_a592fff80f4e4d9fa88f13f16a45b079.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_a592fff80f4e4d9fa88f13f16a45b079.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_bab164041865477baf6043c2ea1ac048=document.querySelector('button[name=btn_bab164041865477baf6043c2ea1ac048]');
+copyBtnbtn_bab164041865477baf6043c2ea1ac048.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`fn area(shape: Shape) -> f64 {\n    match shape {\n        Shape::Circle(r)            => std::f64::consts::PI * r * r,\n        Shape::Rectangle(w, h)     => w * h,\n        Shape::Triangle { base, height } => 0.5 * base * height,\n        // Forgetting a variant = compile error\n    }\n}\n`);copyBtnbtn_bab164041865477baf6043c2ea1ac048.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_bab164041865477baf6043c2ea1ac048.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-rust">fn area(shape: Shape) -&gt; f64 {
+<pre class="src src-rust"><code>fn area(shape: Shape) -&gt; f64 {
     match shape {
         Shape::Circle(r)            =&gt; std::f64::consts::PI * r * r,
         Shape::Rectangle(w, h)     =&gt; w * h,
@@ -1095,7 +1095,7 @@ let res = copyTextToClipboard(`fn area(shape: Shape) -> f64 {\n    match shape {
         // Forgetting a variant = compile error
     }
 }
-</pre>
+</code></pre>
 </div></div>
 
 <p>
@@ -1103,24 +1103,24 @@ See <a href="20260206T060623--pattern-matching__concept_programming.html">Patter
 </p>
 </div>
 </div>
-<div id="outline-container-org468224d" class="outline-2">
-<h2 id="org468224d">Recursive ADTs</h2>
-<div class="outline-text-2" id="text-org468224d">
+<div id="outline-container-org7ef3bbc" class="outline-2">
+<h2 id="org7ef3bbc">Recursive ADTs</h2>
+<div class="outline-text-2" id="text-org7ef3bbc">
 <p>
 ADTs can reference themselves — the basis of linked lists,
 trees, and other recursive structures:
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_d380b6e6236d46fabcc71b1602639902>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_3f48ca67e2fe4f1ab333c883106ed446>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_d380b6e6236d46fabcc71b1602639902=document.querySelector('button[name=btn_d380b6e6236d46fabcc71b1602639902]');
-copyBtnbtn_d380b6e6236d46fabcc71b1602639902.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`// Linked list\nenum List<T> {\n    Cons(T, Box<List<T>>),   // Box needed — size must be known\n    Nil,\n}\n\n// Binary tree\nenum Tree<T> {\n    Leaf,\n    Node { value: T, left: Box<Tree<T>>, right: Box<Tree<T>> },\n}\n`);copyBtnbtn_d380b6e6236d46fabcc71b1602639902.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_d380b6e6236d46fabcc71b1602639902.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_3f48ca67e2fe4f1ab333c883106ed446=document.querySelector('button[name=btn_3f48ca67e2fe4f1ab333c883106ed446]');
+copyBtnbtn_3f48ca67e2fe4f1ab333c883106ed446.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`// Linked list\nenum List<T> {\n    Cons(T, Box<List<T>>),   // Box needed — size must be known\n    Nil,\n}\n\n// Binary tree\nenum Tree<T> {\n    Leaf,\n    Node { value: T, left: Box<Tree<T>>, right: Box<Tree<T>> },\n}\n`);copyBtnbtn_3f48ca67e2fe4f1ab333c883106ed446.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_3f48ca67e2fe4f1ab333c883106ed446.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-rust">// Linked list
+<pre class="src src-rust"><code>// Linked list
 enum List&lt;T&gt; {
     Cons(T, Box&lt;List&lt;T&gt;&gt;),   // Box needed — size must be known
     Nil,
@@ -1131,13 +1131,13 @@ enum Tree&lt;T&gt; {
     Leaf,
     Node { value: T, left: Box&lt;Tree&lt;T&gt;&gt;, right: Box&lt;Tree&lt;T&gt;&gt; },
 }
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-orgaa2a956" class="outline-2">
-<h2 id="orgaa2a956">Tips</h2>
-<div class="outline-text-2" id="text-orgaa2a956">
+<div id="outline-container-orge4b5ed4" class="outline-2">
+<h2 id="orge4b5ed4">Tips</h2>
+<div class="outline-text-2" id="text-orge4b5ed4">
 <ul class="org-ul">
 <li>ADTs + exhaustive pattern matching is a fundamental shift
 from defensive programming to <b>making invalid states

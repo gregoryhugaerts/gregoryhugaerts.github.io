@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-08-07 Fri 15:46 -->
+<!-- 2026-12-01 Tue 21:29 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Burp Suite</title>
@@ -868,19 +868,19 @@ pre {
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org0a39a9f">Setup</a></li>
-<li><a href="#orge8248a7">Core Tools</a>
+<li><a href="#org3fe2a2d">Setup</a></li>
+<li><a href="#org2aead3c">Core Tools</a>
 <ul>
-<li><a href="#org2f61a9f">Proxy</a></li>
-<li><a href="#orgccb1c80">Repeater</a></li>
-<li><a href="#orgbecaae2">Intruder</a></li>
-<li><a href="#org92541f3">Decoder</a></li>
-<li><a href="#orgb29cb61">Comparer</a></li>
+<li><a href="#org2f8b9ce">Proxy</a></li>
+<li><a href="#org21861a9">Repeater</a></li>
+<li><a href="#orge5666c9">Intruder</a></li>
+<li><a href="#orgf0f14a1">Decoder</a></li>
+<li><a href="#orga7f9281">Comparer</a></li>
 </ul>
 </li>
-<li><a href="#org05cb13f">Useful Extensions (BApp Store)</a></li>
-<li><a href="#org9b71267">Key Shortcuts</a></li>
-<li><a href="#org787aa12">Tips</a></li>
+<li><a href="#orga74e9a5">Useful Extensions (BApp Store)</a></li>
+<li><a href="#org8081968">Key Shortcuts</a></li>
+<li><a href="#orgcad9b88">Tips</a></li>
 </ul>
 </div>
 </div>
@@ -897,19 +897,19 @@ Related: <a href="20260611T064753--web-application-testing-methodology__cybersec
          <a href="20260326T201939--ffuf__cybersecurity_tool.html">ffuf</a>
          <a href="20260408T060128==jwt--json-web-tokens__concept_cybersecurity.html">JSON Web Tokens</a>
 </p>
-<div id="outline-container-org0a39a9f" class="outline-2">
-<h2 id="org0a39a9f">Setup</h2>
-<div class="outline-text-2" id="text-org0a39a9f">
+<div id="outline-container-org3fe2a2d" class="outline-2">
+<h2 id="org3fe2a2d">Setup</h2>
+<div class="outline-text-2" id="text-org3fe2a2d">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_0560c6862fc84b5798942a385d1862cc>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_90e26310e8f24e028282bf625ae291e5>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_0560c6862fc84b5798942a385d1862cc=document.querySelector('button[name=btn_0560c6862fc84b5798942a385d1862cc]');
-copyBtnbtn_0560c6862fc84b5798942a385d1862cc.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Start Burp → Proxy → Options → confirm listener on 127.0.0.1:8080\n\n# Browser — configure proxy to 127.0.0.1:8080\n# Firefox: Settings → Network → Manual proxy → HTTP 127.0.0.1:8080\n\n# Install CA certificate (for HTTPS interception)\n# Browse to http://burpsuite → Download CA Certificate\n# Firefox: Settings → Certificates → Import → trust for websites\n\n# FoxyProxy extension — easiest proxy toggle in browser\n`);copyBtnbtn_0560c6862fc84b5798942a385d1862cc.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_0560c6862fc84b5798942a385d1862cc.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_90e26310e8f24e028282bf625ae291e5=document.querySelector('button[name=btn_90e26310e8f24e028282bf625ae291e5]');
+copyBtnbtn_90e26310e8f24e028282bf625ae291e5.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Start Burp → Proxy → Options → confirm listener on 127.0.0.1:8080\n\n# Browser — configure proxy to 127.0.0.1:8080\n# Firefox: Settings → Network → Manual proxy → HTTP 127.0.0.1:8080\n\n# Install CA certificate (for HTTPS interception)\n# Browse to http://burpsuite → Download CA Certificate\n# Firefox: Settings → Certificates → Import → trust for websites\n\n# FoxyProxy extension — easiest proxy toggle in browser\n`);copyBtnbtn_90e26310e8f24e028282bf625ae291e5.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_90e26310e8f24e028282bf625ae291e5.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Start Burp &#8594; Proxy &#8594; Options &#8594; confirm listener on 127.0.0.1:8080
+<pre class="src src-shell"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Start Burp &#8594; Proxy &#8594; Options &#8594; confirm listener on 127.0.0.1:8080
 </span>
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Browser &#8212; configure proxy to 127.0.0.1:8080
 </span><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Firefox: Settings &#8594; Network &#8594; Manual proxy &#8594; HTTP 127.0.0.1:8080
@@ -919,79 +919,79 @@ let res = copyTextToClipboard(`# Start Burp → Proxy → Options → confirm li
 </span><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Firefox: Settings &#8594; Certificates &#8594; Import &#8594; trust for websites
 </span>
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">FoxyProxy extension &#8212; easiest proxy toggle in browser</span>
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-orge8248a7" class="outline-2">
-<h2 id="orge8248a7">Core Tools</h2>
-<div class="outline-text-2" id="text-orge8248a7">
+<div id="outline-container-org2aead3c" class="outline-2">
+<h2 id="org2aead3c">Core Tools</h2>
+<div class="outline-text-2" id="text-org2aead3c">
 </div>
-<div id="outline-container-org2f61a9f" class="outline-3">
-<h3 id="org2f61a9f">Proxy</h3>
-<div class="outline-text-3" id="text-org2f61a9f">
+<div id="outline-container-org2f8b9ce" class="outline-3">
+<h3 id="org2f8b9ce">Proxy</h3>
+<div class="outline-text-3" id="text-org2f8b9ce">
 <p>
 Intercepts all browser traffic. Forward, drop, or send to other tools.
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_ca41e690f57c4f548ac57785890d3c0c>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_903663c9b1d44083811b58a6e2900be2>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_ca41e690f57c4f548ac57785890d3c0c=document.querySelector('button[name=btn_ca41e690f57c4f548ac57785890d3c0c]');
-copyBtnbtn_ca41e690f57c4f548ac57785890d3c0c.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`Intercept on  → captures each request for manual review\nIntercept off → passes traffic through, still logged in HTTP History\nRight-click any request → Send to Repeater / Intruder / Scanner\n`);copyBtnbtn_ca41e690f57c4f548ac57785890d3c0c.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_ca41e690f57c4f548ac57785890d3c0c.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_903663c9b1d44083811b58a6e2900be2=document.querySelector('button[name=btn_903663c9b1d44083811b58a6e2900be2]');
+copyBtnbtn_903663c9b1d44083811b58a6e2900be2.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`Intercept on  → captures each request for manual review\nIntercept off → passes traffic through, still logged in HTTP History\nRight-click any request → Send to Repeater / Intruder / Scanner\n`);copyBtnbtn_903663c9b1d44083811b58a6e2900be2.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_903663c9b1d44083811b58a6e2900be2.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-text">Intercept on  &#8594; captures each request for manual review
+<pre class="src src-text"><code>Intercept on  &#8594; captures each request for manual review
 Intercept off &#8594; passes traffic through, still logged in HTTP History
 Right-click any request &#8594; Send to Repeater / Intruder / Scanner
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-orgccb1c80" class="outline-3">
-<h3 id="orgccb1c80">Repeater</h3>
-<div class="outline-text-3" id="text-orgccb1c80">
+<div id="outline-container-org21861a9" class="outline-3">
+<h3 id="org21861a9">Repeater</h3>
+<div class="outline-text-3" id="text-org21861a9">
 <p>
 Manually modify and replay individual requests. Primary tool for
 testing injection, authentication bypass, and parameter tampering.
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_71e02d3d1a5f47adb631b7955962921a>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_eedeb7d53c1a40769d059cb56e0c311d>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_71e02d3d1a5f47adb631b7955962921a=document.querySelector('button[name=btn_71e02d3d1a5f47adb631b7955962921a]');
-copyBtnbtn_71e02d3d1a5f47adb631b7955962921a.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`Ctrl+R          → send selected request to Repeater\nCtrl+Space      → send request (in Repeater)\nCtrl+Z          → undo modification\n`);copyBtnbtn_71e02d3d1a5f47adb631b7955962921a.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_71e02d3d1a5f47adb631b7955962921a.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_eedeb7d53c1a40769d059cb56e0c311d=document.querySelector('button[name=btn_eedeb7d53c1a40769d059cb56e0c311d]');
+copyBtnbtn_eedeb7d53c1a40769d059cb56e0c311d.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`Ctrl+R          → send selected request to Repeater\nCtrl+Space      → send request (in Repeater)\nCtrl+Z          → undo modification\n`);copyBtnbtn_eedeb7d53c1a40769d059cb56e0c311d.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_eedeb7d53c1a40769d059cb56e0c311d.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-text">Ctrl+R          &#8594; send selected request to Repeater
+<pre class="src src-text"><code>Ctrl+R          &#8594; send selected request to Repeater
 Ctrl+Space      &#8594; send request (in Repeater)
 Ctrl+Z          &#8594; undo modification
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-orgbecaae2" class="outline-3">
-<h3 id="orgbecaae2">Intruder</h3>
-<div class="outline-text-3" id="text-orgbecaae2">
+<div id="outline-container-orge5666c9" class="outline-3">
+<h3 id="orge5666c9">Intruder</h3>
+<div class="outline-text-3" id="text-orge5666c9">
 <p>
 Automated payload injection. Rate-limited in Community — use ffuf
 for speed, Intruder for precision.
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_72846825a1de4726bddcff24f1105529>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_2e39e6582a3b473cbfb0b0c86cdc1b92>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_72846825a1de4726bddcff24f1105529=document.querySelector('button[name=btn_72846825a1de4726bddcff24f1105529]');
-copyBtnbtn_72846825a1de4726bddcff24f1105529.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`Attack types:\n  Sniper       → single payload list, one position at a time\n  Battering Ram → same payload in all positions simultaneously\n  Pitchfork    → parallel payload lists, one per position\n  Cluster Bomb → all combinations across multiple lists\n\nMark positions with § delimiters — highlight text → Add §\nPayload sets → Simple list, load wordlist\nStart attack → filter by status code, length\n`);copyBtnbtn_72846825a1de4726bddcff24f1105529.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_72846825a1de4726bddcff24f1105529.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_2e39e6582a3b473cbfb0b0c86cdc1b92=document.querySelector('button[name=btn_2e39e6582a3b473cbfb0b0c86cdc1b92]');
+copyBtnbtn_2e39e6582a3b473cbfb0b0c86cdc1b92.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`Attack types:\n  Sniper       → single payload list, one position at a time\n  Battering Ram → same payload in all positions simultaneously\n  Pitchfork    → parallel payload lists, one per position\n  Cluster Bomb → all combinations across multiple lists\n\nMark positions with § delimiters — highlight text → Add §\nPayload sets → Simple list, load wordlist\nStart attack → filter by status code, length\n`);copyBtnbtn_2e39e6582a3b473cbfb0b0c86cdc1b92.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_2e39e6582a3b473cbfb0b0c86cdc1b92.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-text">Attack types:
+<pre class="src src-text"><code>Attack types:
   Sniper       &#8594; single payload list, one position at a time
   Battering Ram &#8594; same payload in all positions simultaneously
   Pitchfork    &#8594; parallel payload lists, one per position
@@ -1000,61 +1000,61 @@ let res = copyTextToClipboard(`Attack types:\n  Sniper       → single payload 
 Mark positions with &#167; delimiters &#8212; highlight text &#8594; Add &#167;
 Payload sets &#8594; Simple list, load wordlist
 Start attack &#8594; filter by status code, length
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org92541f3" class="outline-3">
-<h3 id="org92541f3">Decoder</h3>
-<div class="outline-text-3" id="text-org92541f3">
+<div id="outline-container-orgf0f14a1" class="outline-3">
+<h3 id="orgf0f14a1">Decoder</h3>
+<div class="outline-text-3" id="text-orgf0f14a1">
 <p>
 Encode / decode between URL, HTML, Base64, Hex, Gzip.
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_7d685253a9324cdcb96634b87a278e82>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_7f9e3c37b73a4886bbece478a074ddf1>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_7d685253a9324cdcb96634b87a278e82=document.querySelector('button[name=btn_7d685253a9324cdcb96634b87a278e82]');
-copyBtnbtn_7d685253a9324cdcb96634b87a278e82.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`Ctrl+Shift+D → open Decoder\nPaste value → select encoding → Encode/Decode\nSmart decode → attempts to auto-detect encoding\n`);copyBtnbtn_7d685253a9324cdcb96634b87a278e82.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_7d685253a9324cdcb96634b87a278e82.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_7f9e3c37b73a4886bbece478a074ddf1=document.querySelector('button[name=btn_7f9e3c37b73a4886bbece478a074ddf1]');
+copyBtnbtn_7f9e3c37b73a4886bbece478a074ddf1.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`Ctrl+Shift+D → open Decoder\nPaste value → select encoding → Encode/Decode\nSmart decode → attempts to auto-detect encoding\n`);copyBtnbtn_7f9e3c37b73a4886bbece478a074ddf1.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_7f9e3c37b73a4886bbece478a074ddf1.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-text">Ctrl+Shift+D &#8594; open Decoder
+<pre class="src src-text"><code>Ctrl+Shift+D &#8594; open Decoder
 Paste value &#8594; select encoding &#8594; Encode/Decode
 Smart decode &#8594; attempts to auto-detect encoding
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-orgb29cb61" class="outline-3">
-<h3 id="orgb29cb61">Comparer</h3>
-<div class="outline-text-3" id="text-orgb29cb61">
+<div id="outline-container-orga7f9281" class="outline-3">
+<h3 id="orga7f9281">Comparer</h3>
+<div class="outline-text-3" id="text-orga7f9281">
 <p>
 Diff two requests or responses — useful for spotting subtle
 differences in responses to different payloads.
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_994d8037b2304ef287b95f3471b38851>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_a8ff55e4216c459d96caaf0ecf35ccde>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_994d8037b2304ef287b95f3471b38851=document.querySelector('button[name=btn_994d8037b2304ef287b95f3471b38851]');
-copyBtnbtn_994d8037b2304ef287b95f3471b38851.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`Right-click request → Send to Comparer\nWords view → highlights changed words\nBytes view → highlights changed bytes\n`);copyBtnbtn_994d8037b2304ef287b95f3471b38851.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_994d8037b2304ef287b95f3471b38851.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_a8ff55e4216c459d96caaf0ecf35ccde=document.querySelector('button[name=btn_a8ff55e4216c459d96caaf0ecf35ccde]');
+copyBtnbtn_a8ff55e4216c459d96caaf0ecf35ccde.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`Right-click request → Send to Comparer\nWords view → highlights changed words\nBytes view → highlights changed bytes\n`);copyBtnbtn_a8ff55e4216c459d96caaf0ecf35ccde.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_a8ff55e4216c459d96caaf0ecf35ccde.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-text">Right-click request &#8594; Send to Comparer
+<pre class="src src-text"><code>Right-click request &#8594; Send to Comparer
 Words view &#8594; highlights changed words
 Bytes view &#8594; highlights changed bytes
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
 </div>
-<div id="outline-container-org05cb13f" class="outline-2">
-<h2 id="org05cb13f">Useful Extensions (BApp Store)</h2>
-<div class="outline-text-2" id="text-org05cb13f">
+<div id="outline-container-orga74e9a5" class="outline-2">
+<h2 id="orga74e9a5">Useful Extensions (BApp Store)</h2>
+<div class="outline-text-2" id="text-orga74e9a5">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
 
@@ -1098,9 +1098,9 @@ Bytes view &#8594; highlights changed bytes
 </table>
 </div>
 </div>
-<div id="outline-container-org9b71267" class="outline-2">
-<h2 id="org9b71267">Key Shortcuts</h2>
-<div class="outline-text-2" id="text-org9b71267">
+<div id="outline-container-org8081968" class="outline-2">
+<h2 id="org8081968">Key Shortcuts</h2>
+<div class="outline-text-2" id="text-org8081968">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
 
@@ -1154,9 +1154,9 @@ Bytes view &#8594; highlights changed bytes
 </table>
 </div>
 </div>
-<div id="outline-container-org787aa12" class="outline-2">
-<h2 id="org787aa12">Tips</h2>
-<div class="outline-text-2" id="text-org787aa12">
+<div id="outline-container-orgcad9b88" class="outline-2">
+<h2 id="orgcad9b88">Tips</h2>
+<div class="outline-text-2" id="text-orgcad9b88">
 <ul class="org-ul">
 <li>HTTP History (Proxy tab) is your map of the application —
 review it before starting manual testing</li>

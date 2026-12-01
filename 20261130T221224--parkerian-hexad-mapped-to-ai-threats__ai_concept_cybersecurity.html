@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-12-01 Tue 20:38 -->
+<!-- 2026-12-01 Tue 21:33 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Parkerian Hexad Mapped to AI Threats</title>
@@ -868,24 +868,24 @@ pre {
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org5dfd5bf">Core Attributes and AI Threat Mapping</a></li>
-<li><a href="#org55e90cf">Distinctions Added Beyond the CIA Triad</a>
+<li><a href="#org1d0b32b">Core Attributes and AI Threat Mapping</a></li>
+<li><a href="#orgb433b41">Distinctions Added Beyond the CIA Triad</a>
 <ul>
-<li><a href="#org77b8c79">Possession or Control vs. Confidentiality</a></li>
-<li><a href="#org17abc91">Authenticity vs. Integrity</a></li>
-<li><a href="#org4329c50">Utility vs. Availability</a></li>
+<li><a href="#orgba550c1">Possession or Control vs. Confidentiality</a></li>
+<li><a href="#org9c2e9e2">Authenticity vs. Integrity</a></li>
+<li><a href="#orgb3d35b1">Utility vs. Availability</a></li>
 </ul>
 </li>
-<li><a href="#orgb6a84d5">Tips</a></li>
+<li><a href="#orgd29b090">Tips</a></li>
 </ul>
 </div>
 </div>
 <p>
 The Parkerian Hexad extends the traditional CIA triad (Confidentiality, Integrity, Availability) by adding Possession/Control, Authenticity, and Utility. Because AI systems introduce probabilistic outputs, autonomous tool execution, and external data pipelines, these three additional attributes capture nuanced failure modes—such as data custody loss without a breach, unverified model provenance, and hallucinations—that the CIA triad alone conflates or misses.
 </p>
-<div id="outline-container-org5dfd5bf" class="outline-2">
-<h2 id="org5dfd5bf">Core Attributes and AI Threat Mapping</h2>
-<div class="outline-text-2" id="text-org5dfd5bf">
+<div id="outline-container-org1d0b32b" class="outline-2">
+<h2 id="org1d0b32b">Core Attributes and AI Threat Mapping</h2>
+<div class="outline-text-2" id="text-org1d0b32b">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
 
@@ -952,38 +952,38 @@ The Parkerian Hexad extends the traditional CIA triad (Confidentiality, Integrit
 </table>
 </div>
 </div>
-<div id="outline-container-org55e90cf" class="outline-2">
-<h2 id="org55e90cf">Distinctions Added Beyond the CIA Triad</h2>
-<div class="outline-text-2" id="text-org55e90cf">
+<div id="outline-container-orgb433b41" class="outline-2">
+<h2 id="orgb433b41">Distinctions Added Beyond the CIA Triad</h2>
+<div class="outline-text-2" id="text-orgb433b41">
 </div>
-<div id="outline-container-org77b8c79" class="outline-3">
-<h3 id="org77b8c79">Possession or Control vs. Confidentiality</h3>
-<div class="outline-text-3" id="text-org77b8c79">
+<div id="outline-container-orgba550c1" class="outline-3">
+<h3 id="orgba550c1">Possession or Control vs. Confidentiality</h3>
+<div class="outline-text-3" id="text-orgba550c1">
 <p>
 Confidentiality fails when an unauthorized party reads data; Possession fails the moment exclusive custody is lost, even without confirmed exposure. Pasting proprietary source code into an external LLM API surrenders custody to a third party's infrastructure and potential training pipelines before any breach occurs. Similarly, ransomware encrypting a local vector store removes Possession without necessarily violating Confidentiality.
 </p>
 </div>
 </div>
-<div id="outline-container-org17abc91" class="outline-3">
-<h3 id="org17abc91">Authenticity vs. Integrity</h3>
-<div class="outline-text-3" id="text-org17abc91">
+<div id="outline-container-org9c2e9e2" class="outline-3">
+<h3 id="org9c2e9e2">Authenticity vs. Integrity</h3>
+<div class="outline-text-3" id="text-org9c2e9e2">
 <p>
 Integrity ensures an artifact has not been tampered with, whereas Authenticity verifies origin and attribution. Pulling a trojaned LoRA adapter from a public model hub compromises Authenticity because the weights originate from an untrusted source rather than the legitimate publisher. At runtime, Indirect Prompt Injection exploits a lack of Authenticity between trusted system instructions and untrusted external RAG content inside the same context window.
 </p>
 </div>
 </div>
-<div id="outline-container-org4329c50" class="outline-3">
-<h3 id="org4329c50">Utility vs. Availability</h3>
-<div class="outline-text-3" id="text-org4329c50">
+<div id="outline-container-orgb3d35b1" class="outline-3">
+<h3 id="orgb3d35b1">Utility vs. Availability</h3>
+<div class="outline-text-3" id="text-orgb3d35b1">
 <p>
 Availability measures whether an inference endpoint responds, while Utility measures whether the response is fit for its intended purpose. A model suffering from severe hallucinations (LLM09) or overly aggressive safety refusals on benign security queries maintains 100% Availability and Integrity, yet delivers zero Utility to the user.
 </p>
 </div>
 </div>
 </div>
-<div id="outline-container-orgb6a84d5" class="outline-2">
-<h2 id="orgb6a84d5">Tips</h2>
-<div class="outline-text-2" id="text-orgb6a84d5">
+<div id="outline-container-orgd29b090" class="outline-2">
+<h2 id="orgd29b090">Tips</h2>
+<div class="outline-text-2" id="text-orgd29b090">
 <ul class="org-ul">
 <li>Use the Parkerian Hexad during pre-deployment threat modeling to separate data governance risks (Possession) from technical exfiltration risks (Confidentiality).</li>
 <li>Treat model provenance verification (cryptographic hashes, safetensors format, signed model cards) as an Authenticity control rather than purely an Integrity check.</li>

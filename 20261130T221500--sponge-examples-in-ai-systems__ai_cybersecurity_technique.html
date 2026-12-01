@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-12-01 Tue 20:37 -->
+<!-- 2026-12-01 Tue 21:32 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Sponge Examples in AI Systems</title>
@@ -868,19 +868,19 @@ pre {
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgc96617b">Mechanism of Action</a></li>
-<li><a href="#orgf3b7046">Relationship to OWASP LLM10 (Unbounded Consumption)</a></li>
-<li><a href="#org54327e2">Defenses</a></li>
-<li><a href="#orgf8d442e">Tips</a></li>
+<li><a href="#orga5f2fc1">Mechanism of Action</a></li>
+<li><a href="#orgef9c7b1">Relationship to OWASP LLM10 (Unbounded Consumption)</a></li>
+<li><a href="#orgf8f0888">Defenses</a></li>
+<li><a href="#org5c91cff">Tips</a></li>
 </ul>
 </div>
 </div>
 <p>
 Sponge examples are adversarially crafted inputs designed to maximize the energy consumption and computation time required by a machine learning model to process a single query. Unlike traditional volume-based denial-of-service attacks that rely on high request rates, sponge examples exploit internal model mechanics—such as dense activation patterns or prolonged autoregressive token generation—to degrade Availability and drive up inference costs (OWASP LLM10) using minimal network bandwidth.
 </p>
-<div id="outline-container-orgc96617b" class="outline-2">
-<h2 id="orgc96617b">Mechanism of Action</h2>
-<div class="outline-text-2" id="text-orgc96617b">
+<div id="outline-container-orga5f2fc1" class="outline-2">
+<h2 id="orga5f2fc1">Mechanism of Action</h2>
+<div class="outline-text-2" id="text-orga5f2fc1">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
 
@@ -920,17 +920,17 @@ Sponge examples are adversarially crafted inputs designed to maximize the energy
 </table>
 </div>
 </div>
-<div id="outline-container-orgf3b7046" class="outline-2">
-<h2 id="orgf3b7046">Relationship to OWASP LLM10 (Unbounded Consumption)</h2>
-<div class="outline-text-2" id="text-orgf3b7046">
+<div id="outline-container-orgef9c7b1" class="outline-2">
+<h2 id="orgef9c7b1">Relationship to OWASP LLM10 (Unbounded Consumption)</h2>
+<div class="outline-text-2" id="text-orgef9c7b1">
 <p>
 Standard unbounded consumption often involves flooding an endpoint with oversized prompts or high concurrency. Sponge examples achieve a similar Denial-of-Wallet or latency effect asymmetrically: a short, seemingly normal-looking prompt triggers worst-case compute paths, bypassing simple character-length filters at the API gateway.
 </p>
 </div>
 </div>
-<div id="outline-container-org54327e2" class="outline-2">
-<h2 id="org54327e2">Defenses</h2>
-<div class="outline-text-2" id="text-org54327e2">
+<div id="outline-container-orgf8f0888" class="outline-2">
+<h2 id="orgf8f0888">Defenses</h2>
+<div class="outline-text-2" id="text-orgf8f0888">
 <ul class="org-ul">
 <li>Enforce strict maximum output token limits (`max<sub>tokens</sub>`) and per-request inference timeouts at the orchestration layer.</li>
 <li>Implement per-user compute/token quotas rather than relying solely on HTTP request-per-minute rate limits.</li>
@@ -938,9 +938,9 @@ Standard unbounded consumption often involves flooding an endpoint with oversize
 </ul>
 </div>
 </div>
-<div id="outline-container-orgf8d442e" class="outline-2">
-<h2 id="orgf8d442e">Tips</h2>
-<div class="outline-text-2" id="text-orgf8d442e">
+<div id="outline-container-org5c91cff" class="outline-2">
+<h2 id="org5c91cff">Tips</h2>
+<div class="outline-text-2" id="text-org5c91cff">
 <ul class="org-ul">
 <li>Do not rely exclusively on input character limits to prevent LLM10; always cap output generation length and execution wall-clock time.</li>
 <li>Isolate high-cost inference workloads using per-tenant queues so a single user triggering worst-case latency cannot starve other tenants.</li>

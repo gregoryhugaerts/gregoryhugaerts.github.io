@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-08-07 Fri 15:45 -->
+<!-- 2026-12-01 Tue 21:28 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Encryption</title>
@@ -868,25 +868,25 @@ pre {
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgcba1ab7">Symmetric Encryption</a>
+<li><a href="#org06e2ed2">Symmetric Encryption</a>
 <ul>
-<li><a href="#org64cfbda">Modes of operation</a></li>
+<li><a href="#org73e37d1">Modes of operation</a></li>
 </ul>
 </li>
-<li><a href="#org2e82836">Asymmetric Encryption</a>
+<li><a href="#org3b011e0">Asymmetric Encryption</a>
 <ul>
-<li><a href="#org050ec40">Digital signatures</a></li>
+<li><a href="#org0255a7d">Digital signatures</a></li>
 </ul>
 </li>
-<li><a href="#org7de70f3">Hybrid Encryption</a></li>
-<li><a href="#org239a219">At Rest vs In Transit</a></li>
-<li><a href="#orgc72cef8">Security Relevance</a>
+<li><a href="#org9d65af9">Hybrid Encryption</a></li>
+<li><a href="#orga83cbf2">At Rest vs In Transit</a></li>
+<li><a href="#orga408d2d">Security Relevance</a>
 <ul>
-<li><a href="#org35410a2">Common weaknesses</a></li>
-<li><a href="#org4630fe0">Identifying encryption in use</a></li>
+<li><a href="#org2cef939">Common weaknesses</a></li>
+<li><a href="#orga868c21">Identifying encryption in use</a></li>
 </ul>
 </li>
-<li><a href="#org134dbfb">Tips</a></li>
+<li><a href="#orga09dc9c">Tips</a></li>
 </ul>
 </div>
 </div>
@@ -904,9 +904,9 @@ Related: <a href="20260206T060446--cryptography__concept_cybersecurity_math.html
          <a href="20260210T195356--secure-sockets-layer__concept_cybersecurity_networking.html">TLS / SSL</a>
          <a href="20260206T060506--elliptical-curves__math.html">Elliptic Curves</a>
 </p>
-<div id="outline-container-orgcba1ab7" class="outline-2">
-<h2 id="orgcba1ab7">Symmetric Encryption</h2>
-<div class="outline-text-2" id="text-orgcba1ab7">
+<div id="outline-container-org06e2ed2" class="outline-2">
+<h2 id="org06e2ed2">Symmetric Encryption</h2>
+<div class="outline-text-2" id="text-org06e2ed2">
 <p>
 The same key encrypts and decrypts. Fast and efficient for
 bulk data. The key distribution problem — how do two parties
@@ -964,9 +964,9 @@ limitation.
 </tbody>
 </table>
 </div>
-<div id="outline-container-org64cfbda" class="outline-3">
-<h3 id="org64cfbda">Modes of operation</h3>
-<div class="outline-text-3" id="text-org64cfbda">
+<div id="outline-container-org73e37d1" class="outline-3">
+<h3 id="org73e37d1">Modes of operation</h3>
+<div class="outline-text-3" id="text-org73e37d1">
 <p>
 The mode determines how AES processes data larger than one block
 (128 bits). Mode choice matters — ECB is insecure regardless
@@ -1023,15 +1023,15 @@ integrity in one operation — the standard for new systems.
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_a5476d40edaf40bba7859c67753d590b>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_d16353fff28d4fd1bfabac1a3d8b1ccb>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_a5476d40edaf40bba7859c67753d590b=document.querySelector('button[name=btn_a5476d40edaf40bba7859c67753d590b]');
-copyBtnbtn_a5476d40edaf40bba7859c67753d590b.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`from cryptography.hazmat.primitives.ciphers.aead import AESGCM\nimport os\n\nkey = AESGCM.generate_key(bit_length=256)\naesgcm = AESGCM(key)\nnonce = os.urandom(12)   # 96-bit nonce for GCM\n\nciphertext = aesgcm.encrypt(nonce, b\"plaintext data\", None)\nplaintext  = aesgcm.decrypt(nonce, ciphertext, None)\n`);copyBtnbtn_a5476d40edaf40bba7859c67753d590b.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_a5476d40edaf40bba7859c67753d590b.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_d16353fff28d4fd1bfabac1a3d8b1ccb=document.querySelector('button[name=btn_d16353fff28d4fd1bfabac1a3d8b1ccb]');
+copyBtnbtn_d16353fff28d4fd1bfabac1a3d8b1ccb.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`from cryptography.hazmat.primitives.ciphers.aead import AESGCM\nimport os\n\nkey = AESGCM.generate_key(bit_length=256)\naesgcm = AESGCM(key)\nnonce = os.urandom(12)   # 96-bit nonce for GCM\n\nciphertext = aesgcm.encrypt(nonce, b\"plaintext data\", None)\nplaintext  = aesgcm.decrypt(nonce, ciphertext, None)\n`);copyBtnbtn_d16353fff28d4fd1bfabac1a3d8b1ccb.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_d16353fff28d4fd1bfabac1a3d8b1ccb.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-python"><span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">from</span> cryptography.hazmat.primitives.ciphers.aead <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">import</span> AESGCM
+<pre class="src src-python"><code><span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">from</span> cryptography.hazmat.primitives.ciphers.aead <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">import</span> AESGCM
 <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">import</span> os
 
 <span style="color: var(--clr-variable); background-color: var(--bg-variable);">key</span> <span style="color: #ffffff;">=</span> AESGCM.generate_key(bit_length<span style="color: #ffffff;">=</span>256)
@@ -1040,14 +1040,14 @@ let res = copyTextToClipboard(`from cryptography.hazmat.primitives.ciphers.aead 
 </span>
 <span style="color: var(--clr-variable); background-color: var(--bg-variable);">ciphertext</span> <span style="color: #ffffff;">=</span> aesgcm.encrypt(nonce, b<span style="color: var(--clr-string); background-color: var(--bg-string);">"plaintext data"</span>, <span style="color: var(--clr-constant); background-color: var(--bg-constant);">None</span>)
 <span style="color: var(--clr-variable); background-color: var(--bg-variable);">plaintext</span>  <span style="color: #ffffff;">=</span> aesgcm.decrypt(nonce, ciphertext, <span style="color: var(--clr-constant); background-color: var(--bg-constant);">None</span>)
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
 </div>
-<div id="outline-container-org2e82836" class="outline-2">
-<h2 id="org2e82836">Asymmetric Encryption</h2>
-<div class="outline-text-2" id="text-org2e82836">
+<div id="outline-container-org3b011e0" class="outline-2">
+<h2 id="org3b011e0">Asymmetric Encryption</h2>
+<div class="outline-text-2" id="text-org3b011e0">
 <p>
 A mathematically linked key pair: a public key (shareable) and
 a private key (secret). Data encrypted with the public key can
@@ -1110,9 +1110,9 @@ encryption). This is how TLS works.
 See <a href="20260206T060506--elliptical-curves__math.html">Elliptic Curves</a> for the mathematical foundation.
 </p>
 </div>
-<div id="outline-container-org050ec40" class="outline-3">
-<h3 id="org050ec40">Digital signatures</h3>
-<div class="outline-text-3" id="text-org050ec40">
+<div id="outline-container-org0255a7d" class="outline-3">
+<h3 id="org0255a7d">Digital signatures</h3>
+<div class="outline-text-3" id="text-org0255a7d">
 <p>
 Signing uses the <b>private</b> key; verification uses the <b>public</b>
 key — the inverse of encryption. Provides authentication and
@@ -1120,50 +1120,50 @@ non-repudiation.
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_01c236fac18a49488cd02f0b1ce46c0f>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_3ea38d71b72341baa1311804cff3e749>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_01c236fac18a49488cd02f0b1ce46c0f=document.querySelector('button[name=btn_01c236fac18a49488cd02f0b1ce46c0f]');
-copyBtnbtn_01c236fac18a49488cd02f0b1ce46c0f.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`Signing:      hash(data) → encrypt with private key → signature\nVerification: decrypt signature with public key → compare to hash(data)\n`);copyBtnbtn_01c236fac18a49488cd02f0b1ce46c0f.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_01c236fac18a49488cd02f0b1ce46c0f.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_3ea38d71b72341baa1311804cff3e749=document.querySelector('button[name=btn_3ea38d71b72341baa1311804cff3e749]');
+copyBtnbtn_3ea38d71b72341baa1311804cff3e749.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`Signing:      hash(data) → encrypt with private key → signature\nVerification: decrypt signature with public key → compare to hash(data)\n`);copyBtnbtn_3ea38d71b72341baa1311804cff3e749.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_3ea38d71b72341baa1311804cff3e749.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-text">Signing:      hash(data) &#8594; encrypt with private key &#8594; signature
+<pre class="src src-text"><code>Signing:      hash(data) &#8594; encrypt with private key &#8594; signature
 Verification: decrypt signature with public key &#8594; compare to hash(data)
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
 </div>
-<div id="outline-container-org7de70f3" class="outline-2">
-<h2 id="org7de70f3">Hybrid Encryption</h2>
-<div class="outline-text-2" id="text-org7de70f3">
+<div id="outline-container-org9d65af9" class="outline-2">
+<h2 id="org9d65af9">Hybrid Encryption</h2>
+<div class="outline-text-2" id="text-org9d65af9">
 <p>
 The standard in practice — TLS, PGP, SSH all use this pattern:
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_8629790131e8472c9c20c88ef1f59cf9>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_6b9f92281ca94ae893331f0813210674>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_8629790131e8472c9c20c88ef1f59cf9=document.querySelector('button[name=btn_8629790131e8472c9c20c88ef1f59cf9]');
-copyBtnbtn_8629790131e8472c9c20c88ef1f59cf9.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`1. Generate a random symmetric session key\n2. Encrypt the session key with the recipient's public key\n3. Encrypt all data with the session key (AES-GCM)\n4. Send: encrypted session key + encrypted data\n5. Recipient decrypts session key with private key\n6. Recipient decrypts data with session key\n`);copyBtnbtn_8629790131e8472c9c20c88ef1f59cf9.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_8629790131e8472c9c20c88ef1f59cf9.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_6b9f92281ca94ae893331f0813210674=document.querySelector('button[name=btn_6b9f92281ca94ae893331f0813210674]');
+copyBtnbtn_6b9f92281ca94ae893331f0813210674.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`1. Generate a random symmetric session key\n2. Encrypt the session key with the recipient's public key\n3. Encrypt all data with the session key (AES-GCM)\n4. Send: encrypted session key + encrypted data\n5. Recipient decrypts session key with private key\n6. Recipient decrypts data with session key\n`);copyBtnbtn_6b9f92281ca94ae893331f0813210674.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_6b9f92281ca94ae893331f0813210674.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-text">1. Generate a random symmetric session key
+<pre class="src src-text"><code>1. Generate a random symmetric session key
 2. Encrypt the session key with the recipient's public key
 3. Encrypt all data with the session key (AES-GCM)
 4. Send: encrypted session key + encrypted data
 5. Recipient decrypts session key with private key
 6. Recipient decrypts data with session key
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org239a219" class="outline-2">
-<h2 id="org239a219">At Rest vs In Transit</h2>
-<div class="outline-text-2" id="text-org239a219">
+<div id="outline-container-orga83cbf2" class="outline-2">
+<h2 id="orga83cbf2">At Rest vs In Transit</h2>
+<div class="outline-text-2" id="text-orga83cbf2">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
 
@@ -1203,46 +1203,46 @@ let res = copyTextToClipboard(`1. Generate a random symmetric session key\n2. En
 </table>
 </div>
 </div>
-<div id="outline-container-orgc72cef8" class="outline-2">
-<h2 id="orgc72cef8">Security Relevance</h2>
-<div class="outline-text-2" id="text-orgc72cef8">
+<div id="outline-container-orga408d2d" class="outline-2">
+<h2 id="orga408d2d">Security Relevance</h2>
+<div class="outline-text-2" id="text-orga408d2d">
 </div>
-<div id="outline-container-org35410a2" class="outline-3">
-<h3 id="org35410a2">Common weaknesses</h3>
-<div class="outline-text-3" id="text-org35410a2">
+<div id="outline-container-org2cef939" class="outline-3">
+<h3 id="org2cef939">Common weaknesses</h3>
+<div class="outline-text-3" id="text-org2cef939">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_4371c69534fd4da29581ea2cfaae7c74>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_30966f978fea46a6bc2463098be995ad>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_4371c69534fd4da29581ea2cfaae7c74=document.querySelector('button[name=btn_4371c69534fd4da29581ea2cfaae7c74]');
-copyBtnbtn_4371c69534fd4da29581ea2cfaae7c74.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`— Using weak algorithms (DES, RC4, MD5 for key derivation)\n— ECB mode — leaks block patterns\n— Short key lengths (RSA < 2048-bit)\n— Hardcoded keys in source code\n— Poor key management — keys stored alongside encrypted data\n— Not validating certificates — allows MITM despite encryption\n— Encrypting without integrity (non-AEAD modes) — malleable ciphertext\n`);copyBtnbtn_4371c69534fd4da29581ea2cfaae7c74.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_4371c69534fd4da29581ea2cfaae7c74.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_30966f978fea46a6bc2463098be995ad=document.querySelector('button[name=btn_30966f978fea46a6bc2463098be995ad]');
+copyBtnbtn_30966f978fea46a6bc2463098be995ad.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`— Using weak algorithms (DES, RC4, MD5 for key derivation)\n— ECB mode — leaks block patterns\n— Short key lengths (RSA < 2048-bit)\n— Hardcoded keys in source code\n— Poor key management — keys stored alongside encrypted data\n— Not validating certificates — allows MITM despite encryption\n— Encrypting without integrity (non-AEAD modes) — malleable ciphertext\n`);copyBtnbtn_30966f978fea46a6bc2463098be995ad.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_30966f978fea46a6bc2463098be995ad.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-text">&#8212; Using weak algorithms (DES, RC4, MD5 for key derivation)
+<pre class="src src-text"><code>&#8212; Using weak algorithms (DES, RC4, MD5 for key derivation)
 &#8212; ECB mode &#8212; leaks block patterns
 &#8212; Short key lengths (RSA &lt; 2048-bit)
 &#8212; Hardcoded keys in source code
 &#8212; Poor key management &#8212; keys stored alongside encrypted data
 &#8212; Not validating certificates &#8212; allows MITM despite encryption
 &#8212; Encrypting without integrity (non-AEAD modes) &#8212; malleable ciphertext
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org4630fe0" class="outline-3">
-<h3 id="org4630fe0">Identifying encryption in use</h3>
-<div class="outline-text-3" id="text-org4630fe0">
+<div id="outline-container-orga868c21" class="outline-3">
+<h3 id="orga868c21">Identifying encryption in use</h3>
+<div class="outline-text-3" id="text-orga868c21">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_c1061aa32d3b4b5888f28c8c914dda09>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_5876e7b4259649d98bc79703f28ba724>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_c1061aa32d3b4b5888f28c8c914dda09=document.querySelector('button[name=btn_c1061aa32d3b4b5888f28c8c914dda09]');
-copyBtnbtn_c1061aa32d3b4b5888f28c8c914dda09.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Check TLS cipher suite offered by a server\nnmap --script ssl-enum-ciphers -p 443 $TARGET\nsslscan $TARGET:443\ntestssl.sh https://$TARGET\n\n# Check certificate\nopenssl s_client -connect $TARGET:443 | openssl x509 -text | grep -E \"Subject:|Issuer:|Not After:|Public Key\"\n\n# Find hardcoded keys or base64 blobs\ngrep -r \"AES\\|BEGIN.*KEY\\|ENCRYPTED\\|password.*=\" /var/www/ 2>/dev/null\nstrings binary_file | grep -E \"[A-Za-z0-9+/]{32,}={0,2}\"\n`);copyBtnbtn_c1061aa32d3b4b5888f28c8c914dda09.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_c1061aa32d3b4b5888f28c8c914dda09.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_5876e7b4259649d98bc79703f28ba724=document.querySelector('button[name=btn_5876e7b4259649d98bc79703f28ba724]');
+copyBtnbtn_5876e7b4259649d98bc79703f28ba724.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Check TLS cipher suite offered by a server\nnmap --script ssl-enum-ciphers -p 443 $TARGET\nsslscan $TARGET:443\ntestssl.sh https://$TARGET\n\n# Check certificate\nopenssl s_client -connect $TARGET:443 | openssl x509 -text | grep -E \"Subject:|Issuer:|Not After:|Public Key\"\n\n# Find hardcoded keys or base64 blobs\ngrep -r \"AES\\|BEGIN.*KEY\\|ENCRYPTED\\|password.*=\" /var/www/ 2>/dev/null\nstrings binary_file | grep -E \"[A-Za-z0-9+/]{32,}={0,2}\"\n`);copyBtnbtn_5876e7b4259649d98bc79703f28ba724.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_5876e7b4259649d98bc79703f28ba724.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Check TLS cipher suite offered by a server
+<pre class="src src-shell"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Check TLS cipher suite offered by a server
 </span>nmap --script ssl-enum-ciphers -p 443 $<span style="color: var(--clr-variable); background-color: var(--bg-variable);">TARGET</span>
 sslscan $<span style="color: var(--clr-variable); background-color: var(--bg-variable);">TARGET</span>:443
 testssl.sh https://$<span style="color: var(--clr-variable); background-color: var(--bg-variable);">TARGET</span>
@@ -1253,14 +1253,14 @@ testssl.sh https://$<span style="color: var(--clr-variable); background-color: v
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Find hardcoded keys or base64 blobs
 </span>grep -r <span style="color: var(--clr-string); background-color: var(--bg-string);">"AES\|BEGIN.*KEY\|ENCRYPTED\|password.*="</span> /var/www/ 2&gt;/dev/null
 strings binary_file | grep -E <span style="color: var(--clr-string); background-color: var(--bg-string);">"[A-Za-z0-9+/]{32,}={0,2}"</span>
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
 </div>
-<div id="outline-container-org134dbfb" class="outline-2">
-<h2 id="org134dbfb">Tips</h2>
-<div class="outline-text-2" id="text-org134dbfb">
+<div id="outline-container-orga09dc9c" class="outline-2">
+<h2 id="orga09dc9c">Tips</h2>
+<div class="outline-text-2" id="text-orga09dc9c">
 <ul class="org-ul">
 <li>Always use authenticated encryption (AES-GCM, ChaCha20-Poly1305)
 rather than encryption-only modes — unauthenticated ciphertext

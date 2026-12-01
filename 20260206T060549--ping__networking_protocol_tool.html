@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-08-07 Fri 15:45 -->
+<!-- 2026-12-01 Tue 21:28 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Ping</title>
@@ -868,11 +868,11 @@ pre {
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgaac080d">Usage</a></li>
-<li><a href="#orgf1e1a1d">Reading Output</a></li>
-<li><a href="#orgeebc194">TTL OS Fingerprinting</a></li>
-<li><a href="#org6a24f2b">Security Relevance</a></li>
-<li><a href="#org678d8ce">Tips</a></li>
+<li><a href="#org604ca00">Usage</a></li>
+<li><a href="#orge6ed3f2">Reading Output</a></li>
+<li><a href="#org7daa714">TTL OS Fingerprinting</a></li>
+<li><a href="#orgf0a1cfa">Security Relevance</a></li>
+<li><a href="#orga9ef0f6">Tips</a></li>
 </ul>
 </div>
 </div>
@@ -889,19 +889,19 @@ Related: <a href="20260314T005635==icmp--internet-control-message-protocol__netw
          <a href="20260206T060718--network-discovery__concept_cybersecurity.html">Network Discovery</a>
          <a href="20260326T200820--nmap__cybersecurity_tool.html">Nmap</a>
 </p>
-<div id="outline-container-orgaac080d" class="outline-2">
-<h2 id="orgaac080d">Usage</h2>
-<div class="outline-text-2" id="text-orgaac080d">
+<div id="outline-container-org604ca00" class="outline-2">
+<h2 id="org604ca00">Usage</h2>
+<div class="outline-text-2" id="text-org604ca00">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_732e9610f9954663bec9075001c8c80f>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_3ed15ae602a1458c81356912ea62f102>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_732e9610f9954663bec9075001c8c80f=document.querySelector('button[name=btn_732e9610f9954663bec9075001c8c80f]');
-copyBtnbtn_732e9610f9954663bec9075001c8c80f.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Basic ping\nping $IP\n\n# Send a fixed number of packets then stop (Linux)\nping -c 4 $IP\n\n# Send a fixed number of packets (Windows)\nping -n 4 $IP\n\n# Set packet size (bytes)\nping -s 1000 $IP\n\n# Set interval between packets (seconds, default 1)\nping -i 0.2 $IP        # faster — 5 packets per second\n\n# Flood ping — maximum speed, requires root (use carefully)\nping -f $IP\n\n# Set TTL\nping -t 64 $IP         # Windows: sets TTL\nping --ttl 64 $IP      # Linux\n\n# Continuous ping (Windows default behaviour)\nping -t $IP\n\n# IPv6\nping6 $IP\nping -6 $IP\n`);copyBtnbtn_732e9610f9954663bec9075001c8c80f.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_732e9610f9954663bec9075001c8c80f.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_3ed15ae602a1458c81356912ea62f102=document.querySelector('button[name=btn_3ed15ae602a1458c81356912ea62f102]');
+copyBtnbtn_3ed15ae602a1458c81356912ea62f102.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Basic ping\nping $IP\n\n# Send a fixed number of packets then stop (Linux)\nping -c 4 $IP\n\n# Send a fixed number of packets (Windows)\nping -n 4 $IP\n\n# Set packet size (bytes)\nping -s 1000 $IP\n\n# Set interval between packets (seconds, default 1)\nping -i 0.2 $IP        # faster — 5 packets per second\n\n# Flood ping — maximum speed, requires root (use carefully)\nping -f $IP\n\n# Set TTL\nping -t 64 $IP         # Windows: sets TTL\nping --ttl 64 $IP      # Linux\n\n# Continuous ping (Windows default behaviour)\nping -t $IP\n\n# IPv6\nping6 $IP\nping -6 $IP\n`);copyBtnbtn_3ed15ae602a1458c81356912ea62f102.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_3ed15ae602a1458c81356912ea62f102.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Basic ping
+<pre class="src src-shell"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Basic ping
 </span>ping $<span style="color: var(--clr-variable); background-color: var(--bg-variable);">IP</span>
 
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Send a fixed number of packets then stop (Linux)
@@ -929,30 +929,30 @@ let res = copyTextToClipboard(`# Basic ping\nping $IP\n\n# Send a fixed number o
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">IPv6
 </span>ping6 $<span style="color: var(--clr-variable); background-color: var(--bg-variable);">IP</span>
 ping -6 $<span style="color: var(--clr-variable); background-color: var(--bg-variable);">IP</span>
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-orgf1e1a1d" class="outline-2">
-<h2 id="orgf1e1a1d">Reading Output</h2>
-<div class="outline-text-2" id="text-orgf1e1a1d">
+<div id="outline-container-orge6ed3f2" class="outline-2">
+<h2 id="orge6ed3f2">Reading Output</h2>
+<div class="outline-text-2" id="text-orge6ed3f2">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_9e723979ec3f45de91e201a4fe04ec94>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_ce3a252e2f6a49cc80490bc06486eb9b>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_9e723979ec3f45de91e201a4fe04ec94=document.querySelector('button[name=btn_9e723979ec3f45de91e201a4fe04ec94]');
-copyBtnbtn_9e723979ec3f45de91e201a4fe04ec94.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`PING 192.168.1.1 (192.168.1.1) 56(84) bytes of data.\n64 bytes from 192.168.1.1: icmp_seq=1 ttl=64 time=0.432 ms\n64 bytes from 192.168.1.1: icmp_seq=2 ttl=64 time=0.418 ms\n\n--- 192.168.1.1 ping statistics ---\n2 packets transmitted, 2 received, 0% packet loss, time 1001ms\nrtt min/avg/max/mdev = 0.418/0.425/0.432/0.007 ms\n`);copyBtnbtn_9e723979ec3f45de91e201a4fe04ec94.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_9e723979ec3f45de91e201a4fe04ec94.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_ce3a252e2f6a49cc80490bc06486eb9b=document.querySelector('button[name=btn_ce3a252e2f6a49cc80490bc06486eb9b]');
+copyBtnbtn_ce3a252e2f6a49cc80490bc06486eb9b.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`PING 192.168.1.1 (192.168.1.1) 56(84) bytes of data.\n64 bytes from 192.168.1.1: icmp_seq=1 ttl=64 time=0.432 ms\n64 bytes from 192.168.1.1: icmp_seq=2 ttl=64 time=0.418 ms\n\n--- 192.168.1.1 ping statistics ---\n2 packets transmitted, 2 received, 0% packet loss, time 1001ms\nrtt min/avg/max/mdev = 0.418/0.425/0.432/0.007 ms\n`);copyBtnbtn_ce3a252e2f6a49cc80490bc06486eb9b.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_ce3a252e2f6a49cc80490bc06486eb9b.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-text">PING 192.168.1.1 (192.168.1.1) 56(84) bytes of data.
+<pre class="src src-text"><code>PING 192.168.1.1 (192.168.1.1) 56(84) bytes of data.
 64 bytes from 192.168.1.1: icmp_seq=1 ttl=64 time=0.432 ms
 64 bytes from 192.168.1.1: icmp_seq=2 ttl=64 time=0.418 ms
 
 --- 192.168.1.1 ping statistics ---
 2 packets transmitted, 2 received, 0% packet loss, time 1001ms
 rtt min/avg/max/mdev = 0.418/0.425/0.432/0.007 ms
-</pre>
+</code></pre>
 </div></div>
 
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
@@ -993,9 +993,9 @@ rtt min/avg/max/mdev = 0.418/0.425/0.432/0.007 ms
 </table>
 </div>
 </div>
-<div id="outline-container-orgeebc194" class="outline-2">
-<h2 id="orgeebc194">TTL OS Fingerprinting</h2>
-<div class="outline-text-2" id="text-orgeebc194">
+<div id="outline-container-org7daa714" class="outline-2">
+<h2 id="org7daa714">TTL OS Fingerprinting</h2>
+<div class="outline-text-2" id="text-org7daa714">
 <p>
 Default TTL values differ by OS — visible in ping replies:
 </p>
@@ -1038,19 +1038,19 @@ to estimate the original value.
 </p>
 </div>
 </div>
-<div id="outline-container-org6a24f2b" class="outline-2">
-<h2 id="org6a24f2b">Security Relevance</h2>
-<div class="outline-text-2" id="text-org6a24f2b">
+<div id="outline-container-orgf0a1cfa" class="outline-2">
+<h2 id="orgf0a1cfa">Security Relevance</h2>
+<div class="outline-text-2" id="text-orgf0a1cfa">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_6ebeee89e06b435c923567e54a2c168b>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_4e0fee73fcde4b7eb86015d5f05ed52d>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_6ebeee89e06b435c923567e54a2c168b=document.querySelector('button[name=btn_6ebeee89e06b435c923567e54a2c168b]');
-copyBtnbtn_6ebeee89e06b435c923567e54a2c168b.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Host discovery — ping sweep of a subnet\n# Linux\nfor i in $(seq 1 254); do ping -c 1 -W 1 192.168.1.$i & done | grep \"bytes from\"\n\n# More reliable with fping\nfping -a -g 192.168.1.0/24 2>/dev/null\n\n# Nmap ICMP ping sweep\nnmap -sn -PE 192.168.1.0/24\n\n# Check if ICMP is blocked (host may still be up)\n# A timeout does not guarantee the host is down — firewalls often block ping\n# Use nmap -Pn to skip host discovery when ICMP is filtered\nnmap -Pn $IP\n`);copyBtnbtn_6ebeee89e06b435c923567e54a2c168b.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_6ebeee89e06b435c923567e54a2c168b.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_4e0fee73fcde4b7eb86015d5f05ed52d=document.querySelector('button[name=btn_4e0fee73fcde4b7eb86015d5f05ed52d]');
+copyBtnbtn_4e0fee73fcde4b7eb86015d5f05ed52d.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Host discovery — ping sweep of a subnet\n# Linux\nfor i in $(seq 1 254); do ping -c 1 -W 1 192.168.1.$i & done | grep \"bytes from\"\n\n# More reliable with fping\nfping -a -g 192.168.1.0/24 2>/dev/null\n\n# Nmap ICMP ping sweep\nnmap -sn -PE 192.168.1.0/24\n\n# Check if ICMP is blocked (host may still be up)\n# A timeout does not guarantee the host is down — firewalls often block ping\n# Use nmap -Pn to skip host discovery when ICMP is filtered\nnmap -Pn $IP\n`);copyBtnbtn_4e0fee73fcde4b7eb86015d5f05ed52d.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_4e0fee73fcde4b7eb86015d5f05ed52d.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Host discovery &#8212; ping sweep of a subnet
+<pre class="src src-shell"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Host discovery &#8212; ping sweep of a subnet
 </span><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Linux
 </span><span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">for</span> i<span style="color: var(--clr-keyword); background-color: var(--bg-keyword);"> in</span> $(seq 1 254); <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">do</span> ping -c 1 -W 1 192.168.1.$<span style="color: var(--clr-variable); background-color: var(--bg-variable);">i</span> &amp; <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">done</span> | grep <span style="color: var(--clr-string); background-color: var(--bg-string);">"bytes from"</span>
 
@@ -1064,7 +1064,7 @@ let res = copyTextToClipboard(`# Host discovery — ping sweep of a subnet\n# Li
 </span><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">A timeout does not guarantee the host is down &#8212; firewalls often block ping
 </span><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Use nmap -Pn to skip host discovery when ICMP is filtered
 </span>nmap -Pn $<span style="color: var(--clr-variable); background-color: var(--bg-variable);">IP</span>
-</pre>
+</code></pre>
 </div></div>
 
 <p>
@@ -1073,9 +1073,9 @@ Ping being blocked or filtered is common — on TryHackMe rooms
 </p>
 </div>
 </div>
-<div id="outline-container-org678d8ce" class="outline-2">
-<h2 id="org678d8ce">Tips</h2>
-<div class="outline-text-2" id="text-org678d8ce">
+<div id="outline-container-orga9ef0f6" class="outline-2">
+<h2 id="orga9ef0f6">Tips</h2>
+<div class="outline-text-2" id="text-orga9ef0f6">
 <ul class="org-ul">
 <li><code>ping -c 4</code> is the standard quick reachability check on Linux —
 stops automatically rather than running until Ctrl+C</li>

@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-08-07 Fri 15:48 -->
+<!-- 2026-12-01 Tue 21:32 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Iterators</title>
@@ -868,18 +868,18 @@ pre {
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org3cf4db2">The Iterator Protocol</a></li>
-<li><a href="#org49b0b81">Python</a>
+<li><a href="#orgd41c8ca">The Iterator Protocol</a></li>
+<li><a href="#org8046d20">Python</a>
 <ul>
-<li><a href="#org8783a66">Built-in protocol</a></li>
-<li><a href="#org3020ff0">Implementing a custom iterator</a></li>
-<li><a href="#org8dece07">Generators — the easy way</a></li>
-<li><a href="#org5332115">Memory efficiency — infinite sequences</a></li>
-<li><a href="#orge0d10ab">Common iterator patterns</a></li>
+<li><a href="#org52e202d">Built-in protocol</a></li>
+<li><a href="#orgafbee97">Implementing a custom iterator</a></li>
+<li><a href="#orgffc38d1">Generators — the easy way</a></li>
+<li><a href="#org80efb5d">Memory efficiency — infinite sequences</a></li>
+<li><a href="#org8742d0b">Common iterator patterns</a></li>
 </ul>
 </li>
-<li><a href="#orgf5012c4">JavaScript</a></li>
-<li><a href="#org0329284">Tips</a></li>
+<li><a href="#org3990d4a">JavaScript</a></li>
+<li><a href="#orgbe46404">Tips</a></li>
 </ul>
 </div>
 </div>
@@ -896,9 +896,9 @@ Related: <a href="20260206T060606--functional-programming__concept_programming.h
          <a href="20260206T060627--python-functions__concept_programming_python.html">Python Functions</a>
          <a href="20260206T060640--software-design-patterns__concept_programming.html">Software Design Patterns</a>
 </p>
-<div id="outline-container-org3cf4db2" class="outline-2">
-<h2 id="org3cf4db2">The Iterator Protocol</h2>
-<div class="outline-text-2" id="text-org3cf4db2">
+<div id="outline-container-orgd41c8ca" class="outline-2">
+<h2 id="orgd41c8ca">The Iterator Protocol</h2>
+<div class="outline-text-2" id="text-orgd41c8ca">
 <p>
 Two concepts, often conflated:
 </p>
@@ -936,23 +936,23 @@ consumed once — it moves forward only.
 </p>
 </div>
 </div>
-<div id="outline-container-org49b0b81" class="outline-2">
-<h2 id="org49b0b81">Python</h2>
-<div class="outline-text-2" id="text-org49b0b81">
+<div id="outline-container-org8046d20" class="outline-2">
+<h2 id="org8046d20">Python</h2>
+<div class="outline-text-2" id="text-org8046d20">
 </div>
-<div id="outline-container-org8783a66" class="outline-3">
-<h3 id="org8783a66">Built-in protocol</h3>
-<div class="outline-text-3" id="text-org8783a66">
+<div id="outline-container-org52e202d" class="outline-3">
+<h3 id="org52e202d">Built-in protocol</h3>
+<div class="outline-text-3" id="text-org52e202d">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_b831d6dc8d4641669a1f5dab1e75495d>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_b05d1da6885449358890dd8c2902bdd6>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_b831d6dc8d4641669a1f5dab1e75495d=document.querySelector('button[name=btn_b831d6dc8d4641669a1f5dab1e75495d]');
-copyBtnbtn_b831d6dc8d4641669a1f5dab1e75495d.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# iter() creates an iterator from an iterable\n# next() advances it\n\nmy_list = [10, 20, 30]\nit = iter(my_list)\n\nnext(it)   # 10\nnext(it)   # 20\nnext(it)   # 30\nnext(it)   # raises StopIteration\n\n# for loops do this automatically\nfor x in my_list:\n    print(x)\n# equivalent to:\nit = iter(my_list)\nwhile True:\n    try:\n        x = next(it)\n        print(x)\n    except StopIteration:\n        break\n`);copyBtnbtn_b831d6dc8d4641669a1f5dab1e75495d.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_b831d6dc8d4641669a1f5dab1e75495d.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_b05d1da6885449358890dd8c2902bdd6=document.querySelector('button[name=btn_b05d1da6885449358890dd8c2902bdd6]');
+copyBtnbtn_b05d1da6885449358890dd8c2902bdd6.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# iter() creates an iterator from an iterable\n# next() advances it\n\nmy_list = [10, 20, 30]\nit = iter(my_list)\n\nnext(it)   # 10\nnext(it)   # 20\nnext(it)   # 30\nnext(it)   # raises StopIteration\n\n# for loops do this automatically\nfor x in my_list:\n    print(x)\n# equivalent to:\nit = iter(my_list)\nwhile True:\n    try:\n        x = next(it)\n        print(x)\n    except StopIteration:\n        break\n`);copyBtnbtn_b05d1da6885449358890dd8c2902bdd6.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_b05d1da6885449358890dd8c2902bdd6.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-python"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">iter() creates an iterator from an iterable
+<pre class="src src-python"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">iter() creates an iterator from an iterable
 </span><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">next() advances it
 </span>
 <span style="color: var(--clr-variable); background-color: var(--bg-variable);">my_list</span> <span style="color: #ffffff;">=</span> [10, 20, 30]
@@ -974,23 +974,23 @@ let res = copyTextToClipboard(`# iter() creates an iterator from an iterable\n# 
         <span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">print</span>(x)
     <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">except</span> <span style="color: #11c777;">StopIteration</span>:
         <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">break</span>
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org3020ff0" class="outline-3">
-<h3 id="org3020ff0">Implementing a custom iterator</h3>
-<div class="outline-text-3" id="text-org3020ff0">
+<div id="outline-container-orgafbee97" class="outline-3">
+<h3 id="orgafbee97">Implementing a custom iterator</h3>
+<div class="outline-text-3" id="text-orgafbee97">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_d1a17c2217294f209d45d5effaff659d>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_0b0b6ee0686143e4b32ad8efe652954a>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_d1a17c2217294f209d45d5effaff659d=document.querySelector('button[name=btn_d1a17c2217294f209d45d5effaff659d]');
-copyBtnbtn_d1a17c2217294f209d45d5effaff659d.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`class Countdown:\n    def __init__(self, start):\n        self.current = start\n\n    def __iter__(self):\n        return self           # the object is its own iterator\n\n    def __next__(self):\n        if self.current <= 0:\n            raise StopIteration\n        self.current -= 1\n        return self.current + 1\n\nfor n in Countdown(3):\n    print(n)   # 3, 2, 1\n`);copyBtnbtn_d1a17c2217294f209d45d5effaff659d.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_d1a17c2217294f209d45d5effaff659d.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_0b0b6ee0686143e4b32ad8efe652954a=document.querySelector('button[name=btn_0b0b6ee0686143e4b32ad8efe652954a]');
+copyBtnbtn_0b0b6ee0686143e4b32ad8efe652954a.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`class Countdown:\n    def __init__(self, start):\n        self.current = start\n\n    def __iter__(self):\n        return self           # the object is its own iterator\n\n    def __next__(self):\n        if self.current <= 0:\n            raise StopIteration\n        self.current -= 1\n        return self.current + 1\n\nfor n in Countdown(3):\n    print(n)   # 3, 2, 1\n`);copyBtnbtn_0b0b6ee0686143e4b32ad8efe652954a.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_0b0b6ee0686143e4b32ad8efe652954a.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-python"><span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">class</span> <span style="color: #11c777;">Countdown</span>:
+<pre class="src src-python"><code><span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">class</span> <span style="color: #11c777;">Countdown</span>:
     <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">def</span> <span style="color: var(--function-clr-name); background-color: var(--function-bg-name);">__init__</span>(<span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">self</span>, start):
         <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">self</span>.<span style="color: var(--clr-variable); background-color: var(--bg-variable);">current</span> <span style="color: #ffffff;">=</span> start
 
@@ -1005,28 +1005,28 @@ let res = copyTextToClipboard(`class Countdown:\n    def __init__(self, start):\
 
 <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">for</span> n <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">in</span> Countdown(3):
     <span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">print</span>(n)   <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">3, 2, 1</span>
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org8dece07" class="outline-3">
-<h3 id="org8dece07">Generators — the easy way</h3>
-<div class="outline-text-3" id="text-org8dece07">
+<div id="outline-container-orgffc38d1" class="outline-3">
+<h3 id="orgffc38d1">Generators — the easy way</h3>
+<div class="outline-text-3" id="text-orgffc38d1">
 <p>
 A function with <code>yield</code> creates an iterator automatically.
 State is preserved between calls. No class boilerplate needed.
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_a7b018486a7a40cf9acdff8964b8be5e>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_ae577880ecd742bdb67e993d4140aa31>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_a7b018486a7a40cf9acdff8964b8be5e=document.querySelector('button[name=btn_a7b018486a7a40cf9acdff8964b8be5e]');
-copyBtnbtn_a7b018486a7a40cf9acdff8964b8be5e.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`def countdown(start):\n    while start > 0:\n        yield start\n        start -= 1\n\nfor n in countdown(3):\n    print(n)   # 3, 2, 1\n\n# Generator expressions (lazy list comprehension)\nsquares = (x**2 for x in range(10))   # nothing computed yet\nnext(squares)   # 0 — computed on demand\n`);copyBtnbtn_a7b018486a7a40cf9acdff8964b8be5e.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_a7b018486a7a40cf9acdff8964b8be5e.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_ae577880ecd742bdb67e993d4140aa31=document.querySelector('button[name=btn_ae577880ecd742bdb67e993d4140aa31]');
+copyBtnbtn_ae577880ecd742bdb67e993d4140aa31.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`def countdown(start):\n    while start > 0:\n        yield start\n        start -= 1\n\nfor n in countdown(3):\n    print(n)   # 3, 2, 1\n\n# Generator expressions (lazy list comprehension)\nsquares = (x**2 for x in range(10))   # nothing computed yet\nnext(squares)   # 0 — computed on demand\n`);copyBtnbtn_ae577880ecd742bdb67e993d4140aa31.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_ae577880ecd742bdb67e993d4140aa31.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-python"><span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">def</span> <span style="color: var(--function-clr-name); background-color: var(--function-bg-name);">countdown</span>(start):
+<pre class="src src-python"><code><span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">def</span> <span style="color: var(--function-clr-name); background-color: var(--function-bg-name);">countdown</span>(start):
     <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">while</span> start <span style="color: #ffffff;">&gt;</span> 0:
         <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">yield</span> start
         <span style="color: var(--clr-variable); background-color: var(--bg-variable);">start</span> <span style="color: #ffffff;">-=</span> 1
@@ -1037,23 +1037,23 @@ let res = copyTextToClipboard(`def countdown(start):\n    while start > 0:\n    
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Generator expressions (lazy list comprehension)
 </span><span style="color: var(--clr-variable); background-color: var(--bg-variable);">squares</span> <span style="color: #ffffff;">=</span> (x<span style="color: #ffffff;">**</span>2 <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">for</span> x <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">in</span> <span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">range</span>(10))   <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">nothing computed yet
 </span><span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">next</span>(squares)   <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">0 &#8212; computed on demand</span>
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org5332115" class="outline-3">
-<h3 id="org5332115">Memory efficiency — infinite sequences</h3>
-<div class="outline-text-3" id="text-org5332115">
+<div id="outline-container-org80efb5d" class="outline-3">
+<h3 id="org80efb5d">Memory efficiency — infinite sequences</h3>
+<div class="outline-text-3" id="text-org80efb5d">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_504ec93c98734ffabcd2bb09fd812915>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_fb1363423c3048e5ba72b24056465988>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_504ec93c98734ffabcd2bb09fd812915=document.querySelector('button[name=btn_504ec93c98734ffabcd2bb09fd812915]');
-copyBtnbtn_504ec93c98734ffabcd2bb09fd812915.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`def integers_from(n):\n    while True:\n        yield n\n        n += 1\n\n# Generate as many as you need without storing them all\ngen = integers_from(0)\n[next(gen) for _ in range(5)]   # [0, 1, 2, 3, 4]\n\n# itertools for common patterns\nimport itertools\n\nitertools.count(0)             # 0, 1, 2, 3... (infinite)\nitertools.cycle([1, 2, 3])     # 1, 2, 3, 1, 2, 3... (infinite)\nitertools.islice(gen, 5)       # take first 5 from any iterator\nitertools.chain(a, b)          # concatenate two iterables lazily\n`);copyBtnbtn_504ec93c98734ffabcd2bb09fd812915.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_504ec93c98734ffabcd2bb09fd812915.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_fb1363423c3048e5ba72b24056465988=document.querySelector('button[name=btn_fb1363423c3048e5ba72b24056465988]');
+copyBtnbtn_fb1363423c3048e5ba72b24056465988.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`def integers_from(n):\n    while True:\n        yield n\n        n += 1\n\n# Generate as many as you need without storing them all\ngen = integers_from(0)\n[next(gen) for _ in range(5)]   # [0, 1, 2, 3, 4]\n\n# itertools for common patterns\nimport itertools\n\nitertools.count(0)             # 0, 1, 2, 3... (infinite)\nitertools.cycle([1, 2, 3])     # 1, 2, 3, 1, 2, 3... (infinite)\nitertools.islice(gen, 5)       # take first 5 from any iterator\nitertools.chain(a, b)          # concatenate two iterables lazily\n`);copyBtnbtn_fb1363423c3048e5ba72b24056465988.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_fb1363423c3048e5ba72b24056465988.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-python"><span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">def</span> <span style="color: var(--function-clr-name); background-color: var(--function-bg-name);">integers_from</span>(n):
+<pre class="src src-python"><code><span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">def</span> <span style="color: var(--function-clr-name); background-color: var(--function-bg-name);">integers_from</span>(n):
     <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">while</span> <span style="color: var(--clr-constant); background-color: var(--bg-constant);">True</span>:
         <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">yield</span> n
         <span style="color: var(--clr-variable); background-color: var(--bg-variable);">n</span> <span style="color: #ffffff;">+=</span> 1
@@ -1069,23 +1069,23 @@ itertools.count(0)             <span style="color: var(--clr-comment-delimiter);
 </span>itertools.cycle([1, 2, 3])     <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">1, 2, 3, 1, 2, 3... (infinite)
 </span>itertools.islice(gen, 5)       <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">take first 5 from any iterator
 </span>itertools.chain(a, b)          <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">concatenate two iterables lazily</span>
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-orge0d10ab" class="outline-3">
-<h3 id="orge0d10ab">Common iterator patterns</h3>
-<div class="outline-text-3" id="text-orge0d10ab">
+<div id="outline-container-org8742d0b" class="outline-3">
+<h3 id="org8742d0b">Common iterator patterns</h3>
+<div class="outline-text-3" id="text-org8742d0b">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_60ed13b9b0564c71a322393e68561deb>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_e5db3692126b40bb9a26e7442b260979>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_60ed13b9b0564c71a322393e68561deb=document.querySelector('button[name=btn_60ed13b9b0564c71a322393e68561deb]');
-copyBtnbtn_60ed13b9b0564c71a322393e68561deb.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# enumerate — index + value\nfor i, item in enumerate([\"a\", \"b\", \"c\"]):\n    print(i, item)   # 0 a, 1 b, 2 c\n\n# zip — parallel iteration\nfor a, b in zip([1, 2, 3], [\"x\", \"y\", \"z\"]):\n    print(a, b)   # 1 x, 2 y, 3 z\n\n# map/filter — lazy transformation\ndoubled = map(lambda x: x * 2, range(5))   # lazy\nevens   = filter(lambda x: x % 2 == 0, range(10))\n\n# Materialise when needed\nlist(doubled)   # [0, 2, 4, 6, 8]\n`);copyBtnbtn_60ed13b9b0564c71a322393e68561deb.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_60ed13b9b0564c71a322393e68561deb.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_e5db3692126b40bb9a26e7442b260979=document.querySelector('button[name=btn_e5db3692126b40bb9a26e7442b260979]');
+copyBtnbtn_e5db3692126b40bb9a26e7442b260979.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# enumerate — index + value\nfor i, item in enumerate([\"a\", \"b\", \"c\"]):\n    print(i, item)   # 0 a, 1 b, 2 c\n\n# zip — parallel iteration\nfor a, b in zip([1, 2, 3], [\"x\", \"y\", \"z\"]):\n    print(a, b)   # 1 x, 2 y, 3 z\n\n# map/filter — lazy transformation\ndoubled = map(lambda x: x * 2, range(5))   # lazy\nevens   = filter(lambda x: x % 2 == 0, range(10))\n\n# Materialise when needed\nlist(doubled)   # [0, 2, 4, 6, 8]\n`);copyBtnbtn_e5db3692126b40bb9a26e7442b260979.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_e5db3692126b40bb9a26e7442b260979.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-python"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">enumerate &#8212; index + value
+<pre class="src src-python"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">enumerate &#8212; index + value
 </span><span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">for</span> i, item <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">in</span> <span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">enumerate</span>([<span style="color: var(--clr-string); background-color: var(--bg-string);">"a"</span>, <span style="color: var(--clr-string); background-color: var(--bg-string);">"b"</span>, <span style="color: var(--clr-string); background-color: var(--bg-string);">"c"</span>]):
     <span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">print</span>(i, item)   <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">0 a, 1 b, 2 c
 </span>
@@ -1099,24 +1099,24 @@ let res = copyTextToClipboard(`# enumerate — index + value\nfor i, item in enu
 
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Materialise when needed
 </span><span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">list</span>(doubled)   <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">[0, 2, 4, 6, 8]</span>
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
 </div>
-<div id="outline-container-orgf5012c4" class="outline-2">
-<h2 id="orgf5012c4">JavaScript</h2>
-<div class="outline-text-2" id="text-orgf5012c4">
+<div id="outline-container-org3990d4a" class="outline-2">
+<h2 id="org3990d4a">JavaScript</h2>
+<div class="outline-text-2" id="text-org3990d4a">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>JAVASCRIPT</span><button class='copyBtn' name=btn_4503735c37e5496a8894625fcfac8efd>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>JAVASCRIPT</span><button class='copyBtn' name=btn_f9f72f9e34594f22855bea348ea6386d>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_4503735c37e5496a8894625fcfac8efd=document.querySelector('button[name=btn_4503735c37e5496a8894625fcfac8efd]');
-copyBtnbtn_4503735c37e5496a8894625fcfac8efd.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`// for...of uses the iterator protocol automatically\nconst arr = [\"apple\", \"banana\", \"cherry\"];\nfor (const item of arr) {\n    console.log(item);\n}\n\n// Manual use of the iterator protocol\nconst it = arr[Symbol.iterator]();\nit.next();   // {value: \"apple\", done: false}\nit.next();   // {value: \"banana\", done: false}\nit.next();   // {value: \"cherry\", done: false}\nit.next();   // {value: undefined, done: true}\n\n// Custom iterator\nfunction range(start, end) {\n    return {\n        [Symbol.iterator]() {\n            let current = start;\n            return {\n                next() {\n                    return current < end\n                        ? { value: current++, done: false }\n                        : { value: undefined, done: true };\n                }\n            };\n        }\n    };\n}\n\nfor (const n of range(1, 4)) console.log(n);   // 1, 2, 3\n\n// Generators in JS\nfunction* countdown(n) {\n    while (n > 0) yield n--;\n}\n\n[...countdown(3)]   // [3, 2, 1]\n`);copyBtnbtn_4503735c37e5496a8894625fcfac8efd.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_4503735c37e5496a8894625fcfac8efd.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_f9f72f9e34594f22855bea348ea6386d=document.querySelector('button[name=btn_f9f72f9e34594f22855bea348ea6386d]');
+copyBtnbtn_f9f72f9e34594f22855bea348ea6386d.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`// for...of uses the iterator protocol automatically\nconst arr = [\"apple\", \"banana\", \"cherry\"];\nfor (const item of arr) {\n    console.log(item);\n}\n\n// Manual use of the iterator protocol\nconst it = arr[Symbol.iterator]();\nit.next();   // {value: \"apple\", done: false}\nit.next();   // {value: \"banana\", done: false}\nit.next();   // {value: \"cherry\", done: false}\nit.next();   // {value: undefined, done: true}\n\n// Custom iterator\nfunction range(start, end) {\n    return {\n        [Symbol.iterator]() {\n            let current = start;\n            return {\n                next() {\n                    return current < end\n                        ? { value: current++, done: false }\n                        : { value: undefined, done: true };\n                }\n            };\n        }\n    };\n}\n\nfor (const n of range(1, 4)) console.log(n);   // 1, 2, 3\n\n// Generators in JS\nfunction* countdown(n) {\n    while (n > 0) yield n--;\n}\n\n[...countdown(3)]   // [3, 2, 1]\n`);copyBtnbtn_f9f72f9e34594f22855bea348ea6386d.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_f9f72f9e34594f22855bea348ea6386d.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-javascript"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);">// </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">for...of uses the iterator protocol automatically
+<pre class="src src-javascript"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);">// </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">for...of uses the iterator protocol automatically
 </span><span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">const</span> <span style="color: var(--clr-variable); background-color: var(--bg-variable);">arr</span> = [<span style="color: var(--clr-string); background-color: var(--bg-string);">"apple"</span>, <span style="color: var(--clr-string); background-color: var(--bg-string);">"banana"</span>, <span style="color: var(--clr-string); background-color: var(--bg-string);">"cherry"</span>];
 <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">for</span> (<span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">const</span> <span style="color: var(--clr-variable); background-color: var(--bg-variable);">item</span> <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">of</span> arr) {
     console.log(item);
@@ -1153,13 +1153,13 @@ it.next();   <span style="color: var(--clr-comment-delimiter); background-color:
 }
 
 [...countdown(3)]   <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);">// </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">[3, 2, 1]</span>
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org0329284" class="outline-2">
-<h2 id="org0329284">Tips</h2>
-<div class="outline-text-2" id="text-org0329284">
+<div id="outline-container-orgbe46404" class="outline-2">
+<h2 id="orgbe46404">Tips</h2>
+<div class="outline-text-2" id="text-orgbe46404">
 <ul class="org-ul">
 <li>Prefer generators over manual iterator classes in Python —
 they are shorter, clearer, and automatically handle

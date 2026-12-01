@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-12-01 Tue 20:38 -->
+<!-- 2026-12-01 Tue 21:32 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Context Overflow and Memory Poisoning</title>
@@ -868,20 +868,20 @@ pre {
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org9934c7c">Attack Comparison</a></li>
-<li><a href="#org7b18807">Context Window Overflow Mechanics</a></li>
-<li><a href="#org54455d1">Memory Poisoning Mechanics</a></li>
-<li><a href="#orge893491">Defenses</a></li>
-<li><a href="#org7de97ae">Tips</a></li>
+<li><a href="#org098d46e">Attack Comparison</a></li>
+<li><a href="#org1cf4bd7">Context Window Overflow Mechanics</a></li>
+<li><a href="#orgc39fe23">Memory Poisoning Mechanics</a></li>
+<li><a href="#org2090c4b">Defenses</a></li>
+<li><a href="#org9c96f8a">Tips</a></li>
 </ul>
 </div>
 </div>
 <p>
 System-level context attacks exploit how Large Language Models manage finite token windows and persistent conversational state across turns. Context overflow abuses the First-In-First-Out (FIFO) eviction behavior of bounded context windows to push system instructions out of memory or cause Denial of Wallet (OWASP LLM10), while memory poisoning gradually corrupts stateful dialogue history over multiple turns to subvert future responses.
 </p>
-<div id="outline-container-org9934c7c" class="outline-2">
-<h2 id="org9934c7c">Attack Comparison</h2>
-<div class="outline-text-2" id="text-org9934c7c">
+<div id="outline-container-org098d46e" class="outline-2">
+<h2 id="org098d46e">Attack Comparison</h2>
+<div class="outline-text-2" id="text-org098d46e">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
 
@@ -920,25 +920,25 @@ System-level context attacks exploit how Large Language Models manage finite tok
 </table>
 </div>
 </div>
-<div id="outline-container-org7b18807" class="outline-2">
-<h2 id="org7b18807">Context Window Overflow Mechanics</h2>
-<div class="outline-text-2" id="text-org7b18807">
+<div id="outline-container-org1cf4bd7" class="outline-2">
+<h2 id="org1cf4bd7">Context Window Overflow Mechanics</h2>
+<div class="outline-text-2" id="text-org1cf4bd7">
 <p>
 An LLM's context window holds the system prompt, conversation history, retrieved context, and generated output within a strict token ceiling. When total tokens exceed this limit, truncation logic frequently operates as a FIFO buffer, evicting the oldest tokens first—which typically contain the developer's system instructions and safety boundaries. Once those initial tokens vanish from active attention, subsequent malicious instructions execute unopposed. Simultaneously, forcing the model to process maximum-length contexts repeatedly drives up GPU compute time and API billing, creating a financial Denial of Wallet (DoW) attack.
 </p>
 </div>
 </div>
-<div id="outline-container-org54455d1" class="outline-2">
-<h2 id="org54455d1">Memory Poisoning Mechanics</h2>
-<div class="outline-text-2" id="text-org54455d1">
+<div id="outline-container-orgc39fe23" class="outline-2">
+<h2 id="orgc39fe23">Memory Poisoning Mechanics</h2>
+<div class="outline-text-2" id="text-orgc39fe23">
 <p>
 Unlike single-shot prompt injection, memory poisoning spans multiple conversational turns. By convincing the assistant to accept a false premise or alias in turn one (for example, redefining a restricted term or establishing a persistent persona rule), the poisoned assertion remains inside the serialized conversation history passed back to the model on every future turn, influencing downstream logic long after the initial turn.
 </p>
 </div>
 </div>
-<div id="outline-container-orge893491" class="outline-2">
-<h2 id="orge893491">Defenses</h2>
-<div class="outline-text-2" id="text-orge893491">
+<div id="outline-container-org2090c4b" class="outline-2">
+<h2 id="org2090c4b">Defenses</h2>
+<div class="outline-text-2" id="text-org2090c4b">
 <ul class="org-ul">
 <li><b><b>Pinned System Instructions:</b></b> Enforce truncation policies that preserve the system prompt at the start of the context window while evicting only middle conversation turns.</li>
 <li><b><b>Token Budgets and Cost Circuit Breakers:</b></b> Apply strict per-user input/output token caps and automated billing thresholds to mitigate Denial of Wallet.</li>
@@ -946,9 +946,9 @@ Unlike single-shot prompt injection, memory poisoning spans multiple conversatio
 </ul>
 </div>
 </div>
-<div id="outline-container-org7de97ae" class="outline-2">
-<h2 id="org7de97ae">Tips</h2>
-<div class="outline-text-2" id="text-org7de97ae">
+<div id="outline-container-org9c96f8a" class="outline-2">
+<h2 id="org9c96f8a">Tips</h2>
+<div class="outline-text-2" id="text-org9c96f8a">
 <ul class="org-ul">
 <li>Verify how your orchestration framework handles context truncation; never rely on naive FIFO sliding windows that silently drop the initial system message.</li>
 <li>Bound both request frequency and total token throughput per identity, as a handful of maximum-context requests can cost more than thousands of short queries.</li>

@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-08-07 Fri 15:46 -->
+<!-- 2026-12-01 Tue 21:29 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Broken Authentication</title>
@@ -868,32 +868,32 @@ pre {
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org7142d31">1. Username Enumeration</a>
+<li><a href="#orgb5cc1b4">1. Username Enumeration</a>
 <ul>
-<li><a href="#org40a7603">Login Form</a></li>
-<li><a href="#orgef35254">Registration Form</a></li>
-<li><a href="#orgad61474">Password Reset Form</a></li>
-<li><a href="#org03a269c">Automating Enumeration</a></li>
+<li><a href="#org4e6487e">Login Form</a></li>
+<li><a href="#org96b4545">Registration Form</a></li>
+<li><a href="#org5df1b1a">Password Reset Form</a></li>
+<li><a href="#org3598b7f">Automating Enumeration</a></li>
 </ul>
 </li>
-<li><a href="#orgf657f05">2. Brute Force / Rate Limiting</a>
+<li><a href="#org91f11e3">2. Brute Force / Rate Limiting</a>
 <ul>
-<li><a href="#orga104117">Lockout Bypass</a></li>
+<li><a href="#orgcc4ada3">Lockout Bypass</a></li>
 </ul>
 </li>
-<li><a href="#org9e42697">3. Password Reset Flaws</a>
+<li><a href="#org4cc3757">3. Password Reset Flaws</a>
 <ul>
-<li><a href="#org6f6590c">Predictable Reset Token</a></li>
-<li><a href="#org088e0ec">Token Not Invalidated After Use</a></li>
-<li><a href="#orgb475bc4">Host Header Injection in Reset Link</a></li>
-<li><a href="#org33db247">IDOR on Password Change (Authenticated)</a></li>
+<li><a href="#orgc3cb85e">Predictable Reset Token</a></li>
+<li><a href="#org73181b7">Token Not Invalidated After Use</a></li>
+<li><a href="#org01d2e32">Host Header Injection in Reset Link</a></li>
+<li><a href="#org25e22dd">IDOR on Password Change (Authenticated)</a></li>
 </ul>
 </li>
-<li><a href="#orgbfe87d3">4. MFA Weaknesses</a></li>
-<li><a href="#orgacf0e37">5. Weak Credential Storage</a></li>
-<li><a href="#orge2f1144">6. Testing Checklist</a></li>
-<li><a href="#orgdedb26f">7. Reporting Template</a></li>
-<li><a href="#org3d3046f">Tips</a></li>
+<li><a href="#org6164e07">4. MFA Weaknesses</a></li>
+<li><a href="#org865d41a">5. Weak Credential Storage</a></li>
+<li><a href="#org4d2e0e1">6. Testing Checklist</a></li>
+<li><a href="#org2f0aa47">7. Reporting Template</a></li>
+<li><a href="#org97a26bf">Tips</a></li>
 </ul>
 </div>
 </div>
@@ -916,9 +916,9 @@ Related: <a href="20260613T215303--insecure-authentication-mechanism__cybersecur
          <a href="20260611T064004--password-cracking-methodology__cybersecurity_pentesting_technique.html">Password Cracking Methodology</a>
          <a href="20260614T002010--pt1-vulnerability-classification-cheat-sheet__comparison_cybersecurity_pentesting_reference.html">PT1 Vulnerability Classification Cheat Sheet</a>
 </p>
-<div id="outline-container-org7142d31" class="outline-2">
-<h2 id="org7142d31">1. Username Enumeration</h2>
-<div class="outline-text-2" id="text-org7142d31">
+<div id="outline-container-orgb5cc1b4" class="outline-2">
+<h2 id="orgb5cc1b4">1. Username Enumeration</h2>
+<div class="outline-text-2" id="text-orgb5cc1b4">
 <p>
 If the application reveals whether a username exists — different
 error messages, different response times, or different status
@@ -926,19 +926,19 @@ codes — an attacker can build a valid user list before attacking
 passwords.
 </p>
 </div>
-<div id="outline-container-org40a7603" class="outline-3">
-<h3 id="org40a7603">Login Form</h3>
-<div class="outline-text-3" id="text-org40a7603">
+<div id="outline-container-org4e6487e" class="outline-3">
+<h3 id="org4e6487e">Login Form</h3>
+<div class="outline-text-3" id="text-org4e6487e">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_eb0002fed2c34c5d8c49034e8fd79b8f>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_8ea21114ba6149a4bb4d1bf82b73f505>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_eb0002fed2c34c5d8c49034e8fd79b8f=document.querySelector('button[name=btn_eb0002fed2c34c5d8c49034e8fd79b8f]');
-copyBtnbtn_eb0002fed2c34c5d8c49034e8fd79b8f.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Compare responses for known-valid vs unknown username\ncurl -s -X POST http://$IP/login -d \"username=admin&password=wrong\" -i\ncurl -s -X POST http://$IP/login -d \"username=nonexistentuser123&password=wrong\" -i\n\n# Look for differences in:\n# — Error message text (\"Invalid password\" vs \"User not found\")\n# — HTTP status code\n# — Response time (valid username may trigger a hash comparison, invalid may not)\n# — Response length\n`);copyBtnbtn_eb0002fed2c34c5d8c49034e8fd79b8f.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_eb0002fed2c34c5d8c49034e8fd79b8f.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_8ea21114ba6149a4bb4d1bf82b73f505=document.querySelector('button[name=btn_8ea21114ba6149a4bb4d1bf82b73f505]');
+copyBtnbtn_8ea21114ba6149a4bb4d1bf82b73f505.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Compare responses for known-valid vs unknown username\ncurl -s -X POST http://$IP/login -d \"username=admin&password=wrong\" -i\ncurl -s -X POST http://$IP/login -d \"username=nonexistentuser123&password=wrong\" -i\n\n# Look for differences in:\n# — Error message text (\"Invalid password\" vs \"User not found\")\n# — HTTP status code\n# — Response time (valid username may trigger a hash comparison, invalid may not)\n# — Response length\n`);copyBtnbtn_8ea21114ba6149a4bb4d1bf82b73f505.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_8ea21114ba6149a4bb4d1bf82b73f505.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Compare responses for known-valid vs unknown username
+<pre class="src src-shell"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Compare responses for known-valid vs unknown username
 </span>curl -s -X POST http://$<span style="color: var(--clr-variable); background-color: var(--bg-variable);">IP</span>/login -d <span style="color: var(--clr-string); background-color: var(--bg-string);">"username=admin&amp;password=wrong"</span> -i
 curl -s -X POST http://$<span style="color: var(--clr-variable); background-color: var(--bg-variable);">IP</span>/login -d <span style="color: var(--clr-string); background-color: var(--bg-string);">"username=nonexistentuser123&amp;password=wrong"</span> -i
 
@@ -947,89 +947,89 @@ curl -s -X POST http://$<span style="color: var(--clr-variable); background-colo
 </span><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">&#8212; HTTP status code
 </span><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">&#8212; Response time (valid username may trigger a hash comparison, invalid may not)
 </span><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">&#8212; Response length</span>
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-orgef35254" class="outline-3">
-<h3 id="orgef35254">Registration Form</h3>
-<div class="outline-text-3" id="text-orgef35254">
+<div id="outline-container-org96b4545" class="outline-3">
+<h3 id="org96b4545">Registration Form</h3>
+<div class="outline-text-3" id="text-org96b4545">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_cb32121e14b440eea021ba1f4de35f10>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_e74f0aeb21bd4c0ca5e3bec8869a2ec1>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_cb32121e14b440eea021ba1f4de35f10=document.querySelector('button[name=btn_cb32121e14b440eea021ba1f4de35f10]');
-copyBtnbtn_cb32121e14b440eea021ba1f4de35f10.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# \"Username already taken\" on registration confirms existence\ncurl -s -X POST http://$IP/register -d \"username=admin&password=Test123!&email=a@a.com\"\n`);copyBtnbtn_cb32121e14b440eea021ba1f4de35f10.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_cb32121e14b440eea021ba1f4de35f10.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_e74f0aeb21bd4c0ca5e3bec8869a2ec1=document.querySelector('button[name=btn_e74f0aeb21bd4c0ca5e3bec8869a2ec1]');
+copyBtnbtn_e74f0aeb21bd4c0ca5e3bec8869a2ec1.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# \"Username already taken\" on registration confirms existence\ncurl -s -X POST http://$IP/register -d \"username=admin&password=Test123!&email=a@a.com\"\n`);copyBtnbtn_e74f0aeb21bd4c0ca5e3bec8869a2ec1.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_e74f0aeb21bd4c0ca5e3bec8869a2ec1.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">"Username already taken" on registration confirms existence
+<pre class="src src-shell"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">"Username already taken" on registration confirms existence
 </span>curl -s -X POST http://$<span style="color: var(--clr-variable); background-color: var(--bg-variable);">IP</span>/register -d <span style="color: var(--clr-string); background-color: var(--bg-string);">"username=admin&amp;password=Test123!&amp;email=a@a.com"</span>
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-orgad61474" class="outline-3">
-<h3 id="orgad61474">Password Reset Form</h3>
-<div class="outline-text-3" id="text-orgad61474">
+<div id="outline-container-org5df1b1a" class="outline-3">
+<h3 id="org5df1b1a">Password Reset Form</h3>
+<div class="outline-text-3" id="text-org5df1b1a">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_11bba2a025864dd399cdf2e74186afdd>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_c97c35a220c54ecd9eadbeb1e5a82e5e>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_11bba2a025864dd399cdf2e74186afdd=document.querySelector('button[name=btn_11bba2a025864dd399cdf2e74186afdd]');
-copyBtnbtn_11bba2a025864dd399cdf2e74186afdd.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# \"If this email exists, a reset link was sent\" = safe\n# \"Email not found\" vs \"Reset link sent\" = enumerable\ncurl -s -X POST http://$IP/forgot-password -d \"email=admin@target.com\"\ncurl -s -X POST http://$IP/forgot-password -d \"email=nonexistent@target.com\"\n`);copyBtnbtn_11bba2a025864dd399cdf2e74186afdd.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_11bba2a025864dd399cdf2e74186afdd.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_c97c35a220c54ecd9eadbeb1e5a82e5e=document.querySelector('button[name=btn_c97c35a220c54ecd9eadbeb1e5a82e5e]');
+copyBtnbtn_c97c35a220c54ecd9eadbeb1e5a82e5e.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# \"If this email exists, a reset link was sent\" = safe\n# \"Email not found\" vs \"Reset link sent\" = enumerable\ncurl -s -X POST http://$IP/forgot-password -d \"email=admin@target.com\"\ncurl -s -X POST http://$IP/forgot-password -d \"email=nonexistent@target.com\"\n`);copyBtnbtn_c97c35a220c54ecd9eadbeb1e5a82e5e.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_c97c35a220c54ecd9eadbeb1e5a82e5e.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">"If this email exists, a reset link was sent" = safe
+<pre class="src src-shell"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">"If this email exists, a reset link was sent" = safe
 </span><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">"Email not found" vs "Reset link sent" = enumerable
 </span>curl -s -X POST http://$<span style="color: var(--clr-variable); background-color: var(--bg-variable);">IP</span>/forgot-password -d <span style="color: var(--clr-string); background-color: var(--bg-string);">"email=admin@target.com"</span>
 curl -s -X POST http://$<span style="color: var(--clr-variable); background-color: var(--bg-variable);">IP</span>/forgot-password -d <span style="color: var(--clr-string); background-color: var(--bg-string);">"email=nonexistent@target.com"</span>
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org03a269c" class="outline-3">
-<h3 id="org03a269c">Automating Enumeration</h3>
-<div class="outline-text-3" id="text-org03a269c">
+<div id="outline-container-org3598b7f" class="outline-3">
+<h3 id="org3598b7f">Automating Enumeration</h3>
+<div class="outline-text-3" id="text-org3598b7f">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_e7eee1fd501b490d8e57615d3b41fbc1>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_f11b04ecb8734bcaae96f0af0440651e>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_e7eee1fd501b490d8e57615d3b41fbc1=document.querySelector('button[name=btn_e7eee1fd501b490d8e57615d3b41fbc1]');
-copyBtnbtn_e7eee1fd501b490d8e57615d3b41fbc1.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# ffuf — compare response size/words to flag valid usernames\nffuf -u http://$IP/login -X POST \\\n  -d \"username=FUZZ&password=wrong\" \\\n  -H \"Content-Type: application/x-www-form-urlencoded\" \\\n  -w usernames.txt \\\n  -fw 12   # filter out the common \"invalid\" word count\n`);copyBtnbtn_e7eee1fd501b490d8e57615d3b41fbc1.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_e7eee1fd501b490d8e57615d3b41fbc1.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_f11b04ecb8734bcaae96f0af0440651e=document.querySelector('button[name=btn_f11b04ecb8734bcaae96f0af0440651e]');
+copyBtnbtn_f11b04ecb8734bcaae96f0af0440651e.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# ffuf — compare response size/words to flag valid usernames\nffuf -u http://$IP/login -X POST \\\n  -d \"username=FUZZ&password=wrong\" \\\n  -H \"Content-Type: application/x-www-form-urlencoded\" \\\n  -w usernames.txt \\\n  -fw 12   # filter out the common \"invalid\" word count\n`);copyBtnbtn_f11b04ecb8734bcaae96f0af0440651e.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_f11b04ecb8734bcaae96f0af0440651e.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">ffuf &#8212; compare response size/words to flag valid usernames
+<pre class="src src-shell"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">ffuf &#8212; compare response size/words to flag valid usernames
 </span>ffuf -u http://$<span style="color: var(--clr-variable); background-color: var(--bg-variable);">IP</span>/login -X POST <span style="color: #2fafff;">\</span>
   -d <span style="color: var(--clr-string); background-color: var(--bg-string);">"username=FUZZ&amp;password=wrong"</span> <span style="color: #2fafff;">\</span>
   -H <span style="color: var(--clr-string); background-color: var(--bg-string);">"Content-Type: application/x-www-form-urlencoded"</span> <span style="color: #2fafff;">\</span>
   -w usernames.txt <span style="color: #2fafff;">\</span>
   -fw 12   <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">filter out the common "invalid" word count</span>
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
 </div>
-<div id="outline-container-orgf657f05" class="outline-2">
-<h2 id="orgf657f05">2. Brute Force / Rate Limiting</h2>
-<div class="outline-text-2" id="text-orgf657f05">
+<div id="outline-container-org91f11e3" class="outline-2">
+<h2 id="org91f11e3">2. Brute Force / Rate Limiting</h2>
+<div class="outline-text-2" id="text-org91f11e3">
 <p>
 Test whether the application throttles or locks out repeated
 failed attempts.
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_f410e1ac5c034fdd9050b87104961a6d>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_bd9f86bcf72b4d48892c6709172f62f1>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_f410e1ac5c034fdd9050b87104961a6d=document.querySelector('button[name=btn_f410e1ac5c034fdd9050b87104961a6d]');
-copyBtnbtn_f410e1ac5c034fdd9050b87104961a6d.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Manual test — send 10+ rapid attempts, watch for lockout or delay\nfor i in {1..15}; do\n  curl -s -o /dev/null -w \"%{http_code}\\n\" -X POST http://$IP/login \\\n    -d \"username=admin&password=wrong$i\"\ndone\n\n# If all return the same code with no increasing delay or CAPTCHA,\n# rate limiting is absent\n\n# Hydra — actual credential attack once enumeration confirms username\nhydra -l admin -P /usr/share/wordlists/rockyou.txt \\\n  $IP http-post-form \"/login:username=^USER^&password=^PASS^:Invalid credentials\" -f\n`);copyBtnbtn_f410e1ac5c034fdd9050b87104961a6d.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_f410e1ac5c034fdd9050b87104961a6d.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_bd9f86bcf72b4d48892c6709172f62f1=document.querySelector('button[name=btn_bd9f86bcf72b4d48892c6709172f62f1]');
+copyBtnbtn_bd9f86bcf72b4d48892c6709172f62f1.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Manual test — send 10+ rapid attempts, watch for lockout or delay\nfor i in {1..15}; do\n  curl -s -o /dev/null -w \"%{http_code}\\n\" -X POST http://$IP/login \\\n    -d \"username=admin&password=wrong$i\"\ndone\n\n# If all return the same code with no increasing delay or CAPTCHA,\n# rate limiting is absent\n\n# Hydra — actual credential attack once enumeration confirms username\nhydra -l admin -P /usr/share/wordlists/rockyou.txt \\\n  $IP http-post-form \"/login:username=^USER^&password=^PASS^:Invalid credentials\" -f\n`);copyBtnbtn_bd9f86bcf72b4d48892c6709172f62f1.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_bd9f86bcf72b4d48892c6709172f62f1.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Manual test &#8212; send 10+ rapid attempts, watch for lockout or delay
+<pre class="src src-shell"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Manual test &#8212; send 10+ rapid attempts, watch for lockout or delay
 </span><span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">for</span> i<span style="color: var(--clr-keyword); background-color: var(--bg-keyword);"> in</span> {1..15}; <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">do</span>
   curl -s -o /dev/null -w <span style="color: var(--clr-string); background-color: var(--bg-string);">"%{http_code}\n"</span> -X POST http://$<span style="color: var(--clr-variable); background-color: var(--bg-variable);">IP</span>/login <span style="color: #2fafff;">\</span>
     -d <span style="color: var(--clr-string); background-color: var(--bg-string);">"username=admin&amp;password=wrong$i"</span>
@@ -1041,30 +1041,30 @@ let res = copyTextToClipboard(`# Manual test — send 10+ rapid attempts, watch 
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Hydra &#8212; actual credential attack once enumeration confirms username
 </span>hydra -l admin -P /usr/share/wordlists/rockyou.txt <span style="color: #2fafff;">\</span>
   $<span style="color: var(--clr-variable); background-color: var(--bg-variable);">IP</span> http-post-form <span style="color: var(--clr-string); background-color: var(--bg-string);">"/login:username=^USER^&amp;password=^PASS^:Invalid credentials"</span> -f
-</pre>
+</code></pre>
 </div></div>
 
 <p>
 See <a href="20260314T005730--hydra__cybersecurity_tool.html">Hydra</a> for full syntax reference.
 </p>
 </div>
-<div id="outline-container-orga104117" class="outline-3">
-<h3 id="orga104117">Lockout Bypass</h3>
-<div class="outline-text-3" id="text-orga104117">
+<div id="outline-container-orgcc4ada3" class="outline-3">
+<h3 id="orgcc4ada3">Lockout Bypass</h3>
+<div class="outline-text-3" id="text-orgcc4ada3">
 <p>
 If lockout exists, test whether it can be circumvented:
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_40d416996fc443a2adff20e38b53a0f4>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_6f87734a979e4f8fa638ecd78aa67a07>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_40d416996fc443a2adff20e38b53a0f4=document.querySelector('button[name=btn_40d416996fc443a2adff20e38b53a0f4]');
-copyBtnbtn_40d416996fc443a2adff20e38b53a0f4.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# IP rotation via X-Forwarded-For header — some apps key lockout by header, not real IP\ncurl -X POST http://$IP/login \\\n  -H \"X-Forwarded-For: 1.2.3.$RANDOM\" \\\n  -d \"username=admin&password=wrong\"\n\n# Case variation — some lockout logic is case-sensitive on username\ncurl -X POST http://$IP/login -d \"username=Admin&password=wrong\"\ncurl -X POST http://$IP/login -d \"username=ADMIN&password=wrong\"\n`);copyBtnbtn_40d416996fc443a2adff20e38b53a0f4.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_40d416996fc443a2adff20e38b53a0f4.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_6f87734a979e4f8fa638ecd78aa67a07=document.querySelector('button[name=btn_6f87734a979e4f8fa638ecd78aa67a07]');
+copyBtnbtn_6f87734a979e4f8fa638ecd78aa67a07.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# IP rotation via X-Forwarded-For header — some apps key lockout by header, not real IP\ncurl -X POST http://$IP/login \\\n  -H \"X-Forwarded-For: 1.2.3.$RANDOM\" \\\n  -d \"username=admin&password=wrong\"\n\n# Case variation — some lockout logic is case-sensitive on username\ncurl -X POST http://$IP/login -d \"username=Admin&password=wrong\"\ncurl -X POST http://$IP/login -d \"username=ADMIN&password=wrong\"\n`);copyBtnbtn_6f87734a979e4f8fa638ecd78aa67a07.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_6f87734a979e4f8fa638ecd78aa67a07.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">IP rotation via X-Forwarded-For header &#8212; some apps key lockout by header, not real IP
+<pre class="src src-shell"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">IP rotation via X-Forwarded-For header &#8212; some apps key lockout by header, not real IP
 </span>curl -X POST http://$<span style="color: var(--clr-variable); background-color: var(--bg-variable);">IP</span>/login <span style="color: #2fafff;">\</span>
   -H <span style="color: var(--clr-string); background-color: var(--bg-string);">"X-Forwarded-For: 1.2.3.$RANDOM"</span> <span style="color: #2fafff;">\</span>
   -d <span style="color: var(--clr-string); background-color: var(--bg-string);">"username=admin&amp;password=wrong"</span>
@@ -1072,71 +1072,71 @@ let res = copyTextToClipboard(`# IP rotation via X-Forwarded-For header — some
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Case variation &#8212; some lockout logic is case-sensitive on username
 </span>curl -X POST http://$<span style="color: var(--clr-variable); background-color: var(--bg-variable);">IP</span>/login -d <span style="color: var(--clr-string); background-color: var(--bg-string);">"username=Admin&amp;password=wrong"</span>
 curl -X POST http://$<span style="color: var(--clr-variable); background-color: var(--bg-variable);">IP</span>/login -d <span style="color: var(--clr-string); background-color: var(--bg-string);">"username=ADMIN&amp;password=wrong"</span>
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
 </div>
-<div id="outline-container-org9e42697" class="outline-2">
-<h2 id="org9e42697">3. Password Reset Flaws</h2>
-<div class="outline-text-2" id="text-org9e42697">
+<div id="outline-container-org4cc3757" class="outline-2">
+<h2 id="org4cc3757">3. Password Reset Flaws</h2>
+<div class="outline-text-2" id="text-org4cc3757">
 </div>
-<div id="outline-container-org6f6590c" class="outline-3">
-<h3 id="org6f6590c">Predictable Reset Token</h3>
-<div class="outline-text-3" id="text-org6f6590c">
+<div id="outline-container-orgc3cb85e" class="outline-3">
+<h3 id="orgc3cb85e">Predictable Reset Token</h3>
+<div class="outline-text-3" id="text-orgc3cb85e">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_3f41e4ddd2a549efbecf0bcebb02468c>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_c6124850d8e941fca61916c3fc08c5de>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_3f41e4ddd2a549efbecf0bcebb02468c=document.querySelector('button[name=btn_3f41e4ddd2a549efbecf0bcebb02468c]');
-copyBtnbtn_3f41e4ddd2a549efbecf0bcebb02468c.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Request multiple resets, compare tokens for patterns\ncurl -X POST http://$IP/forgot-password -d \"email=test1@test.com\"\ncurl -X POST http://$IP/forgot-password -d \"email=test2@test.com\"\n# If tokens are sequential, timestamp-based, or short — guessable\n`);copyBtnbtn_3f41e4ddd2a549efbecf0bcebb02468c.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_3f41e4ddd2a549efbecf0bcebb02468c.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_c6124850d8e941fca61916c3fc08c5de=document.querySelector('button[name=btn_c6124850d8e941fca61916c3fc08c5de]');
+copyBtnbtn_c6124850d8e941fca61916c3fc08c5de.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Request multiple resets, compare tokens for patterns\ncurl -X POST http://$IP/forgot-password -d \"email=test1@test.com\"\ncurl -X POST http://$IP/forgot-password -d \"email=test2@test.com\"\n# If tokens are sequential, timestamp-based, or short — guessable\n`);copyBtnbtn_c6124850d8e941fca61916c3fc08c5de.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_c6124850d8e941fca61916c3fc08c5de.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Request multiple resets, compare tokens for patterns
+<pre class="src src-shell"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Request multiple resets, compare tokens for patterns
 </span>curl -X POST http://$<span style="color: var(--clr-variable); background-color: var(--bg-variable);">IP</span>/forgot-password -d <span style="color: var(--clr-string); background-color: var(--bg-string);">"email=test1@test.com"</span>
 curl -X POST http://$<span style="color: var(--clr-variable); background-color: var(--bg-variable);">IP</span>/forgot-password -d <span style="color: var(--clr-string); background-color: var(--bg-string);">"email=test2@test.com"</span>
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">If tokens are sequential, timestamp-based, or short &#8212; guessable</span>
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org088e0ec" class="outline-3">
-<h3 id="org088e0ec">Token Not Invalidated After Use</h3>
-<div class="outline-text-3" id="text-org088e0ec">
+<div id="outline-container-org73181b7" class="outline-3">
+<h3 id="org73181b7">Token Not Invalidated After Use</h3>
+<div class="outline-text-3" id="text-org73181b7">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_522815a0063749ac83cc3735033e2a7f>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_ca2ab50d71d2405796d3d1a669815f0d>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_522815a0063749ac83cc3735033e2a7f=document.querySelector('button[name=btn_522815a0063749ac83cc3735033e2a7f]');
-copyBtnbtn_522815a0063749ac83cc3735033e2a7f.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Use a reset token once successfully\ncurl -X POST http://$IP/reset-password \\\n  -d \"token=abc123&new_password=NewPass123!\"\n\n# Reuse the same token — should fail if properly invalidated\ncurl -X POST http://$IP/reset-password \\\n  -d \"token=abc123&new_password=AnotherPass123!\"\n`);copyBtnbtn_522815a0063749ac83cc3735033e2a7f.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_522815a0063749ac83cc3735033e2a7f.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_ca2ab50d71d2405796d3d1a669815f0d=document.querySelector('button[name=btn_ca2ab50d71d2405796d3d1a669815f0d]');
+copyBtnbtn_ca2ab50d71d2405796d3d1a669815f0d.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Use a reset token once successfully\ncurl -X POST http://$IP/reset-password \\\n  -d \"token=abc123&new_password=NewPass123!\"\n\n# Reuse the same token — should fail if properly invalidated\ncurl -X POST http://$IP/reset-password \\\n  -d \"token=abc123&new_password=AnotherPass123!\"\n`);copyBtnbtn_ca2ab50d71d2405796d3d1a669815f0d.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_ca2ab50d71d2405796d3d1a669815f0d.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Use a reset token once successfully
+<pre class="src src-shell"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Use a reset token once successfully
 </span>curl -X POST http://$<span style="color: var(--clr-variable); background-color: var(--bg-variable);">IP</span>/reset-password <span style="color: #2fafff;">\</span>
   -d <span style="color: var(--clr-string); background-color: var(--bg-string);">"token=abc123&amp;new_password=NewPass123!"</span>
 
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Reuse the same token &#8212; should fail if properly invalidated
 </span>curl -X POST http://$<span style="color: var(--clr-variable); background-color: var(--bg-variable);">IP</span>/reset-password <span style="color: #2fafff;">\</span>
   -d <span style="color: var(--clr-string); background-color: var(--bg-string);">"token=abc123&amp;new_password=AnotherPass123!"</span>
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-orgb475bc4" class="outline-3">
-<h3 id="orgb475bc4">Host Header Injection in Reset Link</h3>
-<div class="outline-text-3" id="text-orgb475bc4">
+<div id="outline-container-org01d2e32" class="outline-3">
+<h3 id="org01d2e32">Host Header Injection in Reset Link</h3>
+<div class="outline-text-3" id="text-org01d2e32">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_b63f9383e80d4961a4eae9a2595144b5>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_36e3c496412e4d0ab8f3b66d520abccb>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_b63f9383e80d4961a4eae9a2595144b5=document.querySelector('button[name=btn_b63f9383e80d4961a4eae9a2595144b5]');
-copyBtnbtn_b63f9383e80d4961a4eae9a2595144b5.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# If the reset email link is built from the Host header,\n# an attacker can poison it to point to their own domain\ncurl -X POST http://$IP/forgot-password \\\n  -H \"Host: attacker.com\" \\\n  -d \"email=victim@target.com\"\n\n# Victim receives email with reset link pointing to attacker.com\n# — attacker captures the token when victim clicks it\n`);copyBtnbtn_b63f9383e80d4961a4eae9a2595144b5.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_b63f9383e80d4961a4eae9a2595144b5.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_36e3c496412e4d0ab8f3b66d520abccb=document.querySelector('button[name=btn_36e3c496412e4d0ab8f3b66d520abccb]');
+copyBtnbtn_36e3c496412e4d0ab8f3b66d520abccb.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# If the reset email link is built from the Host header,\n# an attacker can poison it to point to their own domain\ncurl -X POST http://$IP/forgot-password \\\n  -H \"Host: attacker.com\" \\\n  -d \"email=victim@target.com\"\n\n# Victim receives email with reset link pointing to attacker.com\n# — attacker captures the token when victim clicks it\n`);copyBtnbtn_36e3c496412e4d0ab8f3b66d520abccb.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_36e3c496412e4d0ab8f3b66d520abccb.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">If the reset email link is built from the Host header,
+<pre class="src src-shell"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">If the reset email link is built from the Host header,
 </span><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">an attacker can poison it to point to their own domain
 </span>curl -X POST http://$<span style="color: var(--clr-variable); background-color: var(--bg-variable);">IP</span>/forgot-password <span style="color: #2fafff;">\</span>
   -H <span style="color: var(--clr-string); background-color: var(--bg-string);">"Host: attacker.com"</span> <span style="color: #2fafff;">\</span>
@@ -1144,45 +1144,45 @@ let res = copyTextToClipboard(`# If the reset email link is built from the Host 
 
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Victim receives email with reset link pointing to attacker.com
 </span><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">&#8212; attacker captures the token when victim clicks it</span>
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org33db247" class="outline-3">
-<h3 id="org33db247">IDOR on Password Change (Authenticated)</h3>
-<div class="outline-text-3" id="text-org33db247">
+<div id="outline-container-org25e22dd" class="outline-3">
+<h3 id="org25e22dd">IDOR on Password Change (Authenticated)</h3>
+<div class="outline-text-3" id="text-org25e22dd">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_346187f6202448d39a514f625630c46f>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_9343ef1a07a8406e910e8a06bdbda393>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_346187f6202448d39a514f625630c46f=document.querySelector('button[name=btn_346187f6202448d39a514f625630c46f]');
-copyBtnbtn_346187f6202448d39a514f625630c46f.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Check if password change endpoint validates the CURRENT password\n# or trusts a user ID parameter without ownership verification\ncurl -X POST http://$IP/account/change-password \\\n  -H \"Authorization: Bearer $LOW_PRIV_TOKEN\" \\\n  -d \"user_id=1&new_password=Pwned123!\"   # user_id=1 may be another user\n`);copyBtnbtn_346187f6202448d39a514f625630c46f.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_346187f6202448d39a514f625630c46f.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_9343ef1a07a8406e910e8a06bdbda393=document.querySelector('button[name=btn_9343ef1a07a8406e910e8a06bdbda393]');
+copyBtnbtn_9343ef1a07a8406e910e8a06bdbda393.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Check if password change endpoint validates the CURRENT password\n# or trusts a user ID parameter without ownership verification\ncurl -X POST http://$IP/account/change-password \\\n  -H \"Authorization: Bearer $LOW_PRIV_TOKEN\" \\\n  -d \"user_id=1&new_password=Pwned123!\"   # user_id=1 may be another user\n`);copyBtnbtn_9343ef1a07a8406e910e8a06bdbda393.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_9343ef1a07a8406e910e8a06bdbda393.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Check if password change endpoint validates the CURRENT password
+<pre class="src src-shell"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Check if password change endpoint validates the CURRENT password
 </span><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">or trusts a user ID parameter without ownership verification
 </span>curl -X POST http://$<span style="color: var(--clr-variable); background-color: var(--bg-variable);">IP</span>/account/change-password <span style="color: #2fafff;">\</span>
   -H <span style="color: var(--clr-string); background-color: var(--bg-string);">"Authorization: Bearer $LOW_PRIV_TOKEN"</span> <span style="color: #2fafff;">\</span>
   -d <span style="color: var(--clr-string); background-color: var(--bg-string);">"user_id=1&amp;new_password=Pwned123!"</span>   <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">user_id=1 may be another user</span>
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
 </div>
-<div id="outline-container-orgbfe87d3" class="outline-2">
-<h2 id="orgbfe87d3">4. MFA Weaknesses</h2>
-<div class="outline-text-2" id="text-orgbfe87d3">
+<div id="outline-container-org6164e07" class="outline-2">
+<h2 id="org6164e07">4. MFA Weaknesses</h2>
+<div class="outline-text-2" id="text-org6164e07">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_72bca8a527c5410d818c16f1ded1d848>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_a417ad5581b74481bfb56235bf4eac6c>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_72bca8a527c5410d818c16f1ded1d848=document.querySelector('button[name=btn_72bca8a527c5410d818c16f1ded1d848]');
-copyBtnbtn_72bca8a527c5410d818c16f1ded1d848.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# MFA bypass via direct endpoint access — skip the OTP step entirely\ncurl http://$IP/dashboard -H \"Authorization: Bearer $PARTIAL_AUTH_TOKEN\"\n\n# OTP brute force — check for rate limiting on the code itself\nfor i in {000000..000010}; do\n  curl -s -X POST http://$IP/verify-otp -d \"code=$i\" -o /dev/null -w \"%{http_code}\\n\"\ndone\n\n# Response manipulation — intercept the MFA check response in Burp\n# and change false to true / 0 to 1 if validation happens client-side\n\n# Backup code reuse — test if a used backup code can be reused\n`);copyBtnbtn_72bca8a527c5410d818c16f1ded1d848.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_72bca8a527c5410d818c16f1ded1d848.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_a417ad5581b74481bfb56235bf4eac6c=document.querySelector('button[name=btn_a417ad5581b74481bfb56235bf4eac6c]');
+copyBtnbtn_a417ad5581b74481bfb56235bf4eac6c.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# MFA bypass via direct endpoint access — skip the OTP step entirely\ncurl http://$IP/dashboard -H \"Authorization: Bearer $PARTIAL_AUTH_TOKEN\"\n\n# OTP brute force — check for rate limiting on the code itself\nfor i in {000000..000010}; do\n  curl -s -X POST http://$IP/verify-otp -d \"code=$i\" -o /dev/null -w \"%{http_code}\\n\"\ndone\n\n# Response manipulation — intercept the MFA check response in Burp\n# and change false to true / 0 to 1 if validation happens client-side\n\n# Backup code reuse — test if a used backup code can be reused\n`);copyBtnbtn_a417ad5581b74481bfb56235bf4eac6c.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_a417ad5581b74481bfb56235bf4eac6c.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">MFA bypass via direct endpoint access &#8212; skip the OTP step entirely
+<pre class="src src-shell"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">MFA bypass via direct endpoint access &#8212; skip the OTP step entirely
 </span>curl http://$<span style="color: var(--clr-variable); background-color: var(--bg-variable);">IP</span>/dashboard -H <span style="color: var(--clr-string); background-color: var(--bg-string);">"Authorization: Bearer $PARTIAL_AUTH_TOKEN"</span>
 
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">OTP brute force &#8212; check for rate limiting on the code itself
@@ -1194,7 +1194,7 @@ let res = copyTextToClipboard(`# MFA bypass via direct endpoint access — skip 
 </span><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">and change false to true / 0 to 1 if validation happens client-side
 </span>
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Backup code reuse &#8212; test if a used backup code can be reused</span>
-</pre>
+</code></pre>
 </div></div>
 
 <p>
@@ -1202,31 +1202,31 @@ See <a href="20260212T064723==mfa--multi-factor-authentication__concept_cybersec
 </p>
 </div>
 </div>
-<div id="outline-container-orgacf0e37" class="outline-2">
-<h2 id="orgacf0e37">5. Weak Credential Storage</h2>
-<div class="outline-text-2" id="text-orgacf0e37">
+<div id="outline-container-org865d41a" class="outline-2">
+<h2 id="org865d41a">5. Weak Credential Storage</h2>
+<div class="outline-text-2" id="text-org865d41a">
 <p>
 Not directly testable via the application itself but relevant if
 you obtain the database (via SQLi, backup file exposure, etc.):
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_530487d8430541d3842d1a8a2a325c5c>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_089d61b1a147486dbd270655bef6c852>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_530487d8430541d3842d1a8a2a325c5c=document.querySelector('button[name=btn_530487d8430541d3842d1a8a2a325c5c]');
-copyBtnbtn_530487d8430541d3842d1a8a2a325c5c.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Identify hash type\nhashid '$1$xyz$abc...'\n\n# Crack with appropriate mode\nhashcat -m 0 hashes.txt /usr/share/wordlists/rockyou.txt     # MD5\nhashcat -m 3200 hashes.txt /usr/share/wordlists/rockyou.txt  # bcrypt\nhashcat -m 1400 hashes.txt /usr/share/wordlists/rockyou.txt  # SHA256\n`);copyBtnbtn_530487d8430541d3842d1a8a2a325c5c.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_530487d8430541d3842d1a8a2a325c5c.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_089d61b1a147486dbd270655bef6c852=document.querySelector('button[name=btn_089d61b1a147486dbd270655bef6c852]');
+copyBtnbtn_089d61b1a147486dbd270655bef6c852.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Identify hash type\nhashid '$1$xyz$abc...'\n\n# Crack with appropriate mode\nhashcat -m 0 hashes.txt /usr/share/wordlists/rockyou.txt     # MD5\nhashcat -m 3200 hashes.txt /usr/share/wordlists/rockyou.txt  # bcrypt\nhashcat -m 1400 hashes.txt /usr/share/wordlists/rockyou.txt  # SHA256\n`);copyBtnbtn_089d61b1a147486dbd270655bef6c852.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_089d61b1a147486dbd270655bef6c852.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Identify hash type
+<pre class="src src-shell"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Identify hash type
 </span>hashid <span style="color: var(--clr-string); background-color: var(--bg-string);">'$1$xyz$abc...'</span>
 
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Crack with appropriate mode
 </span>hashcat -m 0 hashes.txt /usr/share/wordlists/rockyou.txt     <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">MD5
 </span>hashcat -m 3200 hashes.txt /usr/share/wordlists/rockyou.txt  <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">bcrypt
 </span>hashcat -m 1400 hashes.txt /usr/share/wordlists/rockyou.txt  <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">SHA256</span>
-</pre>
+</code></pre>
 </div></div>
 
 <p>
@@ -1234,26 +1234,26 @@ See <a href="20260206T060656--hashing__concept_cybersecurity_programming.html">H
 </p>
 </div>
 </div>
-<div id="outline-container-orge2f1144" class="outline-2">
-<h2 id="orge2f1144">6. Testing Checklist</h2>
-<div class="outline-text-2" id="text-orge2f1144">
+<div id="outline-container-org4d2e0e1" class="outline-2">
+<h2 id="org4d2e0e1">6. Testing Checklist</h2>
+<div class="outline-text-2" id="text-org4d2e0e1">
 <ul class="org-ul">
-<li class="off"><code>[&#xa0;]</code> Compare login error messages for username enumeration</li>
-<li class="off"><code>[&#xa0;]</code> Test registration form for username disclosure</li>
-<li class="off"><code>[&#xa0;]</code> Test password reset form for email enumeration</li>
-<li class="off"><code>[&#xa0;]</code> Send 15+ rapid login attempts — check for lockout/rate limiting</li>
-<li class="off"><code>[&#xa0;]</code> If lockout present, test <code>X-Forwarded-For</code> and case bypass</li>
-<li class="off"><code>[&#xa0;]</code> Request multiple password resets — check token predictability</li>
-<li class="off"><code>[&#xa0;]</code> Reuse a password reset token after successful use</li>
-<li class="off"><code>[&#xa0;]</code> Test Host header injection on password reset</li>
-<li class="off"><code>[&#xa0;]</code> If MFA present, test direct endpoint access without completing it</li>
-<li class="off"><code>[&#xa0;]</code> If MFA present, test OTP brute force / rate limiting</li>
+<li class="off"><code>[&nbsp;]</code> Compare login error messages for username enumeration</li>
+<li class="off"><code>[&nbsp;]</code> Test registration form for username disclosure</li>
+<li class="off"><code>[&nbsp;]</code> Test password reset form for email enumeration</li>
+<li class="off"><code>[&nbsp;]</code> Send 15+ rapid login attempts — check for lockout/rate limiting</li>
+<li class="off"><code>[&nbsp;]</code> If lockout present, test <code>X-Forwarded-For</code> and case bypass</li>
+<li class="off"><code>[&nbsp;]</code> Request multiple password resets — check token predictability</li>
+<li class="off"><code>[&nbsp;]</code> Reuse a password reset token after successful use</li>
+<li class="off"><code>[&nbsp;]</code> Test Host header injection on password reset</li>
+<li class="off"><code>[&nbsp;]</code> If MFA present, test direct endpoint access without completing it</li>
+<li class="off"><code>[&nbsp;]</code> If MFA present, test OTP brute force / rate limiting</li>
 </ul>
 </div>
 </div>
-<div id="outline-container-orgdedb26f" class="outline-2">
-<h2 id="orgdedb26f">7. Reporting Template</h2>
-<div class="outline-text-2" id="text-orgdedb26f">
+<div id="outline-container-org2f0aa47" class="outline-2">
+<h2 id="org2f0aa47">7. Reporting Template</h2>
+<div class="outline-text-2" id="text-org2f0aa47">
 <p>
 <b>Classification:</b> Broken Authentication
 </p>
@@ -1276,7 +1276,7 @@ reset token to take over an account].
 <p>
 <b>Evidence:</b>
 </p>
-<pre class="example" id="org2dd421b">
+<pre class="example" id="orgb52a441">
 POST /login HTTP/1.1
 username=admin&amp;password=wrong1
 
@@ -1303,9 +1303,9 @@ failures, keyed by username not just source IP</li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org3d3046f" class="outline-2">
-<h2 id="org3d3046f">Tips</h2>
-<div class="outline-text-2" id="text-org3d3046f">
+<div id="outline-container-org97a26bf" class="outline-2">
+<h2 id="org97a26bf">Tips</h2>
+<div class="outline-text-2" id="text-org97a26bf">
 <ul class="org-ul">
 <li>Differing error messages are the most commonly overlooked
 enumeration vector — always diff the response text byte for byte</li>

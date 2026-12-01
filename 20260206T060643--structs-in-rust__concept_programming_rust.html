@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-08-07 Fri 15:45 -->
+<!-- 2026-12-01 Tue 21:28 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Structs in Rust</title>
@@ -868,41 +868,41 @@ pre {
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgd040da4">Structs in Rust</a>
+<li><a href="#org78025c5">Structs in Rust</a>
 <ul>
-<li><a href="#org836b17e">Types of Structs in Rust</a>
+<li><a href="#org8dbac1c">Types of Structs in Rust</a>
 <ul>
-<li><a href="#orgd739454">. Classic Structs (Named-Field Structs)</a></li>
-<li><a href="#org5fc8363">2. Tuple Structs</a></li>
-<li><a href="#org1d59fc5">3. Unit-Like Structs</a></li>
+<li><a href="#orga47d222">. Classic Structs (Named-Field Structs)</a></li>
+<li><a href="#orgc1972e7">2. Tuple Structs</a></li>
+<li><a href="#orgac792f5">3. Unit-Like Structs</a></li>
 </ul>
 </li>
-<li><a href="#org5f5f075"><code>impl</code> Blocks (Implementing Methods)</a></li>
-<li><a href="#orgfc24a10">Relationship with Traits</a></li>
-<li><a href="#orgeef4615">Memory Layout</a></li>
-<li><a href="#orge892b0a">When to Use Structs</a></li>
+<li><a href="#org42c19b8"><code>impl</code> Blocks (Implementing Methods)</a></li>
+<li><a href="#org2b38f6a">Relationship with Traits</a></li>
+<li><a href="#org097f582">Memory Layout</a></li>
+<li><a href="#orgd6196fc">When to Use Structs</a></li>
 </ul>
 </li>
 </ul>
 </div>
 </div>
-<div id="outline-container-orgd040da4" class="outline-2">
-<h2 id="orgd040da4">Structs in Rust</h2>
-<div class="outline-text-2" id="text-orgd040da4">
+<div id="outline-container-org78025c5" class="outline-2">
+<h2 id="org78025c5">Structs in Rust</h2>
+<div class="outline-text-2" id="text-org78025c5">
 <p>
 In Rust, <b>structs</b> (structures) are custom data types that allow you to group related pieces of data together. Unlike tuples, which group values without naming them, structs allow you to name each piece of data, making your code more organized, readable, and maintainable. Structs are a fundamental building block for creating more complex data structures and represent the "product type" in Functional Programming terms (an instance has <i>all</i> its defined fields).
 </p>
 </div>
-<div id="outline-container-org836b17e" class="outline-3">
-<h3 id="org836b17e">Types of Structs in Rust</h3>
-<div class="outline-text-3" id="text-org836b17e">
+<div id="outline-container-org8dbac1c" class="outline-3">
+<h3 id="org8dbac1c">Types of Structs in Rust</h3>
+<div class="outline-text-3" id="text-org8dbac1c">
 <p>
 Rust offers three kinds of structs:
 </p>
 </div>
-<div id="outline-container-orgd739454" class="outline-4">
-<h4 id="orgd739454">. Classic Structs (Named-Field Structs)</h4>
-<div class="outline-text-4" id="text-orgd739454">
+<div id="outline-container-orga47d222" class="outline-4">
+<h4 id="orga47d222">. Classic Structs (Named-Field Structs)</h4>
+<div class="outline-text-4" id="text-orga47d222">
 <ul class="org-ul">
 <li><b>Description:</b> The most common type of struct, where each piece of data (called a "field") has a name and a type. This provides clear semantics and easy access to individual fields.</li>
 
@@ -911,21 +911,21 @@ Rust offers three kinds of structs:
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_bdcc3235caab4a26917ce10bd9289c6d>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_7f6e02a99d684173aa4878535445ba52>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_bdcc3235caab4a26917ce10bd9289c6d=document.querySelector('button[name=btn_bdcc3235caab4a26917ce10bd9289c6d]');
-copyBtnbtn_bdcc3235caab4a26917ce10bd9289c6d.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`struct User {\n    active: bool,\n    username: String,\n    email: String,\n    sign_in_count: u64,\n}\n`);copyBtnbtn_bdcc3235caab4a26917ce10bd9289c6d.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_bdcc3235caab4a26917ce10bd9289c6d.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_7f6e02a99d684173aa4878535445ba52=document.querySelector('button[name=btn_7f6e02a99d684173aa4878535445ba52]');
+copyBtnbtn_7f6e02a99d684173aa4878535445ba52.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`struct User {\n    active: bool,\n    username: String,\n    email: String,\n    sign_in_count: u64,\n}\n`);copyBtnbtn_7f6e02a99d684173aa4878535445ba52.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_7f6e02a99d684173aa4878535445ba52.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-rust">struct User {
+<pre class="src src-rust"><code>struct User {
     active: bool,
     username: String,
     email: String,
     sign_in_count: u64,
 }
-</pre>
+</code></pre>
 </div></div></li>
 
 <li><p>
@@ -933,21 +933,21 @@ let res = copyTextToClipboard(`struct User {\n    active: bool,\n    username: S
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_a8d6789437c64a399769bd1a87c6baa4>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_cb3a5a37f6674dbbb9bb86e548881902>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_a8d6789437c64a399769bd1a87c6baa4=document.querySelector('button[name=btn_a8d6789437c64a399769bd1a87c6baa4]');
-copyBtnbtn_a8d6789437c64a399769bd1a87c6baa4.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`let user1 = User {\n    active: true,\n    username: String::from(\"alice123\"),\n    email: String::from(\"alice@example.com\"),\n    sign_in_count: 1,\n};\n`);copyBtnbtn_a8d6789437c64a399769bd1a87c6baa4.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_a8d6789437c64a399769bd1a87c6baa4.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_cb3a5a37f6674dbbb9bb86e548881902=document.querySelector('button[name=btn_cb3a5a37f6674dbbb9bb86e548881902]');
+copyBtnbtn_cb3a5a37f6674dbbb9bb86e548881902.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`let user1 = User {\n    active: true,\n    username: String::from(\"alice123\"),\n    email: String::from(\"alice@example.com\"),\n    sign_in_count: 1,\n};\n`);copyBtnbtn_cb3a5a37f6674dbbb9bb86e548881902.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_cb3a5a37f6674dbbb9bb86e548881902.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-rust">let user1 = User {
+<pre class="src src-rust"><code>let user1 = User {
     active: true,
     username: String::from("alice123"),
     email: String::from("alice@example.com"),
     sign_in_count: 1,
 };
-</pre>
+</code></pre>
 </div></div></li>
 
 <li><p>
@@ -955,16 +955,16 @@ let res = copyTextToClipboard(`let user1 = User {\n    active: true,\n    userna
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_1fac2cfc35974ea6aaa18d4ed46a73a4>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_d535061d9b9142c18c4415f0298aec2b>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_1fac2cfc35974ea6aaa18d4ed46a73a4=document.querySelector('button[name=btn_1fac2cfc35974ea6aaa18d4ed46a73a4]');
-copyBtnbtn_1fac2cfc35974ea6aaa18d4ed46a73a4.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`println!(\"Username: {}\", user1.username);\n`);copyBtnbtn_1fac2cfc35974ea6aaa18d4ed46a73a4.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_1fac2cfc35974ea6aaa18d4ed46a73a4.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_d535061d9b9142c18c4415f0298aec2b=document.querySelector('button[name=btn_d535061d9b9142c18c4415f0298aec2b]');
+copyBtnbtn_d535061d9b9142c18c4415f0298aec2b.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`println!(\"Username: {}\", user1.username);\n`);copyBtnbtn_d535061d9b9142c18c4415f0298aec2b.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_d535061d9b9142c18c4415f0298aec2b.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-rust">println!("Username: {}", user1.username);
-</pre>
+<pre class="src src-rust"><code>println!("Username: {}", user1.username);
+</code></pre>
 </div></div></li>
 
 <li><p>
@@ -972,17 +972,17 @@ let res = copyTextToClipboard(`println!(\"Username: {}\", user1.username);\n`);c
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_47397f28f2a34604bfb050d0b019ee67>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_cd0329fc0ac74c7880294539919ebeb3>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_47397f28f2a34604bfb050d0b019ee67=document.querySelector('button[name=btn_47397f28f2a34604bfb050d0b019ee67]');
-copyBtnbtn_47397f28f2a34604bfb050d0b019ee67.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`let mut user2 = User { /* ... */ };\nuser2.email = String::from(\"bob@example.com\");\n`);copyBtnbtn_47397f28f2a34604bfb050d0b019ee67.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_47397f28f2a34604bfb050d0b019ee67.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_cd0329fc0ac74c7880294539919ebeb3=document.querySelector('button[name=btn_cd0329fc0ac74c7880294539919ebeb3]');
+copyBtnbtn_cd0329fc0ac74c7880294539919ebeb3.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`let mut user2 = User { /* ... */ };\nuser2.email = String::from(\"bob@example.com\");\n`);copyBtnbtn_cd0329fc0ac74c7880294539919ebeb3.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_cd0329fc0ac74c7880294539919ebeb3.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-rust">let mut user2 = User { /* ... */ };
+<pre class="src src-rust"><code>let mut user2 = User { /* ... */ };
 user2.email = String::from("bob@example.com");
-</pre>
+</code></pre>
 </div></div></li>
 
 <li><p>
@@ -990,22 +990,22 @@ user2.email = String::from("bob@example.com");
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_d1c6d22f2493479993613a8bba0dba7a>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_633780de54814fbbb12805ac8bfce5cb>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_d1c6d22f2493479993613a8bba0dba7a=document.querySelector('button[name=btn_d1c6d22f2493479993613a8bba0dba7a]');
-copyBtnbtn_d1c6d22f2493479993613a8bba0dba7a.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`let username = String::from(\"charlie\");\nlet user3 = User {\n    username, // shorthand for username: username\n    active: true,\n    email: String::from(\"charlie@example.com\"),\n    sign_in_count: 1,\n};\n`);copyBtnbtn_d1c6d22f2493479993613a8bba0dba7a.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_d1c6d22f2493479993613a8bba0dba7a.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_633780de54814fbbb12805ac8bfce5cb=document.querySelector('button[name=btn_633780de54814fbbb12805ac8bfce5cb]');
+copyBtnbtn_633780de54814fbbb12805ac8bfce5cb.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`let username = String::from(\"charlie\");\nlet user3 = User {\n    username, // shorthand for username: username\n    active: true,\n    email: String::from(\"charlie@example.com\"),\n    sign_in_count: 1,\n};\n`);copyBtnbtn_633780de54814fbbb12805ac8bfce5cb.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_633780de54814fbbb12805ac8bfce5cb.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-rust">let username = String::from("charlie");
+<pre class="src src-rust"><code>let username = String::from("charlie");
 let user3 = User {
     username, // shorthand for username: username
     active: true,
     email: String::from("charlie@example.com"),
     sign_in_count: 1,
 };
-</pre>
+</code></pre>
 </div></div></li>
 
 <li><p>
@@ -1013,26 +1013,26 @@ let user3 = User {
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_c12d1b0a98f14a1883e18d63c2c7eb6e>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_5fd3d9905b104a5da6a1b38790396329>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_c12d1b0a98f14a1883e18d63c2c7eb6e=document.querySelector('button[name=btn_c12d1b0a98f14a1883e18d63c2c7eb6e]');
-copyBtnbtn_c12d1b0a98f14a1883e18d63c2c7eb6e.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`let user4 = User {\n    email: String::from(\"david@example.com\"),\n    ..user1 // Fills in remaining fields from user1\n};\n`);copyBtnbtn_c12d1b0a98f14a1883e18d63c2c7eb6e.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_c12d1b0a98f14a1883e18d63c2c7eb6e.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_5fd3d9905b104a5da6a1b38790396329=document.querySelector('button[name=btn_5fd3d9905b104a5da6a1b38790396329]');
+copyBtnbtn_5fd3d9905b104a5da6a1b38790396329.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`let user4 = User {\n    email: String::from(\"david@example.com\"),\n    ..user1 // Fills in remaining fields from user1\n};\n`);copyBtnbtn_5fd3d9905b104a5da6a1b38790396329.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_5fd3d9905b104a5da6a1b38790396329.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-rust">let user4 = User {
+<pre class="src src-rust"><code>let user4 = User {
     email: String::from("david@example.com"),
     ..user1 // Fills in remaining fields from user1
 };
-</pre>
+</code></pre>
 </div></div></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org5fc8363" class="outline-4">
-<h4 id="org5fc8363">2. Tuple Structs</h4>
-<div class="outline-text-4" id="text-org5fc8363">
+<div id="outline-container-orgc1972e7" class="outline-4">
+<h4 id="orgc1972e7">2. Tuple Structs</h4>
+<div class="outline-text-4" id="text-orgc1972e7">
 <ul class="org-ul">
 <li><b>Description:</b> Similar to regular tuples but with a name, giving semantic meaning to the collection of values. Fields are unnamed and accessed by index. Useful when you want to give a tuple a specific type name.</li>
 
@@ -1041,17 +1041,17 @@ let res = copyTextToClipboard(`let user4 = User {\n    email: String::from(\"dav
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_5676c1a4aaec492faf0d33ec99b4656e>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_71c8e8a3537a47bc9b89e6e70eaf24e8>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_5676c1a4aaec492faf0d33ec99b4656e=document.querySelector('button[name=btn_5676c1a4aaec492faf0d33ec99b4656e]');
-copyBtnbtn_5676c1a4aaec492faf0d33ec99b4656e.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`struct Color(i32, i32, i32); // Represents an RGB color\nstruct Point(i32, i32, i32); // Represents a 3D point\n`);copyBtnbtn_5676c1a4aaec492faf0d33ec99b4656e.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_5676c1a4aaec492faf0d33ec99b4656e.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_71c8e8a3537a47bc9b89e6e70eaf24e8=document.querySelector('button[name=btn_71c8e8a3537a47bc9b89e6e70eaf24e8]');
+copyBtnbtn_71c8e8a3537a47bc9b89e6e70eaf24e8.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`struct Color(i32, i32, i32); // Represents an RGB color\nstruct Point(i32, i32, i32); // Represents a 3D point\n`);copyBtnbtn_71c8e8a3537a47bc9b89e6e70eaf24e8.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_71c8e8a3537a47bc9b89e6e70eaf24e8.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-rust">struct Color(i32, i32, i32); // Represents an RGB color
+<pre class="src src-rust"><code>struct Color(i32, i32, i32); // Represents an RGB color
 struct Point(i32, i32, i32); // Represents a 3D point
-</pre>
+</code></pre>
 </div></div></li>
 
 <li><p>
@@ -1059,17 +1059,17 @@ struct Point(i32, i32, i32); // Represents a 3D point
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_31bc643f3aac411a80b88cec1c16fe38>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_459ed270eec8497cb1adb9934e4b7e70>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_31bc643f3aac411a80b88cec1c16fe38=document.querySelector('button[name=btn_31bc643f3aac411a80b88cec1c16fe38]');
-copyBtnbtn_31bc643f3aac411a80b88cec1c16fe38.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`let black = Color(0, 0, 0);\nlet origin = Point(0, 0, 0);\n`);copyBtnbtn_31bc643f3aac411a80b88cec1c16fe38.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_31bc643f3aac411a80b88cec1c16fe38.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_459ed270eec8497cb1adb9934e4b7e70=document.querySelector('button[name=btn_459ed270eec8497cb1adb9934e4b7e70]');
+copyBtnbtn_459ed270eec8497cb1adb9934e4b7e70.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`let black = Color(0, 0, 0);\nlet origin = Point(0, 0, 0);\n`);copyBtnbtn_459ed270eec8497cb1adb9934e4b7e70.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_459ed270eec8497cb1adb9934e4b7e70.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-rust">let black = Color(0, 0, 0);
+<pre class="src src-rust"><code>let black = Color(0, 0, 0);
 let origin = Point(0, 0, 0);
-</pre>
+</code></pre>
 </div></div></li>
 
 <li><p>
@@ -1077,25 +1077,25 @@ let origin = Point(0, 0, 0);
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_34a953cfcb544532a1ecfb1070859f88>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_edd5880b0adb4c1984d5fd86c51f0d0c>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_34a953cfcb544532a1ecfb1070859f88=document.querySelector('button[name=btn_34a953cfcb544532a1ecfb1070859f88]');
-copyBtnbtn_34a953cfcb544532a1ecfb1070859f88.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`println!(\"Black R: {}\", black.0);\n`);copyBtnbtn_34a953cfcb544532a1ecfb1070859f88.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_34a953cfcb544532a1ecfb1070859f88.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_edd5880b0adb4c1984d5fd86c51f0d0c=document.querySelector('button[name=btn_edd5880b0adb4c1984d5fd86c51f0d0c]');
+copyBtnbtn_edd5880b0adb4c1984d5fd86c51f0d0c.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`println!(\"Black R: {}\", black.0);\n`);copyBtnbtn_edd5880b0adb4c1984d5fd86c51f0d0c.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_edd5880b0adb4c1984d5fd86c51f0d0c.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-rust">println!("Black R: {}", black.0);
-</pre>
+<pre class="src src-rust"><code>println!("Black R: {}", black.0);
+</code></pre>
 </div></div></li>
 
 <li><b>Type Distinction:</b> Two tuple structs with the same field types are still considered different types because of their distinct names. <code>Color(0,0,0)</code> is a <code>Color</code>, not a <code>Point</code>.</li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org1d59fc5" class="outline-4">
-<h4 id="org1d59fc5">3. Unit-Like Structs</h4>
-<div class="outline-text-4" id="text-org1d59fc5">
+<div id="outline-container-orgac792f5" class="outline-4">
+<h4 id="orgac792f5">3. Unit-Like Structs</h4>
+<div class="outline-text-4" id="text-orgac792f5">
 <ul class="org-ul">
 <li><b>Description:</b> Structs that have no fields. They are primarily used when you need to implement a trait on some type but don't have any data to store in the type itself. They behave somewhat like an empty <code>()</code> tuple.</li>
 
@@ -1104,16 +1104,16 @@ let res = copyTextToClipboard(`println!(\"Black R: {}\", black.0);\n`);copyBtnbt
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_8db72f4fbe834483a161c38a6a24ea8a>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_f9b6275ca8494f31aafa89ee4a5a0c61>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_8db72f4fbe834483a161c38a6a24ea8a=document.querySelector('button[name=btn_8db72f4fbe834483a161c38a6a24ea8a]');
-copyBtnbtn_8db72f4fbe834483a161c38a6a24ea8a.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`struct AlwaysEqual;\n`);copyBtnbtn_8db72f4fbe834483a161c38a6a24ea8a.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_8db72f4fbe834483a161c38a6a24ea8a.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_f9b6275ca8494f31aafa89ee4a5a0c61=document.querySelector('button[name=btn_f9b6275ca8494f31aafa89ee4a5a0c61]');
+copyBtnbtn_f9b6275ca8494f31aafa89ee4a5a0c61.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`struct AlwaysEqual;\n`);copyBtnbtn_f9b6275ca8494f31aafa89ee4a5a0c61.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_f9b6275ca8494f31aafa89ee4a5a0c61.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-rust">struct AlwaysEqual;
-</pre>
+<pre class="src src-rust"><code>struct AlwaysEqual;
+</code></pre>
 </div></div></li>
 
 <li><p>
@@ -1121,24 +1121,24 @@ let res = copyTextToClipboard(`struct AlwaysEqual;\n`);copyBtnbtn_8db72f4fbe8344
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_2448efb32ae64364badb324ebce39ca0>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_40ddcf6546c84c6091dfde925cfcf6d5>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_2448efb32ae64364badb324ebce39ca0=document.querySelector('button[name=btn_2448efb32ae64364badb324ebce39ca0]');
-copyBtnbtn_2448efb32ae64364badb324ebce39ca0.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`let subject = AlwaysEqual;\n`);copyBtnbtn_2448efb32ae64364badb324ebce39ca0.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_2448efb32ae64364badb324ebce39ca0.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_40ddcf6546c84c6091dfde925cfcf6d5=document.querySelector('button[name=btn_40ddcf6546c84c6091dfde925cfcf6d5]');
+copyBtnbtn_40ddcf6546c84c6091dfde925cfcf6d5.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`let subject = AlwaysEqual;\n`);copyBtnbtn_40ddcf6546c84c6091dfde925cfcf6d5.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_40ddcf6546c84c6091dfde925cfcf6d5.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-rust">let subject = AlwaysEqual;
-</pre>
+<pre class="src src-rust"><code>let subject = AlwaysEqual;
+</code></pre>
 </div></div></li>
 </ul>
 </div>
 </div>
 </div>
-<div id="outline-container-org5f5f075" class="outline-3">
-<h3 id="org5f5f075"><code>impl</code> Blocks (Implementing Methods)</h3>
-<div class="outline-text-3" id="text-org5f5f075">
+<div id="outline-container-org42c19b8" class="outline-3">
+<h3 id="org42c19b8"><code>impl</code> Blocks (Implementing Methods)</h3>
+<div class="outline-text-3" id="text-org42c19b8">
 <p>
 Structs often have associated functions and methods (functions that belong to the struct). These are defined in an <code>impl</code> (implementation) block.
 </p>
@@ -1149,15 +1149,15 @@ Structs often have associated functions and methods (functions that belong to th
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_24b994a39ede4e64bf81bfb84cb65f98>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_9cb8192f88304843a1bc5831ecec82df>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_24b994a39ede4e64bf81bfb84cb65f98=document.querySelector('button[name=btn_24b994a39ede4e64bf81bfb84cb65f98]');
-copyBtnbtn_24b994a39ede4e64bf81bfb84cb65f98.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`impl User {\n    // Method that takes an immutable reference to self\n    fn get_domain(&self) -> String {\n        self.email.split('@').nth(1).unwrap_or(\"\").to_string()\n    }\n\n    // Method that takes a mutable reference to self\n    fn increment_sign_in_count(&mut self) {\n        self.sign_in_count += 1;\n    }\n\n    // Method that takes ownership of self (consumes the struct)\n    fn into_username(self) -> String {\n        self.username\n    }\n}\n`);copyBtnbtn_24b994a39ede4e64bf81bfb84cb65f98.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_24b994a39ede4e64bf81bfb84cb65f98.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_9cb8192f88304843a1bc5831ecec82df=document.querySelector('button[name=btn_9cb8192f88304843a1bc5831ecec82df]');
+copyBtnbtn_9cb8192f88304843a1bc5831ecec82df.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`impl User {\n    // Method that takes an immutable reference to self\n    fn get_domain(&self) -> String {\n        self.email.split('@').nth(1).unwrap_or(\"\").to_string()\n    }\n\n    // Method that takes a mutable reference to self\n    fn increment_sign_in_count(&mut self) {\n        self.sign_in_count += 1;\n    }\n\n    // Method that takes ownership of self (consumes the struct)\n    fn into_username(self) -> String {\n        self.username\n    }\n}\n`);copyBtnbtn_9cb8192f88304843a1bc5831ecec82df.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_9cb8192f88304843a1bc5831ecec82df.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-rust">impl User {
+<pre class="src src-rust"><code>impl User {
     // Method that takes an immutable reference to self
     fn get_domain(&amp;self) -&gt; String {
         self.email.split('@').nth(1).unwrap_or("").to_string()
@@ -1173,7 +1173,7 @@ let res = copyTextToClipboard(`impl User {\n    // Method that takes an immutabl
         self.username
     }
 }
-</pre>
+</code></pre>
 </div></div></li>
 
 <li><p>
@@ -1181,15 +1181,15 @@ let res = copyTextToClipboard(`impl User {\n    // Method that takes an immutabl
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_32a7943f21c84c40a2dedab1cc753403>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_fe92ce6e1e9047b191838210e7a154e4>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_32a7943f21c84c40a2dedab1cc753403=document.querySelector('button[name=btn_32a7943f21c84c40a2dedab1cc753403]');
-copyBtnbtn_32a7943f21c84c40a2dedab1cc753403.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`impl User {\n    // Associated function (constructor)\n    fn new(username: String, email: String) -> User {\n        User {\n            active: true,\n            username,\n            email,\n            sign_in_count: 1,\n        }\n    }\n}\n\n// Call associated function:\nlet new_user = User::new(String::from(\"frank\"), String::from(\"frank@example.com\"));\n`);copyBtnbtn_32a7943f21c84c40a2dedab1cc753403.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_32a7943f21c84c40a2dedab1cc753403.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_fe92ce6e1e9047b191838210e7a154e4=document.querySelector('button[name=btn_fe92ce6e1e9047b191838210e7a154e4]');
+copyBtnbtn_fe92ce6e1e9047b191838210e7a154e4.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`impl User {\n    // Associated function (constructor)\n    fn new(username: String, email: String) -> User {\n        User {\n            active: true,\n            username,\n            email,\n            sign_in_count: 1,\n        }\n    }\n}\n\n// Call associated function:\nlet new_user = User::new(String::from(\"frank\"), String::from(\"frank@example.com\"));\n`);copyBtnbtn_fe92ce6e1e9047b191838210e7a154e4.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_fe92ce6e1e9047b191838210e7a154e4.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-rust">impl User {
+<pre class="src src-rust"><code>impl User {
     // Associated function (constructor)
     fn new(username: String, email: String) -&gt; User {
         User {
@@ -1203,30 +1203,30 @@ let res = copyTextToClipboard(`impl User {\n    // Associated function (construc
 
 // Call associated function:
 let new_user = User::new(String::from("frank"), String::from("frank@example.com"));
-</pre>
+</code></pre>
 </div></div></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-orgfc24a10" class="outline-3">
-<h3 id="orgfc24a10">Relationship with Traits</h3>
-<div class="outline-text-3" id="text-orgfc24a10">
+<div id="outline-container-org2b38f6a" class="outline-3">
+<h3 id="org2b38f6a">Relationship with Traits</h3>
+<div class="outline-text-3" id="text-org2b38f6a">
 <p>
 Structs are the primary types that implement <b>traits</b>, enabling them to share behavior and participate in polymorphism. You use an <code>impl Trait for Struct</code> block to define how a specific struct adheres to a given trait's contract.
 </p>
 </div>
 </div>
-<div id="outline-container-orgeef4615" class="outline-3">
-<h3 id="orgeef4615">Memory Layout</h3>
-<div class="outline-text-3" id="text-orgeef4615">
+<div id="outline-container-org097f582" class="outline-3">
+<h3 id="org097f582">Memory Layout</h3>
+<div class="outline-text-3" id="text-org097f582">
 <p>
 By default, Rust does not guarantee the specific memory layout of struct fields (<code>#[repr(Rust)]</code>). The compiler is free to reorder fields to optimize for size (by reducing padding) or alignment. If you need a specific memory layout (e.g., for FFI with C), you can use <code>#[repr(C)]</code> to force a C-compatible layout.
 </p>
 </div>
 </div>
-<div id="outline-container-orge892b0a" class="outline-3">
-<h3 id="orge892b0a">When to Use Structs</h3>
-<div class="outline-text-3" id="text-orge892b0a">
+<div id="outline-container-orgd6196fc" class="outline-3">
+<h3 id="orgd6196fc">When to Use Structs</h3>
+<div class="outline-text-3" id="text-orgd6196fc">
 <ul class="org-ul">
 <li>When you have related data that you want to group together.</li>
 <li>When each piece of data has a clear, descriptive name.</li>

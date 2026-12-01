@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-08-07 Fri 15:48 -->
+<!-- 2026-12-01 Tue 21:32 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Lifetimes in Rust</title>
@@ -868,15 +868,15 @@ pre {
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org79bc5fe">Lifetimes in Rust</a>
+<li><a href="#orgc4ed68e">Lifetimes in Rust</a>
 <ul>
-<li><a href="#orgc22d1ba">What Are Lifetimes?</a></li>
-<li><a href="#org8ba15f4">How Lifetimes Work (The Borrow Checker)</a></li>
-<li><a href="#orgdc2cf9f">Common Scenarios Requiring Explicit Lifetimes</a>
+<li><a href="#orgb824a2d">What Are Lifetimes?</a></li>
+<li><a href="#org2751dc9">How Lifetimes Work (The Borrow Checker)</a></li>
+<li><a href="#org92067e2">Common Scenarios Requiring Explicit Lifetimes</a>
 <ul>
-<li><a href="#orgf299bb6">Functions that Take References and return a Reference</a></li>
-<li><a href="#org02293aa">Structs that Hold References</a></li>
-<li><a href="#org7f5c86f">The 'static Lifetime</a></li>
+<li><a href="#org27dc697">Functions that Take References and return a Reference</a></li>
+<li><a href="#orga6e12ab">Structs that Hold References</a></li>
+<li><a href="#org9990b15">The 'static Lifetime</a></li>
 </ul>
 </li>
 </ul>
@@ -884,13 +884,13 @@ pre {
 </ul>
 </div>
 </div>
-<div id="outline-container-org79bc5fe" class="outline-2">
-<h2 id="org79bc5fe">Lifetimes in Rust</h2>
-<div class="outline-text-2" id="text-org79bc5fe">
+<div id="outline-container-orgc4ed68e" class="outline-2">
+<h2 id="orgc4ed68e">Lifetimes in Rust</h2>
+<div class="outline-text-2" id="text-orgc4ed68e">
 </div>
-<div id="outline-container-orgc22d1ba" class="outline-3">
-<h3 id="orgc22d1ba">What Are Lifetimes?</h3>
-<div class="outline-text-3" id="text-orgc22d1ba">
+<div id="outline-container-orgb824a2d" class="outline-3">
+<h3 id="orgb824a2d">What Are Lifetimes?</h3>
+<div class="outline-text-3" id="text-orgb824a2d">
 <ul class="org-ul">
 <li><b>Period of Validity:</b> A lifetime represents the scope or duration for which a reference is valid. It's the region of code where the value a reference points to is guaranteed to exist in memory.</li>
 <li><b>Compile-Time Concept:</b> Lifetimes are not a runtime feature. They are a static analysis tool used by Rust's <b>borrow checker</b> during compilation to enforce memory safety rules. If the borrow checker determines that a reference <i>could</i> outlive the data it points to, it will issue a compile-time error.</li>
@@ -898,9 +898,9 @@ pre {
 </ul>
 </div>
 </div>
-<div id="outline-container-org8ba15f4" class="outline-3">
-<h3 id="org8ba15f4">How Lifetimes Work (The Borrow Checker)</h3>
-<div class="outline-text-3" id="text-org8ba15f4">
+<div id="outline-container-org2751dc9" class="outline-3">
+<h3 id="org2751dc9">How Lifetimes Work (The Borrow Checker)</h3>
+<div class="outline-text-3" id="text-org2751dc9">
 <p>
 Rust's Ownership and borrowing rules work hand-in-hand with lifetimes:
 </p>
@@ -920,30 +920,30 @@ Rust's Ownership and borrowing rules work hand-in-hand with lifetimes:
 </ol>
 </div>
 </div>
-<div id="outline-container-orgdc2cf9f" class="outline-3">
-<h3 id="orgdc2cf9f">Common Scenarios Requiring Explicit Lifetimes</h3>
-<div class="outline-text-3" id="text-orgdc2cf9f">
+<div id="outline-container-org92067e2" class="outline-3">
+<h3 id="org92067e2">Common Scenarios Requiring Explicit Lifetimes</h3>
+<div class="outline-text-3" id="text-org92067e2">
 </div>
-<div id="outline-container-orgf299bb6" class="outline-4">
-<h4 id="orgf299bb6">Functions that Take References and return a Reference</h4>
-<div class="outline-text-4" id="text-orgf299bb6">
+<div id="outline-container-org27dc697" class="outline-4">
+<h4 id="org27dc697">Functions that Take References and return a Reference</h4>
+<div class="outline-text-4" id="text-org27dc697">
 <p>
 When a function takes multiple references as input and returns one of them, or a reference derived from them, the compiler needs to know which input lifetime the output reference is dependent on.
 </p>
 </div>
 <ul class="org-ul">
-<li><a id="orgf326c42"></a><b>Example:</b><br />
-<div class="outline-text-5" id="text-orgf326c42">
+<li><a id="orged58286"></a><b>Example:</b><br />
+<div class="outline-text-5" id="text-orged58286">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_44bb8e8acecf4f599a6a5503123a179b>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_35de8ec069bf4c5ab2c1f1c28e5dbd11>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_44bb8e8acecf4f599a6a5503123a179b=document.querySelector('button[name=btn_44bb8e8acecf4f599a6a5503123a179b]');
-copyBtnbtn_44bb8e8acecf4f599a6a5503123a179b.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`// This function takes two string slices and returns the longest one.\n// The returned slice's data must be valid for at least as long\n// as the shortest of the two input slices.\nfn longest<'a>(x: &'a str, y: &'a str) -> &'a str {\n    if x.len() > y.len() {\n        x\n    } else {\n        y\n    }\n}\n`);copyBtnbtn_44bb8e8acecf4f599a6a5503123a179b.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_44bb8e8acecf4f599a6a5503123a179b.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_35de8ec069bf4c5ab2c1f1c28e5dbd11=document.querySelector('button[name=btn_35de8ec069bf4c5ab2c1f1c28e5dbd11]');
+copyBtnbtn_35de8ec069bf4c5ab2c1f1c28e5dbd11.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`// This function takes two string slices and returns the longest one.\n// The returned slice's data must be valid for at least as long\n// as the shortest of the two input slices.\nfn longest<'a>(x: &'a str, y: &'a str) -> &'a str {\n    if x.len() > y.len() {\n        x\n    } else {\n        y\n    }\n}\n`);copyBtnbtn_35de8ec069bf4c5ab2c1f1c28e5dbd11.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_35de8ec069bf4c5ab2c1f1c28e5dbd11.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-rust">// This function takes two string slices and returns the longest one.
+<pre class="src src-rust"><code>// This function takes two string slices and returns the longest one.
 // The returned slice's data must be valid for at least as long
 // as the shortest of the two input slices.
 fn longest&lt;'a&gt;(x: &amp;'a str, y: &amp;'a str) -&gt; &amp;'a str {
@@ -953,7 +953,7 @@ fn longest&lt;'a&gt;(x: &amp;'a str, y: &amp;'a str) -&gt; &amp;'a str {
         y
     }
 }
-</pre>
+</code></pre>
 </div></div>
 
 <p>
@@ -963,26 +963,26 @@ Here, <code>'a</code> is a lifetime parameter that tells the compiler: "The refe
 </li>
 </ul>
 </div>
-<div id="outline-container-org02293aa" class="outline-4">
-<h4 id="org02293aa">Structs that Hold References</h4>
-<div class="outline-text-4" id="text-org02293aa">
+<div id="outline-container-orga6e12ab" class="outline-4">
+<h4 id="orga6e12ab">Structs that Hold References</h4>
+<div class="outline-text-4" id="text-orga6e12ab">
 <p>
 If a struct contains a reference, it means the struct does not own the data it points to. Therefore, the struct must ensure that the data it refers to remains valid for as long as the struct itself exists.
 </p>
 </div>
 <ul class="org-ul">
-<li><a id="orgc87a79b"></a>Example<br />
-<div class="outline-text-5" id="text-orgc87a79b">
+<li><a id="org84eeb25"></a>Example<br />
+<div class="outline-text-5" id="text-org84eeb25">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_575dc28ff8844b7ba054892b5601e0c9>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_14dc50e35b27433e829ce018ae9dc886>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_575dc28ff8844b7ba054892b5601e0c9=document.querySelector('button[name=btn_575dc28ff8844b7ba054892b5601e0c9]');
-copyBtnbtn_575dc28ff8844b7ba054892b5601e0c9.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`struct ImportantExcerpt<'a> {\n    part: &'a str,\n}\n\nfn main() {\n    let novel = String::from(\"Call me Ishmael. Some years ago...\");\n    let first_sentence = novel.split('.').next().expect(\"Could not find a '.'\");\n    let i = ImportantExcerpt {\n        part: first_sentence,\n    };\n    // The 'a lifetime here ensures that 'novel' lives at least as long as 'i'.\n    // If 'novel' went out of scope before 'i', it would be a compile-time error.\n}\n`);copyBtnbtn_575dc28ff8844b7ba054892b5601e0c9.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_575dc28ff8844b7ba054892b5601e0c9.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_14dc50e35b27433e829ce018ae9dc886=document.querySelector('button[name=btn_14dc50e35b27433e829ce018ae9dc886]');
+copyBtnbtn_14dc50e35b27433e829ce018ae9dc886.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`struct ImportantExcerpt<'a> {\n    part: &'a str,\n}\n\nfn main() {\n    let novel = String::from(\"Call me Ishmael. Some years ago...\");\n    let first_sentence = novel.split('.').next().expect(\"Could not find a '.'\");\n    let i = ImportantExcerpt {\n        part: first_sentence,\n    };\n    // The 'a lifetime here ensures that 'novel' lives at least as long as 'i'.\n    // If 'novel' went out of scope before 'i', it would be a compile-time error.\n}\n`);copyBtnbtn_14dc50e35b27433e829ce018ae9dc886.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_14dc50e35b27433e829ce018ae9dc886.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-rust">struct ImportantExcerpt&lt;'a&gt; {
+<pre class="src src-rust"><code>struct ImportantExcerpt&lt;'a&gt; {
     part: &amp;'a str,
 }
 
@@ -995,7 +995,7 @@ fn main() {
     // The 'a lifetime here ensures that 'novel' lives at least as long as 'i'.
     // If 'novel' went out of scope before 'i', it would be a compile-time error.
 }
-</pre>
+</code></pre>
 </div></div>
 
 <p>
@@ -1005,28 +1005,28 @@ The lifetime annotation 'a on <code>ImportantExcerpt</code> means that any insta
 </li>
 </ul>
 </div>
-<div id="outline-container-org7f5c86f" class="outline-4">
-<h4 id="org7f5c86f">The 'static Lifetime</h4>
-<div class="outline-text-4" id="text-org7f5c86f">
+<div id="outline-container-org9990b15" class="outline-4">
+<h4 id="org9990b15">The 'static Lifetime</h4>
+<div class="outline-text-4" id="text-org9990b15">
 <ul class="org-ul">
 <li>The 'static lifetime is a special lifetime that indicates a reference is valid for the entire duration of the program.</li>
 <li>This applies to string literals (&amp;'static str), global constants, and data that is intentionally "leaked" to exist indefinitely.</li>
 </ul>
 </div>
 <ul class="org-ul">
-<li><a id="org9b8f15d"></a>Example<br />
-<div class="outline-text-5" id="text-org9b8f15d">
+<li><a id="org69a33a4"></a>Example<br />
+<div class="outline-text-5" id="text-org69a33a4">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_c1dafa956a9e4e5891742c4932bdba39>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_4cdf586b7a5149c8804a800fc40bd23c>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_c1dafa956a9e4e5891742c4932bdba39=document.querySelector('button[name=btn_c1dafa956a9e4e5891742c4932bdba39]');
-copyBtnbtn_c1dafa956a9e4e5891742c4932bdba39.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`let s: &'static str = \"I am a string literal with a static lifetime.\";\n`);copyBtnbtn_c1dafa956a9e4e5891742c4932bdba39.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_c1dafa956a9e4e5891742c4932bdba39.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_4cdf586b7a5149c8804a800fc40bd23c=document.querySelector('button[name=btn_4cdf586b7a5149c8804a800fc40bd23c]');
+copyBtnbtn_4cdf586b7a5149c8804a800fc40bd23c.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`let s: &'static str = \"I am a string literal with a static lifetime.\";\n`);copyBtnbtn_4cdf586b7a5149c8804a800fc40bd23c.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_4cdf586b7a5149c8804a800fc40bd23c.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-rust">let s: &amp;'static str = "I am a string literal with a static lifetime.";
-</pre>
+<pre class="src src-rust"><code>let s: &amp;'static str = "I am a string literal with a static lifetime.";
+</code></pre>
 </div></div>
 </div>
 </li>

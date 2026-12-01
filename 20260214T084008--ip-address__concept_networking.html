@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-08-07 Fri 15:46 -->
+<!-- 2026-12-01 Tue 21:30 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>IP Address</title>
@@ -868,23 +868,23 @@ pre {
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org8091a15">IPv4</a>
+<li><a href="#org8f0a4eb">IPv4</a>
 <ul>
-<li><a href="#orgfd534c5">Reserved and Special Ranges</a></li>
+<li><a href="#org63d07e3">Reserved and Special Ranges</a></li>
 </ul>
 </li>
-<li><a href="#org4e297c5">CIDR — Classless Inter-Domain Routing</a>
+<li><a href="#orga20500c">CIDR — Classless Inter-Domain Routing</a>
 <ul>
-<li><a href="#orgfbb8d6c">Quick subnet calculation</a></li>
+<li><a href="#orgca6bfc2">Quick subnet calculation</a></li>
 </ul>
 </li>
-<li><a href="#org35577fe">IPv6</a>
+<li><a href="#org3592da5">IPv6</a>
 <ul>
-<li><a href="#org0ee9c0d">Key IPv6 Address Types</a></li>
+<li><a href="#org4516889">Key IPv6 Address Types</a></li>
 </ul>
 </li>
-<li><a href="#orgaa81225">Historical Class System (Obsolete)</a></li>
-<li><a href="#org63f263c">Security Relevance</a></li>
+<li><a href="#orgd22c56d">Historical Class System (Obsolete)</a></li>
+<li><a href="#org2532324">Security Relevance</a></li>
 </ul>
 </div>
 </div>
@@ -902,9 +902,9 @@ Related: <a href="20260213T095239==cidr--classless-inter-domain-routing__concept
          <a href="20260206T060554--static-ip-adress__concept_networking.html">Static IP</a>
          <a href="20260206T060540--dynamic-ip-address__concept_networking.html">Dynamic IP</a>
 </p>
-<div id="outline-container-org8091a15" class="outline-2">
-<h2 id="org8091a15">IPv4</h2>
-<div class="outline-text-2" id="text-org8091a15">
+<div id="outline-container-org8f0a4eb" class="outline-2">
+<h2 id="org8f0a4eb">IPv4</h2>
+<div class="outline-text-2" id="text-org8f0a4eb">
 <p>
 32-bit addresses, written as four octets in dotted decimal:
 <code>192.168.1.100</code>
@@ -915,9 +915,9 @@ Total address space: 2³² = ~4.3 billion addresses — exhausted
 in practice; NAT extends the life of the available space.
 </p>
 </div>
-<div id="outline-container-orgfd534c5" class="outline-3">
-<h3 id="orgfd534c5">Reserved and Special Ranges</h3>
-<div class="outline-text-3" id="text-orgfd534c5">
+<div id="outline-container-org63d07e3" class="outline-3">
+<h3 id="org63d07e3">Reserved and Special Ranges</h3>
+<div class="outline-text-3" id="text-org63d07e3">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
 
@@ -988,9 +988,9 @@ cloud environments.
 </div>
 </div>
 </div>
-<div id="outline-container-org4e297c5" class="outline-2">
-<h2 id="org4e297c5">CIDR — Classless Inter-Domain Routing</h2>
-<div class="outline-text-2" id="text-org4e297c5">
+<div id="outline-container-orga20500c" class="outline-2">
+<h2 id="orga20500c">CIDR — Classless Inter-Domain Routing</h2>
+<div class="outline-text-2" id="text-orga20500c">
 <p>
 Replaces the old class-based system. An IP address and prefix
 length describe both the address and the network boundary:
@@ -1067,9 +1067,9 @@ bits identify hosts within that network.
 </tbody>
 </table>
 </div>
-<div id="outline-container-orgfbb8d6c" class="outline-3">
-<h3 id="orgfbb8d6c">Quick subnet calculation</h3>
-<div class="outline-text-3" id="text-orgfbb8d6c">
+<div id="outline-container-orgca6bfc2" class="outline-3">
+<h3 id="orgca6bfc2">Quick subnet calculation</h3>
+<div class="outline-text-3" id="text-orgca6bfc2">
 <p>
 For a /24: last octet is the host part — hosts are <code>.1</code> to <code>.254</code>,
 network address is <code>.0</code>, broadcast is <code>.255</code>.
@@ -1081,29 +1081,29 @@ network and broadcast = usable hosts.
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_3034e320f8ae46f79bf5d027ea0bf353>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_f044f6c4c6ce4889b435dd4506324e6a>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_3034e320f8ae46f79bf5d027ea0bf353=document.querySelector('button[name=btn_3034e320f8ae46f79bf5d027ea0bf353]');
-copyBtnbtn_3034e320f8ae46f79bf5d027ea0bf353.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`import ipaddress\n\nnet = ipaddress.ip_network(\"192.168.1.0/24\", strict=False)\nprint(net.network_address)   # 192.168.1.0\nprint(net.broadcast_address) # 192.168.1.255\nprint(net.num_addresses)     # 256\nprint(list(net.hosts())[:3]) # first 3 usable hosts\n`);copyBtnbtn_3034e320f8ae46f79bf5d027ea0bf353.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_3034e320f8ae46f79bf5d027ea0bf353.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_f044f6c4c6ce4889b435dd4506324e6a=document.querySelector('button[name=btn_f044f6c4c6ce4889b435dd4506324e6a]');
+copyBtnbtn_f044f6c4c6ce4889b435dd4506324e6a.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`import ipaddress\n\nnet = ipaddress.ip_network(\"192.168.1.0/24\", strict=False)\nprint(net.network_address)   # 192.168.1.0\nprint(net.broadcast_address) # 192.168.1.255\nprint(net.num_addresses)     # 256\nprint(list(net.hosts())[:3]) # first 3 usable hosts\n`);copyBtnbtn_f044f6c4c6ce4889b435dd4506324e6a.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_f044f6c4c6ce4889b435dd4506324e6a.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-python"><span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">import</span> ipaddress
+<pre class="src src-python"><code><span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">import</span> ipaddress
 
 <span style="color: var(--clr-variable); background-color: var(--bg-variable);">net</span> <span style="color: #ffffff;">=</span> ipaddress.ip_network(<span style="color: var(--clr-string); background-color: var(--bg-string);">"192.168.1.0/24"</span>, strict<span style="color: #ffffff;">=</span><span style="color: var(--clr-constant); background-color: var(--bg-constant);">False</span>)
 <span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">print</span>(net.network_address)   <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">192.168.1.0
 </span><span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">print</span>(net.broadcast_address) <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">192.168.1.255
 </span><span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">print</span>(net.num_addresses)     <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">256
 </span><span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">print</span>(<span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">list</span>(net.hosts())[:3]) <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">first 3 usable hosts</span>
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
 </div>
-<div id="outline-container-org35577fe" class="outline-2">
-<h2 id="org35577fe">IPv6</h2>
-<div class="outline-text-2" id="text-org35577fe">
+<div id="outline-container-org3592da5" class="outline-2">
+<h2 id="org3592da5">IPv6</h2>
+<div class="outline-text-2" id="text-org3592da5">
 <p>
 128-bit addresses, written as eight groups of four hex digits
 separated by colons: <code>2001:0db8:85a3:0000:0000:8a2e:0370:7334</code>
@@ -1125,9 +1125,9 @@ Abbreviation rules:
 Total address space: 2¹²⁸ — effectively inexhaustible.
 </p>
 </div>
-<div id="outline-container-org0ee9c0d" class="outline-3">
-<h3 id="org0ee9c0d">Key IPv6 Address Types</h3>
-<div class="outline-text-3" id="text-org0ee9c0d">
+<div id="outline-container-org4516889" class="outline-3">
+<h3 id="org4516889">Key IPv6 Address Types</h3>
+<div class="outline-text-3" id="text-org4516889">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
 
@@ -1180,9 +1180,9 @@ Total address space: 2¹²⁸ — effectively inexhaustible.
 </div>
 </div>
 </div>
-<div id="outline-container-orgaa81225" class="outline-2">
-<h2 id="orgaa81225">Historical Class System (Obsolete)</h2>
-<div class="outline-text-2" id="text-orgaa81225">
+<div id="outline-container-orgd22c56d" class="outline-2">
+<h2 id="orgd22c56d">Historical Class System (Obsolete)</h2>
+<div class="outline-text-2" id="text-orgd22c56d">
 <p>
 Classful addressing was replaced by CIDR in 1993 but still
 appears in older documentation:
@@ -1251,19 +1251,19 @@ appears in older documentation:
 </p>
 </div>
 </div>
-<div id="outline-container-org63f263c" class="outline-2">
-<h2 id="org63f263c">Security Relevance</h2>
-<div class="outline-text-2" id="text-org63f263c">
+<div id="outline-container-org2532324" class="outline-2">
+<h2 id="org2532324">Security Relevance</h2>
+<div class="outline-text-2" id="text-org2532324">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_1f083a85571640c3869ad5884ae588de>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_7d068414ee7c4407acd4837ebfeee183>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_1f083a85571640c3869ad5884ae588de=document.querySelector('button[name=btn_1f083a85571640c3869ad5884ae588de]');
-copyBtnbtn_1f083a85571640c3869ad5884ae588de.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Identify your IP and subnet\nip a\nipconfig /all   # Windows\n\n# Check whether an IP is private or public\npython3 -c \"import ipaddress; print(ipaddress.ip_address('10.0.0.1').is_private)\"\n\n# Subnet sweep (ping)\nnmap -sn 192.168.1.0/24\n\n# Quick subnet info\npython3 -c \"\nimport ipaddress\nn = ipaddress.ip_network('10.10.10.0/24', strict=False)\nprint(f'Network: {n.network_address}')\nprint(f'Broadcast: {n.broadcast_address}')\nprint(f'Hosts: {n.num_addresses - 2}')\n\"\n`);copyBtnbtn_1f083a85571640c3869ad5884ae588de.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_1f083a85571640c3869ad5884ae588de.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_7d068414ee7c4407acd4837ebfeee183=document.querySelector('button[name=btn_7d068414ee7c4407acd4837ebfeee183]');
+copyBtnbtn_7d068414ee7c4407acd4837ebfeee183.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Identify your IP and subnet\nip a\nipconfig /all   # Windows\n\n# Check whether an IP is private or public\npython3 -c \"import ipaddress; print(ipaddress.ip_address('10.0.0.1').is_private)\"\n\n# Subnet sweep (ping)\nnmap -sn 192.168.1.0/24\n\n# Quick subnet info\npython3 -c \"\nimport ipaddress\nn = ipaddress.ip_network('10.10.10.0/24', strict=False)\nprint(f'Network: {n.network_address}')\nprint(f'Broadcast: {n.broadcast_address}')\nprint(f'Hosts: {n.num_addresses - 2}')\n\"\n`);copyBtnbtn_7d068414ee7c4407acd4837ebfeee183.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_7d068414ee7c4407acd4837ebfeee183.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Identify your IP and subnet
+<pre class="src src-shell"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Identify your IP and subnet
 </span>ip a
 ipconfig /all   <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Windows
 </span>
@@ -1281,7 +1281,7 @@ print(f'Network: {n.network_address}')
 print(f'Broadcast: {n.broadcast_address}')
 print(f'Hosts: {n.num_addresses - 2}')
 "</span>
-</pre>
+</code></pre>
 </div></div>
 
 <ul class="org-ul">

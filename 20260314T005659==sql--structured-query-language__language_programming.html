@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-08-07 Fri 15:49 -->
+<!-- 2026-12-01 Tue 21:34 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Structured Query Language</title>
@@ -868,20 +868,20 @@ pre {
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org76e0f64">DDL — Data Definition Language</a></li>
-<li><a href="#org40afeb7">DML — Data Manipulation Language</a></li>
-<li><a href="#org1a49bce">DQL — Queries</a>
+<li><a href="#org884ff30">DDL — Data Definition Language</a></li>
+<li><a href="#org92f5282">DML — Data Manipulation Language</a></li>
+<li><a href="#orge7805a2">DQL — Queries</a>
 <ul>
-<li><a href="#orgf4d92b7">Basic SELECT</a></li>
-<li><a href="#org4603381">Joins</a></li>
-<li><a href="#org54de8b1">Aggregation</a></li>
-<li><a href="#orgdabc4db">Subqueries</a></li>
+<li><a href="#orgf20cdc7">Basic SELECT</a></li>
+<li><a href="#org7a396da">Joins</a></li>
+<li><a href="#orga62530f">Aggregation</a></li>
+<li><a href="#orga073d3b">Subqueries</a></li>
 </ul>
 </li>
-<li><a href="#org7ef04c9">DCL — Data Control Language</a></li>
-<li><a href="#org92a6580">Useful Administrative Queries</a></li>
-<li><a href="#org3c2159f">Information Schema</a></li>
-<li><a href="#org9db38b5">Tips</a></li>
+<li><a href="#orgb91090f">DCL — Data Control Language</a></li>
+<li><a href="#orgb958984">Useful Administrative Queries</a></li>
+<li><a href="#orgde97257">Information Schema</a></li>
+<li><a href="#org2ab8d91">Tips</a></li>
 </ul>
 </div>
 </div>
@@ -896,23 +896,23 @@ is prerequisite to understanding SQL injection.
 Related: <a href="20260206T060531--database__concept.html">Database</a>
          <a href="20260206T060728--sql-injection__cybersecurity_technique.html">SQL Injection</a>
 </p>
-<div id="outline-container-org76e0f64" class="outline-2">
-<h2 id="org76e0f64">DDL — Data Definition Language</h2>
-<div class="outline-text-2" id="text-org76e0f64">
+<div id="outline-container-org884ff30" class="outline-2">
+<h2 id="org884ff30">DDL — Data Definition Language</h2>
+<div class="outline-text-2" id="text-org884ff30">
 <p>
 Defines and modifies database structure.
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SQL</span><button class='copyBtn' name=btn_596308c488d3411bb012bb469fb78aa5>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SQL</span><button class='copyBtn' name=btn_c8bb69b094964a3790fc2661b8021ac9>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_596308c488d3411bb012bb469fb78aa5=document.querySelector('button[name=btn_596308c488d3411bb012bb469fb78aa5]');
-copyBtnbtn_596308c488d3411bb012bb469fb78aa5.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`-- Create table\nCREATE TABLE users (\n    id       INT PRIMARY KEY AUTO_INCREMENT,\n    username VARCHAR(50) NOT NULL UNIQUE,\n    email    VARCHAR(255),\n    role     VARCHAR(20) DEFAULT 'user',\n    created  DATETIME DEFAULT CURRENT_TIMESTAMP\n);\n\n-- Add column\nALTER TABLE users ADD COLUMN password_hash VARCHAR(255);\n\n-- Create index\nCREATE INDEX idx_username ON users(username);\n\n-- Delete table\nDROP TABLE users;\n`);copyBtnbtn_596308c488d3411bb012bb469fb78aa5.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_596308c488d3411bb012bb469fb78aa5.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_c8bb69b094964a3790fc2661b8021ac9=document.querySelector('button[name=btn_c8bb69b094964a3790fc2661b8021ac9]');
+copyBtnbtn_c8bb69b094964a3790fc2661b8021ac9.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`-- Create table\nCREATE TABLE users (\n    id       INT PRIMARY KEY AUTO_INCREMENT,\n    username VARCHAR(50) NOT NULL UNIQUE,\n    email    VARCHAR(255),\n    role     VARCHAR(20) DEFAULT 'user',\n    created  DATETIME DEFAULT CURRENT_TIMESTAMP\n);\n\n-- Add column\nALTER TABLE users ADD COLUMN password_hash VARCHAR(255);\n\n-- Create index\nCREATE INDEX idx_username ON users(username);\n\n-- Delete table\nDROP TABLE users;\n`);copyBtnbtn_c8bb69b094964a3790fc2661b8021ac9.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_c8bb69b094964a3790fc2661b8021ac9.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-sql"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);">-- </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Create table
+<pre class="src src-sql"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);">-- </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Create table
 </span><span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">CREATE</span> <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">TABLE</span> <span style="color: var(--function-clr-name); background-color: var(--function-bg-name);">users</span> (
     id       <span style="color: #11c777;">INT</span> <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">PRIMARY</span> <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">KEY</span> AUTO_INCREMENT,
     username <span style="color: #11c777;">VARCHAR</span>(50) <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">NOT</span> <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">NULL</span> <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">UNIQUE</span>,
@@ -929,27 +929,27 @@ let res = copyTextToClipboard(`-- Create table\nCREATE TABLE users (\n    id    
 
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);">-- </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Delete table
 </span><span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">DROP</span> <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">TABLE</span> <span style="color: var(--function-clr-name); background-color: var(--function-bg-name);">users</span>;
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org40afeb7" class="outline-2">
-<h2 id="org40afeb7">DML — Data Manipulation Language</h2>
-<div class="outline-text-2" id="text-org40afeb7">
+<div id="outline-container-org92f5282" class="outline-2">
+<h2 id="org92f5282">DML — Data Manipulation Language</h2>
+<div class="outline-text-2" id="text-org92f5282">
 <p>
 Inserts, updates, and deletes data.
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SQL</span><button class='copyBtn' name=btn_e47f2ab15f0947318a6523dac245cec2>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SQL</span><button class='copyBtn' name=btn_6d7ec8f73b0443c085bd62c562f49e41>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_e47f2ab15f0947318a6523dac245cec2=document.querySelector('button[name=btn_e47f2ab15f0947318a6523dac245cec2]');
-copyBtnbtn_e47f2ab15f0947318a6523dac245cec2.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`-- Insert\nINSERT INTO users (username, email, role)\nVALUES ('alice', 'alice@example.com', 'admin');\n\n-- Update\nUPDATE users SET role = 'user' WHERE id = 5;\n\n-- Delete\nDELETE FROM users WHERE id = 5;\n\n-- Upsert (MySQL)\nINSERT INTO users (id, username) VALUES (1, 'alice')\nON DUPLICATE KEY UPDATE username = 'alice';\n`);copyBtnbtn_e47f2ab15f0947318a6523dac245cec2.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_e47f2ab15f0947318a6523dac245cec2.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_6d7ec8f73b0443c085bd62c562f49e41=document.querySelector('button[name=btn_6d7ec8f73b0443c085bd62c562f49e41]');
+copyBtnbtn_6d7ec8f73b0443c085bd62c562f49e41.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`-- Insert\nINSERT INTO users (username, email, role)\nVALUES ('alice', 'alice@example.com', 'admin');\n\n-- Update\nUPDATE users SET role = 'user' WHERE id = 5;\n\n-- Delete\nDELETE FROM users WHERE id = 5;\n\n-- Upsert (MySQL)\nINSERT INTO users (id, username) VALUES (1, 'alice')\nON DUPLICATE KEY UPDATE username = 'alice';\n`);copyBtnbtn_6d7ec8f73b0443c085bd62c562f49e41.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_6d7ec8f73b0443c085bd62c562f49e41.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-sql"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);">-- </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Insert
+<pre class="src src-sql"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);">-- </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Insert
 </span><span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">INSERT</span> <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">INTO</span> users (username, email, <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">role</span>)
 <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">VALUES</span> (<span style="color: var(--clr-string); background-color: var(--bg-string);">'alice'</span>, <span style="color: var(--clr-string); background-color: var(--bg-string);">'alice@example.com'</span>, <span style="color: var(--clr-string); background-color: var(--bg-string);">'admin'</span>);
 
@@ -962,27 +962,27 @@ let res = copyTextToClipboard(`-- Insert\nINSERT INTO users (username, email, ro
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);">-- </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Upsert (MySQL)
 </span><span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">INSERT</span> <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">INTO</span> users (id, username) <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">VALUES</span> (1, <span style="color: var(--clr-string); background-color: var(--bg-string);">'alice'</span>)
 <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">ON</span> DUPLICATE <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">KEY</span> <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">UPDATE</span> username = <span style="color: var(--clr-string); background-color: var(--bg-string);">'alice'</span>;
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org1a49bce" class="outline-2">
-<h2 id="org1a49bce">DQL — Queries</h2>
-<div class="outline-text-2" id="text-org1a49bce">
+<div id="outline-container-orge7805a2" class="outline-2">
+<h2 id="orge7805a2">DQL — Queries</h2>
+<div class="outline-text-2" id="text-orge7805a2">
 </div>
-<div id="outline-container-orgf4d92b7" class="outline-3">
-<h3 id="orgf4d92b7">Basic SELECT</h3>
-<div class="outline-text-3" id="text-orgf4d92b7">
+<div id="outline-container-orgf20cdc7" class="outline-3">
+<h3 id="orgf20cdc7">Basic SELECT</h3>
+<div class="outline-text-3" id="text-orgf20cdc7">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SQL</span><button class='copyBtn' name=btn_6c5d4e3e3c884907b1c1a89fa3b10f11>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SQL</span><button class='copyBtn' name=btn_6a9a0b4b5e3145ac9417767f03101c40>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_6c5d4e3e3c884907b1c1a89fa3b10f11=document.querySelector('button[name=btn_6c5d4e3e3c884907b1c1a89fa3b10f11]');
-copyBtnbtn_6c5d4e3e3c884907b1c1a89fa3b10f11.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`-- All columns\nSELECT * FROM users;\n\n-- Specific columns\nSELECT username, email FROM users;\n\n-- Filter\nSELECT * FROM users WHERE role = 'admin';\n\n-- Multiple conditions\nSELECT * FROM users WHERE role = 'admin' AND created > '2025-01-01';\n\n-- Pattern match\nSELECT * FROM users WHERE username LIKE 'a%';\n\n-- Sort\nSELECT * FROM users ORDER BY created DESC;\n\n-- Limit\nSELECT * FROM users LIMIT 10 OFFSET 20;\n\n-- Distinct values\nSELECT DISTINCT role FROM users;\n`);copyBtnbtn_6c5d4e3e3c884907b1c1a89fa3b10f11.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_6c5d4e3e3c884907b1c1a89fa3b10f11.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_6a9a0b4b5e3145ac9417767f03101c40=document.querySelector('button[name=btn_6a9a0b4b5e3145ac9417767f03101c40]');
+copyBtnbtn_6a9a0b4b5e3145ac9417767f03101c40.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`-- All columns\nSELECT * FROM users;\n\n-- Specific columns\nSELECT username, email FROM users;\n\n-- Filter\nSELECT * FROM users WHERE role = 'admin';\n\n-- Multiple conditions\nSELECT * FROM users WHERE role = 'admin' AND created > '2025-01-01';\n\n-- Pattern match\nSELECT * FROM users WHERE username LIKE 'a%';\n\n-- Sort\nSELECT * FROM users ORDER BY created DESC;\n\n-- Limit\nSELECT * FROM users LIMIT 10 OFFSET 20;\n\n-- Distinct values\nSELECT DISTINCT role FROM users;\n`);copyBtnbtn_6a9a0b4b5e3145ac9417767f03101c40.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_6a9a0b4b5e3145ac9417767f03101c40.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-sql"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);">-- </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">All columns
+<pre class="src src-sql"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);">-- </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">All columns
 </span><span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">SELECT</span> * <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">FROM</span> users;
 
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);">-- </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Specific columns
@@ -1005,23 +1005,23 @@ let res = copyTextToClipboard(`-- All columns\nSELECT * FROM users;\n\n-- Specif
 
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);">-- </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Distinct values
 </span><span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">SELECT</span> <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">DISTINCT</span> <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">role</span> <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">FROM</span> users;
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org4603381" class="outline-3">
-<h3 id="org4603381">Joins</h3>
-<div class="outline-text-3" id="text-org4603381">
+<div id="outline-container-org7a396da" class="outline-3">
+<h3 id="org7a396da">Joins</h3>
+<div class="outline-text-3" id="text-org7a396da">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SQL</span><button class='copyBtn' name=btn_34dcd1c174654106979c158818744d20>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SQL</span><button class='copyBtn' name=btn_53e3d9be8003414eb52b6e8825bd90f3>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_34dcd1c174654106979c158818744d20=document.querySelector('button[name=btn_34dcd1c174654106979c158818744d20]');
-copyBtnbtn_34dcd1c174654106979c158818744d20.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`-- INNER JOIN — only matching rows in both tables\nSELECT u.username, o.total\nFROM users u\nINNER JOIN orders o ON u.id = o.user_id;\n\n-- LEFT JOIN — all rows from left, matched rows from right (NULL if no match)\nSELECT u.username, o.total\nFROM users u\nLEFT JOIN orders o ON u.id = o.user_id;\n\n-- Multiple joins\nSELECT u.username, o.total, p.name AS product\nFROM users u\nINNER JOIN orders o ON u.id = o.user_id\nINNER JOIN products p ON o.product_id = p.id;\n`);copyBtnbtn_34dcd1c174654106979c158818744d20.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_34dcd1c174654106979c158818744d20.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_53e3d9be8003414eb52b6e8825bd90f3=document.querySelector('button[name=btn_53e3d9be8003414eb52b6e8825bd90f3]');
+copyBtnbtn_53e3d9be8003414eb52b6e8825bd90f3.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`-- INNER JOIN — only matching rows in both tables\nSELECT u.username, o.total\nFROM users u\nINNER JOIN orders o ON u.id = o.user_id;\n\n-- LEFT JOIN — all rows from left, matched rows from right (NULL if no match)\nSELECT u.username, o.total\nFROM users u\nLEFT JOIN orders o ON u.id = o.user_id;\n\n-- Multiple joins\nSELECT u.username, o.total, p.name AS product\nFROM users u\nINNER JOIN orders o ON u.id = o.user_id\nINNER JOIN products p ON o.product_id = p.id;\n`);copyBtnbtn_53e3d9be8003414eb52b6e8825bd90f3.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_53e3d9be8003414eb52b6e8825bd90f3.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-sql"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);">-- </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">INNER JOIN &#8212; only matching rows in both tables
+<pre class="src src-sql"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);">-- </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">INNER JOIN &#8212; only matching rows in both tables
 </span><span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">SELECT</span> u.username, o.total
 <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">FROM</span> users u
 <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">INNER</span> <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">JOIN</span> orders o <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">ON</span> u.id = o.user_id;
@@ -1036,23 +1036,23 @@ let res = copyTextToClipboard(`-- INNER JOIN — only matching rows in both tabl
 <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">FROM</span> users u
 <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">INNER</span> <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">JOIN</span> orders o <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">ON</span> u.id = o.user_id
 <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">INNER</span> <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">JOIN</span> products p <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">ON</span> o.product_id = p.id;
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org54de8b1" class="outline-3">
-<h3 id="org54de8b1">Aggregation</h3>
-<div class="outline-text-3" id="text-org54de8b1">
+<div id="outline-container-orga62530f" class="outline-3">
+<h3 id="orga62530f">Aggregation</h3>
+<div class="outline-text-3" id="text-orga62530f">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SQL</span><button class='copyBtn' name=btn_79f95cac38de43818bda96e1b9ab7140>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SQL</span><button class='copyBtn' name=btn_8dc8608221214b76aa7e62cc761c1ecb>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_79f95cac38de43818bda96e1b9ab7140=document.querySelector('button[name=btn_79f95cac38de43818bda96e1b9ab7140]');
-copyBtnbtn_79f95cac38de43818bda96e1b9ab7140.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`-- Count\nSELECT COUNT(*) FROM users;\nSELECT COUNT(*) FROM users WHERE role = 'admin';\n\n-- Sum, average, min, max\nSELECT SUM(total), AVG(total), MIN(total), MAX(total) FROM orders;\n\n-- Group by\nSELECT role, COUNT(*) AS count FROM users GROUP BY role;\n\n-- Having (filter on aggregated values)\nSELECT role, COUNT(*) AS count\nFROM users\nGROUP BY role\nHAVING COUNT(*) > 5;\n`);copyBtnbtn_79f95cac38de43818bda96e1b9ab7140.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_79f95cac38de43818bda96e1b9ab7140.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_8dc8608221214b76aa7e62cc761c1ecb=document.querySelector('button[name=btn_8dc8608221214b76aa7e62cc761c1ecb]');
+copyBtnbtn_8dc8608221214b76aa7e62cc761c1ecb.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`-- Count\nSELECT COUNT(*) FROM users;\nSELECT COUNT(*) FROM users WHERE role = 'admin';\n\n-- Sum, average, min, max\nSELECT SUM(total), AVG(total), MIN(total), MAX(total) FROM orders;\n\n-- Group by\nSELECT role, COUNT(*) AS count FROM users GROUP BY role;\n\n-- Having (filter on aggregated values)\nSELECT role, COUNT(*) AS count\nFROM users\nGROUP BY role\nHAVING COUNT(*) > 5;\n`);copyBtnbtn_8dc8608221214b76aa7e62cc761c1ecb.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_8dc8608221214b76aa7e62cc761c1ecb.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-sql"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);">-- </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Count
+<pre class="src src-sql"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);">-- </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Count
 </span><span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">SELECT</span> <span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">COUNT</span>(*) <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">FROM</span> users;
 <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">SELECT</span> <span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">COUNT</span>(*) <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">FROM</span> users <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">WHERE</span> <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">role</span> = <span style="color: var(--clr-string); background-color: var(--bg-string);">'admin'</span>;
 
@@ -1067,23 +1067,23 @@ let res = copyTextToClipboard(`-- Count\nSELECT COUNT(*) FROM users;\nSELECT COU
 <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">FROM</span> users
 <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">GROUP</span> <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">BY</span> <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">role</span>
 <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">HAVING</span> <span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">COUNT</span>(*) &gt; 5;
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-orgdabc4db" class="outline-3">
-<h3 id="orgdabc4db">Subqueries</h3>
-<div class="outline-text-3" id="text-orgdabc4db">
+<div id="outline-container-orga073d3b" class="outline-3">
+<h3 id="orga073d3b">Subqueries</h3>
+<div class="outline-text-3" id="text-orga073d3b">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SQL</span><button class='copyBtn' name=btn_1b905c7548694c17808908ebdf8e84cb>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SQL</span><button class='copyBtn' name=btn_b722c226f51948bc87bd542c9d171264>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_1b905c7548694c17808908ebdf8e84cb=document.querySelector('button[name=btn_1b905c7548694c17808908ebdf8e84cb]');
-copyBtnbtn_1b905c7548694c17808908ebdf8e84cb.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`-- In WHERE clause\nSELECT username FROM users\nWHERE id IN (SELECT user_id FROM orders WHERE total > 100);\n\n-- As derived table\nSELECT u.username, order_counts.total_orders\nFROM users u\nJOIN (\n    SELECT user_id, COUNT(*) AS total_orders FROM orders GROUP BY user_id\n) AS order_counts ON u.id = order_counts.user_id;\n`);copyBtnbtn_1b905c7548694c17808908ebdf8e84cb.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_1b905c7548694c17808908ebdf8e84cb.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_b722c226f51948bc87bd542c9d171264=document.querySelector('button[name=btn_b722c226f51948bc87bd542c9d171264]');
+copyBtnbtn_b722c226f51948bc87bd542c9d171264.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`-- In WHERE clause\nSELECT username FROM users\nWHERE id IN (SELECT user_id FROM orders WHERE total > 100);\n\n-- As derived table\nSELECT u.username, order_counts.total_orders\nFROM users u\nJOIN (\n    SELECT user_id, COUNT(*) AS total_orders FROM orders GROUP BY user_id\n) AS order_counts ON u.id = order_counts.user_id;\n`);copyBtnbtn_b722c226f51948bc87bd542c9d171264.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_b722c226f51948bc87bd542c9d171264.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-sql"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);">-- </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">In WHERE clause
+<pre class="src src-sql"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);">-- </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">In WHERE clause
 </span><span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">SELECT</span> username <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">FROM</span> users
 <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">WHERE</span> id <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">IN</span> (<span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">SELECT</span> user_id <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">FROM</span> orders <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">WHERE</span> total &gt; 100);
 
@@ -1093,24 +1093,24 @@ let res = copyTextToClipboard(`-- In WHERE clause\nSELECT username FROM users\nW
 <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">JOIN</span> (
     <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">SELECT</span> user_id, <span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">COUNT</span>(*) <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">AS</span> total_orders <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">FROM</span> orders <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">GROUP</span> <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">BY</span> user_id
 ) <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">AS</span> order_counts <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">ON</span> u.id = order_counts.user_id;
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
 </div>
-<div id="outline-container-org7ef04c9" class="outline-2">
-<h2 id="org7ef04c9">DCL — Data Control Language</h2>
-<div class="outline-text-2" id="text-org7ef04c9">
+<div id="outline-container-orgb91090f" class="outline-2">
+<h2 id="orgb91090f">DCL — Data Control Language</h2>
+<div class="outline-text-2" id="text-orgb91090f">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SQL</span><button class='copyBtn' name=btn_5fb422f1c47f438ea6c6ff23c560592a>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SQL</span><button class='copyBtn' name=btn_7e03b1b548a54d5e81d2aad9609db25e>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_5fb422f1c47f438ea6c6ff23c560592a=document.querySelector('button[name=btn_5fb422f1c47f438ea6c6ff23c560592a]');
-copyBtnbtn_5fb422f1c47f438ea6c6ff23c560592a.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`-- Grant permissions\nGRANT SELECT, INSERT ON database.users TO 'appuser'@'localhost';\n\n-- Grant all on a database\nGRANT ALL PRIVILEGES ON mydb.* TO 'admin'@'%';\n\n-- Revoke\nREVOKE INSERT ON database.users FROM 'appuser'@'localhost';\n\n-- Show current user's permissions\nSHOW GRANTS;\n`);copyBtnbtn_5fb422f1c47f438ea6c6ff23c560592a.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_5fb422f1c47f438ea6c6ff23c560592a.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_7e03b1b548a54d5e81d2aad9609db25e=document.querySelector('button[name=btn_7e03b1b548a54d5e81d2aad9609db25e]');
+copyBtnbtn_7e03b1b548a54d5e81d2aad9609db25e.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`-- Grant permissions\nGRANT SELECT, INSERT ON database.users TO 'appuser'@'localhost';\n\n-- Grant all on a database\nGRANT ALL PRIVILEGES ON mydb.* TO 'admin'@'%';\n\n-- Revoke\nREVOKE INSERT ON database.users FROM 'appuser'@'localhost';\n\n-- Show current user's permissions\nSHOW GRANTS;\n`);copyBtnbtn_7e03b1b548a54d5e81d2aad9609db25e.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_7e03b1b548a54d5e81d2aad9609db25e.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-sql"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);">-- </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Grant permissions
+<pre class="src src-sql"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);">-- </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Grant permissions
 </span><span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">GRANT</span> <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">SELECT</span>, <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">INSERT</span> <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">ON</span> database.users <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">TO</span> <span style="color: var(--clr-string); background-color: var(--bg-string);">'appuser'</span>@<span style="color: var(--clr-string); background-color: var(--bg-string);">'localhost'</span>;
 
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);">-- </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Grant all on a database
@@ -1121,23 +1121,23 @@ let res = copyTextToClipboard(`-- Grant permissions\nGRANT SELECT, INSERT ON dat
 
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);">-- </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Show current user's permissions
 </span>SHOW GRANTS;
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org92a6580" class="outline-2">
-<h2 id="org92a6580">Useful Administrative Queries</h2>
-<div class="outline-text-2" id="text-org92a6580">
+<div id="outline-container-orgb958984" class="outline-2">
+<h2 id="orgb958984">Useful Administrative Queries</h2>
+<div class="outline-text-2" id="text-orgb958984">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SQL</span><button class='copyBtn' name=btn_a3ecc0591ce44fcb9fd0c0588c2f545c>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SQL</span><button class='copyBtn' name=btn_ae2b940bce95467c8b3b667c0d084ffe>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_a3ecc0591ce44fcb9fd0c0588c2f545c=document.querySelector('button[name=btn_a3ecc0591ce44fcb9fd0c0588c2f545c]');
-copyBtnbtn_a3ecc0591ce44fcb9fd0c0588c2f545c.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`-- List all databases\nSHOW DATABASES;                          -- MySQL\nSELECT datname FROM pg_database;         -- PostgreSQL\n\n-- List all tables\nSHOW TABLES;                             -- MySQL\nSELECT table_name FROM information_schema.tables\nWHERE table_schema = 'public';           -- PostgreSQL\n\n-- Describe table structure\nDESCRIBE users;                          -- MySQL\n\\d users                                 -- PostgreSQL\n\n-- List all users (MySQL)\nSELECT user, host FROM mysql.user;\n\n-- Current database\nSELECT DATABASE();                       -- MySQL\nSELECT current_database();               -- PostgreSQL\n\n-- Version\nSELECT VERSION();\n`);copyBtnbtn_a3ecc0591ce44fcb9fd0c0588c2f545c.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_a3ecc0591ce44fcb9fd0c0588c2f545c.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_ae2b940bce95467c8b3b667c0d084ffe=document.querySelector('button[name=btn_ae2b940bce95467c8b3b667c0d084ffe]');
+copyBtnbtn_ae2b940bce95467c8b3b667c0d084ffe.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`-- List all databases\nSHOW DATABASES;                          -- MySQL\nSELECT datname FROM pg_database;         -- PostgreSQL\n\n-- List all tables\nSHOW TABLES;                             -- MySQL\nSELECT table_name FROM information_schema.tables\nWHERE table_schema = 'public';           -- PostgreSQL\n\n-- Describe table structure\nDESCRIBE users;                          -- MySQL\n\\d users                                 -- PostgreSQL\n\n-- List all users (MySQL)\nSELECT user, host FROM mysql.user;\n\n-- Current database\nSELECT DATABASE();                       -- MySQL\nSELECT current_database();               -- PostgreSQL\n\n-- Version\nSELECT VERSION();\n`);copyBtnbtn_ae2b940bce95467c8b3b667c0d084ffe.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_ae2b940bce95467c8b3b667c0d084ffe.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-sql"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);">-- </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">List all databases
+<pre class="src src-sql"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);">-- </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">List all databases
 </span>SHOW DATABASES;                          <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);">-- </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">MySQL
 </span><span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">SELECT</span> datname <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">FROM</span> pg_database;         <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);">-- </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">PostgreSQL
 </span>
@@ -1159,13 +1159,13 @@ let res = copyTextToClipboard(`-- List all databases\nSHOW DATABASES;           
 </span>
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);">-- </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Version
 </span><span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">SELECT</span> VERSION();
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org3c2159f" class="outline-2">
-<h2 id="org3c2159f">Information Schema</h2>
-<div class="outline-text-2" id="text-org3c2159f">
+<div id="outline-container-orgde97257" class="outline-2">
+<h2 id="orgde97257">Information Schema</h2>
+<div class="outline-text-2" id="text-orgde97257">
 <p>
 Useful during SQL injection enumeration — the information<sub>schema</sub>
 database exists in MySQL, PostgreSQL, and MSSQL and contains
@@ -1173,15 +1173,15 @@ metadata about all tables, columns, and databases.
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SQL</span><button class='copyBtn' name=btn_a7ac1c99d4c548baafc765f1dec675e4>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SQL</span><button class='copyBtn' name=btn_db2ab0896ec4421ebe76a69f320ecda7>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_a7ac1c99d4c548baafc765f1dec675e4=document.querySelector('button[name=btn_a7ac1c99d4c548baafc765f1dec675e4]');
-copyBtnbtn_a7ac1c99d4c548baafc765f1dec675e4.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`-- List all tables across all databases\nSELECT table_schema, table_name\nFROM information_schema.tables\nWHERE table_type = 'BASE TABLE';\n\n-- List all columns in a specific table\nSELECT column_name, data_type\nFROM information_schema.columns\nWHERE table_name = 'users';\n\n-- Find tables containing a specific column name\nSELECT table_name\nFROM information_schema.columns\nWHERE column_name LIKE '%password%';\n`);copyBtnbtn_a7ac1c99d4c548baafc765f1dec675e4.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_a7ac1c99d4c548baafc765f1dec675e4.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_db2ab0896ec4421ebe76a69f320ecda7=document.querySelector('button[name=btn_db2ab0896ec4421ebe76a69f320ecda7]');
+copyBtnbtn_db2ab0896ec4421ebe76a69f320ecda7.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`-- List all tables across all databases\nSELECT table_schema, table_name\nFROM information_schema.tables\nWHERE table_type = 'BASE TABLE';\n\n-- List all columns in a specific table\nSELECT column_name, data_type\nFROM information_schema.columns\nWHERE table_name = 'users';\n\n-- Find tables containing a specific column name\nSELECT table_name\nFROM information_schema.columns\nWHERE column_name LIKE '%password%';\n`);copyBtnbtn_db2ab0896ec4421ebe76a69f320ecda7.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_db2ab0896ec4421ebe76a69f320ecda7.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-sql"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);">-- </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">List all tables across all databases
+<pre class="src src-sql"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);">-- </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">List all tables across all databases
 </span><span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">SELECT</span> table_schema, <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">table_name</span>
 <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">FROM</span> information_schema.tables
 <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">WHERE</span> table_type = <span style="color: var(--clr-string); background-color: var(--bg-string);">'BASE TABLE'</span>;
@@ -1195,7 +1195,7 @@ let res = copyTextToClipboard(`-- List all tables across all databases\nSELECT t
 </span><span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">SELECT</span> <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">table_name</span>
 <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">FROM</span> information_schema.columns
 <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">WHERE</span> <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">column_name</span> <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">LIKE</span> <span style="color: var(--clr-string); background-color: var(--bg-string);">'%password%'</span>;
-</pre>
+</code></pre>
 </div></div>
 
 <p>
@@ -1203,9 +1203,9 @@ See <a href="20260206T060728--sql-injection__cybersecurity_technique.html">SQL I
 </p>
 </div>
 </div>
-<div id="outline-container-org9db38b5" class="outline-2">
-<h2 id="org9db38b5">Tips</h2>
-<div class="outline-text-2" id="text-org9db38b5">
+<div id="outline-container-org2ab8d91" class="outline-2">
+<h2 id="org2ab8d91">Tips</h2>
+<div class="outline-text-2" id="text-org2ab8d91">
 <ul class="org-ul">
 <li><code>LIMIT 1</code> is commonly appended in SQL injection payloads to
 prevent errors from multi-row returns — understanding why

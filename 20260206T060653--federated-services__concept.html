@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-08-07 Fri 15:45 -->
+<!-- 2026-12-01 Tue 21:29 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Federated Services</title>
@@ -868,29 +868,29 @@ pre {
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgf16e797">Key Concepts</a></li>
-<li><a href="#orgd543f7c">Protocols</a>
+<li><a href="#org9f4aee4">Key Concepts</a></li>
+<li><a href="#orgce6dd9e">Protocols</a>
 <ul>
-<li><a href="#orgb1571d8">SAML 2.0 — Security Assertion Markup Language</a></li>
-<li><a href="#orga18c3c0">OAuth 2.0</a></li>
-<li><a href="#org65a8390">OpenID Connect (OIDC)</a></li>
-<li><a href="#org8e4fc4b">Kerberos</a></li>
+<li><a href="#org208aa4a">SAML 2.0 — Security Assertion Markup Language</a></li>
+<li><a href="#org5bae8b1">OAuth 2.0</a></li>
+<li><a href="#org0d734f6">OpenID Connect (OIDC)</a></li>
+<li><a href="#orgeec6577">Kerberos</a></li>
 </ul>
 </li>
-<li><a href="#org8882164">Common Enterprise Patterns</a>
+<li><a href="#org69c8c5c">Common Enterprise Patterns</a>
 <ul>
-<li><a href="#orgedb1cb2">Microsoft environment (Entra ID / Azure AD)</a></li>
-<li><a href="#orgace2e7a">SCIM — Cross-Domain Identity Management</a></li>
+<li><a href="#orgab961c0">Microsoft environment (Entra ID / Azure AD)</a></li>
+<li><a href="#org6d111bd">SCIM — Cross-Domain Identity Management</a></li>
 </ul>
 </li>
-<li><a href="#orgf471add">Security Relevance</a>
+<li><a href="#org53bf701">Security Relevance</a>
 <ul>
-<li><a href="#org0f3d076">Trust transitive issues</a></li>
-<li><a href="#org71d6e78">SAML vulnerabilities</a></li>
-<li><a href="#orga1ab401">OAuth / OIDC misconfigurations</a></li>
+<li><a href="#org246a26f">Trust transitive issues</a></li>
+<li><a href="#org3091348">SAML vulnerabilities</a></li>
+<li><a href="#org6c7f5be">OAuth / OIDC misconfigurations</a></li>
 </ul>
 </li>
-<li><a href="#org468aed7">Tips</a></li>
+<li><a href="#org4aeb860">Tips</a></li>
 </ul>
 </div>
 </div>
@@ -911,9 +911,9 @@ Related: <a href="20260206T060658--identity-provider__concept_cybersecurity.html
          <a href="20260408T060128==jwt--json-web-tokens__concept_cybersecurity.html">JSON Web Tokens</a>
          <a href="20260314T005712--kerberos__concept_cybersecurity.html">Kerberos</a>
 </p>
-<div id="outline-container-orgf16e797" class="outline-2">
-<h2 id="orgf16e797">Key Concepts</h2>
-<div class="outline-text-2" id="text-orgf16e797">
+<div id="outline-container-org9f4aee4" class="outline-2">
+<h2 id="org9f4aee4">Key Concepts</h2>
+<div class="outline-text-2" id="text-org9f4aee4">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
 
@@ -957,13 +957,13 @@ Related: <a href="20260206T060658--identity-provider__concept_cybersecurity.html
 </table>
 </div>
 </div>
-<div id="outline-container-orgd543f7c" class="outline-2">
-<h2 id="orgd543f7c">Protocols</h2>
-<div class="outline-text-2" id="text-orgd543f7c">
+<div id="outline-container-orgce6dd9e" class="outline-2">
+<h2 id="orgce6dd9e">Protocols</h2>
+<div class="outline-text-2" id="text-orgce6dd9e">
 </div>
-<div id="outline-container-orgb1571d8" class="outline-3">
-<h3 id="orgb1571d8">SAML 2.0 — Security Assertion Markup Language</h3>
-<div class="outline-text-3" id="text-orgb1571d8">
+<div id="outline-container-org208aa4a" class="outline-3">
+<h3 id="org208aa4a">SAML 2.0 — Security Assertion Markup Language</h3>
+<div class="outline-text-3" id="text-org208aa4a">
 <p>
 XML-based federation protocol. Dominant in enterprise SSO for
 web applications. The IdP issues a digitally signed XML
@@ -971,15 +971,15 @@ assertion; the browser relays it to the SP.
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_717474a1edd1438f95d4d3497e276d69>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_dec9889001be4b119eaf697e0f9c584e>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_717474a1edd1438f95d4d3497e276d69=document.querySelector('button[name=btn_717474a1edd1438f95d4d3497e276d69]');
-copyBtnbtn_717474a1edd1438f95d4d3497e276d69.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`Flow (SP-initiated):\n1. User visits SP (e.g. Salesforce)\n2. SP redirects to IdP with a SAML AuthnRequest\n3. User authenticates at the IdP\n4. IdP issues SAML Response (signed XML assertion)\n5. Browser POSTs the assertion to the SP's Assertion Consumer Service\n6. SP validates signature → grants access\n\nCommon IdPs for SAML: Okta, Azure AD/Entra ID, ADFS, Ping Identity\n`);copyBtnbtn_717474a1edd1438f95d4d3497e276d69.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_717474a1edd1438f95d4d3497e276d69.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_dec9889001be4b119eaf697e0f9c584e=document.querySelector('button[name=btn_dec9889001be4b119eaf697e0f9c584e]');
+copyBtnbtn_dec9889001be4b119eaf697e0f9c584e.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`Flow (SP-initiated):\n1. User visits SP (e.g. Salesforce)\n2. SP redirects to IdP with a SAML AuthnRequest\n3. User authenticates at the IdP\n4. IdP issues SAML Response (signed XML assertion)\n5. Browser POSTs the assertion to the SP's Assertion Consumer Service\n6. SP validates signature → grants access\n\nCommon IdPs for SAML: Okta, Azure AD/Entra ID, ADFS, Ping Identity\n`);copyBtnbtn_dec9889001be4b119eaf697e0f9c584e.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_dec9889001be4b119eaf697e0f9c584e.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-text">Flow (SP-initiated):
+<pre class="src src-text"><code>Flow (SP-initiated):
 1. User visits SP (e.g. Salesforce)
 2. SP redirects to IdP with a SAML AuthnRequest
 3. User authenticates at the IdP
@@ -988,13 +988,13 @@ let res = copyTextToClipboard(`Flow (SP-initiated):\n1. User visits SP (e.g. Sal
 6. SP validates signature &#8594; grants access
 
 Common IdPs for SAML: Okta, Azure AD/Entra ID, ADFS, Ping Identity
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-orga18c3c0" class="outline-3">
-<h3 id="orga18c3c0">OAuth 2.0</h3>
-<div class="outline-text-3" id="text-orga18c3c0">
+<div id="outline-container-org5bae8b1" class="outline-3">
+<h3 id="org5bae8b1">OAuth 2.0</h3>
+<div class="outline-text-3" id="text-org5bae8b1">
 <p>
 Authorisation framework — not authentication. Allows a third
 party to access resources on behalf of a user without exposing
@@ -1002,26 +1002,26 @@ credentials. See <a href="20260611T065227--oauth-20__concept_cybersecurity.html"
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_9ed3226b2d4b49859f917cb3144d4af9>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_10b9681624294c4d866d39bc0667d6dd>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_9ed3226b2d4b49859f917cb3144d4af9=document.querySelector('button[name=btn_9ed3226b2d4b49859f917cb3144d4af9]');
-copyBtnbtn_9ed3226b2d4b49859f917cb3144d4af9.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`Core grant types:\n— Authorization Code: web apps — most secure\n— PKCE: mobile/SPA — Authorization Code without client secret\n— Client Credentials: machine-to-machine, no user involved\n— Implicit: deprecated — avoid\n`);copyBtnbtn_9ed3226b2d4b49859f917cb3144d4af9.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_9ed3226b2d4b49859f917cb3144d4af9.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_10b9681624294c4d866d39bc0667d6dd=document.querySelector('button[name=btn_10b9681624294c4d866d39bc0667d6dd]');
+copyBtnbtn_10b9681624294c4d866d39bc0667d6dd.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`Core grant types:\n— Authorization Code: web apps — most secure\n— PKCE: mobile/SPA — Authorization Code without client secret\n— Client Credentials: machine-to-machine, no user involved\n— Implicit: deprecated — avoid\n`);copyBtnbtn_10b9681624294c4d866d39bc0667d6dd.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_10b9681624294c4d866d39bc0667d6dd.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-text">Core grant types:
+<pre class="src src-text"><code>Core grant types:
 &#8212; Authorization Code: web apps &#8212; most secure
 &#8212; PKCE: mobile/SPA &#8212; Authorization Code without client secret
 &#8212; Client Credentials: machine-to-machine, no user involved
 &#8212; Implicit: deprecated &#8212; avoid
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org65a8390" class="outline-3">
-<h3 id="org65a8390">OpenID Connect (OIDC)</h3>
-<div class="outline-text-3" id="text-org65a8390">
+<div id="outline-container-org0d734f6" class="outline-3">
+<h3 id="org0d734f6">OpenID Connect (OIDC)</h3>
+<div class="outline-text-3" id="text-org0d734f6">
 <p>
 Authentication layer built on top of OAuth 2.0. Adds an ID
 Token (JWT) containing user identity claims. Solves the gap
@@ -1030,28 +1030,28 @@ tells you who the user is.
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_886e1cc7fbbb42588daacee0953c4984>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_98da9046ad984c9bbb6d68cce20b4c73>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_886e1cc7fbbb42588daacee0953c4984=document.querySelector('button[name=btn_886e1cc7fbbb42588daacee0953c4984]');
-copyBtnbtn_886e1cc7fbbb42588daacee0953c4984.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`Flow:\n1. Client sends authorization request with scope=openid\n2. User authenticates at the IdP\n3. IdP returns Authorization Code\n4. Client exchanges code for: Access Token + ID Token (JWT)\n5. Client reads ID Token for user identity (sub, email, name)\n6. Client uses Access Token to call APIs\n`);copyBtnbtn_886e1cc7fbbb42588daacee0953c4984.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_886e1cc7fbbb42588daacee0953c4984.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_98da9046ad984c9bbb6d68cce20b4c73=document.querySelector('button[name=btn_98da9046ad984c9bbb6d68cce20b4c73]');
+copyBtnbtn_98da9046ad984c9bbb6d68cce20b4c73.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`Flow:\n1. Client sends authorization request with scope=openid\n2. User authenticates at the IdP\n3. IdP returns Authorization Code\n4. Client exchanges code for: Access Token + ID Token (JWT)\n5. Client reads ID Token for user identity (sub, email, name)\n6. Client uses Access Token to call APIs\n`);copyBtnbtn_98da9046ad984c9bbb6d68cce20b4c73.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_98da9046ad984c9bbb6d68cce20b4c73.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-text">Flow:
+<pre class="src src-text"><code>Flow:
 1. Client sends authorization request with scope=openid
 2. User authenticates at the IdP
 3. IdP returns Authorization Code
 4. Client exchanges code for: Access Token + ID Token (JWT)
 5. Client reads ID Token for user identity (sub, email, name)
 6. Client uses Access Token to call APIs
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org8e4fc4b" class="outline-3">
-<h3 id="org8e4fc4b">Kerberos</h3>
-<div class="outline-text-3" id="text-org8e4fc4b">
+<div id="outline-container-orgeec6577" class="outline-3">
+<h3 id="orgeec6577">Kerberos</h3>
+<div class="outline-text-3" id="text-orgeec6577">
 <p>
 Network authentication protocol used in Active Directory
 environments. Ticket-based — the KDC (Key Distribution Centre)
@@ -1060,31 +1060,31 @@ See <a href="20260314T005712--kerberos__concept_cybersecurity.html">Kerberos</a>
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_b53731b76225414884bee147e1a7e96d>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_312300af1e7b4ffa830f184971272b2a>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_b53731b76225414884bee147e1a7e96d=document.querySelector('button[name=btn_b53731b76225414884bee147e1a7e96d]');
-copyBtnbtn_b53731b76225414884bee147e1a7e96d.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`Flow:\n1. Client authenticates to KDC → receives Ticket Granting Ticket (TGT)\n2. Client presents TGT → receives Service Ticket for specific resource\n3. Client presents Service Ticket to resource → access granted\nPasswords never travel the network — only encrypted tickets\n`);copyBtnbtn_b53731b76225414884bee147e1a7e96d.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_b53731b76225414884bee147e1a7e96d.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_312300af1e7b4ffa830f184971272b2a=document.querySelector('button[name=btn_312300af1e7b4ffa830f184971272b2a]');
+copyBtnbtn_312300af1e7b4ffa830f184971272b2a.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`Flow:\n1. Client authenticates to KDC → receives Ticket Granting Ticket (TGT)\n2. Client presents TGT → receives Service Ticket for specific resource\n3. Client presents Service Ticket to resource → access granted\nPasswords never travel the network — only encrypted tickets\n`);copyBtnbtn_312300af1e7b4ffa830f184971272b2a.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_312300af1e7b4ffa830f184971272b2a.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-text">Flow:
+<pre class="src src-text"><code>Flow:
 1. Client authenticates to KDC &#8594; receives Ticket Granting Ticket (TGT)
 2. Client presents TGT &#8594; receives Service Ticket for specific resource
 3. Client presents Service Ticket to resource &#8594; access granted
 Passwords never travel the network &#8212; only encrypted tickets
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
 </div>
-<div id="outline-container-org8882164" class="outline-2">
-<h2 id="org8882164">Common Enterprise Patterns</h2>
-<div class="outline-text-2" id="text-org8882164">
+<div id="outline-container-org69c8c5c" class="outline-2">
+<h2 id="org69c8c5c">Common Enterprise Patterns</h2>
+<div class="outline-text-2" id="text-org69c8c5c">
 </div>
-<div id="outline-container-orgedb1cb2" class="outline-3">
-<h3 id="orgedb1cb2">Microsoft environment (Entra ID / Azure AD)</h3>
-<div class="outline-text-3" id="text-orgedb1cb2">
+<div id="outline-container-orgab961c0" class="outline-3">
+<h3 id="orgab961c0">Microsoft environment (Entra ID / Azure AD)</h3>
+<div class="outline-text-3" id="text-orgab961c0">
 <p>
 Modern Microsoft identity uses OIDC and OAuth 2.0 via Entra ID.
 Legacy on-premises uses Kerberos/NTLM via Active Directory and
@@ -1092,25 +1092,25 @@ ADFS for SAML federation.
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_771ba0eda3e84bf6885e756e8ce8e521>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_2491fa1f58484b7c9c3184b3e8ebd996>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_771ba0eda3e84bf6885e756e8ce8e521=document.querySelector('button[name=btn_771ba0eda3e84bf6885e756e8ce8e521]');
-copyBtnbtn_771ba0eda3e84bf6885e756e8ce8e521.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`On-premises only:     Active Directory → Kerberos/NTLM\nHybrid:               AD + Entra ID → AD Connect syncs identities\nCloud only:           Entra ID → OIDC/OAuth 2.0/SAML\nExternal federation:  Entra ID ↔ third-party IdP via SAML/OIDC\n`);copyBtnbtn_771ba0eda3e84bf6885e756e8ce8e521.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_771ba0eda3e84bf6885e756e8ce8e521.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_2491fa1f58484b7c9c3184b3e8ebd996=document.querySelector('button[name=btn_2491fa1f58484b7c9c3184b3e8ebd996]');
+copyBtnbtn_2491fa1f58484b7c9c3184b3e8ebd996.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`On-premises only:     Active Directory → Kerberos/NTLM\nHybrid:               AD + Entra ID → AD Connect syncs identities\nCloud only:           Entra ID → OIDC/OAuth 2.0/SAML\nExternal federation:  Entra ID ↔ third-party IdP via SAML/OIDC\n`);copyBtnbtn_2491fa1f58484b7c9c3184b3e8ebd996.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_2491fa1f58484b7c9c3184b3e8ebd996.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-text">On-premises only:     Active Directory &#8594; Kerberos/NTLM
+<pre class="src src-text"><code>On-premises only:     Active Directory &#8594; Kerberos/NTLM
 Hybrid:               AD + Entra ID &#8594; AD Connect syncs identities
 Cloud only:           Entra ID &#8594; OIDC/OAuth 2.0/SAML
 External federation:  Entra ID &#8596; third-party IdP via SAML/OIDC
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-orgace2e7a" class="outline-3">
-<h3 id="orgace2e7a">SCIM — Cross-Domain Identity Management</h3>
-<div class="outline-text-3" id="text-orgace2e7a">
+<div id="outline-container-org6d111bd" class="outline-3">
+<h3 id="org6d111bd">SCIM — Cross-Domain Identity Management</h3>
+<div class="outline-text-3" id="text-org6d111bd">
 <p>
 Protocol for automating user provisioning between systems.
 When a user is created in the IdP, SCIM pushes that identity
@@ -1120,13 +1120,13 @@ management.
 </div>
 </div>
 </div>
-<div id="outline-container-orgf471add" class="outline-2">
-<h2 id="orgf471add">Security Relevance</h2>
-<div class="outline-text-2" id="text-orgf471add">
+<div id="outline-container-org53bf701" class="outline-2">
+<h2 id="org53bf701">Security Relevance</h2>
+<div class="outline-text-2" id="text-org53bf701">
 </div>
-<div id="outline-container-org0f3d076" class="outline-3">
-<h3 id="org0f3d076">Trust transitive issues</h3>
-<div class="outline-text-3" id="text-org0f3d076">
+<div id="outline-container-org246a26f" class="outline-3">
+<h3 id="org246a26f">Trust transitive issues</h3>
+<div class="outline-text-3" id="text-org246a26f">
 <p>
 If an SP trusts an IdP and the IdP is compromised, all connected
 SPs are compromised. Federation amplifies the blast radius of an
@@ -1134,47 +1134,47 @@ identity compromise.
 </p>
 </div>
 </div>
-<div id="outline-container-org71d6e78" class="outline-3">
-<h3 id="org71d6e78">SAML vulnerabilities</h3>
-<div class="outline-text-3" id="text-org71d6e78">
+<div id="outline-container-org3091348" class="outline-3">
+<h3 id="org3091348">SAML vulnerabilities</h3>
+<div class="outline-text-3" id="text-org3091348">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_dcd0e171a45a4d22aca55e067fb0ff4e>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_f3ec57f004184aa9a8bae36522de9ee6>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_dcd0e171a45a4d22aca55e067fb0ff4e=document.querySelector('button[name=btn_dcd0e171a45a4d22aca55e067fb0ff4e]');
-copyBtnbtn_dcd0e171a45a4d22aca55e067fb0ff4e.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`Common SAML attack patterns:\n— XML signature wrapping: move the signed element to bypass validation\n  without invalidating the signature\n— Replay attacks: reuse a captured SAML assertion within its validity window\n— Unsigned assertions: SP fails to verify the signature on the assertion\n— XML injection in assertion attributes\n`);copyBtnbtn_dcd0e171a45a4d22aca55e067fb0ff4e.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_dcd0e171a45a4d22aca55e067fb0ff4e.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_f3ec57f004184aa9a8bae36522de9ee6=document.querySelector('button[name=btn_f3ec57f004184aa9a8bae36522de9ee6]');
+copyBtnbtn_f3ec57f004184aa9a8bae36522de9ee6.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`Common SAML attack patterns:\n— XML signature wrapping: move the signed element to bypass validation\n  without invalidating the signature\n— Replay attacks: reuse a captured SAML assertion within its validity window\n— Unsigned assertions: SP fails to verify the signature on the assertion\n— XML injection in assertion attributes\n`);copyBtnbtn_f3ec57f004184aa9a8bae36522de9ee6.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_f3ec57f004184aa9a8bae36522de9ee6.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-text">Common SAML attack patterns:
+<pre class="src src-text"><code>Common SAML attack patterns:
 &#8212; XML signature wrapping: move the signed element to bypass validation
   without invalidating the signature
 &#8212; Replay attacks: reuse a captured SAML assertion within its validity window
 &#8212; Unsigned assertions: SP fails to verify the signature on the assertion
 &#8212; XML injection in assertion attributes
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-orga1ab401" class="outline-3">
-<h3 id="orga1ab401">OAuth / OIDC misconfigurations</h3>
-<div class="outline-text-3" id="text-orga1ab401">
+<div id="outline-container-org6c7f5be" class="outline-3">
+<h3 id="org6c7f5be">OAuth / OIDC misconfigurations</h3>
+<div class="outline-text-3" id="text-org6c7f5be">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_423e9640a26a46af9a9729367fe64211>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_aaf257c8250444ea84cfde3eedf46851>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_423e9640a26a46af9a9729367fe64211=document.querySelector('button[name=btn_423e9640a26a46af9a9729367fe64211]');
-copyBtnbtn_423e9640a26a46af9a9729367fe64211.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`Common issues:\n— Redirect URI not strictly validated → open redirect → token theft\n— State parameter absent → CSRF against the auth flow\n— Implicit flow in use → tokens exposed in URL/browser history\n— Client secret leaked in frontend code (SPAs, mobile)\n— Overly broad scope grants\n`);copyBtnbtn_423e9640a26a46af9a9729367fe64211.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_423e9640a26a46af9a9729367fe64211.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_aaf257c8250444ea84cfde3eedf46851=document.querySelector('button[name=btn_aaf257c8250444ea84cfde3eedf46851]');
+copyBtnbtn_aaf257c8250444ea84cfde3eedf46851.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`Common issues:\n— Redirect URI not strictly validated → open redirect → token theft\n— State parameter absent → CSRF against the auth flow\n— Implicit flow in use → tokens exposed in URL/browser history\n— Client secret leaked in frontend code (SPAs, mobile)\n— Overly broad scope grants\n`);copyBtnbtn_aaf257c8250444ea84cfde3eedf46851.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_aaf257c8250444ea84cfde3eedf46851.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-text">Common issues:
+<pre class="src src-text"><code>Common issues:
 &#8212; Redirect URI not strictly validated &#8594; open redirect &#8594; token theft
 &#8212; State parameter absent &#8594; CSRF against the auth flow
 &#8212; Implicit flow in use &#8594; tokens exposed in URL/browser history
 &#8212; Client secret leaked in frontend code (SPAs, mobile)
 &#8212; Overly broad scope grants
-</pre>
+</code></pre>
 </div></div>
 
 <p>
@@ -1183,9 +1183,9 @@ See <a href="20260613T215303--insecure-authentication-mechanism__cybersecurity_p
 </div>
 </div>
 </div>
-<div id="outline-container-org468aed7" class="outline-2">
-<h2 id="org468aed7">Tips</h2>
-<div class="outline-text-2" id="text-org468aed7">
+<div id="outline-container-org4aeb860" class="outline-2">
+<h2 id="org4aeb860">Tips</h2>
+<div class="outline-text-2" id="text-org4aeb860">
 <ul class="org-ul">
 <li>SAML is XML-based and dominant in legacy enterprise; OIDC/OAuth
 is JSON/JWT-based and dominant in modern cloud and mobile</li>

@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-08-07 Fri 15:48 -->
+<!-- 2026-12-01 Tue 21:33 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Higher-Order Functions</title>
@@ -868,18 +868,18 @@ pre {
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgbcaff4a">First-Class Functions</a></li>
-<li><a href="#orge8d5267">Built-in Higher-Order Functions</a>
+<li><a href="#org0f2effb">First-Class Functions</a></li>
+<li><a href="#org7b94c6a">Built-in Higher-Order Functions</a>
 <ul>
-<li><a href="#orge129977">map, filter, reduce</a></li>
-<li><a href="#orgd7bf8d8">sorted with key</a></li>
+<li><a href="#orge1a8aea">map, filter, reduce</a></li>
+<li><a href="#orgce31ec8">sorted with key</a></li>
 </ul>
 </li>
-<li><a href="#org191783a">Returning Functions</a></li>
-<li><a href="#orgc2297d0">Decorators</a></li>
-<li><a href="#org205e102">functools Utilities</a></li>
-<li><a href="#org5f38f89">Rust</a></li>
-<li><a href="#org201700e">Tips</a></li>
+<li><a href="#org43c0234">Returning Functions</a></li>
+<li><a href="#org93704c0">Decorators</a></li>
+<li><a href="#org691a970">functools Utilities</a></li>
+<li><a href="#orge517678">Rust</a></li>
+<li><a href="#org630ec74">Tips</a></li>
 </ul>
 </div>
 </div>
@@ -898,19 +898,19 @@ Related: <a href="20260206T060606--functional-programming__concept_programming.h
          <a href="20260206T060627--python-functions__concept_programming_python.html">Python Functions</a>
          <a href="20260206T060525--closures-in-rust__concept_programming_rust.html">Closures in Rust</a>
 </p>
-<div id="outline-container-orgbcaff4a" class="outline-2">
-<h2 id="orgbcaff4a">First-Class Functions</h2>
-<div class="outline-text-2" id="text-orgbcaff4a">
+<div id="outline-container-org0f2effb" class="outline-2">
+<h2 id="org0f2effb">First-Class Functions</h2>
+<div class="outline-text-2" id="text-org0f2effb">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_029ec56079b44e1f906c5eae3315728f>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_ea5a3c78a16f4f14ac6c314c57894481>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_029ec56079b44e1f906c5eae3315728f=document.querySelector('button[name=btn_029ec56079b44e1f906c5eae3315728f]');
-copyBtnbtn_029ec56079b44e1f906c5eae3315728f.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Functions can be assigned to variables\ndef double(x):\n    return x * 2\n\nfn = double\nfn(5)          # 10\n\n# Functions can be stored in data structures\nops = [double, str.upper, len]\nops[0](5)      # 10\n\n# Functions can be passed as arguments\ndef apply(func, value):\n    return func(value)\n\napply(double, 5)   # 10\napply(str.upper, \"hello\")   # \"HELLO\"\n`);copyBtnbtn_029ec56079b44e1f906c5eae3315728f.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_029ec56079b44e1f906c5eae3315728f.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_ea5a3c78a16f4f14ac6c314c57894481=document.querySelector('button[name=btn_ea5a3c78a16f4f14ac6c314c57894481]');
+copyBtnbtn_ea5a3c78a16f4f14ac6c314c57894481.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Functions can be assigned to variables\ndef double(x):\n    return x * 2\n\nfn = double\nfn(5)          # 10\n\n# Functions can be stored in data structures\nops = [double, str.upper, len]\nops[0](5)      # 10\n\n# Functions can be passed as arguments\ndef apply(func, value):\n    return func(value)\n\napply(double, 5)   # 10\napply(str.upper, \"hello\")   # \"HELLO\"\n`);copyBtnbtn_ea5a3c78a16f4f14ac6c314c57894481.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_ea5a3c78a16f4f14ac6c314c57894481.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-python"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Functions can be assigned to variables
+<pre class="src src-python"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Functions can be assigned to variables
 </span><span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">def</span> <span style="color: var(--function-clr-name); background-color: var(--function-bg-name);">double</span>(x):
     <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">return</span> x <span style="color: #ffffff;">*</span> 2
 
@@ -925,29 +925,29 @@ ops[0](5)      <span style="color: var(--clr-comment-delimiter); background-colo
 </span><span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">def</span> <span style="color: var(--function-clr-name); background-color: var(--function-bg-name);">apply</span>(func, value):
     <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">return</span> func(value)
 
-<span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">apply</span>(double, 5)   <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">10
-</span><span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">apply</span>(<span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">str</span>.upper, <span style="color: var(--clr-string); background-color: var(--bg-string);">"hello"</span>)   <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">"HELLO"</span>
-</pre>
+apply(double, 5)   <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">10
+</span>apply(<span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">str</span>.upper, <span style="color: var(--clr-string); background-color: var(--bg-string);">"hello"</span>)   <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">"HELLO"</span>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-orge8d5267" class="outline-2">
-<h2 id="orge8d5267">Built-in Higher-Order Functions</h2>
-<div class="outline-text-2" id="text-orge8d5267">
+<div id="outline-container-org7b94c6a" class="outline-2">
+<h2 id="org7b94c6a">Built-in Higher-Order Functions</h2>
+<div class="outline-text-2" id="text-org7b94c6a">
 </div>
-<div id="outline-container-orge129977" class="outline-3">
-<h3 id="orge129977">map, filter, reduce</h3>
-<div class="outline-text-3" id="text-orge129977">
+<div id="outline-container-orge1a8aea" class="outline-3">
+<h3 id="orge1a8aea">map, filter, reduce</h3>
+<div class="outline-text-3" id="text-orge1a8aea">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_984c98b748714eccb6635937c43760fe>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_cb84d654e9aa4731a4e2dd573cad1028>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_984c98b748714eccb6635937c43760fe=document.querySelector('button[name=btn_984c98b748714eccb6635937c43760fe]');
-copyBtnbtn_984c98b748714eccb6635937c43760fe.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`from functools import reduce\n\nnumbers = [1, 2, 3, 4, 5]\n\n# map — apply function to every element\ndoubled = list(map(lambda x: x * 2, numbers))   # [2, 4, 6, 8, 10]\n\n# filter — keep elements where function returns True\nevens = list(filter(lambda x: x % 2 == 0, numbers))   # [2, 4]\n\n# reduce — fold sequence to a single value\ntotal = reduce(lambda acc, x: acc + x, numbers, 0)   # 15\n\n# List comprehensions are usually cleaner for map/filter\ndoubled = [x * 2 for x in numbers]\nevens   = [x for x in numbers if x % 2 == 0]\n`);copyBtnbtn_984c98b748714eccb6635937c43760fe.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_984c98b748714eccb6635937c43760fe.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_cb84d654e9aa4731a4e2dd573cad1028=document.querySelector('button[name=btn_cb84d654e9aa4731a4e2dd573cad1028]');
+copyBtnbtn_cb84d654e9aa4731a4e2dd573cad1028.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`from functools import reduce\n\nnumbers = [1, 2, 3, 4, 5]\n\n# map — apply function to every element\ndoubled = list(map(lambda x: x * 2, numbers))   # [2, 4, 6, 8, 10]\n\n# filter — keep elements where function returns True\nevens = list(filter(lambda x: x % 2 == 0, numbers))   # [2, 4]\n\n# reduce — fold sequence to a single value\ntotal = reduce(lambda acc, x: acc + x, numbers, 0)   # 15\n\n# List comprehensions are usually cleaner for map/filter\ndoubled = [x * 2 for x in numbers]\nevens   = [x for x in numbers if x % 2 == 0]\n`);copyBtnbtn_cb84d654e9aa4731a4e2dd573cad1028.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_cb84d654e9aa4731a4e2dd573cad1028.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-python"><span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">from</span> functools <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">import</span> <span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">reduce</span>
+<pre class="src src-python"><code><span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">from</span> functools <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">import</span> reduce
 
 <span style="color: var(--clr-variable); background-color: var(--bg-variable);">numbers</span> <span style="color: #ffffff;">=</span> [1, 2, 3, 4, 5]
 
@@ -958,50 +958,50 @@ let res = copyTextToClipboard(`from functools import reduce\n\nnumbers = [1, 2, 
 </span><span style="color: var(--clr-variable); background-color: var(--bg-variable);">evens</span> <span style="color: #ffffff;">=</span> <span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">list</span>(<span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">filter</span>(<span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">lambda</span> x: x <span style="color: #ffffff;">%</span> 2 <span style="color: #ffffff;">==</span> 0, numbers))   <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">[2, 4]
 </span>
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">reduce &#8212; fold sequence to a single value
-</span><span style="color: var(--clr-variable); background-color: var(--bg-variable);">total</span> <span style="color: #ffffff;">=</span> <span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">reduce</span>(<span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">lambda</span> acc, x: acc <span style="color: #ffffff;">+</span> x, numbers, 0)   <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">15
+</span><span style="color: var(--clr-variable); background-color: var(--bg-variable);">total</span> <span style="color: #ffffff;">=</span> reduce(<span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">lambda</span> acc, x: acc <span style="color: #ffffff;">+</span> x, numbers, 0)   <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">15
 </span>
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">List comprehensions are usually cleaner for map/filter
 </span><span style="color: var(--clr-variable); background-color: var(--bg-variable);">doubled</span> <span style="color: #ffffff;">=</span> [x <span style="color: #ffffff;">*</span> 2 <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">for</span> x <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">in</span> numbers]
 <span style="color: var(--clr-variable); background-color: var(--bg-variable);">evens</span>   <span style="color: #ffffff;">=</span> [x <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">for</span> x <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">in</span> numbers <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">if</span> x <span style="color: #ffffff;">%</span> 2 <span style="color: #ffffff;">==</span> 0]
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-orgd7bf8d8" class="outline-3">
-<h3 id="orgd7bf8d8">sorted with key</h3>
-<div class="outline-text-3" id="text-orgd7bf8d8">
+<div id="outline-container-orgce31ec8" class="outline-3">
+<h3 id="orgce31ec8">sorted with key</h3>
+<div class="outline-text-3" id="text-orgce31ec8">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_0b90b1e4c3bc4cfc81e9ad64c91edace>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_76f4d88ab9e348d6a9cacb5a8caa863b>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_0b90b1e4c3bc4cfc81e9ad64c91edace=document.querySelector('button[name=btn_0b90b1e4c3bc4cfc81e9ad64c91edace]');
-copyBtnbtn_0b90b1e4c3bc4cfc81e9ad64c91edace.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`words = [\"banana\", \"apple\", \"fig\", \"cherry\"]\n\nsorted(words, key=len)                    # sort by length\nsorted(words, key=str.lower)              # case-insensitive sort\nsorted(people, key=lambda p: p.surname)   # sort by attribute\n`);copyBtnbtn_0b90b1e4c3bc4cfc81e9ad64c91edace.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_0b90b1e4c3bc4cfc81e9ad64c91edace.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_76f4d88ab9e348d6a9cacb5a8caa863b=document.querySelector('button[name=btn_76f4d88ab9e348d6a9cacb5a8caa863b]');
+copyBtnbtn_76f4d88ab9e348d6a9cacb5a8caa863b.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`words = [\"banana\", \"apple\", \"fig\", \"cherry\"]\n\nsorted(words, key=len)                    # sort by length\nsorted(words, key=str.lower)              # case-insensitive sort\nsorted(people, key=lambda p: p.surname)   # sort by attribute\n`);copyBtnbtn_76f4d88ab9e348d6a9cacb5a8caa863b.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_76f4d88ab9e348d6a9cacb5a8caa863b.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-python"><span style="color: var(--clr-variable); background-color: var(--bg-variable);">words</span> <span style="color: #ffffff;">=</span> [<span style="color: var(--clr-string); background-color: var(--bg-string);">"banana"</span>, <span style="color: var(--clr-string); background-color: var(--bg-string);">"apple"</span>, <span style="color: var(--clr-string); background-color: var(--bg-string);">"fig"</span>, <span style="color: var(--clr-string); background-color: var(--bg-string);">"cherry"</span>]
+<pre class="src src-python"><code><span style="color: var(--clr-variable); background-color: var(--bg-variable);">words</span> <span style="color: #ffffff;">=</span> [<span style="color: var(--clr-string); background-color: var(--bg-string);">"banana"</span>, <span style="color: var(--clr-string); background-color: var(--bg-string);">"apple"</span>, <span style="color: var(--clr-string); background-color: var(--bg-string);">"fig"</span>, <span style="color: var(--clr-string); background-color: var(--bg-string);">"cherry"</span>]
 
 <span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">sorted</span>(words, key<span style="color: #ffffff;">=</span><span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">len</span>)                    <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">sort by length
 </span><span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">sorted</span>(words, key<span style="color: #ffffff;">=</span><span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">str</span>.lower)              <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">case-insensitive sort
 </span><span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">sorted</span>(people, key<span style="color: #ffffff;">=</span><span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">lambda</span> p: p.surname)   <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">sort by attribute</span>
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
 </div>
-<div id="outline-container-org191783a" class="outline-2">
-<h2 id="org191783a">Returning Functions</h2>
-<div class="outline-text-2" id="text-org191783a">
+<div id="outline-container-org43c0234" class="outline-2">
+<h2 id="org43c0234">Returning Functions</h2>
+<div class="outline-text-2" id="text-org43c0234">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_f5ad50b7f5764aa1af41630b59420713>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_904e0c0352524919b320451401a78803>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_f5ad50b7f5764aa1af41630b59420713=document.querySelector('button[name=btn_f5ad50b7f5764aa1af41630b59420713]');
-copyBtnbtn_f5ad50b7f5764aa1af41630b59420713.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Function factory — returns a configured function\ndef make_multiplier(n):\n    def multiplier(x):\n        return x * n\n    return multiplier\n\ntriple = make_multiplier(3)\ntriple(5)   # 15\n\n# With lambda\ndef make_adder(n):\n    return lambda x: x + n\n\nadd10 = make_adder(10)\nadd10(5)   # 15\n`);copyBtnbtn_f5ad50b7f5764aa1af41630b59420713.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_f5ad50b7f5764aa1af41630b59420713.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_904e0c0352524919b320451401a78803=document.querySelector('button[name=btn_904e0c0352524919b320451401a78803]');
+copyBtnbtn_904e0c0352524919b320451401a78803.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Function factory — returns a configured function\ndef make_multiplier(n):\n    def multiplier(x):\n        return x * n\n    return multiplier\n\ntriple = make_multiplier(3)\ntriple(5)   # 15\n\n# With lambda\ndef make_adder(n):\n    return lambda x: x + n\n\nadd10 = make_adder(10)\nadd10(5)   # 15\n`);copyBtnbtn_904e0c0352524919b320451401a78803.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_904e0c0352524919b320451401a78803.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-python"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Function factory &#8212; returns a configured function
+<pre class="src src-python"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Function factory &#8212; returns a configured function
 </span><span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">def</span> <span style="color: var(--function-clr-name); background-color: var(--function-bg-name);">make_multiplier</span>(n):
     <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">def</span> <span style="color: var(--function-clr-name); background-color: var(--function-bg-name);">multiplier</span>(x):
         <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">return</span> x <span style="color: #ffffff;">*</span> n
@@ -1016,28 +1016,28 @@ triple(5)   <span style="color: var(--clr-comment-delimiter); background-color: 
 
 <span style="color: var(--clr-variable); background-color: var(--bg-variable);">add10</span> <span style="color: #ffffff;">=</span> make_adder(10)
 add10(5)   <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">15</span>
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-orgc2297d0" class="outline-2">
-<h2 id="orgc2297d0">Decorators</h2>
-<div class="outline-text-2" id="text-orgc2297d0">
+<div id="outline-container-org93704c0" class="outline-2">
+<h2 id="org93704c0">Decorators</h2>
+<div class="outline-text-2" id="text-org93704c0">
 <p>
 Python decorators are higher-order functions that wrap another
 function to modify its behaviour:
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_539145a5d89249939935d42e4b34e462>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_9eb35315c83949409adc748be975108c>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_539145a5d89249939935d42e4b34e462=document.querySelector('button[name=btn_539145a5d89249939935d42e4b34e462]');
-copyBtnbtn_539145a5d89249939935d42e4b34e462.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`def log_calls(func):\n    def wrapper(*args, **kwargs):\n        print(f\"Calling {func.__name__}\")\n        result = func(*args, **kwargs)\n        print(f\"Done: {result}\")\n        return result\n    return wrapper\n\n@log_calls\ndef add(a, b):\n    return a + b\n\n# Equivalent to: add = log_calls(add)\nadd(2, 3)   # prints \"Calling add\", then \"Done: 5\"\n`);copyBtnbtn_539145a5d89249939935d42e4b34e462.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_539145a5d89249939935d42e4b34e462.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_9eb35315c83949409adc748be975108c=document.querySelector('button[name=btn_9eb35315c83949409adc748be975108c]');
+copyBtnbtn_9eb35315c83949409adc748be975108c.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`def log_calls(func):\n    def wrapper(*args, **kwargs):\n        print(f\"Calling {func.__name__}\")\n        result = func(*args, **kwargs)\n        print(f\"Done: {result}\")\n        return result\n    return wrapper\n\n@log_calls\ndef add(a, b):\n    return a + b\n\n# Equivalent to: add = log_calls(add)\nadd(2, 3)   # prints \"Calling add\", then \"Done: 5\"\n`);copyBtnbtn_9eb35315c83949409adc748be975108c.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_9eb35315c83949409adc748be975108c.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-python"><span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">def</span> <span style="color: var(--function-clr-name); background-color: var(--function-bg-name);">log_calls</span>(func):
+<pre class="src src-python"><code><span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">def</span> <span style="color: var(--function-clr-name); background-color: var(--function-bg-name);">log_calls</span>(func):
     <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">def</span> <span style="color: var(--function-clr-name); background-color: var(--function-bg-name);">wrapper</span>(<span style="color: #ffffff;">*</span>args, <span style="color: #ffffff;">**</span>kwargs):
         <span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">print</span>(f<span style="color: var(--clr-string); background-color: var(--bg-string);">"Calling </span>{func.<span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">__name__</span>}<span style="color: var(--clr-string); background-color: var(--bg-string);">"</span>)
         <span style="color: var(--clr-variable); background-color: var(--bg-variable);">result</span> <span style="color: #ffffff;">=</span> func(<span style="color: #ffffff;">*</span>args, <span style="color: #ffffff;">**</span>kwargs)
@@ -1051,23 +1051,23 @@ let res = copyTextToClipboard(`def log_calls(func):\n    def wrapper(*args, **kw
 
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Equivalent to: add = log_calls(add)
 </span>add(2, 3)   <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">prints "Calling add", then "Done: 5"</span>
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org205e102" class="outline-2">
-<h2 id="org205e102">functools Utilities</h2>
-<div class="outline-text-2" id="text-org205e102">
+<div id="outline-container-org691a970" class="outline-2">
+<h2 id="org691a970">functools Utilities</h2>
+<div class="outline-text-2" id="text-org691a970">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_308b9eab63d44f3c8569b559b3afcb32>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_2a73390e29ef4223a1fe9e1b7500a7e0>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_308b9eab63d44f3c8569b559b3afcb32=document.querySelector('button[name=btn_308b9eab63d44f3c8569b559b3afcb32]');
-copyBtnbtn_308b9eab63d44f3c8569b559b3afcb32.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`from functools import partial, lru_cache, wraps\n\n# partial — pre-fill some arguments\nfrom functools import partial\n\ndef power(base, exp):\n    return base ** exp\n\nsquare = partial(power, exp=2)\ncube   = partial(power, exp=3)\nsquare(5)   # 25\n\n# lru_cache — memoise a function\n@lru_cache(maxsize=None)\ndef fibonacci(n):\n    if n <= 1: return n\n    return fibonacci(n-1) + fibonacci(n-2)\n\n# compose — chain functions (no built-in, but easy to write)\ndef compose(*funcs):\n    def composed(x):\n        for f in reversed(funcs):\n            x = f(x)\n        return x\n    return composed\n\nprocess = compose(str.strip, str.lower, str.title)\nprocess(\"  hello world  \")   # \"Hello World\"\n`);copyBtnbtn_308b9eab63d44f3c8569b559b3afcb32.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_308b9eab63d44f3c8569b559b3afcb32.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_2a73390e29ef4223a1fe9e1b7500a7e0=document.querySelector('button[name=btn_2a73390e29ef4223a1fe9e1b7500a7e0]');
+copyBtnbtn_2a73390e29ef4223a1fe9e1b7500a7e0.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`from functools import partial, lru_cache, wraps\n\n# partial — pre-fill some arguments\nfrom functools import partial\n\ndef power(base, exp):\n    return base ** exp\n\nsquare = partial(power, exp=2)\ncube   = partial(power, exp=3)\nsquare(5)   # 25\n\n# lru_cache — memoise a function\n@lru_cache(maxsize=None)\ndef fibonacci(n):\n    if n <= 1: return n\n    return fibonacci(n-1) + fibonacci(n-2)\n\n# compose — chain functions (no built-in, but easy to write)\ndef compose(*funcs):\n    def composed(x):\n        for f in reversed(funcs):\n            x = f(x)\n        return x\n    return composed\n\nprocess = compose(str.strip, str.lower, str.title)\nprocess(\"  hello world  \")   # \"Hello World\"\n`);copyBtnbtn_2a73390e29ef4223a1fe9e1b7500a7e0.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_2a73390e29ef4223a1fe9e1b7500a7e0.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-python"><span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">from</span> functools <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">import</span> partial, lru_cache, wraps
+<pre class="src src-python"><code><span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">from</span> functools <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">import</span> partial, lru_cache, wraps
 
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">partial &#8212; pre-fill some arguments
 </span><span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">from</span> functools <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">import</span> partial
@@ -1095,23 +1095,23 @@ square(5)   <span style="color: var(--clr-comment-delimiter); background-color: 
 
 <span style="color: var(--clr-variable); background-color: var(--bg-variable);">process</span> <span style="color: #ffffff;">=</span> compose(<span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">str</span>.strip, <span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">str</span>.lower, <span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">str</span>.title)
 process(<span style="color: var(--clr-string); background-color: var(--bg-string);">"  hello world  "</span>)   <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">"Hello World"</span>
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org5f38f89" class="outline-2">
-<h2 id="org5f38f89">Rust</h2>
-<div class="outline-text-2" id="text-org5f38f89">
+<div id="outline-container-orge517678" class="outline-2">
+<h2 id="orge517678">Rust</h2>
+<div class="outline-text-2" id="text-orge517678">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_775d951e814944779774e9b26c278ffe>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_873d83c59f1d4728ba2eb6d8edbaefaa>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_775d951e814944779774e9b26c278ffe=document.querySelector('button[name=btn_775d951e814944779774e9b26c278ffe]');
-copyBtnbtn_775d951e814944779774e9b26c278ffe.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`// Functions as arguments\nfn apply<F: Fn(i32) -> i32>(f: F, x: i32) -> i32 {\n    f(x)\n}\n\napply(|x| x * 2, 5)   // 10\n\n// Iterator methods take closures\nlet doubled: Vec<i32> = vec![1, 2, 3]\n    .iter()\n    .map(|x| x * 2)\n    .collect();\n\n// Returning a function\nfn make_adder(n: i32) -> impl Fn(i32) -> i32 {\n    move |x| x + n\n}\n`);copyBtnbtn_775d951e814944779774e9b26c278ffe.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_775d951e814944779774e9b26c278ffe.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_873d83c59f1d4728ba2eb6d8edbaefaa=document.querySelector('button[name=btn_873d83c59f1d4728ba2eb6d8edbaefaa]');
+copyBtnbtn_873d83c59f1d4728ba2eb6d8edbaefaa.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`// Functions as arguments\nfn apply<F: Fn(i32) -> i32>(f: F, x: i32) -> i32 {\n    f(x)\n}\n\napply(|x| x * 2, 5)   // 10\n\n// Iterator methods take closures\nlet doubled: Vec<i32> = vec![1, 2, 3]\n    .iter()\n    .map(|x| x * 2)\n    .collect();\n\n// Returning a function\nfn make_adder(n: i32) -> impl Fn(i32) -> i32 {\n    move |x| x + n\n}\n`);copyBtnbtn_873d83c59f1d4728ba2eb6d8edbaefaa.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_873d83c59f1d4728ba2eb6d8edbaefaa.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-rust">// Functions as arguments
+<pre class="src src-rust"><code>// Functions as arguments
 fn apply&lt;F: Fn(i32) -&gt; i32&gt;(f: F, x: i32) -&gt; i32 {
     f(x)
 }
@@ -1128,13 +1128,13 @@ let doubled: Vec&lt;i32&gt; = vec![1, 2, 3]
 fn make_adder(n: i32) -&gt; impl Fn(i32) -&gt; i32 {
     move |x| x + n
 }
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org201700e" class="outline-2">
-<h2 id="org201700e">Tips</h2>
-<div class="outline-text-2" id="text-org201700e">
+<div id="outline-container-org630ec74" class="outline-2">
+<h2 id="org630ec74">Tips</h2>
+<div class="outline-text-2" id="text-org630ec74">
 <ul class="org-ul">
 <li>Prefer list comprehensions over <code>map=/=filter</code> in Python —
 they read more naturally and are often faster</li>

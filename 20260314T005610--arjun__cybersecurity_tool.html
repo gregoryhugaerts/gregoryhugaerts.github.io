@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-08-07 Fri 15:47 -->
+<!-- 2026-12-01 Tue 21:31 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Arjun</title>
@@ -868,23 +868,23 @@ pre {
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org832c778">Installation</a></li>
-<li><a href="#org0776f46">Core Flags</a></li>
-<li><a href="#org6609923">Common Workflows</a>
+<li><a href="#org4022577">Installation</a></li>
+<li><a href="#org2022a7d">Core Flags</a></li>
+<li><a href="#org491f1d1">Common Workflows</a>
 <ul>
-<li><a href="#org16d7da2">Basic GET parameter discovery</a></li>
-<li><a href="#org56bf157">POST form parameter discovery</a></li>
-<li><a href="#org833bfe6">JSON API parameter discovery</a></li>
-<li><a href="#org98c75da">With authentication header</a></li>
-<li><a href="#orge8ff9e7">Include required parameters in every request</a></li>
-<li><a href="#org014a5d7">Passive extraction from JavaScript</a></li>
-<li><a href="#org3fb02c2">Import targets from file</a></li>
-<li><a href="#org38754c7">Rate-limited target</a></li>
-<li><a href="#orgfaf078e">Export to Burp Suite for manual follow-up</a></li>
+<li><a href="#org231e585">Basic GET parameter discovery</a></li>
+<li><a href="#org36ffbf3">POST form parameter discovery</a></li>
+<li><a href="#org799e6fc">JSON API parameter discovery</a></li>
+<li><a href="#org17c22af">With authentication header</a></li>
+<li><a href="#orgb5efed0">Include required parameters in every request</a></li>
+<li><a href="#orgf9f05b8">Passive extraction from JavaScript</a></li>
+<li><a href="#org55042d3">Import targets from file</a></li>
+<li><a href="#orgd38898d">Rate-limited target</a></li>
+<li><a href="#org582fa7d">Export to Burp Suite for manual follow-up</a></li>
 </ul>
 </li>
-<li><a href="#org641f78f">What to Do With Discovered Parameters</a></li>
-<li><a href="#org4d3ea58">Tips</a></li>
+<li><a href="#org859f48a">What to Do With Discovered Parameters</a></li>
+<li><a href="#org7e5c0a5">Tips</a></li>
 </ul>
 </div>
 </div>
@@ -904,28 +904,28 @@ Related: <a href="20260326T201939--ffuf__cybersecurity_tool.html">ffuf</a>
          <a href="20260611T065009--api-testing-methodology__cybersecurity_pentesting_technique.html">API Testing Methodology</a>
          <a href="20260614T000755--mass-assignment__cybersecurity_pentesting_technique.html">Mass Assignment</a>
 </p>
-<div id="outline-container-org832c778" class="outline-2">
-<h2 id="org832c778">Installation</h2>
-<div class="outline-text-2" id="text-org832c778">
+<div id="outline-container-org4022577" class="outline-2">
+<h2 id="org4022577">Installation</h2>
+<div class="outline-text-2" id="text-org4022577">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_93addf0b682f46a99089a271faf44201>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_44d5f49884844f60ad0fbea771d1fe6a>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_93addf0b682f46a99089a271faf44201=document.querySelector('button[name=btn_93addf0b682f46a99089a271faf44201]');
-copyBtnbtn_93addf0b682f46a99089a271faf44201.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`pipx install arjun\n# or\npip install arjun --break-system-packages\n`);copyBtnbtn_93addf0b682f46a99089a271faf44201.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_93addf0b682f46a99089a271faf44201.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_44d5f49884844f60ad0fbea771d1fe6a=document.querySelector('button[name=btn_44d5f49884844f60ad0fbea771d1fe6a]');
+copyBtnbtn_44d5f49884844f60ad0fbea771d1fe6a.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`pipx install arjun\n# or\npip install arjun --break-system-packages\n`);copyBtnbtn_44d5f49884844f60ad0fbea771d1fe6a.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_44d5f49884844f60ad0fbea771d1fe6a.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell">pipx install arjun
+<pre class="src src-shell"><code>pipx install arjun
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">or
 </span>pip install arjun --break-system-packages
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org0776f46" class="outline-2">
-<h2 id="org0776f46">Core Flags</h2>
-<div class="outline-text-2" id="text-org0776f46">
+<div id="outline-container-org2022a7d" class="outline-2">
+<h2 id="org2022a7d">Core Flags</h2>
+<div class="outline-text-2" id="text-org2022a7d">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
 
@@ -1009,188 +1009,188 @@ let res = copyTextToClipboard(`pipx install arjun\n# or\npip install arjun --bre
 </table>
 </div>
 </div>
-<div id="outline-container-org6609923" class="outline-2">
-<h2 id="org6609923">Common Workflows</h2>
-<div class="outline-text-2" id="text-org6609923">
+<div id="outline-container-org491f1d1" class="outline-2">
+<h2 id="org491f1d1">Common Workflows</h2>
+<div class="outline-text-2" id="text-org491f1d1">
 </div>
-<div id="outline-container-org16d7da2" class="outline-3">
-<h3 id="org16d7da2">Basic GET parameter discovery</h3>
-<div class="outline-text-3" id="text-org16d7da2">
+<div id="outline-container-org231e585" class="outline-3">
+<h3 id="org231e585">Basic GET parameter discovery</h3>
+<div class="outline-text-3" id="text-org231e585">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_f10d5b72bd1346d4882a389944c6187c>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_b788469afd494dc48f9af1817162a106>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_f10d5b72bd1346d4882a389944c6187c=document.querySelector('button[name=btn_f10d5b72bd1346d4882a389944c6187c]');
-copyBtnbtn_f10d5b72bd1346d4882a389944c6187c.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`arjun -u https://target.com/search\n`);copyBtnbtn_f10d5b72bd1346d4882a389944c6187c.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_f10d5b72bd1346d4882a389944c6187c.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_b788469afd494dc48f9af1817162a106=document.querySelector('button[name=btn_b788469afd494dc48f9af1817162a106]');
+copyBtnbtn_b788469afd494dc48f9af1817162a106.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`arjun -u https://target.com/search\n`);copyBtnbtn_b788469afd494dc48f9af1817162a106.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_b788469afd494dc48f9af1817162a106.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell">arjun -u https://target.com/search
-</pre>
+<pre class="src src-shell"><code>arjun -u https://target.com/search
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org56bf157" class="outline-3">
-<h3 id="org56bf157">POST form parameter discovery</h3>
-<div class="outline-text-3" id="text-org56bf157">
+<div id="outline-container-org36ffbf3" class="outline-3">
+<h3 id="org36ffbf3">POST form parameter discovery</h3>
+<div class="outline-text-3" id="text-org36ffbf3">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_9e2b785bd2d142e5b1f632c003617653>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_fbb84988bc6740b1a943b6a0ae55c882>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_9e2b785bd2d142e5b1f632c003617653=document.querySelector('button[name=btn_9e2b785bd2d142e5b1f632c003617653]');
-copyBtnbtn_9e2b785bd2d142e5b1f632c003617653.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`arjun -u https://target.com/login -m POST\n`);copyBtnbtn_9e2b785bd2d142e5b1f632c003617653.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_9e2b785bd2d142e5b1f632c003617653.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_fbb84988bc6740b1a943b6a0ae55c882=document.querySelector('button[name=btn_fbb84988bc6740b1a943b6a0ae55c882]');
+copyBtnbtn_fbb84988bc6740b1a943b6a0ae55c882.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`arjun -u https://target.com/login -m POST\n`);copyBtnbtn_fbb84988bc6740b1a943b6a0ae55c882.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_fbb84988bc6740b1a943b6a0ae55c882.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell">arjun -u https://target.com/login -m POST
-</pre>
+<pre class="src src-shell"><code>arjun -u https://target.com/login -m POST
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org833bfe6" class="outline-3">
-<h3 id="org833bfe6">JSON API parameter discovery</h3>
-<div class="outline-text-3" id="text-org833bfe6">
+<div id="outline-container-org799e6fc" class="outline-3">
+<h3 id="org799e6fc">JSON API parameter discovery</h3>
+<div class="outline-text-3" id="text-org799e6fc">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_5ce3710a31e645d9affd1f6eddcad6cd>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_4a904127f31247169321d117bbd66bff>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_5ce3710a31e645d9affd1f6eddcad6cd=document.querySelector('button[name=btn_5ce3710a31e645d9affd1f6eddcad6cd]');
-copyBtnbtn_5ce3710a31e645d9affd1f6eddcad6cd.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`arjun -u https://target.com/api/user -m JSON\n`);copyBtnbtn_5ce3710a31e645d9affd1f6eddcad6cd.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_5ce3710a31e645d9affd1f6eddcad6cd.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_4a904127f31247169321d117bbd66bff=document.querySelector('button[name=btn_4a904127f31247169321d117bbd66bff]');
+copyBtnbtn_4a904127f31247169321d117bbd66bff.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`arjun -u https://target.com/api/user -m JSON\n`);copyBtnbtn_4a904127f31247169321d117bbd66bff.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_4a904127f31247169321d117bbd66bff.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell">arjun -u https://target.com/api/user -m JSON
-</pre>
+<pre class="src src-shell"><code>arjun -u https://target.com/api/user -m JSON
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org98c75da" class="outline-3">
-<h3 id="org98c75da">With authentication header</h3>
-<div class="outline-text-3" id="text-org98c75da">
+<div id="outline-container-org17c22af" class="outline-3">
+<h3 id="org17c22af">With authentication header</h3>
+<div class="outline-text-3" id="text-org17c22af">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_960f752f1d1943cea27cfd925dd90a02>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_6386c1f45af24444a6b09128a6781112>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_960f752f1d1943cea27cfd925dd90a02=document.querySelector('button[name=btn_960f752f1d1943cea27cfd925dd90a02]');
-copyBtnbtn_960f752f1d1943cea27cfd925dd90a02.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`arjun -u https://target.com/api/profile \\\n  -m JSON \\\n  --headers \"Authorization: Bearer $TOKEN\"\n`);copyBtnbtn_960f752f1d1943cea27cfd925dd90a02.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_960f752f1d1943cea27cfd925dd90a02.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_6386c1f45af24444a6b09128a6781112=document.querySelector('button[name=btn_6386c1f45af24444a6b09128a6781112]');
+copyBtnbtn_6386c1f45af24444a6b09128a6781112.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`arjun -u https://target.com/api/profile \\\n  -m JSON \\\n  --headers \"Authorization: Bearer $TOKEN\"\n`);copyBtnbtn_6386c1f45af24444a6b09128a6781112.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_6386c1f45af24444a6b09128a6781112.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell">arjun -u https://target.com/api/profile <span style="color: #2fafff;">\</span>
+<pre class="src src-shell"><code>arjun -u https://target.com/api/profile <span style="color: #2fafff;">\</span>
   -m JSON <span style="color: #2fafff;">\</span>
   --headers <span style="color: var(--clr-string); background-color: var(--bg-string);">"Authorization: Bearer $TOKEN"</span>
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-orge8ff9e7" class="outline-3">
-<h3 id="orge8ff9e7">Include required parameters in every request</h3>
-<div class="outline-text-3" id="text-orge8ff9e7">
+<div id="outline-container-orgb5efed0" class="outline-3">
+<h3 id="orgb5efed0">Include required parameters in every request</h3>
+<div class="outline-text-3" id="text-orgb5efed0">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_650cffe3fae04ea5a0f975833a665cb7>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_fe90fbbd5dc44586afc2253a10066a55>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_650cffe3fae04ea5a0f975833a665cb7=document.querySelector('button[name=btn_650cffe3fae04ea5a0f975833a665cb7]');
-copyBtnbtn_650cffe3fae04ea5a0f975833a665cb7.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# If the endpoint requires id= to respond meaningfully\narjun -u https://target.com/api/user \\\n  --include \"id=1\"\n`);copyBtnbtn_650cffe3fae04ea5a0f975833a665cb7.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_650cffe3fae04ea5a0f975833a665cb7.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_fe90fbbd5dc44586afc2253a10066a55=document.querySelector('button[name=btn_fe90fbbd5dc44586afc2253a10066a55]');
+copyBtnbtn_fe90fbbd5dc44586afc2253a10066a55.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# If the endpoint requires id= to respond meaningfully\narjun -u https://target.com/api/user \\\n  --include \"id=1\"\n`);copyBtnbtn_fe90fbbd5dc44586afc2253a10066a55.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_fe90fbbd5dc44586afc2253a10066a55.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">If the endpoint requires id= to respond meaningfully
+<pre class="src src-shell"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">If the endpoint requires id= to respond meaningfully
 </span>arjun -u https://target.com/api/user <span style="color: #2fafff;">\</span>
   --include <span style="color: var(--clr-string); background-color: var(--bg-string);">"id=1"</span>
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org014a5d7" class="outline-3">
-<h3 id="org014a5d7">Passive extraction from JavaScript</h3>
-<div class="outline-text-3" id="text-org014a5d7">
+<div id="outline-container-orgf9f05b8" class="outline-3">
+<h3 id="orgf9f05b8">Passive extraction from JavaScript</h3>
+<div class="outline-text-3" id="text-orgf9f05b8">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_789d3443da2e407d83f5e6c282d84b01>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_e1fc826d03df44ccbc8f5598dacf9aef>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_789d3443da2e407d83f5e6c282d84b01=document.querySelector('button[name=btn_789d3443da2e407d83f5e6c282d84b01]');
-copyBtnbtn_789d3443da2e407d83f5e6c282d84b01.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Extract parameter names from JS source — no active requests to the endpoint\narjun -u https://target.com/app.js --passive\n`);copyBtnbtn_789d3443da2e407d83f5e6c282d84b01.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_789d3443da2e407d83f5e6c282d84b01.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_e1fc826d03df44ccbc8f5598dacf9aef=document.querySelector('button[name=btn_e1fc826d03df44ccbc8f5598dacf9aef]');
+copyBtnbtn_e1fc826d03df44ccbc8f5598dacf9aef.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Extract parameter names from JS source — no active requests to the endpoint\narjun -u https://target.com/app.js --passive\n`);copyBtnbtn_e1fc826d03df44ccbc8f5598dacf9aef.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_e1fc826d03df44ccbc8f5598dacf9aef.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Extract parameter names from JS source &#8212; no active requests to the endpoint
+<pre class="src src-shell"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Extract parameter names from JS source &#8212; no active requests to the endpoint
 </span>arjun -u https://target.com/app.js --passive
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org3fb02c2" class="outline-3">
-<h3 id="org3fb02c2">Import targets from file</h3>
-<div class="outline-text-3" id="text-org3fb02c2">
+<div id="outline-container-org55042d3" class="outline-3">
+<h3 id="org55042d3">Import targets from file</h3>
+<div class="outline-text-3" id="text-org55042d3">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_4c1aebb1b1734506b7be6394e043ac3d>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_8c8bfd0172ee41b0ab0f65ad4510c21a>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_4c1aebb1b1734506b7be6394e043ac3d=document.querySelector('button[name=btn_4c1aebb1b1734506b7be6394e043ac3d]');
-copyBtnbtn_4c1aebb1b1734506b7be6394e043ac3d.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# One URL per line\narjun -i urls.txt -m GET -oJ results.json\n`);copyBtnbtn_4c1aebb1b1734506b7be6394e043ac3d.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_4c1aebb1b1734506b7be6394e043ac3d.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_8c8bfd0172ee41b0ab0f65ad4510c21a=document.querySelector('button[name=btn_8c8bfd0172ee41b0ab0f65ad4510c21a]');
+copyBtnbtn_8c8bfd0172ee41b0ab0f65ad4510c21a.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# One URL per line\narjun -i urls.txt -m GET -oJ results.json\n`);copyBtnbtn_8c8bfd0172ee41b0ab0f65ad4510c21a.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_8c8bfd0172ee41b0ab0f65ad4510c21a.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">One URL per line
+<pre class="src src-shell"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">One URL per line
 </span>arjun -i urls.txt -m GET -oJ results.json
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org38754c7" class="outline-3">
-<h3 id="org38754c7">Rate-limited target</h3>
-<div class="outline-text-3" id="text-org38754c7">
+<div id="outline-container-orgd38898d" class="outline-3">
+<h3 id="orgd38898d">Rate-limited target</h3>
+<div class="outline-text-3" id="text-orgd38898d">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_611027f7d6134b20b90df110ca05f17a>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_41d170bbeea64db18a5cf68a02358907>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_611027f7d6134b20b90df110ca05f17a=document.querySelector('button[name=btn_611027f7d6134b20b90df110ca05f17a]');
-copyBtnbtn_611027f7d6134b20b90df110ca05f17a.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`arjun -u https://target.com/api/search -d 1 --stable -t 2\n`);copyBtnbtn_611027f7d6134b20b90df110ca05f17a.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_611027f7d6134b20b90df110ca05f17a.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_41d170bbeea64db18a5cf68a02358907=document.querySelector('button[name=btn_41d170bbeea64db18a5cf68a02358907]');
+copyBtnbtn_41d170bbeea64db18a5cf68a02358907.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`arjun -u https://target.com/api/search -d 1 --stable -t 2\n`);copyBtnbtn_41d170bbeea64db18a5cf68a02358907.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_41d170bbeea64db18a5cf68a02358907.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell">arjun -u https://target.com/api/search -d 1 --stable -t 2
-</pre>
+<pre class="src src-shell"><code>arjun -u https://target.com/api/search -d 1 --stable -t 2
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-orgfaf078e" class="outline-3">
-<h3 id="orgfaf078e">Export to Burp Suite for manual follow-up</h3>
-<div class="outline-text-3" id="text-orgfaf078e">
+<div id="outline-container-org582fa7d" class="outline-3">
+<h3 id="org582fa7d">Export to Burp Suite for manual follow-up</h3>
+<div class="outline-text-3" id="text-org582fa7d">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_c4ae60da020645578c1aa2ed8e98f825>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_88e639b495ce47389053b3b140a9b9dd>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_c4ae60da020645578c1aa2ed8e98f825=document.querySelector('button[name=btn_c4ae60da020645578c1aa2ed8e98f825]');
-copyBtnbtn_c4ae60da020645578c1aa2ed8e98f825.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`arjun -u https://target.com/api/user -m JSON -oB\n# Opens a Burp listener — import results from Burp Proxy → Import\n`);copyBtnbtn_c4ae60da020645578c1aa2ed8e98f825.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_c4ae60da020645578c1aa2ed8e98f825.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_88e639b495ce47389053b3b140a9b9dd=document.querySelector('button[name=btn_88e639b495ce47389053b3b140a9b9dd]');
+copyBtnbtn_88e639b495ce47389053b3b140a9b9dd.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`arjun -u https://target.com/api/user -m JSON -oB\n# Opens a Burp listener — import results from Burp Proxy → Import\n`);copyBtnbtn_88e639b495ce47389053b3b140a9b9dd.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_88e639b495ce47389053b3b140a9b9dd.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell">arjun -u https://target.com/api/user -m JSON -oB
+<pre class="src src-shell"><code>arjun -u https://target.com/api/user -m JSON -oB
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Opens a Burp listener &#8212; import results from Burp Proxy &#8594; Import</span>
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
 </div>
-<div id="outline-container-org641f78f" class="outline-2">
-<h2 id="org641f78f">What to Do With Discovered Parameters</h2>
-<div class="outline-text-2" id="text-org641f78f">
+<div id="outline-container-org859f48a" class="outline-2">
+<h2 id="org859f48a">What to Do With Discovered Parameters</h2>
+<div class="outline-text-2" id="text-org859f48a">
 <p>
 Once Arjun identifies a parameter that changes the response:
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_6cde845d64694fddb994332ab3b693ad>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_e3a7925529444db0b2b960ee3ff79ea7>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_6cde845d64694fddb994332ab3b693ad=document.querySelector('button[name=btn_6cde845d64694fddb994332ab3b693ad]');
-copyBtnbtn_6cde845d64694fddb994332ab3b693ad.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`1. Test for Mass Assignment:\n   — Add discovered parameter to a POST/PUT request body\n   — Try: role=admin, isAdmin=true, privilege=1\n   See: Mass Assignment note\n\n2. Test for SSRF:\n   — If parameter looks like it fetches a resource (url=, path=, src=)\n   — Inject: url=http://169.254.169.254/latest/meta-data/\n\n3. Test for IDOR:\n   — If parameter is an ID (user_id=, id=, account=)\n   — Change to another user's ID and check response\n\n4. Test for debug/internal parameters:\n   — Common names: debug=true, test=1, admin=1, verbose=true\n   — Unexpected functionality or info disclosure may appear\n`);copyBtnbtn_6cde845d64694fddb994332ab3b693ad.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_6cde845d64694fddb994332ab3b693ad.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_e3a7925529444db0b2b960ee3ff79ea7=document.querySelector('button[name=btn_e3a7925529444db0b2b960ee3ff79ea7]');
+copyBtnbtn_e3a7925529444db0b2b960ee3ff79ea7.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`1. Test for Mass Assignment:\n   — Add discovered parameter to a POST/PUT request body\n   — Try: role=admin, isAdmin=true, privilege=1\n   See: Mass Assignment note\n\n2. Test for SSRF:\n   — If parameter looks like it fetches a resource (url=, path=, src=)\n   — Inject: url=http://169.254.169.254/latest/meta-data/\n\n3. Test for IDOR:\n   — If parameter is an ID (user_id=, id=, account=)\n   — Change to another user's ID and check response\n\n4. Test for debug/internal parameters:\n   — Common names: debug=true, test=1, admin=1, verbose=true\n   — Unexpected functionality or info disclosure may appear\n`);copyBtnbtn_e3a7925529444db0b2b960ee3ff79ea7.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_e3a7925529444db0b2b960ee3ff79ea7.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-text">1. Test for Mass Assignment:
+<pre class="src src-text"><code>1. Test for Mass Assignment:
    &#8212; Add discovered parameter to a POST/PUT request body
    &#8212; Try: role=admin, isAdmin=true, privilege=1
    See: Mass Assignment note
@@ -1206,13 +1206,13 @@ let res = copyTextToClipboard(`1. Test for Mass Assignment:\n   — Add discover
 4. Test for debug/internal parameters:
    &#8212; Common names: debug=true, test=1, admin=1, verbose=true
    &#8212; Unexpected functionality or info disclosure may appear
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org4d3ea58" class="outline-2">
-<h2 id="org4d3ea58">Tips</h2>
-<div class="outline-text-2" id="text-org4d3ea58">
+<div id="outline-container-org7e5c0a5" class="outline-2">
+<h2 id="org7e5c0a5">Tips</h2>
+<div class="outline-text-2" id="text-org7e5c0a5">
 <ul class="org-ul">
 <li>Run Arjun before manually testing an endpoint — undocumented
 parameters are a frequent source of high-impact findings</li>

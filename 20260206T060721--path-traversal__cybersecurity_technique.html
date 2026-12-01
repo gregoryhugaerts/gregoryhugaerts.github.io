@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-08-07 Fri 15:46 -->
+<!-- 2026-12-01 Tue 21:29 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Path Traversal</title>
@@ -868,18 +868,18 @@ pre {
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org6851883">Path Traversal</a>
+<li><a href="#org558d429">Path Traversal</a>
 <ul>
-<li><a href="#orgafa6da9">Common Exploitation Patterns and Examples</a></li>
-<li><a href="#orgf5a2147">Real-world Examples of Directory Traversal Exploits</a></li>
+<li><a href="#orge52aeb9">Common Exploitation Patterns and Examples</a></li>
+<li><a href="#org8dbe32e">Real-world Examples of Directory Traversal Exploits</a></li>
 </ul>
 </li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org6851883" class="outline-2">
-<h2 id="org6851883">Path Traversal</h2>
-<div class="outline-text-2" id="text-org6851883">
+<div id="outline-container-org558d429" class="outline-2">
+<h2 id="org558d429">Path Traversal</h2>
+<div class="outline-text-2" id="text-org558d429">
 <p>
 Path Traversal, also known as Directory Traversal, is a web application vulnerability that allows an attacker to access files and directories stored outside the intended scope of an application. This is achieved by manipulating file path parameters in user input, allowing the attacker to navigate through the server's directory structure and retrieve sensitive files such as configuration data, passwords, or source code.
 </p>
@@ -888,9 +888,9 @@ Path Traversal, also known as Directory Traversal, is a web application vulnerab
 These vulnerabilities often arise when applications dynamically generate file paths based on user input without proper validation or sanitization.
 </p>
 </div>
-<div id="outline-container-orgafa6da9" class="outline-3">
-<h3 id="orgafa6da9">Common Exploitation Patterns and Examples</h3>
-<div class="outline-text-3" id="text-orgafa6da9">
+<div id="outline-container-orge52aeb9" class="outline-3">
+<h3 id="orge52aeb9">Common Exploitation Patterns and Examples</h3>
+<div class="outline-text-3" id="text-orge52aeb9">
 <ul class="org-ul">
 <li><b>Relative Path Manipulation:</b> This is the most common technique, where attackers inject "dot-dot-slash" sequences (<code>../</code> for Linux/UNIX or <code>..\</code> for Windows) to move up the directory tree and access restricted files.
 <ul class="org-ul">
@@ -901,22 +901,22 @@ These vulnerabilities often arise when applications dynamically generate file pa
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>PHP</span><button class='copyBtn' name=btn_12b685bb33f447d39b509f63c033d1ef>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>PHP</span><button class='copyBtn' name=btn_db0a91058a874636be5406390aa5c9c8>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_12b685bb33f447d39b509f63c033d1ef=document.querySelector('button[name=btn_12b685bb33f447d39b509f63c033d1ef]');
-copyBtnbtn_12b685bb33f447d39b509f63c033d1ef.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`<?php\n$template = 'blue.php';\nif (isset($_COOKIE['TEMPLATE'])) {\n    $template = $_COOKIE['TEMPLATE'];\n}\ninclude (\"/home/users/phpguru/templates/\" . $template);\n?>\n`);copyBtnbtn_12b685bb33f447d39b509f63c033d1ef.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_12b685bb33f447d39b509f63c033d1ef.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_db0a91058a874636be5406390aa5c9c8=document.querySelector('button[name=btn_db0a91058a874636be5406390aa5c9c8]');
+copyBtnbtn_db0a91058a874636be5406390aa5c9c8.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`<?php\n$template = 'blue.php';\nif (isset($_COOKIE['TEMPLATE'])) {\n    $template = $_COOKIE['TEMPLATE'];\n}\ninclude (\"/home/users/phpguru/templates/\" . $template);\n?>\n`);copyBtnbtn_db0a91058a874636be5406390aa5c9c8.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_db0a91058a874636be5406390aa5c9c8.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-php">&lt;?php
+<pre class="src src-php"><code>&lt;?php
 $template = 'blue.php';
 if (isset($_COOKIE['TEMPLATE'])) {
     $template = $_COOKIE['TEMPLATE'];
 }
 include ("/home/users/phpguru/templates/" . $template);
 ?&gt;
-</pre>
+</code></pre>
 </div></div>
 
 <p>
@@ -939,9 +939,9 @@ An attacker could set the <code>TEMPLATE</code> cookie to <code>../../../../etc/
 </ul>
 </div>
 </div>
-<div id="outline-container-orgf5a2147" class="outline-3">
-<h3 id="orgf5a2147">Real-world Examples of Directory Traversal Exploits</h3>
-<div class="outline-text-3" id="text-orgf5a2147">
+<div id="outline-container-org8dbe32e" class="outline-3">
+<h3 id="org8dbe32e">Real-world Examples of Directory Traversal Exploits</h3>
+<div class="outline-text-3" id="text-org8dbe32e">
 <ul class="org-ul">
 <li><b>CVE-2021-41773 in Apache HTTP Server 2.4.49:</b> This vulnerability allowed attackers to escalate to remote code execution.</li>
 <li><b>CVE-2018-13379 in Fortinet FortiOS:</b> A directory traversal vulnerability discovered in the operating system of FortiGate firewalls.</li>

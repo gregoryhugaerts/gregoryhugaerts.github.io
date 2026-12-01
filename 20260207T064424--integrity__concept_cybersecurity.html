@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-08-07 Fri 15:47 -->
+<!-- 2026-12-01 Tue 21:30 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Integrity</title>
@@ -868,17 +868,17 @@ pre {
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org3535d33">Technical Controls</a>
+<li><a href="#orge29d301">Technical Controls</a>
 <ul>
-<li><a href="#org2cc1573">Hashing</a></li>
-<li><a href="#orgc91c719">HMAC — Hash-based Message Authentication Code</a></li>
-<li><a href="#orgef40490">Digital Signatures</a></li>
-<li><a href="#org26d5367">File Integrity Monitoring (FIM)</a></li>
-<li><a href="#orgcf0bc4e">Checksums</a></li>
+<li><a href="#org396831d">Hashing</a></li>
+<li><a href="#org619bc6f">HMAC — Hash-based Message Authentication Code</a></li>
+<li><a href="#org11a78d5">Digital Signatures</a></li>
+<li><a href="#orgd65ea6d">File Integrity Monitoring (FIM)</a></li>
+<li><a href="#org67c37d8">Checksums</a></li>
 </ul>
 </li>
-<li><a href="#orgb349c08">Integrity in Practice</a></li>
-<li><a href="#org88679bb">Tips</a></li>
+<li><a href="#org334a3a1">Integrity in Practice</a></li>
+<li><a href="#orgf168b0b">Tips</a></li>
 </ul>
 </div>
 </div>
@@ -902,13 +902,13 @@ Related: <a href="20260327T191855--cia-triad__concept_cybersecurity.html">CIA Tr
          <a href="20260206T060656--hashing__concept_cybersecurity_programming.html">Hashing</a>
          <a href="20260206T060651--encryption__concept_cybersecurity.html">Encryption</a>
 </p>
-<div id="outline-container-org3535d33" class="outline-2">
-<h2 id="org3535d33">Technical Controls</h2>
-<div class="outline-text-2" id="text-org3535d33">
+<div id="outline-container-orge29d301" class="outline-2">
+<h2 id="orge29d301">Technical Controls</h2>
+<div class="outline-text-2" id="text-orge29d301">
 </div>
-<div id="outline-container-org2cc1573" class="outline-3">
-<h3 id="org2cc1573">Hashing</h3>
-<div class="outline-text-3" id="text-org2cc1573">
+<div id="outline-container-org396831d" class="outline-3">
+<h3 id="org396831d">Hashing</h3>
+<div class="outline-text-3" id="text-org396831d">
 <p>
 A cryptographic hash produces a fixed-length digest of data.
 Any modification to the data produces a completely different
@@ -916,22 +916,22 @@ digest — the fundamental integrity verification mechanism.
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_0efa2bd98c7f48b59fe5e48b824f724c>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_0ac465263edd4d92b44f97c3436b9288>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_0efa2bd98c7f48b59fe5e48b824f724c=document.querySelector('button[name=btn_0efa2bd98c7f48b59fe5e48b824f724c]');
-copyBtnbtn_0efa2bd98c7f48b59fe5e48b824f724c.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Generate and verify a file hash\nsha256sum file.iso > file.iso.sha256\nsha256sum -c file.iso.sha256\n\n# Python\nimport hashlib\ndigest = hashlib.sha256(b\"data\").hexdigest()\n`);copyBtnbtn_0efa2bd98c7f48b59fe5e48b824f724c.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_0efa2bd98c7f48b59fe5e48b824f724c.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_0ac465263edd4d92b44f97c3436b9288=document.querySelector('button[name=btn_0ac465263edd4d92b44f97c3436b9288]');
+copyBtnbtn_0ac465263edd4d92b44f97c3436b9288.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Generate and verify a file hash\nsha256sum file.iso > file.iso.sha256\nsha256sum -c file.iso.sha256\n\n# Python\nimport hashlib\ndigest = hashlib.sha256(b\"data\").hexdigest()\n`);copyBtnbtn_0ac465263edd4d92b44f97c3436b9288.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_0ac465263edd4d92b44f97c3436b9288.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Generate and verify a file hash
+<pre class="src src-shell"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Generate and verify a file hash
 </span>sha256sum file.iso &gt; file.iso.sha256
 sha256sum -c file.iso.sha256
 
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Python
 </span>import hashlib
 <span style="color: var(--clr-variable); background-color: var(--bg-variable);">digest</span> = hashlib.sha256(b<span style="color: var(--clr-string); background-color: var(--bg-string);">"data"</span>).hexdigest()
-</pre>
+</code></pre>
 </div></div>
 
 <p>
@@ -939,9 +939,9 @@ See <a href="20260206T060656--hashing__concept_cybersecurity_programming.html">H
 </p>
 </div>
 </div>
-<div id="outline-container-orgc91c719" class="outline-3">
-<h3 id="orgc91c719">HMAC — Hash-based Message Authentication Code</h3>
-<div class="outline-text-3" id="text-orgc91c719">
+<div id="outline-container-org619bc6f" class="outline-3">
+<h3 id="org619bc6f">HMAC — Hash-based Message Authentication Code</h3>
+<div class="outline-text-3" id="text-org619bc6f">
 <p>
 Combines a hash with a shared secret key. Verifies both
 integrity <b>and</b> authenticity — proves the data was produced
@@ -949,15 +949,15 @@ by someone with the key and has not been altered in transit.
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_4dcebf4126ac4dc2b4a0373c1e348d1b>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_13ceb457d09141ad961f4843d265b8c0>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_4dcebf4126ac4dc2b4a0373c1e348d1b=document.querySelector('button[name=btn_4dcebf4126ac4dc2b4a0373c1e348d1b]');
-copyBtnbtn_4dcebf4126ac4dc2b4a0373c1e348d1b.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`import hmac, hashlib\n\nkey  = b\"shared-secret\"\ndata = b\"message to sign\"\n\nmac = hmac.new(key, data, hashlib.sha256).hexdigest()\n\n# Verify — use compare_digest to prevent timing attacks\nis_valid = hmac.compare_digest(\n    hmac.new(key, received_data, hashlib.sha256).hexdigest(),\n    received_mac\n)\n`);copyBtnbtn_4dcebf4126ac4dc2b4a0373c1e348d1b.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_4dcebf4126ac4dc2b4a0373c1e348d1b.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_13ceb457d09141ad961f4843d265b8c0=document.querySelector('button[name=btn_13ceb457d09141ad961f4843d265b8c0]');
+copyBtnbtn_13ceb457d09141ad961f4843d265b8c0.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`import hmac, hashlib\n\nkey  = b\"shared-secret\"\ndata = b\"message to sign\"\n\nmac = hmac.new(key, data, hashlib.sha256).hexdigest()\n\n# Verify — use compare_digest to prevent timing attacks\nis_valid = hmac.compare_digest(\n    hmac.new(key, received_data, hashlib.sha256).hexdigest(),\n    received_mac\n)\n`);copyBtnbtn_13ceb457d09141ad961f4843d265b8c0.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_13ceb457d09141ad961f4843d265b8c0.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-python"><span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">import</span> hmac, hashlib
+<pre class="src src-python"><code><span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">import</span> hmac, hashlib
 
 <span style="color: var(--clr-variable); background-color: var(--bg-variable);">key</span>  <span style="color: #ffffff;">=</span> b<span style="color: var(--clr-string); background-color: var(--bg-string);">"shared-secret"</span>
 <span style="color: var(--clr-variable); background-color: var(--bg-variable);">data</span> <span style="color: #ffffff;">=</span> b<span style="color: var(--clr-string); background-color: var(--bg-string);">"message to sign"</span>
@@ -969,13 +969,13 @@ let res = copyTextToClipboard(`import hmac, hashlib\n\nkey  = b\"shared-secret\"
     hmac.new(key, received_data, hashlib.sha256).hexdigest(),
     received_mac
 )
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-orgef40490" class="outline-3">
-<h3 id="orgef40490">Digital Signatures</h3>
-<div class="outline-text-3" id="text-orgef40490">
+<div id="outline-container-org11a78d5" class="outline-3">
+<h3 id="org11a78d5">Digital Signatures</h3>
+<div class="outline-text-3" id="text-org11a78d5">
 <p>
 Asymmetric-key integrity and authenticity — the sender signs
 with their private key; anyone with the public key can verify.
@@ -983,23 +983,23 @@ Provides non-repudiation: the signer cannot later deny signing.
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_eb91ab022cce49c8add0559b76ec2ebd>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_9af278a8de8f4348868c098cda3cde07>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_eb91ab022cce49c8add0559b76ec2ebd=document.querySelector('button[name=btn_eb91ab022cce49c8add0559b76ec2ebd]');
-copyBtnbtn_eb91ab022cce49c8add0559b76ec2ebd.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`Signing:      hash(data) → encrypt with private key → signature\nVerifying:    decrypt signature with public key → compare hash\n`);copyBtnbtn_eb91ab022cce49c8add0559b76ec2ebd.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_eb91ab022cce49c8add0559b76ec2ebd.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_9af278a8de8f4348868c098cda3cde07=document.querySelector('button[name=btn_9af278a8de8f4348868c098cda3cde07]');
+copyBtnbtn_9af278a8de8f4348868c098cda3cde07.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`Signing:      hash(data) → encrypt with private key → signature\nVerifying:    decrypt signature with public key → compare hash\n`);copyBtnbtn_9af278a8de8f4348868c098cda3cde07.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_9af278a8de8f4348868c098cda3cde07.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-text">Signing:      hash(data) &#8594; encrypt with private key &#8594; signature
+<pre class="src src-text"><code>Signing:      hash(data) &#8594; encrypt with private key &#8594; signature
 Verifying:    decrypt signature with public key &#8594; compare hash
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org26d5367" class="outline-3">
-<h3 id="org26d5367">File Integrity Monitoring (FIM)</h3>
-<div class="outline-text-3" id="text-org26d5367">
+<div id="outline-container-orgd65ea6d" class="outline-3">
+<h3 id="orgd65ea6d">File Integrity Monitoring (FIM)</h3>
+<div class="outline-text-3" id="text-orgd65ea6d">
 <p>
 Baseline the hash of critical files; alert on changes. FIM is
 a core <a href="20260213T111331--wazuh__cybersecurity_tool.html">Wazuh</a> capability — detects webshell drops, config changes,
@@ -1007,25 +1007,25 @@ and binary tampering on endpoints.
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_c682dac84870484e9367de3caf2354c6>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_e3ad96d47a6a4741b997a2a14bfd85eb>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_c682dac84870484e9367de3caf2354c6=document.querySelector('button[name=btn_c682dac84870484e9367de3caf2354c6]');
-copyBtnbtn_c682dac84870484e9367de3caf2354c6.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`Files typically monitored:\n/etc/passwd, /etc/shadow, /etc/sudoers\n/usr/bin/, /usr/sbin/\nWeb root (detect webshell drops)\n`);copyBtnbtn_c682dac84870484e9367de3caf2354c6.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_c682dac84870484e9367de3caf2354c6.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_e3ad96d47a6a4741b997a2a14bfd85eb=document.querySelector('button[name=btn_e3ad96d47a6a4741b997a2a14bfd85eb]');
+copyBtnbtn_e3ad96d47a6a4741b997a2a14bfd85eb.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`Files typically monitored:\n/etc/passwd, /etc/shadow, /etc/sudoers\n/usr/bin/, /usr/sbin/\nWeb root (detect webshell drops)\n`);copyBtnbtn_e3ad96d47a6a4741b997a2a14bfd85eb.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_e3ad96d47a6a4741b997a2a14bfd85eb.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-text">Files typically monitored:
+<pre class="src src-text"><code>Files typically monitored:
 /etc/passwd, /etc/shadow, /etc/sudoers
 /usr/bin/, /usr/sbin/
 Web root (detect webshell drops)
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-orgcf0bc4e" class="outline-3">
-<h3 id="orgcf0bc4e">Checksums</h3>
-<div class="outline-text-3" id="text-orgcf0bc4e">
+<div id="outline-container-org67c37d8" class="outline-3">
+<h3 id="org67c37d8">Checksums</h3>
+<div class="outline-text-3" id="text-org67c37d8">
 <p>
 Weaker than cryptographic hashes — detect accidental corruption
 but not deliberate tampering (CRC32, Adler32). Suitable for
@@ -1034,9 +1034,9 @@ error detection in storage/transmission, not security.
 </div>
 </div>
 </div>
-<div id="outline-container-orgb349c08" class="outline-2">
-<h2 id="orgb349c08">Integrity in Practice</h2>
-<div class="outline-text-2" id="text-orgb349c08">
+<div id="outline-container-org334a3a1" class="outline-2">
+<h2 id="org334a3a1">Integrity in Practice</h2>
+<div class="outline-text-2" id="text-org334a3a1">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
 
@@ -1080,9 +1080,9 @@ error detection in storage/transmission, not security.
 </table>
 </div>
 </div>
-<div id="outline-container-org88679bb" class="outline-2">
-<h2 id="org88679bb">Tips</h2>
-<div class="outline-text-2" id="text-org88679bb">
+<div id="outline-container-orgf168b0b" class="outline-2">
+<h2 id="orgf168b0b">Tips</h2>
+<div class="outline-text-2" id="text-orgf168b0b">
 <ul class="org-ul">
 <li>HMAC is the correct primitive for API authentication tokens
 — not plain hashing, which can be forged by anyone</li>

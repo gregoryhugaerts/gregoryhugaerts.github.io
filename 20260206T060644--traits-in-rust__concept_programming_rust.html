@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-08-07 Fri 15:45 -->
+<!-- 2026-12-01 Tue 21:28 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Traits in Rust</title>
@@ -868,28 +868,28 @@ pre {
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgc796c8a">Traits in Rust</a>
+<li><a href="#org3400cc2">Traits in Rust</a>
 <ul>
-<li><a href="#org52a1c3e">Core Concepts</a></li>
-<li><a href="#orgd5a70f6">Defining a Trait</a></li>
-<li><a href="#org39aaed5">Implementing a Trait</a></li>
-<li><a href="#org5c9dcaf">Using Traits</a></li>
-<li><a href="#orgb7278c5">Key Advantages of Traits</a></li>
+<li><a href="#orga5d270c">Core Concepts</a></li>
+<li><a href="#org3a2d4f3">Defining a Trait</a></li>
+<li><a href="#org6eb7bdf">Implementing a Trait</a></li>
+<li><a href="#org99757ab">Using Traits</a></li>
+<li><a href="#org30d3221">Key Advantages of Traits</a></li>
 </ul>
 </li>
 </ul>
 </div>
 </div>
-<div id="outline-container-orgc796c8a" class="outline-2">
-<h2 id="orgc796c8a">Traits in Rust</h2>
-<div class="outline-text-2" id="text-orgc796c8a">
+<div id="outline-container-org3400cc2" class="outline-2">
+<h2 id="org3400cc2">Traits in Rust</h2>
+<div class="outline-text-2" id="text-org3400cc2">
 <p>
 In Rust, <b>traits</b> are a fundamental concept that define shared behavior. They are similar to interfaces in Java or TypeScript, or pure virtual abstract classes in C++. Traits allow you to define a set of methods that a type must implement, enabling <b>polymorphism</b> and <b>generic programming</b> in a safe and expressive way.
 </p>
 </div>
-<div id="outline-container-org52a1c3e" class="outline-3">
-<h3 id="org52a1c3e">Core Concepts</h3>
-<div class="outline-text-3" id="text-org52a1c3e">
+<div id="outline-container-orga5d270c" class="outline-3">
+<h3 id="orga5d270c">Core Concepts</h3>
+<div class="outline-text-3" id="text-orga5d270c">
 <ul class="org-ul">
 <li><b>Defining Shared Behavior:</b> A trait declares a set of methods that implementors must provide. These methods can be either:
 <ul class="org-ul">
@@ -902,19 +902,19 @@ In Rust, <b>traits</b> are a fundamental concept that define shared behavior. Th
 </ul>
 </div>
 </div>
-<div id="outline-container-orgd5a70f6" class="outline-3">
-<h3 id="orgd5a70f6">Defining a Trait</h3>
-<div class="outline-text-3" id="text-orgd5a70f6">
+<div id="outline-container-org3a2d4f3" class="outline-3">
+<h3 id="org3a2d4f3">Defining a Trait</h3>
+<div class="outline-text-3" id="text-org3a2d4f3">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_caef16f7596449909bdbdcb8e1f29d3b>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_4025058cc7d247f4a00f1d9f264a5a2a>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_caef16f7596449909bdbdcb8e1f29d3b=document.querySelector('button[name=btn_caef16f7596449909bdbdcb8e1f29d3b]');
-copyBtnbtn_caef16f7596449909bdbdcb8e1f29d3b.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`pub trait Summary {\n    // Required method: Every type implementing Summary must provide a summarize method\n    fn summarize(&self) -> String;\n\n    // Default method: Types implementing Summary get this for free, but can override\n    fn summarize_default(&self) -> String {\n        String::from(\"(Read more...)\")\n    }\n}\n`);copyBtnbtn_caef16f7596449909bdbdcb8e1f29d3b.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_caef16f7596449909bdbdcb8e1f29d3b.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_4025058cc7d247f4a00f1d9f264a5a2a=document.querySelector('button[name=btn_4025058cc7d247f4a00f1d9f264a5a2a]');
+copyBtnbtn_4025058cc7d247f4a00f1d9f264a5a2a.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`pub trait Summary {\n    // Required method: Every type implementing Summary must provide a summarize method\n    fn summarize(&self) -> String;\n\n    // Default method: Types implementing Summary get this for free, but can override\n    fn summarize_default(&self) -> String {\n        String::from(\"(Read more...)\")\n    }\n}\n`);copyBtnbtn_4025058cc7d247f4a00f1d9f264a5a2a.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_4025058cc7d247f4a00f1d9f264a5a2a.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-rust">pub trait Summary {
+<pre class="src src-rust"><code>pub trait Summary {
     // Required method: Every type implementing Summary must provide a summarize method
     fn summarize(&amp;self) -&gt; String;
 
@@ -923,27 +923,27 @@ let res = copyTextToClipboard(`pub trait Summary {\n    // Required method: Ever
         String::from("(Read more...)")
     }
 }
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org39aaed5" class="outline-3">
-<h3 id="org39aaed5">Implementing a Trait</h3>
-<div class="outline-text-3" id="text-org39aaed5">
+<div id="outline-container-org6eb7bdf" class="outline-3">
+<h3 id="org6eb7bdf">Implementing a Trait</h3>
+<div class="outline-text-3" id="text-org6eb7bdf">
 <p>
 Here, we implement the Summary trait for NewsArticle and Tweet <a href="Structs in Rust.html#structs-in-rust">Structs in Rust</a>.
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_6d94d8f60eca4bf9bf9543e360f731dc>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_3d79dbb987b3462089143afe1283805f>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_6d94d8f60eca4bf9bf9543e360f731dc=document.querySelector('button[name=btn_6d94d8f60eca4bf9bf9543e360f731dc]');
-copyBtnbtn_6d94d8f60eca4bf9bf9543e360f731dc.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`pub struct NewsArticle {\n    pub headline: String,\n    pub location: String,\n    pub author: String,\n    pub content: String,\n}\n\n// Implement Summary for NewsArticle\nimpl Summary for NewsArticle {\n    fn summarize(&self) -> String {\n        format!(\"{}, by {} ({})\", self.headline, self.author, self.location)\n    }\n\n    // We can also override the default method\n    fn summarize_default(&self) -> String {\n        format!(\"ARTICLE: {}\", self.summarize())\n    }\n}\n\npub struct Tweet {\n    pub username: String,\n    pub content: String,\n    pub reply: bool,\n    pub retweet: bool,\n}\n\n// Implement Summary for Tweet\nimpl Summary for Tweet {\n    fn summarize(&self) -> String {\n        format!(\"{}: {}\", self.username, self.content)\n    }\n}\n`);copyBtnbtn_6d94d8f60eca4bf9bf9543e360f731dc.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_6d94d8f60eca4bf9bf9543e360f731dc.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_3d79dbb987b3462089143afe1283805f=document.querySelector('button[name=btn_3d79dbb987b3462089143afe1283805f]');
+copyBtnbtn_3d79dbb987b3462089143afe1283805f.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`pub struct NewsArticle {\n    pub headline: String,\n    pub location: String,\n    pub author: String,\n    pub content: String,\n}\n\n// Implement Summary for NewsArticle\nimpl Summary for NewsArticle {\n    fn summarize(&self) -> String {\n        format!(\"{}, by {} ({})\", self.headline, self.author, self.location)\n    }\n\n    // We can also override the default method\n    fn summarize_default(&self) -> String {\n        format!(\"ARTICLE: {}\", self.summarize())\n    }\n}\n\npub struct Tweet {\n    pub username: String,\n    pub content: String,\n    pub reply: bool,\n    pub retweet: bool,\n}\n\n// Implement Summary for Tweet\nimpl Summary for Tweet {\n    fn summarize(&self) -> String {\n        format!(\"{}: {}\", self.username, self.content)\n    }\n}\n`);copyBtnbtn_3d79dbb987b3462089143afe1283805f.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_3d79dbb987b3462089143afe1283805f.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-rust">pub struct NewsArticle {
+<pre class="src src-rust"><code>pub struct NewsArticle {
     pub headline: String,
     pub location: String,
     pub author: String,
@@ -975,27 +975,27 @@ impl Summary for Tweet {
         format!("{}: {}", self.username, self.content)
     }
 }
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org5c9dcaf" class="outline-3">
-<h3 id="org5c9dcaf">Using Traits</h3>
-<div class="outline-text-3" id="text-org5c9dcaf">
+<div id="outline-container-org99757ab" class="outline-3">
+<h3 id="org99757ab">Using Traits</h3>
+<div class="outline-text-3" id="text-org99757ab">
 <ol class="org-ol">
 <li>Trait Bounds in Generic Functions (Static Dispatch) This is the most common way to use traits, enabling compile-time polymorphism. The compiler knows exactly which summarize method to call at compile time.</li>
 </ol>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_a6baeae1fc124afcbda8ea3c48fb60ab>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_780592b946a248d1b54af6b64d3568f8>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_a6baeae1fc124afcbda8ea3c48fb60ab=document.querySelector('button[name=btn_a6baeae1fc124afcbda8ea3c48fb60ab]');
-copyBtnbtn_a6baeae1fc124afcbda8ea3c48fb60ab.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`// This function can accept any type that implements the Summary trait.\n// The 'impl Summary' syntax is syntactic sugar for a trait bound.\npub fn notify(item: &impl Summary) { // or pub fn notify<T: Summary>(item: &T)\n    println!(\"Breaking news! {}\", item.summarize());\n}\n\n// Example usage:\nlet tweet = Tweet {\n    username: String::from(\"horse_ebooks\"),\n    content: String::from(\"of course, as you probably already know, people\"),\n    reply: false,\n    retweet: false,\n};\nnotify(&tweet); // Works because Tweet implements Summary\n\nlet article = NewsArticle {\n    headline: String::from(\"Penguins win Stanley Cup!\"),\n    location: String::from(\"Pittsburgh\"),\n    author: String::from(\"Iceburgh\"),\n    content: String::from(\"The Pittsburgh Penguins once again won the Stanley Cup.\"),\n};\nnotify(&article); // Works because NewsArticle implements Summary\n`);copyBtnbtn_a6baeae1fc124afcbda8ea3c48fb60ab.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_a6baeae1fc124afcbda8ea3c48fb60ab.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_780592b946a248d1b54af6b64d3568f8=document.querySelector('button[name=btn_780592b946a248d1b54af6b64d3568f8]');
+copyBtnbtn_780592b946a248d1b54af6b64d3568f8.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`// This function can accept any type that implements the Summary trait.\n// The 'impl Summary' syntax is syntactic sugar for a trait bound.\npub fn notify(item: &impl Summary) { // or pub fn notify<T: Summary>(item: &T)\n    println!(\"Breaking news! {}\", item.summarize());\n}\n\n// Example usage:\nlet tweet = Tweet {\n    username: String::from(\"horse_ebooks\"),\n    content: String::from(\"of course, as you probably already know, people\"),\n    reply: false,\n    retweet: false,\n};\nnotify(&tweet); // Works because Tweet implements Summary\n\nlet article = NewsArticle {\n    headline: String::from(\"Penguins win Stanley Cup!\"),\n    location: String::from(\"Pittsburgh\"),\n    author: String::from(\"Iceburgh\"),\n    content: String::from(\"The Pittsburgh Penguins once again won the Stanley Cup.\"),\n};\nnotify(&article); // Works because NewsArticle implements Summary\n`);copyBtnbtn_780592b946a248d1b54af6b64d3568f8.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_780592b946a248d1b54af6b64d3568f8.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-rust">// This function can accept any type that implements the Summary trait.
+<pre class="src src-rust"><code>// This function can accept any type that implements the Summary trait.
 // The 'impl Summary' syntax is syntactic sugar for a trait bound.
 pub fn notify(item: &amp;impl Summary) { // or pub fn notify&lt;T: Summary&gt;(item: &amp;T)
     println!("Breaking news! {}", item.summarize());
@@ -1017,7 +1017,7 @@ let article = NewsArticle {
     content: String::from("The Pittsburgh Penguins once again won the Stanley Cup."),
 };
 notify(&amp;article); // Works because NewsArticle implements Summary
-</pre>
+</code></pre>
 </div></div>
 
 <ol class="org-ol">
@@ -1025,15 +1025,15 @@ notify(&amp;article); // Works because NewsArticle implements Summary
 </ol>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_54c46c1d97ae4a289141494baf1d568f>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_90d308eca5f541ea90e886f6e6919119>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_54c46c1d97ae4a289141494baf1d568f=document.querySelector('button[name=btn_54c46c1d97ae4a289141494baf1d568f]');
-copyBtnbtn_54c46c1d97ae4a289141494baf1d568f.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`use std::fmt::Debug; // Example: using another trait\n\n// This function can accept any type that implements BOTH Summary AND Debug\n// You can stack trait bounds using '+'\npub fn notify_complex(item: &(impl Summary + Debug)) {\n    println!(\"Complex notification for {:?}: {}\", item, item.summarize());\n}\n\n// A vector holding different types that implement Summary\npub fn returns_summarizable() -> Box<dyn Summary> {\n    // You must box the trait object because its size isn't known at compile time\n    Box::new(Tweet {\n        username: String::from(\"bird_person\"),\n        content: String::from(\"My life is a lie.\"),\n        reply: false,\n        retweet: false,\n    })\n}\n`);copyBtnbtn_54c46c1d97ae4a289141494baf1d568f.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_54c46c1d97ae4a289141494baf1d568f.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_90d308eca5f541ea90e886f6e6919119=document.querySelector('button[name=btn_90d308eca5f541ea90e886f6e6919119]');
+copyBtnbtn_90d308eca5f541ea90e886f6e6919119.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`use std::fmt::Debug; // Example: using another trait\n\n// This function can accept any type that implements BOTH Summary AND Debug\n// You can stack trait bounds using '+'\npub fn notify_complex(item: &(impl Summary + Debug)) {\n    println!(\"Complex notification for {:?}: {}\", item, item.summarize());\n}\n\n// A vector holding different types that implement Summary\npub fn returns_summarizable() -> Box<dyn Summary> {\n    // You must box the trait object because its size isn't known at compile time\n    Box::new(Tweet {\n        username: String::from(\"bird_person\"),\n        content: String::from(\"My life is a lie.\"),\n        reply: false,\n        retweet: false,\n    })\n}\n`);copyBtnbtn_90d308eca5f541ea90e886f6e6919119.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_90d308eca5f541ea90e886f6e6919119.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-rust">use std::fmt::Debug; // Example: using another trait
+<pre class="src src-rust"><code>use std::fmt::Debug; // Example: using another trait
 
 // This function can accept any type that implements BOTH Summary AND Debug
 // You can stack trait bounds using '+'
@@ -1051,17 +1051,17 @@ pub fn returns_summarizable() -&gt; Box&lt;dyn Summary&gt; {
         retweet: false,
     })
 }
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-orgb7278c5" class="outline-3">
-<h3 id="orgb7278c5">Key Advantages of Traits</h3>
-<div class="outline-text-3" id="text-orgb7278c5">
+<div id="outline-container-org30d3221" class="outline-3">
+<h3 id="org30d3221">Key Advantages of Traits</h3>
+<div class="outline-text-3" id="text-org30d3221">
 <ul class="org-ul">
 <li>Enabling Polymorphism: Allows writing code that works with multiple types, as long as they implement the required behavior.</li>
 <li>Code Reusability: Promotes DRY (Don't Repeat Yourself) principle by defining common interfaces.</li>
-<li>Modularity and Extensibility: New types can implement existing traits, and new traits can be defined for existing types (as long as one of them is local to your crate&#x2013;the "orphan rule").</li>
+<li>Modularity and Extensibility: New types can implement existing traits, and new traits can be defined for existing types (as long as one of them is local to your crate&ndash;the "orphan rule").</li>
 <li>Testability: Makes it easier to mock or stub dependencies in tests by defining traits for external services.</li>
 <li>Compile-Time Safety (via Trait Bounds): The compiler ensures that only types implementing the required traits are used in generic contexts.</li>
 <li>No Inheritance Hierarchy: Rust's traits provide polymorphism without the complexities and rigidness of class inheritance hierarchies found in OOP languages.</li>

@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-08-07 Fri 15:48 -->
+<!-- 2026-12-01 Tue 21:32 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Active_Directory</title>
@@ -868,38 +868,38 @@ pre {
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org143630e">Active Directory</a>
+<li><a href="#org265f681">Active Directory</a>
 <ul>
-<li><a href="#org4aa8d82">Description</a></li>
-<li><a href="#org4a53a1c">Core Concepts</a>
+<li><a href="#orgbec90f7">Description</a></li>
+<li><a href="#orgeee7e0a">Core Concepts</a>
 <ul>
-<li><a href="#org5ce4e14">Domain</a></li>
-<li><a href="#orgd02246a">Domain Controller (DC)</a></li>
-<li><a href="#org0f93dc2">Forest &amp; Tree</a></li>
-<li><a href="#orgc706f97">Organisational Unit (OU)</a></li>
-<li><a href="#orgacc625f">Objects</a></li>
-<li><a href="#org971f359">Schema</a></li>
+<li><a href="#org2bd82e9">Domain</a></li>
+<li><a href="#orged67611">Domain Controller (DC)</a></li>
+<li><a href="#orgf688664">Forest &amp; Tree</a></li>
+<li><a href="#orgd006fe7">Organisational Unit (OU)</a></li>
+<li><a href="#org16688fe">Objects</a></li>
+<li><a href="#org025524e">Schema</a></li>
 </ul>
 </li>
-<li><a href="#orgb9c5433">Authentication Protocols</a>
+<li><a href="#orgb0384cf">Authentication Protocols</a>
 <ul>
-<li><a href="#org0aeaf39">Kerberos</a></li>
-<li><a href="#orgc574171">NTLM</a></li>
+<li><a href="#orga9c8c9a">Kerberos</a></li>
+<li><a href="#orge03924c">NTLM</a></li>
 </ul>
 </li>
-<li><a href="#orgd104659">Group Policy</a></li>
-<li><a href="#orgde3b8b0">Trusts</a></li>
-<li><a href="#org62b7afa">Common Attack Vectors</a></li>
-<li><a href="#org038892e">Defensive Measures</a></li>
-<li><a href="#org3905ede">Tools</a>
+<li><a href="#org3575f1f">Group Policy</a></li>
+<li><a href="#org9e4a4cd">Trusts</a></li>
+<li><a href="#org444859d">Common Attack Vectors</a></li>
+<li><a href="#orgcff7d4a">Defensive Measures</a></li>
+<li><a href="#org7073368">Tools</a>
 <ul>
-<li><a href="#org69a2033">Enumeration</a></li>
-<li><a href="#org691a3d9">Exploitation</a></li>
-<li><a href="#orgccaedda">Defence &amp; Monitoring</a></li>
+<li><a href="#org6f5d8d1">Enumeration</a></li>
+<li><a href="#orgbc52291">Exploitation</a></li>
+<li><a href="#org0cbcecb">Defence &amp; Monitoring</a></li>
 </ul>
 </li>
-<li><a href="#org0c525df">Key Event Is to Monitor</a></li>
-<li><a href="#org1ee92c7">Learning Resources</a></li>
+<li><a href="#orga91ec6b">Key Event Is to Monitor</a></li>
+<li><a href="#org8db05c1">Learning Resources</a></li>
 </ul>
 </li>
 </ul>
@@ -908,13 +908,13 @@ pre {
 <p>
 Related: <a href="20260314T005638--networking__moc_networking.html">Networking</a>
 </p>
-<div id="outline-container-org143630e" class="outline-2">
-<h2 id="org143630e">Active Directory</h2>
-<div class="outline-text-2" id="text-org143630e">
+<div id="outline-container-org265f681" class="outline-2">
+<h2 id="org265f681">Active Directory</h2>
+<div class="outline-text-2" id="text-org265f681">
 </div>
-<div id="outline-container-org4aa8d82" class="outline-3">
-<h3 id="org4aa8d82">Description</h3>
-<div class="outline-text-3" id="text-org4aa8d82">
+<div id="outline-container-orgbec90f7" class="outline-3">
+<h3 id="orgbec90f7">Description</h3>
+<div class="outline-text-3" id="text-orgbec90f7">
 <p>
 Active Directory is the backbone of most enterprise Windows environments. It stores information about objects on a network — users, computers, groups, and policies — and makes this information available to administrators and users. Understanding AD is essential for both defence and attack, as it is a primary target in real-world intrusions.
 </p>
@@ -922,21 +922,21 @@ Active Directory is the backbone of most enterprise Windows environments. It sto
 <hr />
 </div>
 </div>
-<div id="outline-container-org4a53a1c" class="outline-3">
-<h3 id="org4a53a1c">Core Concepts</h3>
-<div class="outline-text-3" id="text-org4a53a1c">
+<div id="outline-container-orgeee7e0a" class="outline-3">
+<h3 id="orgeee7e0a">Core Concepts</h3>
+<div class="outline-text-3" id="text-orgeee7e0a">
 </div>
-<div id="outline-container-org5ce4e14" class="outline-4">
-<h4 id="org5ce4e14">Domain</h4>
-<div class="outline-text-4" id="text-org5ce4e14">
+<div id="outline-container-org2bd82e9" class="outline-4">
+<h4 id="org2bd82e9">Domain</h4>
+<div class="outline-text-4" id="text-org2bd82e9">
 <p>
 A <b>domain</b> is the fundamental administrative unit in AD. It is a logical grouping of objects (users, computers, printers) that share the same AD database. A domain is identified by a DNS name (e.g., <code>corp.example.com</code>).
 </p>
 </div>
 </div>
-<div id="outline-container-orgd02246a" class="outline-4">
-<h4 id="orgd02246a">Domain Controller (DC)</h4>
-<div class="outline-text-4" id="text-orgd02246a">
+<div id="outline-container-orged67611" class="outline-4">
+<h4 id="orged67611">Domain Controller (DC)</h4>
+<div class="outline-text-4" id="text-orged67611">
 <p>
 A <b>Domain Controller</b> is a server that runs AD Domain Services (AD DS). It is responsible for:
 </p>
@@ -951,26 +951,26 @@ Every domain must have at least one DC. Compromise of a DC typically means full 
 </p>
 </div>
 </div>
-<div id="outline-container-org0f93dc2" class="outline-4">
-<h4 id="org0f93dc2">Forest &amp; Tree</h4>
-<div class="outline-text-4" id="text-org0f93dc2">
+<div id="outline-container-orgf688664" class="outline-4">
+<h4 id="orgf688664">Forest &amp; Tree</h4>
+<div class="outline-text-4" id="text-orgf688664">
 <ul class="org-ul">
 <li><b>Tree:</b> One or more domains sharing a contiguous DNS namespace and a trust relationship (e.g., <code>corp.example.com</code> and <code>dev.corp.example.com</code>).</li>
 <li><b>Forest:</b> The top-level container. A collection of one or more trees sharing a common schema and global catalogue. The forest is the ultimate security boundary in AD.</li>
 </ul>
 </div>
 </div>
-<div id="outline-container-orgc706f97" class="outline-4">
-<h4 id="orgc706f97">Organisational Unit (OU)</h4>
-<div class="outline-text-4" id="text-orgc706f97">
+<div id="outline-container-orgd006fe7" class="outline-4">
+<h4 id="orgd006fe7">Organisational Unit (OU)</h4>
+<div class="outline-text-4" id="text-orgd006fe7">
 <p>
 An <b>OU</b> is a container within a domain used to organise objects and delegate administrative control. Group Policy Objects (GPOs) are typically linked at the OU level.
 </p>
 </div>
 </div>
-<div id="outline-container-orgacc625f" class="outline-4">
-<h4 id="orgacc625f">Objects</h4>
-<div class="outline-text-4" id="text-orgacc625f">
+<div id="outline-container-org16688fe" class="outline-4">
+<h4 id="org16688fe">Objects</h4>
+<div class="outline-text-4" id="text-org16688fe">
 <p>
 Every entity in AD is an <b>object</b>. Key object types:
 </p>
@@ -982,9 +982,9 @@ Every entity in AD is an <b>object</b>. Key object types:
 </ul>
 </div>
 </div>
-<div id="outline-container-org971f359" class="outline-4">
-<h4 id="org971f359">Schema</h4>
-<div class="outline-text-4" id="text-org971f359">
+<div id="outline-container-org025524e" class="outline-4">
+<h4 id="org025524e">Schema</h4>
+<div class="outline-text-4" id="text-org025524e">
 <p>
 The <b>schema</b> defines every object type and attribute that can exist in the forest. It is forest-wide and changes to it replicate to all DCs.
 </p>
@@ -993,13 +993,13 @@ The <b>schema</b> defines every object type and attribute that can exist in the 
 </div>
 </div>
 </div>
-<div id="outline-container-orgb9c5433" class="outline-3">
-<h3 id="orgb9c5433">Authentication Protocols</h3>
-<div class="outline-text-3" id="text-orgb9c5433">
+<div id="outline-container-orgb0384cf" class="outline-3">
+<h3 id="orgb0384cf">Authentication Protocols</h3>
+<div class="outline-text-3" id="text-orgb0384cf">
 </div>
-<div id="outline-container-org0aeaf39" class="outline-4">
-<h4 id="org0aeaf39">Kerberos</h4>
-<div class="outline-text-4" id="text-org0aeaf39">
+<div id="outline-container-orga9c8c9a" class="outline-4">
+<h4 id="orga9c8c9a">Kerberos</h4>
+<div class="outline-text-4" id="text-orga9c8c9a">
 <p>
 The default authentication protocol for modern AD environments. Key components:
 </p>
@@ -1015,9 +1015,9 @@ The flow: User authenticates → receives TGT → presents TGT to request a TGS 
 </p>
 </div>
 </div>
-<div id="outline-container-orgc574171" class="outline-4">
-<h4 id="orgc574171">NTLM</h4>
-<div class="outline-text-4" id="text-orgc574171">
+<div id="outline-container-orge03924c" class="outline-4">
+<h4 id="orge03924c">NTLM</h4>
+<div class="outline-text-4" id="text-orge03924c">
 <p>
 An older challenge-response authentication protocol. Still used in some environments as a fallback. Considered weaker than Kerberos and a common attack target.
 </p>
@@ -1026,9 +1026,9 @@ An older challenge-response authentication protocol. Still used in some environm
 </div>
 </div>
 </div>
-<div id="outline-container-orgd104659" class="outline-3">
-<h3 id="orgd104659">Group Policy</h3>
-<div class="outline-text-3" id="text-orgd104659">
+<div id="outline-container-org3575f1f" class="outline-3">
+<h3 id="org3575f1f">Group Policy</h3>
+<div class="outline-text-3" id="text-org3575f1f">
 <p>
 <b>Group Policy Objects (GPOs)</b> are collections of settings applied to users and computers within a domain. They are linked to Sites, Domains, or OUs and enforced by the DC. GPOs control everything from password policies to software deployment and desktop restrictions.
 </p>
@@ -1036,9 +1036,9 @@ An older challenge-response authentication protocol. Still used in some environm
 <hr />
 </div>
 </div>
-<div id="outline-container-orgde3b8b0" class="outline-3">
-<h3 id="orgde3b8b0">Trusts</h3>
-<div class="outline-text-3" id="text-orgde3b8b0">
+<div id="outline-container-org9e4a4cd" class="outline-3">
+<h3 id="org9e4a4cd">Trusts</h3>
+<div class="outline-text-3" id="text-org9e4a4cd">
 <p>
 A <b>trust</b> is a relationship between two domains or forests that allows users in one domain to access resources in another. Trusts can be:
 </p>
@@ -1054,9 +1054,9 @@ Misconfigured trusts are a common lateral movement path.
 <hr />
 </div>
 </div>
-<div id="outline-container-org62b7afa" class="outline-3">
-<h3 id="org62b7afa">Common Attack Vectors</h3>
-<div class="outline-text-3" id="text-org62b7afa">
+<div id="outline-container-org444859d" class="outline-3">
+<h3 id="org444859d">Common Attack Vectors</h3>
+<div class="outline-text-3" id="text-org444859d">
 <p>
 AD is a primary target in most enterprise intrusions. Common techniques include:
 </p>
@@ -1076,9 +1076,9 @@ AD is a primary target in most enterprise intrusions. Common techniques include:
 <hr />
 </div>
 </div>
-<div id="outline-container-org038892e" class="outline-3">
-<h3 id="org038892e">Defensive Measures</h3>
-<div class="outline-text-3" id="text-org038892e">
+<div id="outline-container-orgcff7d4a" class="outline-3">
+<h3 id="orgcff7d4a">Defensive Measures</h3>
+<div class="outline-text-3" id="text-orgcff7d4a">
 <ul class="org-ul">
 <li>Enforce the <b>Principle of Least Privilege</b> for all accounts</li>
 <li>Audit and restrict <b>privileged groups</b> (Domain Admins, Enterprise Admins)</li>
@@ -1093,13 +1093,13 @@ AD is a primary target in most enterprise intrusions. Common techniques include:
 <hr />
 </div>
 </div>
-<div id="outline-container-org3905ede" class="outline-3">
-<h3 id="org3905ede">Tools</h3>
-<div class="outline-text-3" id="text-org3905ede">
+<div id="outline-container-org7073368" class="outline-3">
+<h3 id="org7073368">Tools</h3>
+<div class="outline-text-3" id="text-org7073368">
 </div>
-<div id="outline-container-org69a2033" class="outline-4">
-<h4 id="org69a2033">Enumeration</h4>
-<div class="outline-text-4" id="text-org69a2033">
+<div id="outline-container-org6f5d8d1" class="outline-4">
+<h4 id="org6f5d8d1">Enumeration</h4>
+<div class="outline-text-4" id="text-org6f5d8d1">
 <ul class="org-ul">
 <li><code>ldapsearch</code> — Query AD via LDAP from Linux</li>
 <li><a href="20260213T071359--bloodhound__cybersecurity_tool.html">BloodHound</a> / <code>SharpHound</code> — Graph-based AD attack path mapping</li>
@@ -1108,9 +1108,9 @@ AD is a primary target in most enterprise intrusions. Common techniques include:
 </ul>
 </div>
 </div>
-<div id="outline-container-org691a3d9" class="outline-4">
-<h4 id="org691a3d9">Exploitation</h4>
-<div class="outline-text-4" id="text-org691a3d9">
+<div id="outline-container-orgbc52291" class="outline-4">
+<h4 id="orgbc52291">Exploitation</h4>
+<div class="outline-text-4" id="text-orgbc52291">
 <ul class="org-ul">
 <li><a href="20260314T005731--mimikatz__cybersecurity_tool.html"><code>Mimikatz</code></a> — Credential extraction, Pass-the-Hash, Golden/Silver Ticket attacks</li>
 <li><code>Impacket</code> — Python toolkit for Kerberoasting, DCSync, SMB attacks</li>
@@ -1118,9 +1118,9 @@ AD is a primary target in most enterprise intrusions. Common techniques include:
 </ul>
 </div>
 </div>
-<div id="outline-container-orgccaedda" class="outline-4">
-<h4 id="orgccaedda">Defence &amp; Monitoring</h4>
-<div class="outline-text-4" id="text-orgccaedda">
+<div id="outline-container-org0cbcecb" class="outline-4">
+<h4 id="org0cbcecb">Defence &amp; Monitoring</h4>
+<div class="outline-text-4" id="text-org0cbcecb">
 <ul class="org-ul">
 <li><code>Microsoft Defender for Identity</code></li>
 <li><a href="20260213T111756--pingcastle__cybersecurity_tool.html">PingCastle</a> — AD health and security auditing</li>
@@ -1131,9 +1131,9 @@ AD is a primary target in most enterprise intrusions. Common techniques include:
 </div>
 </div>
 </div>
-<div id="outline-container-org0c525df" class="outline-3">
-<h3 id="org0c525df">Key Event Is to Monitor</h3>
-<div class="outline-text-3" id="text-org0c525df">
+<div id="outline-container-orga91ec6b" class="outline-3">
+<h3 id="orga91ec6b">Key Event Is to Monitor</h3>
+<div class="outline-text-3" id="text-orga91ec6b">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
 
@@ -1204,9 +1204,9 @@ AD is a primary target in most enterprise intrusions. Common techniques include:
 <hr />
 </div>
 </div>
-<div id="outline-container-org1ee92c7" class="outline-3">
-<h3 id="org1ee92c7">Learning Resources</h3>
-<div class="outline-text-3" id="text-org1ee92c7">
+<div id="outline-container-org8db05c1" class="outline-3">
+<h3 id="org8db05c1">Learning Resources</h3>
+<div class="outline-text-3" id="text-org8db05c1">
 <ul class="org-ul">
 <li>TryHackMe — Active Directory Basics room</li>
 <li>TryHackMe — Attacking Kerberos room</li>

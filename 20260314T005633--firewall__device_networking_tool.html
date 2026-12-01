@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-08-07 Fri 15:46 -->
+<!-- 2026-12-01 Tue 21:30 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Firewall</title>
@@ -868,19 +868,19 @@ pre {
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org0ad0dd6">Types</a></li>
-<li><a href="#org85e2ba9">Linux — iptables</a></li>
-<li><a href="#org4648ce6">Linux — ufw (Uncomplicated Firewall)</a></li>
-<li><a href="#orgf90b88a">Linux — nftables (Modern Replacement for iptables)</a></li>
-<li><a href="#org2b2d31e">Windows Firewall</a></li>
-<li><a href="#org71e58b3">Security Relevance</a>
+<li><a href="#org994dbdd">Types</a></li>
+<li><a href="#org9ed1c9d">Linux — iptables</a></li>
+<li><a href="#orgcc223b7">Linux — ufw (Uncomplicated Firewall)</a></li>
+<li><a href="#org715a0ba">Linux — nftables (Modern Replacement for iptables)</a></li>
+<li><a href="#orgb93b87b">Windows Firewall</a></li>
+<li><a href="#orgc4ddacb">Security Relevance</a>
 <ul>
-<li><a href="#orgb04049f">Egress Filtering</a></li>
-<li><a href="#org277ca71">Firewall Evasion</a></li>
-<li><a href="#org11042d2">Checking Firewall Rules Post-Compromise</a></li>
+<li><a href="#org485175d">Egress Filtering</a></li>
+<li><a href="#org0ff0636">Firewall Evasion</a></li>
+<li><a href="#org886c948">Checking Firewall Rules Post-Compromise</a></li>
 </ul>
 </li>
-<li><a href="#org4a118d2">Tips</a></li>
+<li><a href="#orgf3c38b5">Tips</a></li>
 </ul>
 </div>
 </div>
@@ -898,9 +898,9 @@ Related: <a href="20260213T104011--network-security__concept_cybersecurity.html"
          <a href="20260314T005723--pfsense__cybersecurity_networking_tool.html">pfSense</a>
          <a href="20260213T103802--virtual-local-area-networks__concept_networking.html">VLANs</a>
 </p>
-<div id="outline-container-org0ad0dd6" class="outline-2">
-<h2 id="org0ad0dd6">Types</h2>
-<div class="outline-text-2" id="text-org0ad0dd6">
+<div id="outline-container-org994dbdd" class="outline-2">
+<h2 id="org994dbdd">Types</h2>
+<div class="outline-text-2" id="text-org994dbdd">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
 
@@ -952,19 +952,19 @@ Related: <a href="20260213T104011--network-security__concept_cybersecurity.html"
 </table>
 </div>
 </div>
-<div id="outline-container-org85e2ba9" class="outline-2">
-<h2 id="org85e2ba9">Linux — iptables</h2>
-<div class="outline-text-2" id="text-org85e2ba9">
+<div id="outline-container-org9ed1c9d" class="outline-2">
+<h2 id="org9ed1c9d">Linux — iptables</h2>
+<div class="outline-text-2" id="text-org9ed1c9d">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_6a1e58d7ccfd46b7aaf9d5b7a761f673>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_bbf097b5a8ea4d69a4fd26bd18a7436b>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_6a1e58d7ccfd46b7aaf9d5b7a761f673=document.querySelector('button[name=btn_6a1e58d7ccfd46b7aaf9d5b7a761f673]');
-copyBtnbtn_6a1e58d7ccfd46b7aaf9d5b7a761f673.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# View current rules\niptables -L -n -v\niptables -L -n -v --line-numbers   # with line numbers for deletion\n\n# Allow established/related connections (required for stateful behaviour)\niptables -A INPUT -m state --state ESTABLISHED,RELATED -j ACCEPT\n\n# Allow incoming SSH\niptables -A INPUT -p tcp --dport 22 -j ACCEPT\n\n# Allow incoming HTTP and HTTPS\niptables -A INPUT -p tcp -m multiport --dports 80,443 -j ACCEPT\n\n# Block a specific IP\niptables -A INPUT -s 192.168.1.50 -j DROP\n\n# Allow traffic from a specific subnet\niptables -A INPUT -s 10.0.0.0/8 -j ACCEPT\n\n# Set default policy — drop everything not explicitly allowed\niptables -P INPUT DROP\niptables -P FORWARD DROP\niptables -P OUTPUT ACCEPT\n\n# Delete a rule by line number\niptables -D INPUT 3\n\n# Save rules (Debian/Ubuntu)\niptables-save > /etc/iptables/rules.v4\n\n# Flush all rules (careful — removes all rules)\niptables -F\n`);copyBtnbtn_6a1e58d7ccfd46b7aaf9d5b7a761f673.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_6a1e58d7ccfd46b7aaf9d5b7a761f673.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_bbf097b5a8ea4d69a4fd26bd18a7436b=document.querySelector('button[name=btn_bbf097b5a8ea4d69a4fd26bd18a7436b]');
+copyBtnbtn_bbf097b5a8ea4d69a4fd26bd18a7436b.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# View current rules\niptables -L -n -v\niptables -L -n -v --line-numbers   # with line numbers for deletion\n\n# Allow established/related connections (required for stateful behaviour)\niptables -A INPUT -m state --state ESTABLISHED,RELATED -j ACCEPT\n\n# Allow incoming SSH\niptables -A INPUT -p tcp --dport 22 -j ACCEPT\n\n# Allow incoming HTTP and HTTPS\niptables -A INPUT -p tcp -m multiport --dports 80,443 -j ACCEPT\n\n# Block a specific IP\niptables -A INPUT -s 192.168.1.50 -j DROP\n\n# Allow traffic from a specific subnet\niptables -A INPUT -s 10.0.0.0/8 -j ACCEPT\n\n# Set default policy — drop everything not explicitly allowed\niptables -P INPUT DROP\niptables -P FORWARD DROP\niptables -P OUTPUT ACCEPT\n\n# Delete a rule by line number\niptables -D INPUT 3\n\n# Save rules (Debian/Ubuntu)\niptables-save > /etc/iptables/rules.v4\n\n# Flush all rules (careful — removes all rules)\niptables -F\n`);copyBtnbtn_bbf097b5a8ea4d69a4fd26bd18a7436b.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_bbf097b5a8ea4d69a4fd26bd18a7436b.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">View current rules
+<pre class="src src-shell"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">View current rules
 </span>iptables -L -n -v
 iptables -L -n -v --line-numbers   <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">with line numbers for deletion
 </span>
@@ -996,28 +996,28 @@ iptables -P OUTPUT ACCEPT
 
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Flush all rules (careful &#8212; removes all rules)
 </span>iptables -F
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org4648ce6" class="outline-2">
-<h2 id="org4648ce6">Linux — ufw (Uncomplicated Firewall)</h2>
-<div class="outline-text-2" id="text-org4648ce6">
+<div id="outline-container-orgcc223b7" class="outline-2">
+<h2 id="orgcc223b7">Linux — ufw (Uncomplicated Firewall)</h2>
+<div class="outline-text-2" id="text-orgcc223b7">
 <p>
 Higher-level wrapper over iptables — simpler syntax for common
 tasks.
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_1dd272a0cdd046b7b9a74d91a77b66f2>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_627bc3a31d9b4e8693be726faaa0e83d>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_1dd272a0cdd046b7b9a74d91a77b66f2=document.querySelector('button[name=btn_1dd272a0cdd046b7b9a74d91a77b66f2]');
-copyBtnbtn_1dd272a0cdd046b7b9a74d91a77b66f2.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Enable / disable\nufw enable\nufw disable\nufw status verbose\n\n# Allow / deny by port\nufw allow 22\nufw allow 80/tcp\nufw deny 3306\n\n# Allow / deny by service name\nufw allow ssh\nufw allow http\nufw allow https\n\n# Allow from specific IP\nufw allow from 192.168.1.0/24 to any port 22\n\n# Delete a rule\nufw delete allow 80\n\n# Reset to defaults\nufw reset\n`);copyBtnbtn_1dd272a0cdd046b7b9a74d91a77b66f2.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_1dd272a0cdd046b7b9a74d91a77b66f2.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_627bc3a31d9b4e8693be726faaa0e83d=document.querySelector('button[name=btn_627bc3a31d9b4e8693be726faaa0e83d]');
+copyBtnbtn_627bc3a31d9b4e8693be726faaa0e83d.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Enable / disable\nufw enable\nufw disable\nufw status verbose\n\n# Allow / deny by port\nufw allow 22\nufw allow 80/tcp\nufw deny 3306\n\n# Allow / deny by service name\nufw allow ssh\nufw allow http\nufw allow https\n\n# Allow from specific IP\nufw allow from 192.168.1.0/24 to any port 22\n\n# Delete a rule\nufw delete allow 80\n\n# Reset to defaults\nufw reset\n`);copyBtnbtn_627bc3a31d9b4e8693be726faaa0e83d.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_627bc3a31d9b4e8693be726faaa0e83d.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Enable / disable
+<pre class="src src-shell"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Enable / disable
 </span>ufw enable
 ufw disable
 ufw status verbose
@@ -1040,23 +1040,23 @@ ufw allow https
 
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Reset to defaults
 </span>ufw reset
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-orgf90b88a" class="outline-2">
-<h2 id="orgf90b88a">Linux — nftables (Modern Replacement for iptables)</h2>
-<div class="outline-text-2" id="text-orgf90b88a">
+<div id="outline-container-org715a0ba" class="outline-2">
+<h2 id="org715a0ba">Linux — nftables (Modern Replacement for iptables)</h2>
+<div class="outline-text-2" id="text-org715a0ba">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_87becb43bd244da58436f1560d9f6502>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_83dc85f5de9c45d29efb8180c5d06fd7>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_87becb43bd244da58436f1560d9f6502=document.querySelector('button[name=btn_87becb43bd244da58436f1560d9f6502]');
-copyBtnbtn_87becb43bd244da58436f1560d9f6502.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# View ruleset\nnft list ruleset\n\n# Basic stateful firewall\nnft add table inet filter\nnft add chain inet filter input { type filter hook input priority 0 \\; policy drop \\; }\nnft add rule inet filter input ct state established,related accept\nnft add rule inet filter input tcp dport 22 accept\nnft add rule inet filter input tcp dport { 80, 443 } accept\nnft add rule inet filter input drop\n\n# Save and restore\nnft list ruleset > /etc/nftables.conf\nnft -f /etc/nftables.conf\n`);copyBtnbtn_87becb43bd244da58436f1560d9f6502.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_87becb43bd244da58436f1560d9f6502.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_83dc85f5de9c45d29efb8180c5d06fd7=document.querySelector('button[name=btn_83dc85f5de9c45d29efb8180c5d06fd7]');
+copyBtnbtn_83dc85f5de9c45d29efb8180c5d06fd7.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# View ruleset\nnft list ruleset\n\n# Basic stateful firewall\nnft add table inet filter\nnft add chain inet filter input { type filter hook input priority 0 \\; policy drop \\; }\nnft add rule inet filter input ct state established,related accept\nnft add rule inet filter input tcp dport 22 accept\nnft add rule inet filter input tcp dport { 80, 443 } accept\nnft add rule inet filter input drop\n\n# Save and restore\nnft list ruleset > /etc/nftables.conf\nnft -f /etc/nftables.conf\n`);copyBtnbtn_83dc85f5de9c45d29efb8180c5d06fd7.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_83dc85f5de9c45d29efb8180c5d06fd7.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">View ruleset
+<pre class="src src-shell"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">View ruleset
 </span>nft list ruleset
 
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Basic stateful firewall
@@ -1070,23 +1070,23 @@ nft add rule inet filter input drop
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Save and restore
 </span>nft list ruleset &gt; /etc/nftables.conf
 nft -f /etc/nftables.conf
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org2b2d31e" class="outline-2">
-<h2 id="org2b2d31e">Windows Firewall</h2>
-<div class="outline-text-2" id="text-org2b2d31e">
+<div id="outline-container-orgb93b87b" class="outline-2">
+<h2 id="orgb93b87b">Windows Firewall</h2>
+<div class="outline-text-2" id="text-orgb93b87b">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>POWERSHELL</span><button class='copyBtn' name=btn_d770e989b6ef4aa4aaec997b11a33b1c>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>POWERSHELL</span><button class='copyBtn' name=btn_355cf140fd6e477f908e60ac5e188f8c>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_d770e989b6ef4aa4aaec997b11a33b1c=document.querySelector('button[name=btn_d770e989b6ef4aa4aaec997b11a33b1c]');
-copyBtnbtn_d770e989b6ef4aa4aaec997b11a33b1c.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# View firewall status\nGet-NetFirewallProfile\n\n# Enable / disable\nSet-NetFirewallProfile -Profile Domain,Public,Private -Enabled True\n\n# List rules\nGet-NetFirewallRule | Where-Object {$_.Enabled -eq \"True\"} | Select-Object DisplayName, Direction, Action\n\n# Add inbound rule (allow SSH)\nNew-NetFirewallRule -DisplayName \"Allow SSH\" -Direction Inbound \`\n  -Protocol TCP -LocalPort 22 -Action Allow\n\n# Add outbound block rule\nNew-NetFirewallRule -DisplayName \"Block outbound 4444\" -Direction Outbound \`\n  -Protocol TCP -RemotePort 4444 -Action Block\n\n# Remove a rule\nRemove-NetFirewallRule -DisplayName \"Allow SSH\"\n\n# netsh equivalent (older syntax)\nnetsh advfirewall firewall add rule name=\"Allow SSH\" \`\n  protocol=TCP dir=in localport=22 action=allow\n`);copyBtnbtn_d770e989b6ef4aa4aaec997b11a33b1c.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_d770e989b6ef4aa4aaec997b11a33b1c.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_355cf140fd6e477f908e60ac5e188f8c=document.querySelector('button[name=btn_355cf140fd6e477f908e60ac5e188f8c]');
+copyBtnbtn_355cf140fd6e477f908e60ac5e188f8c.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# View firewall status\nGet-NetFirewallProfile\n\n# Enable / disable\nSet-NetFirewallProfile -Profile Domain,Public,Private -Enabled True\n\n# List rules\nGet-NetFirewallRule | Where-Object {$_.Enabled -eq \"True\"} | Select-Object DisplayName, Direction, Action\n\n# Add inbound rule (allow SSH)\nNew-NetFirewallRule -DisplayName \"Allow SSH\" -Direction Inbound \`\n  -Protocol TCP -LocalPort 22 -Action Allow\n\n# Add outbound block rule\nNew-NetFirewallRule -DisplayName \"Block outbound 4444\" -Direction Outbound \`\n  -Protocol TCP -RemotePort 4444 -Action Block\n\n# Remove a rule\nRemove-NetFirewallRule -DisplayName \"Allow SSH\"\n\n# netsh equivalent (older syntax)\nnetsh advfirewall firewall add rule name=\"Allow SSH\" \`\n  protocol=TCP dir=in localport=22 action=allow\n`);copyBtnbtn_355cf140fd6e477f908e60ac5e188f8c.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_355cf140fd6e477f908e60ac5e188f8c.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-powershell"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">View firewall status
+<pre class="src src-powershell"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">View firewall status
 </span><span style="color: var(--function-clr-name); background-color: var(--function-bg-name);">Get-NetFirewallProfile</span>
 
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Enable / disable
@@ -1109,17 +1109,17 @@ let res = copyTextToClipboard(`# View firewall status\nGet-NetFirewallProfile\n\
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">netsh equivalent (older syntax)
 </span>netsh advfirewall firewall add rule name=<span style="color: var(--clr-string); background-color: var(--bg-string);">"Allow SSH"</span> `
   protocol=TCP dir=<span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">in</span> localport=22 action=allow
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org71e58b3" class="outline-2">
-<h2 id="org71e58b3">Security Relevance</h2>
-<div class="outline-text-2" id="text-org71e58b3">
+<div id="outline-container-orgc4ddacb" class="outline-2">
+<h2 id="orgc4ddacb">Security Relevance</h2>
+<div class="outline-text-2" id="text-orgc4ddacb">
 </div>
-<div id="outline-container-orgb04049f" class="outline-3">
-<h3 id="orgb04049f">Egress Filtering</h3>
-<div class="outline-text-3" id="text-orgb04049f">
+<div id="outline-container-org485175d" class="outline-3">
+<h3 id="org485175d">Egress Filtering</h3>
+<div class="outline-text-3" id="text-org485175d">
 <p>
 Outbound filtering is frequently neglected — most firewalls
 restrict inbound by default but allow all outbound. This is
@@ -1129,38 +1129,38 @@ blocks inbound connections but not outbound.
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_369b31be0ab746e88937d8391695360c>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_5af03cc537634364bd9a9c449ca6c50c>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_369b31be0ab746e88937d8391695360c=document.querySelector('button[name=btn_369b31be0ab746e88937d8391695360c]');
-copyBtnbtn_369b31be0ab746e88937d8391695360c.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`Attacker (listener) ← ← ← Victim (connects out on permitted port)\nVictim firewall: outbound 443 allowed → reverse shell works\nVictim firewall: inbound 4444 blocked → bind shell fails\n`);copyBtnbtn_369b31be0ab746e88937d8391695360c.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_369b31be0ab746e88937d8391695360c.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_5af03cc537634364bd9a9c449ca6c50c=document.querySelector('button[name=btn_5af03cc537634364bd9a9c449ca6c50c]');
+copyBtnbtn_5af03cc537634364bd9a9c449ca6c50c.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`Attacker (listener) ← ← ← Victim (connects out on permitted port)\nVictim firewall: outbound 443 allowed → reverse shell works\nVictim firewall: inbound 4444 blocked → bind shell fails\n`);copyBtnbtn_5af03cc537634364bd9a9c449ca6c50c.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_5af03cc537634364bd9a9c449ca6c50c.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-text">Attacker (listener) &#8592; &#8592; &#8592; Victim (connects out on permitted port)
+<pre class="src src-text"><code>Attacker (listener) &#8592; &#8592; &#8592; Victim (connects out on permitted port)
 Victim firewall: outbound 443 allowed &#8594; reverse shell works
 Victim firewall: inbound 4444 blocked &#8594; bind shell fails
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org277ca71" class="outline-3">
-<h3 id="org277ca71">Firewall Evasion</h3>
-<div class="outline-text-3" id="text-org277ca71">
+<div id="outline-container-org0ff0636" class="outline-3">
+<h3 id="org0ff0636">Firewall Evasion</h3>
+<div class="outline-text-3" id="text-org0ff0636">
 <p>
 Common techniques encountered in pentests:
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_68909eebe2a340c6b296ee0d8500a58e>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_42f3aac2d0d24c19b2b5ecd1704227c9>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_68909eebe2a340c6b296ee0d8500a58e=document.querySelector('button[name=btn_68909eebe2a340c6b296ee0d8500a58e]');
-copyBtnbtn_68909eebe2a340c6b296ee0d8500a58e.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Use permitted ports (80, 443, 53) for reverse shells\nnc -lvnp 443   # listener on HTTPS port — often not egress-filtered\n\n# DNS tunnelling — exfiltrate over port 53 (almost never blocked)\n# Tools: iodine, dnscat2\n\n# Port knocking — send specific sequence to open a port\n# Requires knowledge of the knock sequence\n\n# Nmap firewall evasion\nnmap -f $IP            # fragment packets\nnmap --mtu 24 $IP      # custom MTU fragmentation\nnmap -D RND:10 $IP     # decoy scan\nnmap -sA $IP           # ACK scan — maps firewall rules\n`);copyBtnbtn_68909eebe2a340c6b296ee0d8500a58e.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_68909eebe2a340c6b296ee0d8500a58e.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_42f3aac2d0d24c19b2b5ecd1704227c9=document.querySelector('button[name=btn_42f3aac2d0d24c19b2b5ecd1704227c9]');
+copyBtnbtn_42f3aac2d0d24c19b2b5ecd1704227c9.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Use permitted ports (80, 443, 53) for reverse shells\nnc -lvnp 443   # listener on HTTPS port — often not egress-filtered\n\n# DNS tunnelling — exfiltrate over port 53 (almost never blocked)\n# Tools: iodine, dnscat2\n\n# Port knocking — send specific sequence to open a port\n# Requires knowledge of the knock sequence\n\n# Nmap firewall evasion\nnmap -f $IP            # fragment packets\nnmap --mtu 24 $IP      # custom MTU fragmentation\nnmap -D RND:10 $IP     # decoy scan\nnmap -sA $IP           # ACK scan — maps firewall rules\n`);copyBtnbtn_42f3aac2d0d24c19b2b5ecd1704227c9.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_42f3aac2d0d24c19b2b5ecd1704227c9.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Use permitted ports (80, 443, 53) for reverse shells
+<pre class="src src-shell"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Use permitted ports (80, 443, 53) for reverse shells
 </span>nc -lvnp 443   <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">listener on HTTPS port &#8212; often not egress-filtered
 </span>
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">DNS tunnelling &#8212; exfiltrate over port 53 (almost never blocked)
@@ -1174,23 +1174,23 @@ let res = copyTextToClipboard(`# Use permitted ports (80, 443, 53) for reverse s
 </span>nmap --mtu 24 $<span style="color: var(--clr-variable); background-color: var(--bg-variable);">IP</span>      <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">custom MTU fragmentation
 </span>nmap -D RND:10 $<span style="color: var(--clr-variable); background-color: var(--bg-variable);">IP</span>     <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">decoy scan
 </span>nmap -sA $<span style="color: var(--clr-variable); background-color: var(--bg-variable);">IP</span>           <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">ACK scan &#8212; maps firewall rules</span>
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org11042d2" class="outline-3">
-<h3 id="org11042d2">Checking Firewall Rules Post-Compromise</h3>
-<div class="outline-text-3" id="text-org11042d2">
+<div id="outline-container-org886c948" class="outline-3">
+<h3 id="org886c948">Checking Firewall Rules Post-Compromise</h3>
+<div class="outline-text-3" id="text-org886c948">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_5d132c972c33408d8d422794c85a2151>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_88ca1d3fb6504ffc8613b05161de2d67>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_5d132c972c33408d8d422794c85a2151=document.querySelector('button[name=btn_5d132c972c33408d8d422794c85a2151]');
-copyBtnbtn_5d132c972c33408d8d422794c85a2151.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Linux\niptables -L -n -v\nnft list ruleset\nufw status verbose\ncat /etc/iptables/rules.v4\n\n# Windows\nGet-NetFirewallRule | Where-Object {$_.Enabled -eq \"True\"}\nnetsh advfirewall firewall show rule name=all\n`);copyBtnbtn_5d132c972c33408d8d422794c85a2151.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_5d132c972c33408d8d422794c85a2151.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_88ca1d3fb6504ffc8613b05161de2d67=document.querySelector('button[name=btn_88ca1d3fb6504ffc8613b05161de2d67]');
+copyBtnbtn_88ca1d3fb6504ffc8613b05161de2d67.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Linux\niptables -L -n -v\nnft list ruleset\nufw status verbose\ncat /etc/iptables/rules.v4\n\n# Windows\nGet-NetFirewallRule | Where-Object {$_.Enabled -eq \"True\"}\nnetsh advfirewall firewall show rule name=all\n`);copyBtnbtn_88ca1d3fb6504ffc8613b05161de2d67.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_88ca1d3fb6504ffc8613b05161de2d67.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Linux
+<pre class="src src-shell"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Linux
 </span>iptables -L -n -v
 nft list ruleset
 ufw status verbose
@@ -1199,14 +1199,14 @@ cat /etc/iptables/rules.v4
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Windows
 </span>Get-NetFirewallRule | Where-Object {$<span style="color: var(--clr-variable); background-color: var(--bg-variable);">_</span>.Enabled -eq <span style="color: var(--clr-string); background-color: var(--bg-string);">"True"</span>}
 netsh advfirewall firewall show rule <span style="color: var(--clr-variable); background-color: var(--bg-variable);">name</span>=all
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
 </div>
-<div id="outline-container-org4a118d2" class="outline-2">
-<h2 id="org4a118d2">Tips</h2>
-<div class="outline-text-2" id="text-org4a118d2">
+<div id="outline-container-orgf3c38b5" class="outline-2">
+<h2 id="orgf3c38b5">Tips</h2>
+<div class="outline-text-2" id="text-orgf3c38b5">
 <ul class="org-ul">
 <li>Default deny (allowlist) is the correct base policy — deny all
 then explicitly permit what is needed, rather than permit all

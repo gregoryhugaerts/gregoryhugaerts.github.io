@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-08-07 Fri 15:49 -->
+<!-- 2026-12-01 Tue 21:34 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>OAuth 2.0</title>
@@ -868,22 +868,22 @@ pre {
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgbd23802">Flow Overview</a>
+<li><a href="#orgbfe7a3a">Flow Overview</a>
 <ul>
-<li><a href="#orgfced53b">Authorization Code Flow (most common)</a></li>
+<li><a href="#orga302d64">Authorization Code Flow (most common)</a></li>
 </ul>
 </li>
-<li><a href="#orgea77786">Common Vulnerabilities</a>
+<li><a href="#org670c5b5">Common Vulnerabilities</a>
 <ul>
-<li><a href="#org440b04c">Open Redirect via redirect<sub>uri</sub></a></li>
-<li><a href="#org7cc116e">Missing State Parameter (CSRF)</a></li>
-<li><a href="#orgb190164">Token Leakage via Referrer</a></li>
-<li><a href="#org085e000">Scope Manipulation</a></li>
-<li><a href="#org441ffde">Insecure Token Storage</a></li>
+<li><a href="#orga5f30fc">Open Redirect via redirect<sub>uri</sub></a></li>
+<li><a href="#orgd55c0ec">Missing State Parameter (CSRF)</a></li>
+<li><a href="#orgbf42f9d">Token Leakage via Referrer</a></li>
+<li><a href="#org4b2d252">Scope Manipulation</a></li>
+<li><a href="#org17f40c1">Insecure Token Storage</a></li>
 </ul>
 </li>
-<li><a href="#orge03c193">Testing Checklist</a></li>
-<li><a href="#org1ef3ed7">Tips</a></li>
+<li><a href="#org3c52397">Testing Checklist</a></li>
+<li><a href="#org6318586">Tips</a></li>
 </ul>
 </div>
 </div>
@@ -900,13 +900,13 @@ Related: <a href="20260611T065009--api-testing-methodology__cybersecurity_pentes
          <a href="20260206T060442--authorization__concept_cybersecurity.html">Authorisation</a>
          <a href="20260212T064723==mfa--multi-factor-authentication__concept_cybersecurity.html">MFA</a>
 </p>
-<div id="outline-container-orgbd23802" class="outline-2">
-<h2 id="orgbd23802">Flow Overview</h2>
-<div class="outline-text-2" id="text-orgbd23802">
+<div id="outline-container-orgbfe7a3a" class="outline-2">
+<h2 id="orgbfe7a3a">Flow Overview</h2>
+<div class="outline-text-2" id="text-orgbfe7a3a">
 </div>
-<div id="outline-container-orgfced53b" class="outline-3">
-<h3 id="orgfced53b">Authorization Code Flow (most common)</h3>
-<div class="outline-text-3" id="text-orgfced53b">
+<div id="outline-container-orga302d64" class="outline-3">
+<h3 id="orga302d64">Authorization Code Flow (most common)</h3>
+<div class="outline-text-3" id="text-orga302d64">
 <ol class="org-ol">
 <li>User clicks "Login with X"</li>
 <li>App redirects to authorisation server with <code>client_id</code>,
@@ -919,19 +919,19 @@ Related: <a href="20260611T065009--api-testing-methodology__cybersecurity_pentes
 </div>
 </div>
 </div>
-<div id="outline-container-orgea77786" class="outline-2">
-<h2 id="orgea77786">Common Vulnerabilities</h2>
-<div class="outline-text-2" id="text-orgea77786">
+<div id="outline-container-org670c5b5" class="outline-2">
+<h2 id="org670c5b5">Common Vulnerabilities</h2>
+<div class="outline-text-2" id="text-org670c5b5">
 </div>
-<div id="outline-container-org440b04c" class="outline-3">
-<h3 id="org440b04c">Open Redirect via redirect<sub>uri</sub></h3>
-<div class="outline-text-3" id="text-org440b04c">
+<div id="outline-container-orga5f30fc" class="outline-3">
+<h3 id="orga5f30fc">Open Redirect via redirect<sub>uri</sub></h3>
+<div class="outline-text-3" id="text-orga5f30fc">
 <p>
 If <code>redirect_uri</code> is not strictly validated, redirect the
 authorisation code to an attacker-controlled server.
 </p>
 
-<pre class="example" id="org4fa7d55">
+<pre class="example" id="org20007d3">
 https://auth.target.com/oauth/authorize
   ?client_id=abc
   &amp;redirect_uri=https://attacker.com/callback
@@ -942,7 +942,7 @@ https://auth.target.com/oauth/authorize
 <p>
 Variations to try:
 </p>
-<pre class="example" id="org49e2e86">
+<pre class="example" id="orgb4478b1">
 redirect_uri=https://attacker.com
 redirect_uri=https://target.com@attacker.com
 redirect_uri=https://target.com.attacker.com
@@ -950,9 +950,9 @@ redirect_uri=https://target.com/callback/../../../attacker
 </pre>
 </div>
 </div>
-<div id="outline-container-org7cc116e" class="outline-3">
-<h3 id="org7cc116e">Missing State Parameter (CSRF)</h3>
-<div class="outline-text-3" id="text-org7cc116e">
+<div id="outline-container-orgd55c0ec" class="outline-3">
+<h3 id="orgd55c0ec">Missing State Parameter (CSRF)</h3>
+<div class="outline-text-3" id="text-orgd55c0ec">
 <p>
 The <code>state</code> parameter prevents CSRF attacks on the OAuth flow. If
 missing or not validated, force a victim to link their account to
@@ -967,9 +967,9 @@ OAuth identity</li>
 </ol>
 </div>
 </div>
-<div id="outline-container-orgb190164" class="outline-3">
-<h3 id="orgb190164">Token Leakage via Referrer</h3>
-<div class="outline-text-3" id="text-orgb190164">
+<div id="outline-container-orgbf42f9d" class="outline-3">
+<h3 id="orgbf42f9d">Token Leakage via Referrer</h3>
+<div class="outline-text-3" id="text-orgbf42f9d">
 <p>
 If the access token appears in the URL and the application loads
 external resources, the token leaks via the Referrer header.
@@ -978,27 +978,27 @@ external resources, the token leaks via the Referrer header.
 <p>
 Check for <code>access_token</code> in the URL fragment or query string:
 </p>
-<pre class="example" id="orgf450d18">
+<pre class="example" id="orgd0903db">
 https://target.com/callback#access_token=&lt;token&gt;
 </pre>
 </div>
 </div>
-<div id="outline-container-org085e000" class="outline-3">
-<h3 id="org085e000">Scope Manipulation</h3>
-<div class="outline-text-3" id="text-org085e000">
+<div id="outline-container-org4b2d252" class="outline-3">
+<h3 id="org4b2d252">Scope Manipulation</h3>
+<div class="outline-text-3" id="text-org4b2d252">
 <p>
 Test whether requesting additional scopes beyond what is granted
 is enforced server-side.
 </p>
 
-<pre class="example" id="org4dddb59">
+<pre class="example" id="org436611b">
 scope=openid email profile admin
 </pre>
 </div>
 </div>
-<div id="outline-container-org441ffde" class="outline-3">
-<h3 id="org441ffde">Insecure Token Storage</h3>
-<div class="outline-text-3" id="text-org441ffde">
+<div id="outline-container-org17f40c1" class="outline-3">
+<h3 id="org17f40c1">Insecure Token Storage</h3>
+<div class="outline-text-3" id="text-org17f40c1">
 <p>
 Check where tokens are stored client-side:
 </p>
@@ -1011,23 +1011,23 @@ Check where tokens are stored client-side:
 </div>
 </div>
 </div>
-<div id="outline-container-orge03c193" class="outline-2">
-<h2 id="orge03c193">Testing Checklist</h2>
-<div class="outline-text-2" id="text-orge03c193">
+<div id="outline-container-org3c52397" class="outline-2">
+<h2 id="org3c52397">Testing Checklist</h2>
+<div class="outline-text-2" id="text-org3c52397">
 <ul class="org-ul">
-<li class="off"><code>[&#xa0;]</code> Is <code>redirect_uri</code> strictly validated?</li>
-<li class="off"><code>[&#xa0;]</code> Is the <code>state</code> parameter present and validated?</li>
-<li class="off"><code>[&#xa0;]</code> Does the authorisation code expire quickly?</li>
-<li class="off"><code>[&#xa0;]</code> Can the authorisation code be used more than once?</li>
-<li class="off"><code>[&#xa0;]</code> Are scopes enforced server-side?</li>
-<li class="off"><code>[&#xa0;]</code> Where are tokens stored client-side?</li>
-<li class="off"><code>[&#xa0;]</code> Does the token appear in URLs or logs?</li>
+<li class="off"><code>[&nbsp;]</code> Is <code>redirect_uri</code> strictly validated?</li>
+<li class="off"><code>[&nbsp;]</code> Is the <code>state</code> parameter present and validated?</li>
+<li class="off"><code>[&nbsp;]</code> Does the authorisation code expire quickly?</li>
+<li class="off"><code>[&nbsp;]</code> Can the authorisation code be used more than once?</li>
+<li class="off"><code>[&nbsp;]</code> Are scopes enforced server-side?</li>
+<li class="off"><code>[&nbsp;]</code> Where are tokens stored client-side?</li>
+<li class="off"><code>[&nbsp;]</code> Does the token appear in URLs or logs?</li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org1ef3ed7" class="outline-2">
-<h2 id="org1ef3ed7">Tips</h2>
-<div class="outline-text-2" id="text-org1ef3ed7">
+<div id="outline-container-org6318586" class="outline-2">
+<h2 id="org6318586">Tips</h2>
+<div class="outline-text-2" id="text-org6318586">
 <ul class="org-ul">
 <li>Start by mapping the full OAuth flow in Burp Suite before
 tampering with anything</li>

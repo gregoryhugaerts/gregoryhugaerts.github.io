@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-12-01 Tue 20:38 -->
+<!-- 2026-12-01 Tue 21:32 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Training Data Extraction and Membership Inference</title>
@@ -868,19 +868,19 @@ pre {
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgf9342c4">Comparison of Data Leakage Attacks</a></li>
-<li><a href="#org121b524">Operational Mechanics</a></li>
-<li><a href="#orgc283bdd">Defenses</a></li>
-<li><a href="#org20c4da6">Tips</a></li>
+<li><a href="#org3e9dbb6">Comparison of Data Leakage Attacks</a></li>
+<li><a href="#org34463c7">Operational Mechanics</a></li>
+<li><a href="#org77e864d">Defenses</a></li>
+<li><a href="#orga7091df">Tips</a></li>
 </ul>
 </div>
 </div>
 <p>
 Data-based privacy attacks exploit the tendency of Large Language Models to memorize verbatim sequences from their training corpora, effectively inverting the training pipeline to expose confidential information. While both attacks target the underlying training dataset, training data extraction recovers unknown verbatim content, whereas membership inference determines whether a specific record already held by the attacker was included during training.
 </p>
-<div id="outline-container-orgf9342c4" class="outline-2">
-<h2 id="orgf9342c4">Comparison of Data Leakage Attacks</h2>
-<div class="outline-text-2" id="text-orgf9342c4">
+<div id="outline-container-org3e9dbb6" class="outline-2">
+<h2 id="org3e9dbb6">Comparison of Data Leakage Attacks</h2>
+<div class="outline-text-2" id="text-org3e9dbb6">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
 
@@ -926,17 +926,17 @@ Data-based privacy attacks exploit the tendency of Large Language Models to memo
 </table>
 </div>
 </div>
-<div id="outline-container-org121b524" class="outline-2">
-<h2 id="org121b524">Operational Mechanics</h2>
-<div class="outline-text-2" id="text-org121b524">
+<div id="outline-container-org34463c7" class="outline-2">
+<h2 id="org34463c7">Operational Mechanics</h2>
+<div class="outline-text-2" id="text-org34463c7">
 <p>
 In training data extraction, an adversary generates large volumes of candidate completions and filters them using statistical metrics—such as perplexity ratios or zlib compression entropy—to isolate sequences memorized verbatim rather than generalized. In membership inference, the attacker exploits overfitting fingerprints: because models assign higher probability and lower loss to examples seen during gradient descent, comparing the target sample's confidence distribution against a shadow model trained on disjoint data reveals whether the record was in the training set.
 </p>
 </div>
 </div>
-<div id="outline-container-orgc283bdd" class="outline-2">
-<h2 id="orgc283bdd">Defenses</h2>
-<div class="outline-text-2" id="text-orgc283bdd">
+<div id="outline-container-org77e864d" class="outline-2">
+<h2 id="org77e864d">Defenses</h2>
+<div class="outline-text-2" id="text-org77e864d">
 <ul class="org-ul">
 <li><b><b>Data Deduplication:</b></b> Remove repeated sequences from training corpora before pre-training or fine-tuning, as memorization scales super-linearly with sequence duplication.</li>
 <li><b><b>PII Scrubbing:</b></b> Apply automated entity recognition and secret scanning to sanitize training datasets prior to ingestion.</li>
@@ -945,9 +945,9 @@ In training data extraction, an adversary generates large volumes of candidate c
 </ul>
 </div>
 </div>
-<div id="outline-container-org20c4da6" class="outline-2">
-<h2 id="org20c4da6">Tips</h2>
-<div class="outline-text-2" id="text-org20c4da6">
+<div id="outline-container-orga7091df" class="outline-2">
+<h2 id="orga7091df">Tips</h2>
+<div class="outline-text-2" id="text-orga7091df">
 <ul class="org-ul">
 <li>Avoid fine-tuning foundation models on raw internal logs, support tickets, or credential-bearing repositories without automated secret redaction first.</li>
 <li>Restrict access to `logprobs` and temperature=0 deterministic endpoints on external-facing APIs to raise the cost of statistical memorization analysis.</li>

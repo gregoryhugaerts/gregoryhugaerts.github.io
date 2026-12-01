@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-08-07 Fri 15:46 -->
+<!-- 2026-12-01 Tue 21:30 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Rust Type System</title>
@@ -868,18 +868,18 @@ pre {
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgaa1be20">Scalar Types</a></li>
-<li><a href="#org6fa80fa">Compound Types</a></li>
-<li><a href="#orgc6f7bdf">Custom Types</a>
+<li><a href="#orgd540bec">Scalar Types</a></li>
+<li><a href="#orgac0f0ee">Compound Types</a></li>
+<li><a href="#orge238107">Custom Types</a>
 <ul>
-<li><a href="#orgdcf860b">Structs</a></li>
-<li><a href="#org90fbe2a">Enums</a></li>
+<li><a href="#orgfd8cc2e">Structs</a></li>
+<li><a href="#orgd62b5ea">Enums</a></li>
 </ul>
 </li>
-<li><a href="#org320c924">Type Inference</a></li>
-<li><a href="#org120ce82">Ownership and the Type System</a></li>
-<li><a href="#orgd48e7b3">Type Conversion</a></li>
-<li><a href="#org7c6845d">Tips</a></li>
+<li><a href="#org49b8736">Type Inference</a></li>
+<li><a href="#orgfcf84b6">Ownership and the Type System</a></li>
+<li><a href="#org2659795">Type Conversion</a></li>
+<li><a href="#org9d2740c">Tips</a></li>
 </ul>
 </div>
 </div>
@@ -900,9 +900,9 @@ Related: <a href="20260206T060622--ownership-in-rust__concept_programming_rust.h
          <a href="20260206T060645--type-system__concept_programming.html">Type System</a>
 	 <a href="20260314T005657--rust__language_programming.html">Rust</a>
 </p>
-<div id="outline-container-orgaa1be20" class="outline-2">
-<h2 id="orgaa1be20">Scalar Types</h2>
-<div class="outline-text-2" id="text-orgaa1be20">
+<div id="outline-container-orgd540bec" class="outline-2">
+<h2 id="orgd540bec">Scalar Types</h2>
+<div class="outline-text-2" id="text-orgd540bec">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
 
@@ -960,20 +960,20 @@ Related: <a href="20260206T060622--ownership-in-rust__concept_programming_rust.h
 </table>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_c112d54be09843b0ae91ccc843087b85>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_7a9746164eaf44ddb788fe6300fd3ed9>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_c112d54be09843b0ae91ccc843087b85=document.querySelector('button[name=btn_c112d54be09843b0ae91ccc843087b85]');
-copyBtnbtn_c112d54be09843b0ae91ccc843087b85.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`let x = 42;          // inferred as i32\nlet y: u8 = 255;\nlet pi: f64 = 3.14;\nlet flag = true;\nlet letter: char = 'é';   // Unicode — not just ASCII\n`);copyBtnbtn_c112d54be09843b0ae91ccc843087b85.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_c112d54be09843b0ae91ccc843087b85.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_7a9746164eaf44ddb788fe6300fd3ed9=document.querySelector('button[name=btn_7a9746164eaf44ddb788fe6300fd3ed9]');
+copyBtnbtn_7a9746164eaf44ddb788fe6300fd3ed9.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`let x = 42;          // inferred as i32\nlet y: u8 = 255;\nlet pi: f64 = 3.14;\nlet flag = true;\nlet letter: char = 'é';   // Unicode — not just ASCII\n`);copyBtnbtn_7a9746164eaf44ddb788fe6300fd3ed9.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_7a9746164eaf44ddb788fe6300fd3ed9.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-rust">let x = 42;          // inferred as i32
+<pre class="src src-rust"><code>let x = 42;          // inferred as i32
 let y: u8 = 255;
 let pi: f64 = 3.14;
 let flag = true;
 let letter: char = 'é';   // Unicode — not just ASCII
-</pre>
+</code></pre>
 </div></div>
 
 <p>
@@ -982,19 +982,19 @@ Default integer type is <code>i32</code>; default float is <code>f64</code>. Use
 </p>
 </div>
 </div>
-<div id="outline-container-org6fa80fa" class="outline-2">
-<h2 id="org6fa80fa">Compound Types</h2>
-<div class="outline-text-2" id="text-org6fa80fa">
+<div id="outline-container-orgac0f0ee" class="outline-2">
+<h2 id="orgac0f0ee">Compound Types</h2>
+<div class="outline-text-2" id="text-orgac0f0ee">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_559b92945c1e4f4a8ace959c20283bfd>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_7db83c7f316044a0ac6cf03d4490087e>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_559b92945c1e4f4a8ace959c20283bfd=document.querySelector('button[name=btn_559b92945c1e4f4a8ace959c20283bfd]');
-copyBtnbtn_559b92945c1e4f4a8ace959c20283bfd.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`// Tuple — fixed size, mixed types\nlet pair: (i32, f64) = (42, 3.14);\nlet (x, y) = pair;        // destructuring\nlet first = pair.0;       // index access\n\n// Array — fixed size, single type\nlet arr: [i32; 5] = [1, 2, 3, 4, 5];\nlet zeros = [0; 100];     // 100 elements all set to 0\nlet third = arr[2];\n`);copyBtnbtn_559b92945c1e4f4a8ace959c20283bfd.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_559b92945c1e4f4a8ace959c20283bfd.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_7db83c7f316044a0ac6cf03d4490087e=document.querySelector('button[name=btn_7db83c7f316044a0ac6cf03d4490087e]');
+copyBtnbtn_7db83c7f316044a0ac6cf03d4490087e.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`// Tuple — fixed size, mixed types\nlet pair: (i32, f64) = (42, 3.14);\nlet (x, y) = pair;        // destructuring\nlet first = pair.0;       // index access\n\n// Array — fixed size, single type\nlet arr: [i32; 5] = [1, 2, 3, 4, 5];\nlet zeros = [0; 100];     // 100 elements all set to 0\nlet third = arr[2];\n`);copyBtnbtn_7db83c7f316044a0ac6cf03d4490087e.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_7db83c7f316044a0ac6cf03d4490087e.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-rust">// Tuple — fixed size, mixed types
+<pre class="src src-rust"><code>// Tuple — fixed size, mixed types
 let pair: (i32, f64) = (42, 3.14);
 let (x, y) = pair;        // destructuring
 let first = pair.0;       // index access
@@ -1003,7 +1003,7 @@ let first = pair.0;       // index access
 let arr: [i32; 5] = [1, 2, 3, 4, 5];
 let zeros = [0; 100];     // 100 elements all set to 0
 let third = arr[2];
-</pre>
+</code></pre>
 </div></div>
 
 <p>
@@ -1012,27 +1012,27 @@ not stored directly, only as a reference.
 </p>
 </div>
 </div>
-<div id="outline-container-orgc6f7bdf" class="outline-2">
-<h2 id="orgc6f7bdf">Custom Types</h2>
-<div class="outline-text-2" id="text-orgc6f7bdf">
+<div id="outline-container-orge238107" class="outline-2">
+<h2 id="orge238107">Custom Types</h2>
+<div class="outline-text-2" id="text-orge238107">
 </div>
-<div id="outline-container-orgdcf860b" class="outline-3">
-<h3 id="orgdcf860b">Structs</h3>
-<div class="outline-text-3" id="text-orgdcf860b">
+<div id="outline-container-orgfd8cc2e" class="outline-3">
+<h3 id="orgfd8cc2e">Structs</h3>
+<div class="outline-text-3" id="text-orgfd8cc2e">
 <p>
 See <a href="20260206T060643--structs-in-rust__concept_programming_rust.html">Structs in Rust</a> for full detail.
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_fc3577a68ce4448dad3b3fafda97d2f0>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_080d3a7e847a45278ce741768324287a>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_fc3577a68ce4448dad3b3fafda97d2f0=document.querySelector('button[name=btn_fc3577a68ce4448dad3b3fafda97d2f0]');
-copyBtnbtn_fc3577a68ce4448dad3b3fafda97d2f0.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`struct User {\n    name: String,\n    age:  u32,\n    active: bool,\n}\n\n// Tuple struct\nstruct Point(f64, f64);\n\n// Unit struct (no fields)\nstruct Marker;\n`);copyBtnbtn_fc3577a68ce4448dad3b3fafda97d2f0.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_fc3577a68ce4448dad3b3fafda97d2f0.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_080d3a7e847a45278ce741768324287a=document.querySelector('button[name=btn_080d3a7e847a45278ce741768324287a]');
+copyBtnbtn_080d3a7e847a45278ce741768324287a.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`struct User {\n    name: String,\n    age:  u32,\n    active: bool,\n}\n\n// Tuple struct\nstruct Point(f64, f64);\n\n// Unit struct (no fields)\nstruct Marker;\n`);copyBtnbtn_080d3a7e847a45278ce741768324287a.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_080d3a7e847a45278ce741768324287a.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-rust">struct User {
+<pre class="src src-rust"><code>struct User {
     name: String,
     age:  u32,
     active: bool,
@@ -1043,27 +1043,27 @@ struct Point(f64, f64);
 
 // Unit struct (no fields)
 struct Marker;
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org90fbe2a" class="outline-3">
-<h3 id="org90fbe2a">Enums</h3>
-<div class="outline-text-3" id="text-org90fbe2a">
+<div id="outline-container-orgd62b5ea" class="outline-3">
+<h3 id="orgd62b5ea">Enums</h3>
+<div class="outline-text-3" id="text-orgd62b5ea">
 <p>
 See <a href="20260206T060602--enums-in-rust__concept_programming_rust.html">Enums in Rust</a> for full detail.
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_99399e66f3d94822a69753dda6413828>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_b2b8845b91b94ee9b19ea3f5580bffb9>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_99399e66f3d94822a69753dda6413828=document.querySelector('button[name=btn_99399e66f3d94822a69753dda6413828]');
-copyBtnbtn_99399e66f3d94822a69753dda6413828.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`// Variants can hold associated data\nenum Shape {\n    Circle(f64),\n    Rectangle(f64, f64),\n    Triangle { base: f64, height: f64 },\n}\n\n// Option<T> — replaces null\nlet name: Option<String> = Some(\"Alice\".to_string());\nlet missing: Option<String> = None;\n\n// Result<T, E> — replaces exceptions\nlet parsed: Result<i32, _> = \"42\".parse();\n`);copyBtnbtn_99399e66f3d94822a69753dda6413828.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_99399e66f3d94822a69753dda6413828.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_b2b8845b91b94ee9b19ea3f5580bffb9=document.querySelector('button[name=btn_b2b8845b91b94ee9b19ea3f5580bffb9]');
+copyBtnbtn_b2b8845b91b94ee9b19ea3f5580bffb9.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`// Variants can hold associated data\nenum Shape {\n    Circle(f64),\n    Rectangle(f64, f64),\n    Triangle { base: f64, height: f64 },\n}\n\n// Option<T> — replaces null\nlet name: Option<String> = Some(\"Alice\".to_string());\nlet missing: Option<String> = None;\n\n// Result<T, E> — replaces exceptions\nlet parsed: Result<i32, _> = \"42\".parse();\n`);copyBtnbtn_b2b8845b91b94ee9b19ea3f5580bffb9.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_b2b8845b91b94ee9b19ea3f5580bffb9.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-rust">// Variants can hold associated data
+<pre class="src src-rust"><code>// Variants can hold associated data
 enum Shape {
     Circle(f64),
     Rectangle(f64, f64),
@@ -1076,29 +1076,29 @@ let missing: Option&lt;String&gt; = None;
 
 // Result&lt;T, E&gt; — replaces exceptions
 let parsed: Result&lt;i32, _&gt; = "42".parse();
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
 </div>
-<div id="outline-container-org320c924" class="outline-2">
-<h2 id="org320c924">Type Inference</h2>
-<div class="outline-text-2" id="text-org320c924">
+<div id="outline-container-org49b8736" class="outline-2">
+<h2 id="org49b8736">Type Inference</h2>
+<div class="outline-text-2" id="text-org49b8736">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_d560d29426cf43299d30ee9b540e45a8>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_e34de0fb2e564c008b697f822c971aed>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_d560d29426cf43299d30ee9b540e45a8=document.querySelector('button[name=btn_d560d29426cf43299d30ee9b540e45a8]');
-copyBtnbtn_d560d29426cf43299d30ee9b540e45a8.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`// Compiler infers type from context\nlet x = 5;                        // i32\nlet v = vec![1, 2, 3];            // Vec<i32>\nlet doubled: Vec<i32> = v.iter().map(|x| x * 2).collect();\n// collect() needs help — the annotation on doubled tells it what to produce\n`);copyBtnbtn_d560d29426cf43299d30ee9b540e45a8.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_d560d29426cf43299d30ee9b540e45a8.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_e34de0fb2e564c008b697f822c971aed=document.querySelector('button[name=btn_e34de0fb2e564c008b697f822c971aed]');
+copyBtnbtn_e34de0fb2e564c008b697f822c971aed.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`// Compiler infers type from context\nlet x = 5;                        // i32\nlet v = vec![1, 2, 3];            // Vec<i32>\nlet doubled: Vec<i32> = v.iter().map(|x| x * 2).collect();\n// collect() needs help — the annotation on doubled tells it what to produce\n`);copyBtnbtn_e34de0fb2e564c008b697f822c971aed.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_e34de0fb2e564c008b697f822c971aed.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-rust">// Compiler infers type from context
+<pre class="src src-rust"><code>// Compiler infers type from context
 let x = 5;                        // i32
 let v = vec![1, 2, 3];            // Vec&lt;i32&gt;
 let doubled: Vec&lt;i32&gt; = v.iter().map(|x| x * 2).collect();
 // collect() needs help — the annotation on doubled tells it what to produce
-</pre>
+</code></pre>
 </div></div>
 
 <p>
@@ -1108,9 +1108,9 @@ is only required when inference is ambiguous.
 </p>
 </div>
 </div>
-<div id="outline-container-org120ce82" class="outline-2">
-<h2 id="org120ce82">Ownership and the Type System</h2>
-<div class="outline-text-2" id="text-org120ce82">
+<div id="outline-container-orgfcf84b6" class="outline-2">
+<h2 id="orgfcf84b6">Ownership and the Type System</h2>
+<div class="outline-text-2" id="text-orgfcf84b6">
 <p>
 The type system encodes ownership and borrowing directly:
 </p>
@@ -1173,19 +1173,19 @@ See <a href="20260206T060622--ownership-in-rust__concept_programming_rust.html">
 </p>
 </div>
 </div>
-<div id="outline-container-orgd48e7b3" class="outline-2">
-<h2 id="orgd48e7b3">Type Conversion</h2>
-<div class="outline-text-2" id="text-orgd48e7b3">
+<div id="outline-container-org2659795" class="outline-2">
+<h2 id="org2659795">Type Conversion</h2>
+<div class="outline-text-2" id="text-org2659795">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_1c62621cd81b454fad9faee51e1dc927>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_7b25a04b8d3944c1b5f01b93cd2ebfbd>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_1c62621cd81b454fad9faee51e1dc927=document.querySelector('button[name=btn_1c62621cd81b454fad9faee51e1dc927]');
-copyBtnbtn_1c62621cd81b454fad9faee51e1dc927.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`// as — numeric casts (may truncate)\nlet x: i32 = 300;\nlet y = x as u8;   // 44 — wraps around\n\n// From/Into — safe, infallible conversion\nlet s = String::from(\"hello\");\nlet s: String = \"hello\".into();\n\n// TryFrom/TryInto — fallible conversion\nuse std::convert::TryFrom;\nlet small = i8::try_from(300_i32);   // Err — doesn't fit\n\n// parse() — string to numeric\nlet n: i32 = \"42\".parse().unwrap();\nlet n: Result<i32, _> = \"abc\".parse();   // Err\n`);copyBtnbtn_1c62621cd81b454fad9faee51e1dc927.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_1c62621cd81b454fad9faee51e1dc927.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_7b25a04b8d3944c1b5f01b93cd2ebfbd=document.querySelector('button[name=btn_7b25a04b8d3944c1b5f01b93cd2ebfbd]');
+copyBtnbtn_7b25a04b8d3944c1b5f01b93cd2ebfbd.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`// as — numeric casts (may truncate)\nlet x: i32 = 300;\nlet y = x as u8;   // 44 — wraps around\n\n// From/Into — safe, infallible conversion\nlet s = String::from(\"hello\");\nlet s: String = \"hello\".into();\n\n// TryFrom/TryInto — fallible conversion\nuse std::convert::TryFrom;\nlet small = i8::try_from(300_i32);   // Err — doesn't fit\n\n// parse() — string to numeric\nlet n: i32 = \"42\".parse().unwrap();\nlet n: Result<i32, _> = \"abc\".parse();   // Err\n`);copyBtnbtn_7b25a04b8d3944c1b5f01b93cd2ebfbd.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_7b25a04b8d3944c1b5f01b93cd2ebfbd.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-rust">// as — numeric casts (may truncate)
+<pre class="src src-rust"><code>// as — numeric casts (may truncate)
 let x: i32 = 300;
 let y = x as u8;   // 44 — wraps around
 
@@ -1200,13 +1200,13 @@ let small = i8::try_from(300_i32);   // Err — doesn't fit
 // parse() — string to numeric
 let n: i32 = "42".parse().unwrap();
 let n: Result&lt;i32, _&gt; = "abc".parse();   // Err
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org7c6845d" class="outline-2">
-<h2 id="org7c6845d">Tips</h2>
-<div class="outline-text-2" id="text-org7c6845d">
+<div id="outline-container-org9d2740c" class="outline-2">
+<h2 id="org9d2740c">Tips</h2>
+<div class="outline-text-2" id="text-org9d2740c">
 <ul class="org-ul">
 <li>Prefer <code>i32</code> for general integers unless you have a specific
 reason — it is the default and most ergonomic to work with</li>

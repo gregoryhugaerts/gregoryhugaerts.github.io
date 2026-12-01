@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-08-07 Fri 15:48 -->
+<!-- 2026-12-01 Tue 21:32 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>CORS</title>
@@ -868,16 +868,16 @@ pre {
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orga1ffcd3">Same-Origin Policy</a></li>
-<li><a href="#org4176cd4">How It Works</a>
+<li><a href="#orge531472">Same-Origin Policy</a></li>
+<li><a href="#orge1833bd">How It Works</a>
 <ul>
-<li><a href="#orgca3047a">Simple Requests</a></li>
-<li><a href="#org82ea11e">Preflight Requests</a></li>
+<li><a href="#org7fed73b">Simple Requests</a></li>
+<li><a href="#org064d0e4">Preflight Requests</a></li>
 </ul>
 </li>
-<li><a href="#org52343c4">Key Headers</a></li>
-<li><a href="#orgc4ab73e">Credentials</a></li>
-<li><a href="#org79f3aa8">Tips</a></li>
+<li><a href="#org3f173c9">Key Headers</a></li>
+<li><a href="#org5861ebe">Credentials</a></li>
+<li><a href="#org29b4424">Tips</a></li>
 </ul>
 </div>
 </div>
@@ -892,9 +892,9 @@ Related: <a href="20260611T070147--cors-misconfigurations__cybersecurity_pentest
          <a href="20260213T071848==csrf--cross-site-request-forgery__cybersecurity_technique.html">CSRF</a>
          <a href="20260207T065314--cross-site-scripting__cybersecurity_technique.html">XSS</a>
 </p>
-<div id="outline-container-orga1ffcd3" class="outline-2">
-<h2 id="orga1ffcd3">Same-Origin Policy</h2>
-<div class="outline-text-2" id="text-orga1ffcd3">
+<div id="outline-container-orge531472" class="outline-2">
+<h2 id="orge531472">Same-Origin Policy</h2>
+<div class="outline-text-2" id="text-orge531472">
 <p>
 Browsers enforce the Same-Origin Policy by default — a page at
 <code>https://target.com</code> cannot read responses from <code>https://api.target.com</code>
@@ -903,13 +903,13 @@ explicitly relax this restriction for trusted origins.
 </p>
 </div>
 </div>
-<div id="outline-container-org4176cd4" class="outline-2">
-<h2 id="org4176cd4">How It Works</h2>
-<div class="outline-text-2" id="text-org4176cd4">
+<div id="outline-container-orge1833bd" class="outline-2">
+<h2 id="orge1833bd">How It Works</h2>
+<div class="outline-text-2" id="text-orge1833bd">
 </div>
-<div id="outline-container-orgca3047a" class="outline-3">
-<h3 id="orgca3047a">Simple Requests</h3>
-<div class="outline-text-3" id="text-orgca3047a">
+<div id="outline-container-org7fed73b" class="outline-3">
+<h3 id="org7fed73b">Simple Requests</h3>
+<div class="outline-text-3" id="text-org7fed73b">
 <p>
 For simple requests (GET, POST with certain content types), the
 browser automatically includes an <code>Origin</code> header. The server
@@ -917,7 +917,7 @@ responds with <code>Access-Control-Allow-Origin</code> indicating which origins
 are permitted to read the response.
 </p>
 
-<pre class="example" id="org521180a">
+<pre class="example" id="orgb3fa643">
 Request:
 Origin: https://app.target.com
 
@@ -927,16 +927,16 @@ Access-Control-Allow-Credentials: true
 </pre>
 </div>
 </div>
-<div id="outline-container-org82ea11e" class="outline-3">
-<h3 id="org82ea11e">Preflight Requests</h3>
-<div class="outline-text-3" id="text-org82ea11e">
+<div id="outline-container-org064d0e4" class="outline-3">
+<h3 id="org064d0e4">Preflight Requests</h3>
+<div class="outline-text-3" id="text-org064d0e4">
 <p>
 For complex requests (PUT, DELETE, custom headers, JSON body), the
 browser first sends an OPTIONS preflight request to check whether
 the actual request is permitted.
 </p>
 
-<pre class="example" id="org905a8dc">
+<pre class="example" id="org2517c57">
 OPTIONS /api/data HTTP/1.1
 Origin: https://app.target.com
 Access-Control-Request-Method: DELETE
@@ -950,9 +950,9 @@ Access-Control-Allow-Headers: Authorization
 </div>
 </div>
 </div>
-<div id="outline-container-org52343c4" class="outline-2">
-<h2 id="org52343c4">Key Headers</h2>
-<div class="outline-text-2" id="text-org52343c4">
+<div id="outline-container-org3f173c9" class="outline-2">
+<h2 id="org3f173c9">Key Headers</h2>
+<div class="outline-text-2" id="text-org3f173c9">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
 
@@ -1016,9 +1016,9 @@ Access-Control-Allow-Headers: Authorization
 </table>
 </div>
 </div>
-<div id="outline-container-orgc4ab73e" class="outline-2">
-<h2 id="orgc4ab73e">Credentials</h2>
-<div class="outline-text-2" id="text-orgc4ab73e">
+<div id="outline-container-org5861ebe" class="outline-2">
+<h2 id="org5861ebe">Credentials</h2>
+<div class="outline-text-2" id="text-org5861ebe">
 <p>
 By default, cross-origin requests do not include cookies or auth
 headers. To include them, both the request and the server response
@@ -1036,9 +1036,9 @@ be a wildcard (<code>*</code>) — it must specify an explicit origin.
 </p>
 </div>
 </div>
-<div id="outline-container-org79f3aa8" class="outline-2">
-<h2 id="org79f3aa8">Tips</h2>
-<div class="outline-text-2" id="text-org79f3aa8">
+<div id="outline-container-org29b4424" class="outline-2">
+<h2 id="org29b4424">Tips</h2>
+<div class="outline-text-2" id="text-org29b4424">
 <ul class="org-ul">
 <li>CORS is enforced by the browser — it does not protect against
 direct server requests with curl or Burp Suite</li>

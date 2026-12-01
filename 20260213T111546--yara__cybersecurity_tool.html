@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-08-07 Fri 15:47 -->
+<!-- 2026-12-01 Tue 21:31 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>YARA</title>
@@ -868,16 +868,16 @@ pre {
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orga8efce7">Installation</a></li>
-<li><a href="#org52223ed">Rule Structure</a></li>
-<li><a href="#orgb8ae640">String Modifiers</a></li>
-<li><a href="#org960598c">Condition Expressions</a></li>
-<li><a href="#org84153b0">PE Module</a></li>
-<li><a href="#org15b2365">Scanning</a></li>
-<li><a href="#orgb90c14d">Writing Effective Rules</a></li>
-<li><a href="#orgfe53670">Community Rule Sources</a></li>
-<li><a href="#org312b2b2">Integration</a></li>
-<li><a href="#org29f9f4f">Tips</a></li>
+<li><a href="#org6e61e27">Installation</a></li>
+<li><a href="#org3b56526">Rule Structure</a></li>
+<li><a href="#org187007c">String Modifiers</a></li>
+<li><a href="#org301a5e3">Condition Expressions</a></li>
+<li><a href="#org2f03257">PE Module</a></li>
+<li><a href="#orgfa11a6c">Scanning</a></li>
+<li><a href="#org7a0b710">Writing Effective Rules</a></li>
+<li><a href="#orgd32bc13">Community Rule Sources</a></li>
+<li><a href="#orga7f4a87">Integration</a></li>
+<li><a href="#orged361d7">Tips</a></li>
 </ul>
 </div>
 </div>
@@ -896,19 +896,19 @@ Related: <a href="20260314T005732--malware-analysis__concept_cybersecurity.html"
          <a href="20260212T065441==ioc--indicators-of-compromise__concept_cybersecurity.html">Indicators of Compromise</a>
          <a href="20260616T220417--windows-client-dfir__concept_cybersecurity.html">windows client DFIR</a>
 </p>
-<div id="outline-container-orga8efce7" class="outline-2">
-<h2 id="orga8efce7">Installation</h2>
-<div class="outline-text-2" id="text-orga8efce7">
+<div id="outline-container-org6e61e27" class="outline-2">
+<h2 id="org6e61e27">Installation</h2>
+<div class="outline-text-2" id="text-org6e61e27">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_8e6d29454f7b456a992e091a6bb7e168>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_025bab5918494671bc3b92c063228d3b>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_8e6d29454f7b456a992e091a6bb7e168=document.querySelector('button[name=btn_8e6d29454f7b456a992e091a6bb7e168]');
-copyBtnbtn_8e6d29454f7b456a992e091a6bb7e168.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Ubuntu / Debian\napt install yara\n\n# macOS\nbrew install yara\n\n# From source (for latest version)\ngit clone https://github.com/VirusTotal/yara\ncd yara && autoreconf -fiv && ./configure && make && make install\n`);copyBtnbtn_8e6d29454f7b456a992e091a6bb7e168.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_8e6d29454f7b456a992e091a6bb7e168.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_025bab5918494671bc3b92c063228d3b=document.querySelector('button[name=btn_025bab5918494671bc3b92c063228d3b]');
+copyBtnbtn_025bab5918494671bc3b92c063228d3b.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Ubuntu / Debian\napt install yara\n\n# macOS\nbrew install yara\n\n# From source (for latest version)\ngit clone https://github.com/VirusTotal/yara\ncd yara && autoreconf -fiv && ./configure && make && make install\n`);copyBtnbtn_025bab5918494671bc3b92c063228d3b.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_025bab5918494671bc3b92c063228d3b.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Ubuntu / Debian
+<pre class="src src-shell"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Ubuntu / Debian
 </span>apt install yara
 
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">macOS
@@ -917,23 +917,23 @@ let res = copyTextToClipboard(`# Ubuntu / Debian\napt install yara\n\n# macOS\nb
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">From source (for latest version)
 </span>git clone https://github.com/VirusTotal/yara
 <span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">cd</span> yara &amp;&amp; autoreconf -fiv &amp;&amp; ./configure &amp;&amp; make &amp;&amp; make install
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org52223ed" class="outline-2">
-<h2 id="org52223ed">Rule Structure</h2>
-<div class="outline-text-2" id="text-org52223ed">
+<div id="outline-container-org3b56526" class="outline-2">
+<h2 id="org3b56526">Rule Structure</h2>
+<div class="outline-text-2" id="text-org3b56526">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>YARA</span><button class='copyBtn' name=btn_e149936c2079449d8fc8610576ad70ec>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>YARA</span><button class='copyBtn' name=btn_217a8e91dd474712890e9cae09fae141>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_e149936c2079449d8fc8610576ad70ec=document.querySelector('button[name=btn_e149936c2079449d8fc8610576ad70ec]');
-copyBtnbtn_e149936c2079449d8fc8610576ad70ec.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`rule RuleName\n{\n    meta:\n        description = \"What this rule detects\"\n        author      = \"Name\"\n        date        = \"2025-01-01\"\n        hash        = \"sha256 of a known sample\"\n\n    strings:\n        $text   = \"malicious_function_name\"\n        $text2  = \"another_indicator\" nocase         // case-insensitive\n        $hex    = { 4D 5A 90 00 03 00 }              // byte sequence\n        $hex2   = { 6A ?? 68 ?? ?? ?? ?? E8 }        // ?? = wildcard byte\n        $regex  = /https?:\\/\\/[0-9]{1,3}\\.[0-9]{1,3}/ // regex pattern\n\n    condition:\n        $text and $hex\n}\n`);copyBtnbtn_e149936c2079449d8fc8610576ad70ec.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_e149936c2079449d8fc8610576ad70ec.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_217a8e91dd474712890e9cae09fae141=document.querySelector('button[name=btn_217a8e91dd474712890e9cae09fae141]');
+copyBtnbtn_217a8e91dd474712890e9cae09fae141.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`rule RuleName\n{\n    meta:\n        description = \"What this rule detects\"\n        author      = \"Name\"\n        date        = \"2025-01-01\"\n        hash        = \"sha256 of a known sample\"\n\n    strings:\n        $text   = \"malicious_function_name\"\n        $text2  = \"another_indicator\" nocase         // case-insensitive\n        $hex    = { 4D 5A 90 00 03 00 }              // byte sequence\n        $hex2   = { 6A ?? 68 ?? ?? ?? ?? E8 }        // ?? = wildcard byte\n        $regex  = /https?:\\/\\/[0-9]{1,3}\\.[0-9]{1,3}/ // regex pattern\n\n    condition:\n        $text and $hex\n}\n`);copyBtnbtn_217a8e91dd474712890e9cae09fae141.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_217a8e91dd474712890e9cae09fae141.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-yara"><span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">rule</span> <span style="color: var(--function-clr-name); background-color: var(--function-bg-name);">RuleName</span>
+<pre class="src src-yara"><code><span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">rule</span> <span style="color: var(--function-clr-name); background-color: var(--function-bg-name);">RuleName</span>
 {
     <span style="color: #d0bc00;">meta</span>:
         <span style="color: var(--clr-constant); background-color: var(--bg-constant);">description</span> = <span style="color: var(--clr-string); background-color: var(--bg-string);">"What this rule detects"</span>
@@ -951,13 +951,13 @@ let res = copyTextToClipboard(`rule RuleName\n{\n    meta:\n        description 
     <span style="color: #d0bc00;">condition</span>:
         <span style="color: var(--clr-variable); background-color: var(--bg-variable);">$text</span> <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">and</span> <span style="color: var(--clr-variable); background-color: var(--bg-variable);">$hex</span>
 }
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-orgb8ae640" class="outline-2">
-<h2 id="orgb8ae640">String Modifiers</h2>
-<div class="outline-text-2" id="text-orgb8ae640">
+<div id="outline-container-org187007c" class="outline-2">
+<h2 id="org187007c">String Modifiers</h2>
+<div class="outline-text-2" id="text-org187007c">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
 
@@ -1016,19 +1016,19 @@ let res = copyTextToClipboard(`rule RuleName\n{\n    meta:\n        description 
 </table>
 </div>
 </div>
-<div id="outline-container-org960598c" class="outline-2">
-<h2 id="org960598c">Condition Expressions</h2>
-<div class="outline-text-2" id="text-org960598c">
+<div id="outline-container-org301a5e3" class="outline-2">
+<h2 id="org301a5e3">Condition Expressions</h2>
+<div class="outline-text-2" id="text-org301a5e3">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>YARA</span><button class='copyBtn' name=btn_f5b518caed664c3e97e0e80c7444fa51>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>YARA</span><button class='copyBtn' name=btn_208b08faf2154404af77bc1cd66c36ba>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_f5b518caed664c3e97e0e80c7444fa51=document.querySelector('button[name=btn_f5b518caed664c3e97e0e80c7444fa51]');
-copyBtnbtn_f5b518caed664c3e97e0e80c7444fa51.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`condition:\n    $a                      // string must be present\n    $a and $b               // both must be present\n    $a or $b                // either must be present\n    not $a                  // string must be absent\n    any of ($a, $b, $c)     // at least one\n    all of ($a, $b, $c)     // all must be present\n    2 of ($*)               // at least 2 of any defined strings\n    1 of ($hex*)            // at least 1 string starting with $hex\n    #a > 3                  // string $a must appear more than 3 times\n    @a < 100                // $a must appear within first 100 bytes\n    filesize < 500KB        // file size constraint\n    filesize > 1MB and filesize < 5MB\n`);copyBtnbtn_f5b518caed664c3e97e0e80c7444fa51.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_f5b518caed664c3e97e0e80c7444fa51.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_208b08faf2154404af77bc1cd66c36ba=document.querySelector('button[name=btn_208b08faf2154404af77bc1cd66c36ba]');
+copyBtnbtn_208b08faf2154404af77bc1cd66c36ba.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`condition:\n    $a                      // string must be present\n    $a and $b               // both must be present\n    $a or $b                // either must be present\n    not $a                  // string must be absent\n    any of ($a, $b, $c)     // at least one\n    all of ($a, $b, $c)     // all must be present\n    2 of ($*)               // at least 2 of any defined strings\n    1 of ($hex*)            // at least 1 string starting with $hex\n    #a > 3                  // string $a must appear more than 3 times\n    @a < 100                // $a must appear within first 100 bytes\n    filesize < 500KB        // file size constraint\n    filesize > 1MB and filesize < 5MB\n`);copyBtnbtn_208b08faf2154404af77bc1cd66c36ba.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_208b08faf2154404af77bc1cd66c36ba.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-yara"><span style="color: #d0bc00;">condition</span>:
+<pre class="src src-yara"><code><span style="color: #d0bc00;">condition</span>:
     <span style="color: var(--clr-variable); background-color: var(--bg-variable);">$a</span>                      <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);">//</span><span style="color: var(--clr-comment); background-color: var(--bg-comment);"> string must be present
 </span>    <span style="color: var(--clr-variable); background-color: var(--bg-variable);">$a</span> <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">and</span> <span style="color: var(--clr-variable); background-color: var(--bg-variable);">$b</span>               <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);">//</span><span style="color: var(--clr-comment); background-color: var(--bg-comment);"> both must be present
 </span>    <span style="color: var(--clr-variable); background-color: var(--bg-variable);">$a</span> <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">or</span> <span style="color: var(--clr-variable); background-color: var(--bg-variable);">$b</span>                <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);">//</span><span style="color: var(--clr-comment); background-color: var(--bg-comment);"> either must be present
@@ -1041,28 +1041,28 @@ let res = copyTextToClipboard(`condition:\n    $a                      // string
 </span>    @a &lt; 100                <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);">//</span><span style="color: var(--clr-comment); background-color: var(--bg-comment);"> $a must appear within first 100 bytes
 </span>    <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">filesize</span> &lt; 500KB        <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);">//</span><span style="color: var(--clr-comment); background-color: var(--bg-comment);"> file size constraint
 </span>    <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">filesize</span> &gt; 1MB <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">and</span> <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">filesize</span> &lt; 5MB
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org84153b0" class="outline-2">
-<h2 id="org84153b0">PE Module</h2>
-<div class="outline-text-2" id="text-org84153b0">
+<div id="outline-container-org2f03257" class="outline-2">
+<h2 id="org2f03257">PE Module</h2>
+<div class="outline-text-2" id="text-org2f03257">
 <p>
 For Windows executables — import the PE module for richer
 conditions based on PE header properties:
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>YARA</span><button class='copyBtn' name=btn_b59829b85459468f822b9debb6dfd805>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>YARA</span><button class='copyBtn' name=btn_4770da1781a14868803aaac5317a2033>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_b59829b85459468f822b9debb6dfd805=document.querySelector('button[name=btn_b59829b85459468f822b9debb6dfd805]');
-copyBtnbtn_b59829b85459468f822b9debb6dfd805.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`import \"pe\"\n\nrule SuspiciousPE\n{\n    condition:\n        pe.number_of_sections > 8              // unusual section count\n        or pe.number_of_imports < 3            // very few imports (packed?)\n        or pe.entry_point_in_section(\".text\") == false  // EP not in .text\n        or pe.timestamp == 0                   // invalid compile timestamp\n}\n\nrule KnownImports\n{\n    condition:\n        pe.imports(\"kernel32.dll\", \"VirtualAlloc\") and\n        pe.imports(\"kernel32.dll\", \"WriteProcessMemory\") and\n        pe.imports(\"kernel32.dll\", \"CreateRemoteThread\")\n        // Process injection triad\n}\n\nrule HasSection\n{\n    condition:\n        pe.sections[0].name == \".text\" and\n        pe.sections[0].characteristics & pe.SECTION_WRITE  // writable .text (suspicious)\n}\n`);copyBtnbtn_b59829b85459468f822b9debb6dfd805.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_b59829b85459468f822b9debb6dfd805.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_4770da1781a14868803aaac5317a2033=document.querySelector('button[name=btn_4770da1781a14868803aaac5317a2033]');
+copyBtnbtn_4770da1781a14868803aaac5317a2033.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`import \"pe\"\n\nrule SuspiciousPE\n{\n    condition:\n        pe.number_of_sections > 8              // unusual section count\n        or pe.number_of_imports < 3            // very few imports (packed?)\n        or pe.entry_point_in_section(\".text\") == false  // EP not in .text\n        or pe.timestamp == 0                   // invalid compile timestamp\n}\n\nrule KnownImports\n{\n    condition:\n        pe.imports(\"kernel32.dll\", \"VirtualAlloc\") and\n        pe.imports(\"kernel32.dll\", \"WriteProcessMemory\") and\n        pe.imports(\"kernel32.dll\", \"CreateRemoteThread\")\n        // Process injection triad\n}\n\nrule HasSection\n{\n    condition:\n        pe.sections[0].name == \".text\" and\n        pe.sections[0].characteristics & pe.SECTION_WRITE  // writable .text (suspicious)\n}\n`);copyBtnbtn_4770da1781a14868803aaac5317a2033.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_4770da1781a14868803aaac5317a2033.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-yara"><span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">import</span> <span style="color: var(--clr-string); background-color: var(--bg-string);">"pe"</span>
+<pre class="src src-yara"><code><span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">import</span> <span style="color: var(--clr-string); background-color: var(--bg-string);">"pe"</span>
 
 <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">rule</span> <span style="color: var(--function-clr-name); background-color: var(--function-bg-name);">SuspiciousPE</span>
 {
@@ -1088,23 +1088,23 @@ let res = copyTextToClipboard(`import \"pe\"\n\nrule SuspiciousPE\n{\n    condit
         <span style="color: var(--clr-constant); background-color: var(--bg-constant);">pe.sections[0].name</span> == <span style="color: var(--clr-string); background-color: var(--bg-string);">".text"</span> <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">and</span>
         pe.sections[0].characteristics &amp; pe.SECTION_WRITE  <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);">//</span><span style="color: var(--clr-comment); background-color: var(--bg-comment);"> writable .text (suspicious)
 </span>}
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org15b2365" class="outline-2">
-<h2 id="org15b2365">Scanning</h2>
-<div class="outline-text-2" id="text-org15b2365">
+<div id="outline-container-orgfa11a6c" class="outline-2">
+<h2 id="orgfa11a6c">Scanning</h2>
+<div class="outline-text-2" id="text-orgfa11a6c">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_5c9e18f55e704fb4b8f185a70c6492d9>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_a105997757e241f28fdb0ed14c208247>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_5c9e18f55e704fb4b8f185a70c6492d9=document.querySelector('button[name=btn_5c9e18f55e704fb4b8f185a70c6492d9]');
-copyBtnbtn_5c9e18f55e704fb4b8f185a70c6492d9.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Scan a single file\nyara rule.yar sample.exe\n\n# Scan a directory recursively\nyara -r rule.yar /path/to/samples/\n\n# Scan with multiple rule files\nyara rule1.yar rule2.yar sample.exe\n\n# Scan all rules in a directory\nyara /path/to/rules/*.yar sample.exe\n\n# Verbose output (show matching strings)\nyara -s rule.yar sample.exe\n\n# Scan a memory process (requires root)\nyara -p rule.yar <pid>\n\n# Output only filenames (no rule names)\nyara -l rule.yar /samples/\n\n# Scan and write results to file\nyara -r rule.yar /samples/ > hits.txt\n\n# Negate — show files that do NOT match\nyara -n rule.yar /samples/\n`);copyBtnbtn_5c9e18f55e704fb4b8f185a70c6492d9.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_5c9e18f55e704fb4b8f185a70c6492d9.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_a105997757e241f28fdb0ed14c208247=document.querySelector('button[name=btn_a105997757e241f28fdb0ed14c208247]');
+copyBtnbtn_a105997757e241f28fdb0ed14c208247.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Scan a single file\nyara rule.yar sample.exe\n\n# Scan a directory recursively\nyara -r rule.yar /path/to/samples/\n\n# Scan with multiple rule files\nyara rule1.yar rule2.yar sample.exe\n\n# Scan all rules in a directory\nyara /path/to/rules/*.yar sample.exe\n\n# Verbose output (show matching strings)\nyara -s rule.yar sample.exe\n\n# Scan a memory process (requires root)\nyara -p rule.yar <pid>\n\n# Output only filenames (no rule names)\nyara -l rule.yar /samples/\n\n# Scan and write results to file\nyara -r rule.yar /samples/ > hits.txt\n\n# Negate — show files that do NOT match\nyara -n rule.yar /samples/\n`);copyBtnbtn_a105997757e241f28fdb0ed14c208247.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_a105997757e241f28fdb0ed14c208247.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Scan a single file
+<pre class="src src-shell"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Scan a single file
 </span>yara rule.yar sample.exe
 
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Scan a directory recursively
@@ -1130,23 +1130,23 @@ let res = copyTextToClipboard(`# Scan a single file\nyara rule.yar sample.exe\n\
 
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Negate &#8212; show files that do NOT match
 </span>yara -n rule.yar /samples/
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-orgb90c14d" class="outline-2">
-<h2 id="orgb90c14d">Writing Effective Rules</h2>
-<div class="outline-text-2" id="text-orgb90c14d">
+<div id="outline-container-org7a0b710" class="outline-2">
+<h2 id="org7a0b710">Writing Effective Rules</h2>
+<div class="outline-text-2" id="text-org7a0b710">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>YARA</span><button class='copyBtn' name=btn_0ea08c74d60543b58b573f24265fc93f>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>YARA</span><button class='copyBtn' name=btn_270c6221e4df4f8bb3343bb69b5c9e40>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_0ea08c74d60543b58b573f24265fc93f=document.querySelector('button[name=btn_0ea08c74d60543b58b573f24265fc93f]');
-copyBtnbtn_0ea08c74d60543b58b573f24265fc93f.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`// Target unique strings — avoid common strings present in benign files\n// Bad: $s = \"GetProcAddress\"   (in almost every PE)\n// Good: $s = \"MalwareFamilySpecificMutex\"\n\n// Combine indicators for higher confidence, lower false positives\nrule ConfidentDetection\n{\n    strings:\n        $mutex  = \"SPECIFIC_MUTEX_NAME\"\n        $c2     = \"evil.c2domain.com\"\n        $func   = \"anti_debug_function_name\"\n\n    condition:\n        2 of them     // require 2 of 3 — tolerates minor variants\n}\n\n// Use hex for binary sequences that may vary in string representation\nrule ShellcodeIndicator\n{\n    strings:\n        $push_ret = { 68 ?? ?? ?? ?? C3 }   // PUSH imm32; RET pattern\n        $nop_sled = { 90 90 90 90 90 90 }   // NOP sled\n\n    condition:\n        any of them\n}\n`);copyBtnbtn_0ea08c74d60543b58b573f24265fc93f.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_0ea08c74d60543b58b573f24265fc93f.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_270c6221e4df4f8bb3343bb69b5c9e40=document.querySelector('button[name=btn_270c6221e4df4f8bb3343bb69b5c9e40]');
+copyBtnbtn_270c6221e4df4f8bb3343bb69b5c9e40.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`// Target unique strings — avoid common strings present in benign files\n// Bad: $s = \"GetProcAddress\"   (in almost every PE)\n// Good: $s = \"MalwareFamilySpecificMutex\"\n\n// Combine indicators for higher confidence, lower false positives\nrule ConfidentDetection\n{\n    strings:\n        $mutex  = \"SPECIFIC_MUTEX_NAME\"\n        $c2     = \"evil.c2domain.com\"\n        $func   = \"anti_debug_function_name\"\n\n    condition:\n        2 of them     // require 2 of 3 — tolerates minor variants\n}\n\n// Use hex for binary sequences that may vary in string representation\nrule ShellcodeIndicator\n{\n    strings:\n        $push_ret = { 68 ?? ?? ?? ?? C3 }   // PUSH imm32; RET pattern\n        $nop_sled = { 90 90 90 90 90 90 }   // NOP sled\n\n    condition:\n        any of them\n}\n`);copyBtnbtn_270c6221e4df4f8bb3343bb69b5c9e40.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_270c6221e4df4f8bb3343bb69b5c9e40.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-yara"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);">//</span><span style="color: var(--clr-comment); background-color: var(--bg-comment);"> Target unique strings &#8212; avoid common strings present in benign files
+<pre class="src src-yara"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);">//</span><span style="color: var(--clr-comment); background-color: var(--bg-comment);"> Target unique strings &#8212; avoid common strings present in benign files
 </span><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);">//</span><span style="color: var(--clr-comment); background-color: var(--bg-comment);"> Bad: $s = "GetProcAddress"   (in almost every PE)
 </span><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);">//</span><span style="color: var(--clr-comment); background-color: var(--bg-comment);"> Good: $s = "MalwareFamilySpecificMutex"
 </span>
@@ -1172,45 +1172,45 @@ let res = copyTextToClipboard(`// Target unique strings — avoid common strings
     <span style="color: #d0bc00;">condition</span>:
         <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">any</span> <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">of</span> <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">them</span>
 }
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-orgfe53670" class="outline-2">
-<h2 id="orgfe53670">Community Rule Sources</h2>
-<div class="outline-text-2" id="text-orgfe53670">
+<div id="outline-container-orgd32bc13" class="outline-2">
+<h2 id="orgd32bc13">Community Rule Sources</h2>
+<div class="outline-text-2" id="text-orgd32bc13">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_7a4bb4456ace49b2908955eb3f99d5bc>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_2b448c496c2943edb01ed04f84202523>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_7a4bb4456ace49b2908955eb3f99d5bc=document.querySelector('button[name=btn_7a4bb4456ace49b2908955eb3f99d5bc]');
-copyBtnbtn_7a4bb4456ace49b2908955eb3f99d5bc.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# YARA rules from threat intel community\ngit clone https://github.com/Yara-Rules/rules\ngit clone https://github.com/Neo23x0/signature-base   # Florian Roth's rules (comprehensive)\n\n# Scan with community rules\nyara -r signature-base/yara/ suspicious_file.exe\n`);copyBtnbtn_7a4bb4456ace49b2908955eb3f99d5bc.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_7a4bb4456ace49b2908955eb3f99d5bc.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_2b448c496c2943edb01ed04f84202523=document.querySelector('button[name=btn_2b448c496c2943edb01ed04f84202523]');
+copyBtnbtn_2b448c496c2943edb01ed04f84202523.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# YARA rules from threat intel community\ngit clone https://github.com/Yara-Rules/rules\ngit clone https://github.com/Neo23x0/signature-base   # Florian Roth's rules (comprehensive)\n\n# Scan with community rules\nyara -r signature-base/yara/ suspicious_file.exe\n`);copyBtnbtn_2b448c496c2943edb01ed04f84202523.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_2b448c496c2943edb01ed04f84202523.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">YARA rules from threat intel community
+<pre class="src src-shell"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">YARA rules from threat intel community
 </span>git clone https://github.com/Yara-Rules/rules
 git clone https://github.com/Neo23x0/signature-base   <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Florian Roth's rules (comprehensive)
 </span>
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Scan with community rules
 </span>yara -r signature-base/yara/ suspicious_file.exe
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org312b2b2" class="outline-2">
-<h2 id="org312b2b2">Integration</h2>
-<div class="outline-text-2" id="text-org312b2b2">
+<div id="outline-container-orga7f4a87" class="outline-2">
+<h2 id="orga7f4a87">Integration</h2>
+<div class="outline-text-2" id="text-orga7f4a87">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_6f1cfa66f5884286b5ca379735430782>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_cafd897df38d4ad091cd0f6626064ae8>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_6f1cfa66f5884286b5ca379735430782=document.querySelector('button[name=btn_6f1cfa66f5884286b5ca379735430782]');
-copyBtnbtn_6f1cfa66f5884286b5ca379735430782.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Use with Python (yara-python)\npip install yara-python --break-system-packages\n\npython3 << 'EOF'\nimport yara\n\nrules = yara.compile('rule.yar')\nmatches = rules.match('sample.exe')\nfor m in matches:\n    print(f\"Rule: {m.rule}\")\n    for s in m.strings:\n        print(f\"  Match: {s}\")\nEOF\n\n# Clamav can convert YARA rules to ClamAV signatures\n# Wazuh supports YARA integration for file scanning on agents\n# Velociraptor has built-in YARA hunt capability\n`);copyBtnbtn_6f1cfa66f5884286b5ca379735430782.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_6f1cfa66f5884286b5ca379735430782.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_cafd897df38d4ad091cd0f6626064ae8=document.querySelector('button[name=btn_cafd897df38d4ad091cd0f6626064ae8]');
+copyBtnbtn_cafd897df38d4ad091cd0f6626064ae8.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Use with Python (yara-python)\npip install yara-python --break-system-packages\n\npython3 << 'EOF'\nimport yara\n\nrules = yara.compile('rule.yar')\nmatches = rules.match('sample.exe')\nfor m in matches:\n    print(f\"Rule: {m.rule}\")\n    for s in m.strings:\n        print(f\"  Match: {s}\")\nEOF\n\n# Clamav can convert YARA rules to ClamAV signatures\n# Wazuh supports YARA integration for file scanning on agents\n# Velociraptor has built-in YARA hunt capability\n`);copyBtnbtn_cafd897df38d4ad091cd0f6626064ae8.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_cafd897df38d4ad091cd0f6626064ae8.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Use with Python (yara-python)
+<pre class="src src-shell"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Use with Python (yara-python)
 </span>pip install yara-python --break-system-packages
 
 python3 &lt;&lt; <span style="color: var(--clr-string); background-color: var(--bg-string);">'EOF'</span><span style="color: #2fafff;">
@@ -1227,13 +1227,13 @@ EOF
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Clamav can convert YARA rules to ClamAV signatures
 </span><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Wazuh supports YARA integration for file scanning on agents
 </span><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Velociraptor has built-in YARA hunt capability</span>
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org29f9f4f" class="outline-2">
-<h2 id="org29f9f4f">Tips</h2>
-<div class="outline-text-2" id="text-org29f9f4f">
+<div id="outline-container-orged361d7" class="outline-2">
+<h2 id="orged361d7">Tips</h2>
+<div class="outline-text-2" id="text-orged361d7">
 <ul class="org-ul">
 <li>Start with <code>2 of them</code> rather than <code>all of them</code> for resilience
 against minor malware variants that alter one indicator</li>

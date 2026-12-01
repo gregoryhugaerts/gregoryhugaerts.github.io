@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-08-07 Fri 15:45 -->
+<!-- 2026-12-01 Tue 21:28 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>GraphQL</title>
@@ -868,26 +868,26 @@ pre {
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org00a3a88">Core Concepts</a></li>
-<li><a href="#orge95703f">Basic Syntax</a>
+<li><a href="#org13953c2">Core Concepts</a></li>
+<li><a href="#org0853bdf">Basic Syntax</a>
 <ul>
-<li><a href="#org913743a">Query</a></li>
-<li><a href="#orgc5ce4ed">Mutation</a></li>
-<li><a href="#org6a049c2">Fragments — reusable field sets</a></li>
+<li><a href="#org7027aed">Query</a></li>
+<li><a href="#org2de090f">Mutation</a></li>
+<li><a href="#orgd813e45">Fragments — reusable field sets</a></li>
 </ul>
 </li>
-<li><a href="#org127a9cc">HTTP Mechanics</a></li>
-<li><a href="#orgcc63836">Security Considerations</a>
+<li><a href="#org17555cc">HTTP Mechanics</a></li>
+<li><a href="#orga272529">Security Considerations</a>
 <ul>
-<li><a href="#org95a5be2">Introspection</a></li>
-<li><a href="#org3c50a29">BOLA / IDOR via GraphQL</a></li>
-<li><a href="#orgc55a562">Batching Attacks</a></li>
-<li><a href="#org8d92097">Field Suggestion / Clues</a></li>
-<li><a href="#orgfdb28f0">Nested Query Depth Attack (DoS)</a></li>
-<li><a href="#org06bd794">Injections via GraphQL Arguments</a></li>
+<li><a href="#org472dffb">Introspection</a></li>
+<li><a href="#orgd2375f2">BOLA / IDOR via GraphQL</a></li>
+<li><a href="#org5178124">Batching Attacks</a></li>
+<li><a href="#org16358db">Field Suggestion / Clues</a></li>
+<li><a href="#orgbb02d0c">Nested Query Depth Attack (DoS)</a></li>
+<li><a href="#orgcf6195d">Injections via GraphQL Arguments</a></li>
 </ul>
 </li>
-<li><a href="#orgcb64ce8">Tips</a></li>
+<li><a href="#orgbbeec43">Tips</a></li>
 </ul>
 </div>
 </div>
@@ -905,9 +905,9 @@ Related: <a href="20260206T060634==rest--representational-state-transfer__concep
          <a href="20260621T180112==bola--broken-object-level-authorisation__cybersecurity_pentesting_technique.html">Broken Object Level Authorisation</a>
          <a href="20260408T063542--spa-penetration-testing__cybersecurity_moc.html">SPA Penetration Testing</a>
 </p>
-<div id="outline-container-org00a3a88" class="outline-2">
-<h2 id="org00a3a88">Core Concepts</h2>
-<div class="outline-text-2" id="text-org00a3a88">
+<div id="outline-container-org13953c2" class="outline-2">
+<h2 id="org13953c2">Core Concepts</h2>
+<div class="outline-text-2" id="text-org13953c2">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
 
@@ -956,23 +956,23 @@ Related: <a href="20260206T060634==rest--representational-state-transfer__concep
 </table>
 </div>
 </div>
-<div id="outline-container-orge95703f" class="outline-2">
-<h2 id="orge95703f">Basic Syntax</h2>
-<div class="outline-text-2" id="text-orge95703f">
+<div id="outline-container-org0853bdf" class="outline-2">
+<h2 id="org0853bdf">Basic Syntax</h2>
+<div class="outline-text-2" id="text-org0853bdf">
 </div>
-<div id="outline-container-org913743a" class="outline-3">
-<h3 id="org913743a">Query</h3>
-<div class="outline-text-3" id="text-org913743a">
+<div id="outline-container-org7027aed" class="outline-3">
+<h3 id="org7027aed">Query</h3>
+<div class="outline-text-3" id="text-org7027aed">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>GRAPHQL</span><button class='copyBtn' name=btn_a72986efb44b45d3a6ea7bd7825aa63e>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>GRAPHQL</span><button class='copyBtn' name=btn_16b4e64b2cb3426eb0726668aaa69e0e>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_a72986efb44b45d3a6ea7bd7825aa63e=document.querySelector('button[name=btn_a72986efb44b45d3a6ea7bd7825aa63e]');
-copyBtnbtn_a72986efb44b45d3a6ea7bd7825aa63e.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Basic query — fetch specific fields\nquery {\n  users {\n    id\n    name\n    email\n  }\n}\n\n# Query with arguments\nquery {\n  user(id: 5) {\n    name\n    email\n    role\n  }\n}\n\n# Named query with variables\nquery GetUser($userId: ID!) {\n  user(id: $userId) {\n    name\n    email\n  }\n}\n`);copyBtnbtn_a72986efb44b45d3a6ea7bd7825aa63e.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_a72986efb44b45d3a6ea7bd7825aa63e.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_16b4e64b2cb3426eb0726668aaa69e0e=document.querySelector('button[name=btn_16b4e64b2cb3426eb0726668aaa69e0e]');
+copyBtnbtn_16b4e64b2cb3426eb0726668aaa69e0e.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Basic query — fetch specific fields\nquery {\n  users {\n    id\n    name\n    email\n  }\n}\n\n# Query with arguments\nquery {\n  user(id: 5) {\n    name\n    email\n    role\n  }\n}\n\n# Named query with variables\nquery GetUser($userId: ID!) {\n  user(id: $userId) {\n    name\n    email\n  }\n}\n`);copyBtnbtn_16b4e64b2cb3426eb0726668aaa69e0e.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_16b4e64b2cb3426eb0726668aaa69e0e.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-graphql"># Basic query — fetch specific fields
+<pre class="src src-graphql"><code># Basic query — fetch specific fields
 query {
   users {
     id
@@ -997,39 +997,39 @@ query GetUser($userId: ID!) {
     email
   }
 }
-</pre>
+</code></pre>
 </div></div>
 
 <p>
 Variables passed separately as JSON:
 </p>
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>JSON</span><button class='copyBtn' name=btn_3b7b56f8833f4e46bf38acf5a57a82da>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>JSON</span><button class='copyBtn' name=btn_3f90b913e74e4c8c924dd7ea6e4806a6>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_3b7b56f8833f4e46bf38acf5a57a82da=document.querySelector('button[name=btn_3b7b56f8833f4e46bf38acf5a57a82da]');
-copyBtnbtn_3b7b56f8833f4e46bf38acf5a57a82da.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`{ \"userId\": \"5\" }\n`);copyBtnbtn_3b7b56f8833f4e46bf38acf5a57a82da.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_3b7b56f8833f4e46bf38acf5a57a82da.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_3f90b913e74e4c8c924dd7ea6e4806a6=document.querySelector('button[name=btn_3f90b913e74e4c8c924dd7ea6e4806a6]');
+copyBtnbtn_3f90b913e74e4c8c924dd7ea6e4806a6.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`{ \"userId\": \"5\" }\n`);copyBtnbtn_3f90b913e74e4c8c924dd7ea6e4806a6.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_3f90b913e74e4c8c924dd7ea6e4806a6.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-json">{ <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">"userId"</span>: <span style="color: var(--clr-string); background-color: var(--bg-string);">"5"</span> }
-</pre>
+<pre class="src src-json"><code>{ <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">"userId"</span>: <span style="color: var(--clr-string); background-color: var(--bg-string);">"5"</span> }
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-orgc5ce4ed" class="outline-3">
-<h3 id="orgc5ce4ed">Mutation</h3>
-<div class="outline-text-3" id="text-orgc5ce4ed">
+<div id="outline-container-org2de090f" class="outline-3">
+<h3 id="org2de090f">Mutation</h3>
+<div class="outline-text-3" id="text-org2de090f">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>GRAPHQL</span><button class='copyBtn' name=btn_a5289e5c04f0461fa036356d0d4a27c2>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>GRAPHQL</span><button class='copyBtn' name=btn_21f22c4ab12e4c9db611a118f3d8327e>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_a5289e5c04f0461fa036356d0d4a27c2=document.querySelector('button[name=btn_a5289e5c04f0461fa036356d0d4a27c2]');
-copyBtnbtn_a5289e5c04f0461fa036356d0d4a27c2.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Create\nmutation {\n  createUser(input: { name: \"Alice\", email: \"alice@example.com\" }) {\n    id\n    name\n  }\n}\n\n# Update\nmutation {\n  updateUser(id: 5, input: { role: \"admin\" }) {\n    id\n    role\n  }\n}\n`);copyBtnbtn_a5289e5c04f0461fa036356d0d4a27c2.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_a5289e5c04f0461fa036356d0d4a27c2.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_21f22c4ab12e4c9db611a118f3d8327e=document.querySelector('button[name=btn_21f22c4ab12e4c9db611a118f3d8327e]');
+copyBtnbtn_21f22c4ab12e4c9db611a118f3d8327e.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Create\nmutation {\n  createUser(input: { name: \"Alice\", email: \"alice@example.com\" }) {\n    id\n    name\n  }\n}\n\n# Update\nmutation {\n  updateUser(id: 5, input: { role: \"admin\" }) {\n    id\n    role\n  }\n}\n`);copyBtnbtn_21f22c4ab12e4c9db611a118f3d8327e.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_21f22c4ab12e4c9db611a118f3d8327e.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-graphql"># Create
+<pre class="src src-graphql"><code># Create
 mutation {
   createUser(input: { name: "Alice", email: "alice@example.com" }) {
     id
@@ -1044,23 +1044,23 @@ mutation {
     role
   }
 }
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org6a049c2" class="outline-3">
-<h3 id="org6a049c2">Fragments — reusable field sets</h3>
-<div class="outline-text-3" id="text-org6a049c2">
+<div id="outline-container-orgd813e45" class="outline-3">
+<h3 id="orgd813e45">Fragments — reusable field sets</h3>
+<div class="outline-text-3" id="text-orgd813e45">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>GRAPHQL</span><button class='copyBtn' name=btn_e9a37b02a45c4a62a8af9e29df0b0d7d>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>GRAPHQL</span><button class='copyBtn' name=btn_663ac6a64f96459ba3fb3650cbe4f0e0>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_e9a37b02a45c4a62a8af9e29df0b0d7d=document.querySelector('button[name=btn_e9a37b02a45c4a62a8af9e29df0b0d7d]');
-copyBtnbtn_e9a37b02a45c4a62a8af9e29df0b0d7d.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`fragment UserFields on User {\n  id\n  name\n  email\n  role\n}\n\nquery {\n  users {\n    ...UserFields\n  }\n}\n`);copyBtnbtn_e9a37b02a45c4a62a8af9e29df0b0d7d.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_e9a37b02a45c4a62a8af9e29df0b0d7d.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_663ac6a64f96459ba3fb3650cbe4f0e0=document.querySelector('button[name=btn_663ac6a64f96459ba3fb3650cbe4f0e0]');
+copyBtnbtn_663ac6a64f96459ba3fb3650cbe4f0e0.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`fragment UserFields on User {\n  id\n  name\n  email\n  role\n}\n\nquery {\n  users {\n    ...UserFields\n  }\n}\n`);copyBtnbtn_663ac6a64f96459ba3fb3650cbe4f0e0.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_663ac6a64f96459ba3fb3650cbe4f0e0.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-graphql">fragment UserFields on User {
+<pre class="src src-graphql"><code>fragment UserFields on User {
   id
   name
   email
@@ -1072,28 +1072,28 @@ query {
     ...UserFields
   }
 }
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
 </div>
-<div id="outline-container-org127a9cc" class="outline-2">
-<h2 id="org127a9cc">HTTP Mechanics</h2>
-<div class="outline-text-2" id="text-org127a9cc">
+<div id="outline-container-org17555cc" class="outline-2">
+<h2 id="org17555cc">HTTP Mechanics</h2>
+<div class="outline-text-2" id="text-org17555cc">
 <p>
 GraphQL typically runs over POST to a single endpoint:
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_7b7881a31b7e445eb746d342165b1f67>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_ab5c8ac8dba04a5d9cfb68eef6bb9c74>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_7b7881a31b7e445eb746d342165b1f67=document.querySelector('button[name=btn_7b7881a31b7e445eb746d342165b1f67]');
-copyBtnbtn_7b7881a31b7e445eb746d342165b1f67.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Standard POST query\ncurl -X POST https://target.com/graphql \\\n  -H \"Content-Type: application/json\" \\\n  -H \"Authorization: Bearer $TOKEN\" \\\n  -d '{\"query\": \"{ users { id name email } }\"}'\n\n# With variables\ncurl -X POST https://target.com/graphql \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n    \"query\": \"query GetUser($id: ID!) { user(id: $id) { name email } }\",\n    \"variables\": {\"id\": \"5\"}\n  }'\n\n# Some APIs also accept GET\ncurl \"https://target.com/graphql?query={users{id,name,email}}\"\n`);copyBtnbtn_7b7881a31b7e445eb746d342165b1f67.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_7b7881a31b7e445eb746d342165b1f67.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_ab5c8ac8dba04a5d9cfb68eef6bb9c74=document.querySelector('button[name=btn_ab5c8ac8dba04a5d9cfb68eef6bb9c74]');
+copyBtnbtn_ab5c8ac8dba04a5d9cfb68eef6bb9c74.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Standard POST query\ncurl -X POST https://target.com/graphql \\\n  -H \"Content-Type: application/json\" \\\n  -H \"Authorization: Bearer $TOKEN\" \\\n  -d '{\"query\": \"{ users { id name email } }\"}'\n\n# With variables\ncurl -X POST https://target.com/graphql \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n    \"query\": \"query GetUser($id: ID!) { user(id: $id) { name email } }\",\n    \"variables\": {\"id\": \"5\"}\n  }'\n\n# Some APIs also accept GET\ncurl \"https://target.com/graphql?query={users{id,name,email}}\"\n`);copyBtnbtn_ab5c8ac8dba04a5d9cfb68eef6bb9c74.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_ab5c8ac8dba04a5d9cfb68eef6bb9c74.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Standard POST query
+<pre class="src src-shell"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Standard POST query
 </span>curl -X POST https://target.com/graphql <span style="color: #2fafff;">\</span>
   -H <span style="color: var(--clr-string); background-color: var(--bg-string);">"Content-Type: application/json"</span> <span style="color: #2fafff;">\</span>
   -H <span style="color: var(--clr-string); background-color: var(--bg-string);">"Authorization: Bearer $TOKEN"</span> <span style="color: #2fafff;">\</span>
@@ -1109,7 +1109,7 @@ let res = copyTextToClipboard(`# Standard POST query\ncurl -X POST https://targe
 
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Some APIs also accept GET
 </span>curl <span style="color: var(--clr-string); background-color: var(--bg-string);">"https://target.com/graphql?query={users{id,name,email}}"</span>
-</pre>
+</code></pre>
 </div></div>
 
 <p>
@@ -1118,13 +1118,13 @@ Common endpoint paths: <code>/graphql</code>, <code>/api/graphql</code>, <code>/
 </p>
 </div>
 </div>
-<div id="outline-container-orgcc63836" class="outline-2">
-<h2 id="orgcc63836">Security Considerations</h2>
-<div class="outline-text-2" id="text-orgcc63836">
+<div id="outline-container-orga272529" class="outline-2">
+<h2 id="orga272529">Security Considerations</h2>
+<div class="outline-text-2" id="text-orga272529">
 </div>
-<div id="outline-container-org95a5be2" class="outline-3">
-<h3 id="org95a5be2">Introspection</h3>
-<div class="outline-text-3" id="text-org95a5be2">
+<div id="outline-container-org472dffb" class="outline-3">
+<h3 id="org472dffb">Introspection</h3>
+<div class="outline-text-3" id="text-org472dffb">
 <p>
 Introspection allows clients to query the full schema — all
 types, fields, queries, and mutations. In production, this is
@@ -1133,15 +1133,15 @@ provides the complete attack surface map.
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>GRAPHQL</span><button class='copyBtn' name=btn_5529b21e894449c28e7e9abd38dd7cc1>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>GRAPHQL</span><button class='copyBtn' name=btn_7edd7150cd3d4b58864c2f9d17017171>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_5529b21e894449c28e7e9abd38dd7cc1=document.querySelector('button[name=btn_5529b21e894449c28e7e9abd38dd7cc1]');
-copyBtnbtn_5529b21e894449c28e7e9abd38dd7cc1.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Full introspection query — reveals entire schema\n{\n  __schema {\n    types {\n      name\n      fields {\n        name\n        type {\n          name\n          kind\n        }\n      }\n    }\n  }\n}\n\n# List all available queries and mutations\n{\n  __schema {\n    queryType { fields { name description } }\n    mutationType { fields { name description } }\n  }\n}\n`);copyBtnbtn_5529b21e894449c28e7e9abd38dd7cc1.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_5529b21e894449c28e7e9abd38dd7cc1.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_7edd7150cd3d4b58864c2f9d17017171=document.querySelector('button[name=btn_7edd7150cd3d4b58864c2f9d17017171]');
+copyBtnbtn_7edd7150cd3d4b58864c2f9d17017171.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Full introspection query — reveals entire schema\n{\n  __schema {\n    types {\n      name\n      fields {\n        name\n        type {\n          name\n          kind\n        }\n      }\n    }\n  }\n}\n\n# List all available queries and mutations\n{\n  __schema {\n    queryType { fields { name description } }\n    mutationType { fields { name description } }\n  }\n}\n`);copyBtnbtn_7edd7150cd3d4b58864c2f9d17017171.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_7edd7150cd3d4b58864c2f9d17017171.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-graphql"># Full introspection query — reveals entire schema
+<pre class="src src-graphql"><code># Full introspection query — reveals entire schema
 {
   __schema {
     types {
@@ -1164,47 +1164,47 @@ let res = copyTextToClipboard(`# Full introspection query — reveals entire sch
     mutationType { fields { name description } }
   }
 }
-</pre>
+</code></pre>
 </div></div>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_828a8b0939904dc5be241a74038bc38e>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_7680550ec043469fa3d4d9bcf8486586>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_828a8b0939904dc5be241a74038bc38e=document.querySelector('button[name=btn_828a8b0939904dc5be241a74038bc38e]');
-copyBtnbtn_828a8b0939904dc5be241a74038bc38e.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Via curl\ncurl -X POST https://target.com/graphql \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"query\": \"{ __schema { types { name } } }\"}'\n\n# InQL (Burp extension) automates introspection and generates\n# a browsable schema map\n`);copyBtnbtn_828a8b0939904dc5be241a74038bc38e.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_828a8b0939904dc5be241a74038bc38e.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_7680550ec043469fa3d4d9bcf8486586=document.querySelector('button[name=btn_7680550ec043469fa3d4d9bcf8486586]');
+copyBtnbtn_7680550ec043469fa3d4d9bcf8486586.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Via curl\ncurl -X POST https://target.com/graphql \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"query\": \"{ __schema { types { name } } }\"}'\n\n# InQL (Burp extension) automates introspection and generates\n# a browsable schema map\n`);copyBtnbtn_7680550ec043469fa3d4d9bcf8486586.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_7680550ec043469fa3d4d9bcf8486586.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Via curl
+<pre class="src src-shell"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Via curl
 </span>curl -X POST https://target.com/graphql <span style="color: #2fafff;">\</span>
   -H <span style="color: var(--clr-string); background-color: var(--bg-string);">"Content-Type: application/json"</span> <span style="color: #2fafff;">\</span>
   -d <span style="color: var(--clr-string); background-color: var(--bg-string);">'{"query": "{ __schema { types { name } } }"}'</span>
 
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">InQL (Burp extension) automates introspection and generates
 </span><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">a browsable schema map</span>
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org3c50a29" class="outline-3">
-<h3 id="org3c50a29">BOLA / IDOR via GraphQL</h3>
-<div class="outline-text-3" id="text-org3c50a29">
+<div id="outline-container-orgd2375f2" class="outline-3">
+<h3 id="orgd2375f2">BOLA / IDOR via GraphQL</h3>
+<div class="outline-text-3" id="text-orgd2375f2">
 <p>
 Object-level authorisation is enforced at the resolver level —
 and is frequently missed. Test by substituting IDs:
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>GRAPHQL</span><button class='copyBtn' name=btn_6c9d989b1f3c42c69bf67b4d80e6e3a7>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>GRAPHQL</span><button class='copyBtn' name=btn_c2947ed364bf4f2c9af6cd2baa17e42b>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_6c9d989b1f3c42c69bf67b4d80e6e3a7=document.querySelector('button[name=btn_6c9d989b1f3c42c69bf67b4d80e6e3a7]');
-copyBtnbtn_6c9d989b1f3c42c69bf67b4d80e6e3a7.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Request another user's data while authenticated as a different user\nquery {\n  user(id: 2) {\n    email\n    creditCards {\n      number\n    }\n  }\n}\n`);copyBtnbtn_6c9d989b1f3c42c69bf67b4d80e6e3a7.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_6c9d989b1f3c42c69bf67b4d80e6e3a7.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_c2947ed364bf4f2c9af6cd2baa17e42b=document.querySelector('button[name=btn_c2947ed364bf4f2c9af6cd2baa17e42b]');
+copyBtnbtn_c2947ed364bf4f2c9af6cd2baa17e42b.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Request another user's data while authenticated as a different user\nquery {\n  user(id: 2) {\n    email\n    creditCards {\n      number\n    }\n  }\n}\n`);copyBtnbtn_c2947ed364bf4f2c9af6cd2baa17e42b.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_c2947ed364bf4f2c9af6cd2baa17e42b.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-graphql"># Request another user's data while authenticated as a different user
+<pre class="src src-graphql"><code># Request another user's data while authenticated as a different user
 query {
   user(id: 2) {
     email
@@ -1213,7 +1213,7 @@ query {
     }
   }
 }
-</pre>
+</code></pre>
 </div></div>
 
 <p>
@@ -1221,9 +1221,9 @@ See <a href="20260621T180112==bola--broken-object-level-authorisation__cybersecu
 </p>
 </div>
 </div>
-<div id="outline-container-orgc55a562" class="outline-3">
-<h3 id="orgc55a562">Batching Attacks</h3>
-<div class="outline-text-3" id="text-orgc55a562">
+<div id="outline-container-org5178124" class="outline-3">
+<h3 id="org5178124">Batching Attacks</h3>
+<div class="outline-text-3" id="text-org5178124">
 <p>
 GraphQL supports sending multiple operations in a single request.
 This can bypass per-request rate limiting on operations like
@@ -1231,20 +1231,20 @@ OTP validation or login:
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>JSON</span><button class='copyBtn' name=btn_dcd3008f23914df5b48e528450b88b44>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>JSON</span><button class='copyBtn' name=btn_b88e1fc1ea394b18a1d4810a01727d97>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_dcd3008f23914df5b48e528450b88b44=document.querySelector('button[name=btn_dcd3008f23914df5b48e528450b88b44]');
-copyBtnbtn_dcd3008f23914df5b48e528450b88b44.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`[\n  {\"query\": \"mutation { login(username: \\\"admin\\\", password: \\\"pass1\\\") { token } }\"},\n  {\"query\": \"mutation { login(username: \\\"admin\\\", password: \\\"pass2\\\") { token } }\"},\n  {\"query\": \"mutation { login(username: \\\"admin\\\", password: \\\"pass3\\\") { token } }\"}\n]\n`);copyBtnbtn_dcd3008f23914df5b48e528450b88b44.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_dcd3008f23914df5b48e528450b88b44.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_b88e1fc1ea394b18a1d4810a01727d97=document.querySelector('button[name=btn_b88e1fc1ea394b18a1d4810a01727d97]');
+copyBtnbtn_b88e1fc1ea394b18a1d4810a01727d97.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`[\n  {\"query\": \"mutation { login(username: \\\"admin\\\", password: \\\"pass1\\\") { token } }\"},\n  {\"query\": \"mutation { login(username: \\\"admin\\\", password: \\\"pass2\\\") { token } }\"},\n  {\"query\": \"mutation { login(username: \\\"admin\\\", password: \\\"pass3\\\") { token } }\"}\n]\n`);copyBtnbtn_b88e1fc1ea394b18a1d4810a01727d97.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_b88e1fc1ea394b18a1d4810a01727d97.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-json">[
+<pre class="src src-json"><code>[
   {<span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">"query"</span>: <span style="color: var(--clr-string); background-color: var(--bg-string);">"mutation { login(username: \"admin\", password: \"pass1\") { token } }"</span>},
   {<span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">"query"</span>: <span style="color: var(--clr-string); background-color: var(--bg-string);">"mutation { login(username: \"admin\", password: \"pass2\") { token } }"</span>},
   {<span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">"query"</span>: <span style="color: var(--clr-string); background-color: var(--bg-string);">"mutation { login(username: \"admin\", password: \"pass3\") { token } }"</span>}
 ]
-</pre>
+</code></pre>
 </div></div>
 
 <p>
@@ -1253,9 +1253,9 @@ a request, this bypasses it. Also useful for BOLA enumeration.
 </p>
 </div>
 </div>
-<div id="outline-container-org8d92097" class="outline-3">
-<h3 id="org8d92097">Field Suggestion / Clues</h3>
-<div class="outline-text-3" id="text-org8d92097">
+<div id="outline-container-org16358db" class="outline-3">
+<h3 id="org16358db">Field Suggestion / Clues</h3>
+<div class="outline-text-3" id="text-org16358db">
 <p>
 When introspection is disabled, GraphQL often returns field
 suggestions when a query contains a typo — leaking schema
@@ -1263,42 +1263,42 @@ information:
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>GRAPHQL</span><button class='copyBtn' name=btn_736854bdb45643059b792910eb6b61f1>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>GRAPHQL</span><button class='copyBtn' name=btn_bc7e9c2af2cd49fe985e2180ca69305e>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_736854bdb45643059b792910eb6b61f1=document.querySelector('button[name=btn_736854bdb45643059b792910eb6b61f1]');
-copyBtnbtn_736854bdb45643059b792910eb6b61f1.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Deliberately mistype a field name\nquery { usr { id } }\n# Response may include: \"Did you mean 'user'?\"\n\nquery { user { passward } }\n# Response may include: \"Did you mean 'password'?\"\n`);copyBtnbtn_736854bdb45643059b792910eb6b61f1.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_736854bdb45643059b792910eb6b61f1.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_bc7e9c2af2cd49fe985e2180ca69305e=document.querySelector('button[name=btn_bc7e9c2af2cd49fe985e2180ca69305e]');
+copyBtnbtn_bc7e9c2af2cd49fe985e2180ca69305e.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Deliberately mistype a field name\nquery { usr { id } }\n# Response may include: \"Did you mean 'user'?\"\n\nquery { user { passward } }\n# Response may include: \"Did you mean 'password'?\"\n`);copyBtnbtn_bc7e9c2af2cd49fe985e2180ca69305e.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_bc7e9c2af2cd49fe985e2180ca69305e.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-graphql"># Deliberately mistype a field name
+<pre class="src src-graphql"><code># Deliberately mistype a field name
 query { usr { id } }
 # Response may include: "Did you mean 'user'?"
 
 query { user { passward } }
 # Response may include: "Did you mean 'password'?"
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-orgfdb28f0" class="outline-3">
-<h3 id="orgfdb28f0">Nested Query Depth Attack (DoS)</h3>
-<div class="outline-text-3" id="text-orgfdb28f0">
+<div id="outline-container-orgbb02d0c" class="outline-3">
+<h3 id="orgbb02d0c">Nested Query Depth Attack (DoS)</h3>
+<div class="outline-text-3" id="text-orgbb02d0c">
 <p>
 Without depth limiting, deeply nested queries can exhaust server
 resources:
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>GRAPHQL</span><button class='copyBtn' name=btn_961f191c56f6410a88b4a80d563e82df>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>GRAPHQL</span><button class='copyBtn' name=btn_89892ee8ddb14043812c200ed4ac12fd>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_961f191c56f6410a88b4a80d563e82df=document.querySelector('button[name=btn_961f191c56f6410a88b4a80d563e82df]');
-copyBtnbtn_961f191c56f6410a88b4a80d563e82df.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`query {\n  user {\n    friends {\n      friends {\n        friends {\n          friends {\n            name\n          }\n        }\n      }\n    }\n  }\n}\n`);copyBtnbtn_961f191c56f6410a88b4a80d563e82df.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_961f191c56f6410a88b4a80d563e82df.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_89892ee8ddb14043812c200ed4ac12fd=document.querySelector('button[name=btn_89892ee8ddb14043812c200ed4ac12fd]');
+copyBtnbtn_89892ee8ddb14043812c200ed4ac12fd.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`query {\n  user {\n    friends {\n      friends {\n        friends {\n          friends {\n            name\n          }\n        }\n      }\n    }\n  }\n}\n`);copyBtnbtn_89892ee8ddb14043812c200ed4ac12fd.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_89892ee8ddb14043812c200ed4ac12fd.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-graphql">query {
+<pre class="src src-graphql"><code>query {
   user {
     friends {
       friends {
@@ -1311,7 +1311,7 @@ let res = copyTextToClipboard(`query {\n  user {\n    friends {\n      friends {
     }
   }
 }
-</pre>
+</code></pre>
 </div></div>
 
 <p>
@@ -1320,24 +1320,24 @@ finding if there is no depth limit enforced.
 </p>
 </div>
 </div>
-<div id="outline-container-org06bd794" class="outline-3">
-<h3 id="org06bd794">Injections via GraphQL Arguments</h3>
-<div class="outline-text-3" id="text-org06bd794">
+<div id="outline-container-orgcf6195d" class="outline-3">
+<h3 id="orgcf6195d">Injections via GraphQL Arguments</h3>
+<div class="outline-text-3" id="text-orgcf6195d">
 <p>
 GraphQL arguments are passed to resolvers which may construct
 SQL or other queries unsafely:
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>GRAPHQL</span><button class='copyBtn' name=btn_32246aa7b79949b6be5ca7fc64ddc460>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>GRAPHQL</span><button class='copyBtn' name=btn_dcd2365eaabb4a66b1b8d4d0a87f639e>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_32246aa7b79949b6be5ca7fc64ddc460=document.querySelector('button[name=btn_32246aa7b79949b6be5ca7fc64ddc460]');
-copyBtnbtn_32246aa7b79949b6be5ca7fc64ddc460.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# SQL injection via argument\nquery {\n  user(id: \"1 OR 1=1\") {\n    name\n  }\n}\n\n# NoSQL injection\nquery {\n  users(filter: \"{\\\"$where\\\": \\\"this.role == 'admin'\\\"}\") {\n    name\n    email\n  }\n}\n`);copyBtnbtn_32246aa7b79949b6be5ca7fc64ddc460.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_32246aa7b79949b6be5ca7fc64ddc460.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_dcd2365eaabb4a66b1b8d4d0a87f639e=document.querySelector('button[name=btn_dcd2365eaabb4a66b1b8d4d0a87f639e]');
+copyBtnbtn_dcd2365eaabb4a66b1b8d4d0a87f639e.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# SQL injection via argument\nquery {\n  user(id: \"1 OR 1=1\") {\n    name\n  }\n}\n\n# NoSQL injection\nquery {\n  users(filter: \"{\\\"$where\\\": \\\"this.role == 'admin'\\\"}\") {\n    name\n    email\n  }\n}\n`);copyBtnbtn_dcd2365eaabb4a66b1b8d4d0a87f639e.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_dcd2365eaabb4a66b1b8d4d0a87f639e.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-graphql"># SQL injection via argument
+<pre class="src src-graphql"><code># SQL injection via argument
 query {
   user(id: "1 OR 1=1") {
     name
@@ -1351,14 +1351,14 @@ query {
     email
   }
 }
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
 </div>
-<div id="outline-container-orgcb64ce8" class="outline-2">
-<h2 id="orgcb64ce8">Tips</h2>
-<div class="outline-text-2" id="text-orgcb64ce8">
+<div id="outline-container-orgbbeec43" class="outline-2">
+<h2 id="orgbbeec43">Tips</h2>
+<div class="outline-text-2" id="text-orgbbeec43">
 <ul class="org-ul">
 <li>Always run introspection first — it maps the entire attack
 surface in one request</li>

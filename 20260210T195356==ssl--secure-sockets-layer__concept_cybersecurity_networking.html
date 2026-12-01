@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-08-07 Fri 15:48 -->
+<!-- 2026-12-01 Tue 21:32 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Secure Sockets Layer</title>
@@ -868,13 +868,13 @@ pre {
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgee9296e">SSL/TLS Version History and Security Status</a></li>
-<li><a href="#org67a56c8">Key Concepts</a></li>
-<li><a href="#org9080a85">The Handshake — What Actually Happens</a></li>
-<li><a href="#orgb42bf8a">Testing SSL/TLS Configuration</a></li>
-<li><a href="#orge64debc">Common Findings</a></li>
-<li><a href="#org95ca9ef">Applications</a></li>
-<li><a href="#org745b678">Tips</a></li>
+<li><a href="#org4f21ef0">SSL/TLS Version History and Security Status</a></li>
+<li><a href="#orgaeae374">Key Concepts</a></li>
+<li><a href="#orga6a493a">The Handshake — What Actually Happens</a></li>
+<li><a href="#orgb1fdd12">Testing SSL/TLS Configuration</a></li>
+<li><a href="#org9beca7c">Common Findings</a></li>
+<li><a href="#orgc214ab1">Applications</a></li>
+<li><a href="#org883e252">Tips</a></li>
 </ul>
 </div>
 </div>
@@ -897,9 +897,9 @@ Related: <a href="20260212T064927--transport-layer-security__cybersecurity_netwo
          <a href="20260314T005733--man-in-the-middle-attack__concept_cybersecurity_technique.html">Man-in-the-Middle Attack</a>
          <a href="20260213T071400--wireshark__cybersecurity_tool.html">Wireshark</a>
 </p>
-<div id="outline-container-orgee9296e" class="outline-2">
-<h2 id="orgee9296e">SSL/TLS Version History and Security Status</h2>
-<div class="outline-text-2" id="text-orgee9296e">
+<div id="outline-container-org4f21ef0" class="outline-2">
+<h2 id="org4f21ef0">SSL/TLS Version History and Security Status</h2>
+<div class="outline-text-2" id="text-org4f21ef0">
 <p>
 Worth knowing which versions are actually still acceptable, since
 this is a direct, checkable finding on an engagement:
@@ -959,9 +959,9 @@ reportable finding regardless of what else is configured correctly
 </p>
 </div>
 </div>
-<div id="outline-container-org67a56c8" class="outline-2">
-<h2 id="org67a56c8">Key Concepts</h2>
-<div class="outline-text-2" id="text-org67a56c8">
+<div id="outline-container-orgaeae374" class="outline-2">
+<h2 id="orgaeae374">Key Concepts</h2>
+<div class="outline-text-2" id="text-orgaeae374">
 <ul class="org-ul">
 <li>Data <a href="20260207T064424--integrity__concept_cybersecurity.html">Integrity</a>: Ensures data is not altered during transmission.</li>
 <li>Handshake Process: Establishes a secure connection between the
@@ -971,9 +971,9 @@ website or server.</li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org9080a85" class="outline-2">
-<h2 id="org9080a85">The Handshake — What Actually Happens</h2>
-<div class="outline-text-2" id="text-org9080a85">
+<div id="outline-container-orga6a493a" class="outline-2">
+<h2 id="orga6a493a">The Handshake — What Actually Happens</h2>
+<div class="outline-text-2" id="text-orga6a493a">
 <ol class="org-ol">
 <li><b>Client Hello:</b> Client sends supported TLS versions, cipher
 suites, and a random value</li>
@@ -989,19 +989,19 @@ encrypted communication using the negotiated session key</li>
 </ol>
 </div>
 </div>
-<div id="outline-container-orgb42bf8a" class="outline-2">
-<h2 id="orgb42bf8a">Testing SSL/TLS Configuration</h2>
-<div class="outline-text-2" id="text-orgb42bf8a">
+<div id="outline-container-orgb1fdd12" class="outline-2">
+<h2 id="orgb1fdd12">Testing SSL/TLS Configuration</h2>
+<div class="outline-text-2" id="text-orgb1fdd12">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_c512e063695e4a63a0f6412d3e714a7a>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_a4463f8b74c241f7ae23ad52984046ef>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_c512e063695e4a63a0f6412d3e714a7a=document.querySelector('button[name=btn_c512e063695e4a63a0f6412d3e714a7a]');
-copyBtnbtn_c512e063695e4a63a0f6412d3e714a7a.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# testssl.sh — comprehensive check of versions, ciphers, and known vulnerabilities\ntestssl.sh target.com\n\n# nmap — quick check of supported versions and weak ciphers\nnmap --script ssl-enum-ciphers -p 443 target.com\n\n# openssl — manually test whether a specific weak version is accepted\nopenssl s_client -connect target.com:443 -tls1\nopenssl s_client -connect target.com:443 -ssl3\n\n# Check certificate details directly\nopenssl s_client -connect target.com:443 -showcerts\n`);copyBtnbtn_c512e063695e4a63a0f6412d3e714a7a.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_c512e063695e4a63a0f6412d3e714a7a.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_a4463f8b74c241f7ae23ad52984046ef=document.querySelector('button[name=btn_a4463f8b74c241f7ae23ad52984046ef]');
+copyBtnbtn_a4463f8b74c241f7ae23ad52984046ef.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# testssl.sh — comprehensive check of versions, ciphers, and known vulnerabilities\ntestssl.sh target.com\n\n# nmap — quick check of supported versions and weak ciphers\nnmap --script ssl-enum-ciphers -p 443 target.com\n\n# openssl — manually test whether a specific weak version is accepted\nopenssl s_client -connect target.com:443 -tls1\nopenssl s_client -connect target.com:443 -ssl3\n\n# Check certificate details directly\nopenssl s_client -connect target.com:443 -showcerts\n`);copyBtnbtn_a4463f8b74c241f7ae23ad52984046ef.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_a4463f8b74c241f7ae23ad52984046ef.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">testssl.sh &#8212; comprehensive check of versions, ciphers, and known vulnerabilities
+<pre class="src src-shell"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">testssl.sh &#8212; comprehensive check of versions, ciphers, and known vulnerabilities
 </span>testssl.sh target.com
 
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">nmap &#8212; quick check of supported versions and weak ciphers
@@ -1013,13 +1013,13 @@ openssl s_client -connect target.com:443 -ssl3
 
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Check certificate details directly
 </span>openssl s_client -connect target.com:443 -showcerts
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-orge64debc" class="outline-2">
-<h2 id="orge64debc">Common Findings</h2>
-<div class="outline-text-2" id="text-orge64debc">
+<div id="outline-container-org9beca7c" class="outline-2">
+<h2 id="org9beca7c">Common Findings</h2>
+<div class="outline-text-2" id="text-org9beca7c">
 <ul class="org-ul">
 <li><b>Weak/deprecated protocol versions accepted</b> (SSLv2/v3, TLS 1.0/1.1)</li>
 <li><b>Weak cipher suites</b> — e.g. RC4, DES, export-grade ciphers still
@@ -1034,9 +1034,9 @@ downgraded to plain HTTP before ever reaching HTTPS</li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org95ca9ef" class="outline-2">
-<h2 id="org95ca9ef">Applications</h2>
-<div class="outline-text-2" id="text-org95ca9ef">
+<div id="outline-container-orgc214ab1" class="outline-2">
+<h2 id="orgc214ab1">Applications</h2>
+<div class="outline-text-2" id="text-orgc214ab1">
 <ul class="org-ul">
 <li>Securing online transactions (e.g., e-commerce).</li>
 <li>Protecting sensitive data (e.g., passwords, credit card
@@ -1046,9 +1046,9 @@ information).</li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org745b678" class="outline-2">
-<h2 id="org745b678">Tips</h2>
-<div class="outline-text-2" id="text-org745b678">
+<div id="outline-container-org883e252" class="outline-2">
+<h2 id="org883e252">Tips</h2>
+<div class="outline-text-2" id="text-org883e252">
 <ul class="org-ul">
 <li>On the exam, don't just note "HTTPS is used" as sufficient —
 actually check which versions and ciphers are accepted; a target

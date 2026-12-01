@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-08-07 Fri 15:48 -->
+<!-- 2026-12-01 Tue 21:32 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Serde</title>
@@ -868,16 +868,16 @@ pre {
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org279bc7a">Setup</a></li>
-<li><a href="#org5ed88e4">Basic Usage</a></li>
-<li><a href="#org583c698">Common Attributes</a>
+<li><a href="#org058c7ef">Setup</a></li>
+<li><a href="#org345d251">Basic Usage</a></li>
+<li><a href="#org2febc6a">Common Attributes</a>
 <ul>
-<li><a href="#org8453cc8">Container-level attributes</a></li>
+<li><a href="#org346ab8b">Container-level attributes</a></li>
 </ul>
 </li>
-<li><a href="#org4bcdf18">Enums</a></li>
-<li><a href="#org8d2ca54">Format Comparison</a></li>
-<li><a href="#org671b656">Tips</a></li>
+<li><a href="#orgd15d7a5">Enums</a></li>
+<li><a href="#org1627eb7">Format Comparison</a></li>
+<li><a href="#orge5a4b8c">Tips</a></li>
 </ul>
 </div>
 </div>
@@ -895,41 +895,41 @@ Related: <a href="20260206T060643--structs-in-rust__concept_programming_rust.htm
          <a href="20260206T060602--enums-in-rust__concept_programming_rust.html">Enums in Rust</a>
 	 <a href="20260314T005657--rust__language_programming.html">Rust</a>
 </p>
-<div id="outline-container-org279bc7a" class="outline-2">
-<h2 id="org279bc7a">Setup</h2>
-<div class="outline-text-2" id="text-org279bc7a">
+<div id="outline-container-org058c7ef" class="outline-2">
+<h2 id="org058c7ef">Setup</h2>
+<div class="outline-text-2" id="text-org058c7ef">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>TOML</span><button class='copyBtn' name=btn_c15e637918d2423f94c71d920696b07c>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>TOML</span><button class='copyBtn' name=btn_6c6328c06013483988376635274d6390>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_c15e637918d2423f94c71d920696b07c=document.querySelector('button[name=btn_c15e637918d2423f94c71d920696b07c]');
-copyBtnbtn_c15e637918d2423f94c71d920696b07c.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Cargo.toml\n[dependencies]\nserde      = { version = \"1.0\", features = [\"derive\"] }\nserde_json = \"1.0\"\nserde_yaml = \"0.9\"   # if needed\nbincode    = \"1.3\"   # if needed\n`);copyBtnbtn_c15e637918d2423f94c71d920696b07c.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_c15e637918d2423f94c71d920696b07c.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_6c6328c06013483988376635274d6390=document.querySelector('button[name=btn_6c6328c06013483988376635274d6390]');
+copyBtnbtn_6c6328c06013483988376635274d6390.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Cargo.toml\n[dependencies]\nserde      = { version = \"1.0\", features = [\"derive\"] }\nserde_json = \"1.0\"\nserde_yaml = \"0.9\"   # if needed\nbincode    = \"1.3\"   # if needed\n`);copyBtnbtn_6c6328c06013483988376635274d6390.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_6c6328c06013483988376635274d6390.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-toml"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Cargo.toml
+<pre class="src src-toml"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Cargo.toml
 </span>[<span style="color: #11c777;">dependencies</span>]
 <span style="color: var(--clr-variable); background-color: var(--bg-variable);">serde</span>      = { version = <span style="color: var(--clr-string); background-color: var(--bg-string);">"1.0"</span>, features = [<span style="color: var(--clr-string); background-color: var(--bg-string);">"derive"</span>] }
 <span style="color: var(--clr-variable); background-color: var(--bg-variable);">serde_json</span> = <span style="color: var(--clr-string); background-color: var(--bg-string);">"1.0"</span>
 <span style="color: var(--clr-variable); background-color: var(--bg-variable);">serde_yaml</span> = <span style="color: var(--clr-string); background-color: var(--bg-string);">"0.9"</span>   <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">if needed
 </span><span style="color: var(--clr-variable); background-color: var(--bg-variable);">bincode</span>    = <span style="color: var(--clr-string); background-color: var(--bg-string);">"1.3"</span>   <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">if needed</span>
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org5ed88e4" class="outline-2">
-<h2 id="org5ed88e4">Basic Usage</h2>
-<div class="outline-text-2" id="text-org5ed88e4">
+<div id="outline-container-org345d251" class="outline-2">
+<h2 id="org345d251">Basic Usage</h2>
+<div class="outline-text-2" id="text-org345d251">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_1df9f425ac164677829ac44f7c40f63b>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_ae2240fc34864adcb7903da46ad793d7>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_1df9f425ac164677829ac44f7c40f63b=document.querySelector('button[name=btn_1df9f425ac164677829ac44f7c40f63b]');
-copyBtnbtn_1df9f425ac164677829ac44f7c40f63b.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`use serde::{Deserialize, Serialize};\n\n#[derive(Serialize, Deserialize, Debug)]\nstruct User {\n    id:        u32,\n    username:  String,\n    is_active: bool,\n}\n\nfn main() {\n    let user = User { id: 1, username: \"alice\".to_string(), is_active: true };\n\n    // Serialize to JSON string\n    let json = serde_json::to_string_pretty(&user).unwrap();\n    println!(\"{}\", json);\n\n    // Deserialize from JSON string\n    let parsed: User = serde_json::from_str(&json).unwrap();\n    println!(\"{:?}\", parsed);\n\n    // Serialize/deserialize via file\n    let file = std::fs::File::create(\"user.json\").unwrap();\n    serde_json::to_writer_pretty(file, &user).unwrap();\n\n    let file = std::fs::File::open(\"user.json\").unwrap();\n    let from_file: User = serde_json::from_reader(file).unwrap();\n}\n`);copyBtnbtn_1df9f425ac164677829ac44f7c40f63b.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_1df9f425ac164677829ac44f7c40f63b.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_ae2240fc34864adcb7903da46ad793d7=document.querySelector('button[name=btn_ae2240fc34864adcb7903da46ad793d7]');
+copyBtnbtn_ae2240fc34864adcb7903da46ad793d7.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`use serde::{Deserialize, Serialize};\n\n#[derive(Serialize, Deserialize, Debug)]\nstruct User {\n    id:        u32,\n    username:  String,\n    is_active: bool,\n}\n\nfn main() {\n    let user = User { id: 1, username: \"alice\".to_string(), is_active: true };\n\n    // Serialize to JSON string\n    let json = serde_json::to_string_pretty(&user).unwrap();\n    println!(\"{}\", json);\n\n    // Deserialize from JSON string\n    let parsed: User = serde_json::from_str(&json).unwrap();\n    println!(\"{:?}\", parsed);\n\n    // Serialize/deserialize via file\n    let file = std::fs::File::create(\"user.json\").unwrap();\n    serde_json::to_writer_pretty(file, &user).unwrap();\n\n    let file = std::fs::File::open(\"user.json\").unwrap();\n    let from_file: User = serde_json::from_reader(file).unwrap();\n}\n`);copyBtnbtn_ae2240fc34864adcb7903da46ad793d7.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_ae2240fc34864adcb7903da46ad793d7.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-rust">use serde::{Deserialize, Serialize};
+<pre class="src src-rust"><code>use serde::{Deserialize, Serialize};
 
 #[derive(Serialize, Deserialize, Debug)]
 struct User {
@@ -956,28 +956,28 @@ fn main() {
     let file = std::fs::File::open("user.json").unwrap();
     let from_file: User = serde_json::from_reader(file).unwrap();
 }
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org583c698" class="outline-2">
-<h2 id="org583c698">Common Attributes</h2>
-<div class="outline-text-2" id="text-org583c698">
+<div id="outline-container-org2febc6a" class="outline-2">
+<h2 id="org2febc6a">Common Attributes</h2>
+<div class="outline-text-2" id="text-org2febc6a">
 <p>
 Serde attributes customise how fields and types are
 serialised/deserialised without changing the Rust type itself.
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_95ad601289db444eb725ae800bdcf656>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_4c5aa18ff19d4724b94dd4bc42ec70d4>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_95ad601289db444eb725ae800bdcf656=document.querySelector('button[name=btn_95ad601289db444eb725ae800bdcf656]');
-copyBtnbtn_95ad601289db444eb725ae800bdcf656.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`#[derive(Serialize, Deserialize, Debug)]\nstruct Config {\n    // Rename the field in the serialised output\n    #[serde(rename = \"user_name\")]\n    username: String,\n\n    // Skip this field entirely during serialisation\n    #[serde(skip)]\n    internal_state: String,\n\n    // Skip if the value is the type's default (e.g. false, 0, \"\")\n    #[serde(skip_serializing_if = \"Option::is_none\")]\n    optional_field: Option<String>,\n\n    // Provide a default value if the field is absent during deserialisation\n    #[serde(default)]\n    enabled: bool,\n\n    // Use a custom default function\n    #[serde(default = \"default_port\")]\n    port: u16,\n}\n\nfn default_port() -> u16 { 8080 }\n`);copyBtnbtn_95ad601289db444eb725ae800bdcf656.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_95ad601289db444eb725ae800bdcf656.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_4c5aa18ff19d4724b94dd4bc42ec70d4=document.querySelector('button[name=btn_4c5aa18ff19d4724b94dd4bc42ec70d4]');
+copyBtnbtn_4c5aa18ff19d4724b94dd4bc42ec70d4.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`#[derive(Serialize, Deserialize, Debug)]\nstruct Config {\n    // Rename the field in the serialised output\n    #[serde(rename = \"user_name\")]\n    username: String,\n\n    // Skip this field entirely during serialisation\n    #[serde(skip)]\n    internal_state: String,\n\n    // Skip if the value is the type's default (e.g. false, 0, \"\")\n    #[serde(skip_serializing_if = \"Option::is_none\")]\n    optional_field: Option<String>,\n\n    // Provide a default value if the field is absent during deserialisation\n    #[serde(default)]\n    enabled: bool,\n\n    // Use a custom default function\n    #[serde(default = \"default_port\")]\n    port: u16,\n}\n\nfn default_port() -> u16 { 8080 }\n`);copyBtnbtn_4c5aa18ff19d4724b94dd4bc42ec70d4.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_4c5aa18ff19d4724b94dd4bc42ec70d4.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-rust">#[derive(Serialize, Deserialize, Debug)]
+<pre class="src src-rust"><code>#[derive(Serialize, Deserialize, Debug)]
 struct Config {
     // Rename the field in the serialised output
     #[serde(rename = "user_name")]
@@ -1001,22 +1001,22 @@ struct Config {
 }
 
 fn default_port() -&gt; u16 { 8080 }
-</pre>
+</code></pre>
 </div></div>
 </div>
-<div id="outline-container-org8453cc8" class="outline-3">
-<h3 id="org8453cc8">Container-level attributes</h3>
-<div class="outline-text-3" id="text-org8453cc8">
+<div id="outline-container-org346ab8b" class="outline-3">
+<h3 id="org346ab8b">Container-level attributes</h3>
+<div class="outline-text-3" id="text-org346ab8b">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_3d35c20d14e14a658d060949a4260af2>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_8c18a4eb6d7b4f67a6997d6e948c9e30>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_3d35c20d14e14a658d060949a4260af2=document.querySelector('button[name=btn_3d35c20d14e14a658d060949a4260af2]');
-copyBtnbtn_3d35c20d14e14a658d060949a4260af2.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`// Rename all fields to camelCase (common for JSON APIs)\n#[derive(Serialize, Deserialize)]\n#[serde(rename_all = \"camelCase\")]\nstruct ApiResponse {\n    user_id:    u32,    // serialised as \"userId\"\n    first_name: String, // serialised as \"firstName\"\n}\n\n// Deny unknown fields during deserialisation\n#[derive(Deserialize)]\n#[serde(deny_unknown_fields)]\nstruct StrictConfig {\n    host: String,\n    port: u16,\n}\n\n// Flatten a nested struct into the parent\n#[derive(Serialize, Deserialize)]\nstruct Response {\n    status: u16,\n    #[serde(flatten)]\n    data: UserData,\n}\n`);copyBtnbtn_3d35c20d14e14a658d060949a4260af2.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_3d35c20d14e14a658d060949a4260af2.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_8c18a4eb6d7b4f67a6997d6e948c9e30=document.querySelector('button[name=btn_8c18a4eb6d7b4f67a6997d6e948c9e30]');
+copyBtnbtn_8c18a4eb6d7b4f67a6997d6e948c9e30.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`// Rename all fields to camelCase (common for JSON APIs)\n#[derive(Serialize, Deserialize)]\n#[serde(rename_all = \"camelCase\")]\nstruct ApiResponse {\n    user_id:    u32,    // serialised as \"userId\"\n    first_name: String, // serialised as \"firstName\"\n}\n\n// Deny unknown fields during deserialisation\n#[derive(Deserialize)]\n#[serde(deny_unknown_fields)]\nstruct StrictConfig {\n    host: String,\n    port: u16,\n}\n\n// Flatten a nested struct into the parent\n#[derive(Serialize, Deserialize)]\nstruct Response {\n    status: u16,\n    #[serde(flatten)]\n    data: UserData,\n}\n`);copyBtnbtn_8c18a4eb6d7b4f67a6997d6e948c9e30.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_8c18a4eb6d7b4f67a6997d6e948c9e30.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-rust">// Rename all fields to camelCase (common for JSON APIs)
+<pre class="src src-rust"><code>// Rename all fields to camelCase (common for JSON APIs)
 #[derive(Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 struct ApiResponse {
@@ -1039,29 +1039,29 @@ struct Response {
     #[serde(flatten)]
     data: UserData,
 }
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
 </div>
-<div id="outline-container-org4bcdf18" class="outline-2">
-<h2 id="org4bcdf18">Enums</h2>
-<div class="outline-text-2" id="text-org4bcdf18">
+<div id="outline-container-orgd15d7a5" class="outline-2">
+<h2 id="orgd15d7a5">Enums</h2>
+<div class="outline-text-2" id="text-orgd15d7a5">
 <p>
 Serde has four representations for enums — the default
 (externally tagged) is most common for JSON:
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_1997aa8f7b2d46819951b82b4e0632f7>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_e51f1647c40c46abb01a91ec20eacb7f>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_1997aa8f7b2d46819951b82b4e0632f7=document.querySelector('button[name=btn_1997aa8f7b2d46819951b82b4e0632f7]');
-copyBtnbtn_1997aa8f7b2d46819951b82b4e0632f7.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`#[derive(Serialize, Deserialize, Debug)]\n#[serde(tag = \"type\", content = \"data\")]  // adjacently tagged\nenum Message {\n    Quit,\n    Move { x: i32, y: i32 },\n    Write(String),\n}\n\n// Adjacently tagged output:\n// {\"type\": \"Move\", \"data\": {\"x\": 10, \"y\": 20}}\n// vs externally tagged (default):\n// {\"Move\": {\"x\": 10, \"y\": 20}}\n// vs internally tagged:\n// {\"type\": \"Move\", \"x\": 10, \"y\": 20}\n// vs untagged:\n// {\"x\": 10, \"y\": 20}\n`);copyBtnbtn_1997aa8f7b2d46819951b82b4e0632f7.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_1997aa8f7b2d46819951b82b4e0632f7.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_e51f1647c40c46abb01a91ec20eacb7f=document.querySelector('button[name=btn_e51f1647c40c46abb01a91ec20eacb7f]');
+copyBtnbtn_e51f1647c40c46abb01a91ec20eacb7f.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`#[derive(Serialize, Deserialize, Debug)]\n#[serde(tag = \"type\", content = \"data\")]  // adjacently tagged\nenum Message {\n    Quit,\n    Move { x: i32, y: i32 },\n    Write(String),\n}\n\n// Adjacently tagged output:\n// {\"type\": \"Move\", \"data\": {\"x\": 10, \"y\": 20}}\n// vs externally tagged (default):\n// {\"Move\": {\"x\": 10, \"y\": 20}}\n// vs internally tagged:\n// {\"type\": \"Move\", \"x\": 10, \"y\": 20}\n// vs untagged:\n// {\"x\": 10, \"y\": 20}\n`);copyBtnbtn_e51f1647c40c46abb01a91ec20eacb7f.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_e51f1647c40c46abb01a91ec20eacb7f.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-rust">#[derive(Serialize, Deserialize, Debug)]
+<pre class="src src-rust"><code>#[derive(Serialize, Deserialize, Debug)]
 #[serde(tag = "type", content = "data")]  // adjacently tagged
 enum Message {
     Quit,
@@ -1077,13 +1077,13 @@ enum Message {
 // {"type": "Move", "x": 10, "y": 20}
 // vs untagged:
 // {"x": 10, "y": 20}
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org8d2ca54" class="outline-2">
-<h2 id="org8d2ca54">Format Comparison</h2>
-<div class="outline-text-2" id="text-org8d2ca54">
+<div id="outline-container-org1627eb7" class="outline-2">
+<h2 id="org1627eb7">Format Comparison</h2>
+<div class="outline-text-2" id="text-org1627eb7">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
 
@@ -1141,9 +1141,9 @@ enum Message {
 </table>
 </div>
 </div>
-<div id="outline-container-org671b656" class="outline-2">
-<h2 id="org671b656">Tips</h2>
-<div class="outline-text-2" id="text-org671b656">
+<div id="outline-container-orge5a4b8c" class="outline-2">
+<h2 id="orge5a4b8c">Tips</h2>
+<div class="outline-text-2" id="text-orge5a4b8c">
 <ul class="org-ul">
 <li>Derive macros handle 90% of use cases — reach for custom
 <code>Serialize=/=Deserialize</code> implementations only when behaviour

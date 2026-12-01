@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-08-07 Fri 15:47 -->
+<!-- 2026-12-01 Tue 21:31 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Post Office Protocol version 3</title>
@@ -868,19 +868,19 @@ pre {
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org032a079">Ports</a></li>
-<li><a href="#org16147d0">Protocol Flow</a></li>
-<li><a href="#org5f9cbff">Commands</a></li>
-<li><a href="#org3165d4f">Manual Interaction</a></li>
-<li><a href="#org2e39218">POP3 vs IMAP</a></li>
-<li><a href="#org1baf8d9">Security Relevance</a>
+<li><a href="#org19c1e0c">Ports</a></li>
+<li><a href="#org6409335">Protocol Flow</a></li>
+<li><a href="#orgc50eb57">Commands</a></li>
+<li><a href="#org62fd02e">Manual Interaction</a></li>
+<li><a href="#org76e02a7">POP3 vs IMAP</a></li>
+<li><a href="#org28e2575">Security Relevance</a>
 <ul>
-<li><a href="#org025b9aa">Plaintext credentials</a></li>
-<li><a href="#org29e519f">Credential brute force</a></li>
-<li><a href="#orgfd63423">Nmap enumeration</a></li>
+<li><a href="#org081ad18">Plaintext credentials</a></li>
+<li><a href="#org84aed6a">Credential brute force</a></li>
+<li><a href="#org5a685ec">Nmap enumeration</a></li>
 </ul>
 </li>
-<li><a href="#org80cfa88">Tips</a></li>
+<li><a href="#org10d118a">Tips</a></li>
 </ul>
 </div>
 </div>
@@ -897,9 +897,9 @@ and in CTF enumeration.
 Related: <a href="20260214T085313--network-protocols__moc_networking_protocol.html">SMTP</a>
          <a href="20260214T083350--phishing__concept_cybersecurity_technique.html">Phishing</a>
 </p>
-<div id="outline-container-org032a079" class="outline-2">
-<h2 id="org032a079">Ports</h2>
-<div class="outline-text-2" id="text-org032a079">
+<div id="outline-container-org19c1e0c" class="outline-2">
+<h2 id="org19c1e0c">Ports</h2>
+<div class="outline-text-2" id="text-org19c1e0c">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
 
@@ -933,19 +933,19 @@ Related: <a href="20260214T085313--network-protocols__moc_networking_protocol.ht
 </table>
 </div>
 </div>
-<div id="outline-container-org16147d0" class="outline-2">
-<h2 id="org16147d0">Protocol Flow</h2>
-<div class="outline-text-2" id="text-org16147d0">
+<div id="outline-container-org6409335" class="outline-2">
+<h2 id="org6409335">Protocol Flow</h2>
+<div class="outline-text-2" id="text-org6409335">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_642917cad35147d4800b7bad03b67c7c>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_619a0127bdee488a8eed1eb098534955>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_642917cad35147d4800b7bad03b67c7c=document.querySelector('button[name=btn_642917cad35147d4800b7bad03b67c7c]');
-copyBtnbtn_642917cad35147d4800b7bad03b67c7c.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`1. Client connects to server on port 110 (or 995)\n2. Server sends: +OK Dovecot ready\n3. Client authenticates:\n     USER alice\n     PASS secretpassword\n4. Server responds: +OK Logged in\n5. Client issues transaction commands\n6. Client sends QUIT — server deletes marked messages, closes session\n`);copyBtnbtn_642917cad35147d4800b7bad03b67c7c.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_642917cad35147d4800b7bad03b67c7c.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_619a0127bdee488a8eed1eb098534955=document.querySelector('button[name=btn_619a0127bdee488a8eed1eb098534955]');
+copyBtnbtn_619a0127bdee488a8eed1eb098534955.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`1. Client connects to server on port 110 (or 995)\n2. Server sends: +OK Dovecot ready\n3. Client authenticates:\n     USER alice\n     PASS secretpassword\n4. Server responds: +OK Logged in\n5. Client issues transaction commands\n6. Client sends QUIT — server deletes marked messages, closes session\n`);copyBtnbtn_619a0127bdee488a8eed1eb098534955.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_619a0127bdee488a8eed1eb098534955.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-text">1. Client connects to server on port 110 (or 995)
+<pre class="src src-text"><code>1. Client connects to server on port 110 (or 995)
 2. Server sends: +OK Dovecot ready
 3. Client authenticates:
      USER alice
@@ -953,13 +953,13 @@ let res = copyTextToClipboard(`1. Client connects to server on port 110 (or 995)
 4. Server responds: +OK Logged in
 5. Client issues transaction commands
 6. Client sends QUIT &#8212; server deletes marked messages, closes session
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org5f9cbff" class="outline-2">
-<h2 id="org5f9cbff">Commands</h2>
-<div class="outline-text-2" id="text-org5f9cbff">
+<div id="outline-container-orgc50eb57" class="outline-2">
+<h2 id="orgc50eb57">Commands</h2>
+<div class="outline-text-2" id="text-orgc50eb57">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
 
@@ -1041,19 +1041,19 @@ let res = copyTextToClipboard(`1. Client connects to server on port 110 (or 995)
 </table>
 </div>
 </div>
-<div id="outline-container-org3165d4f" class="outline-2">
-<h2 id="org3165d4f">Manual Interaction</h2>
-<div class="outline-text-2" id="text-org3165d4f">
+<div id="outline-container-org62fd02e" class="outline-2">
+<h2 id="org62fd02e">Manual Interaction</h2>
+<div class="outline-text-2" id="text-org62fd02e">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_31e5b1a685a146b39b93c949e137388a>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_46e3cd5a07134f78bbe8a674d177115f>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_31e5b1a685a146b39b93c949e137388a=document.querySelector('button[name=btn_31e5b1a685a146b39b93c949e137388a]');
-copyBtnbtn_31e5b1a685a146b39b93c949e137388a.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Plaintext connection (port 110)\nnc $IP 110\n\n# TLS connection (port 995)\nopenssl s_client -connect $IP:995\n\n# Example session\nUSER alice\nPASS password\nSTAT                          # How many messages?\nLIST                          # List all with sizes\nRETR 1                        # Read message 1\nDELE 1                        # Mark for deletion\nQUIT                          # End session, apply deletions\n`);copyBtnbtn_31e5b1a685a146b39b93c949e137388a.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_31e5b1a685a146b39b93c949e137388a.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_46e3cd5a07134f78bbe8a674d177115f=document.querySelector('button[name=btn_46e3cd5a07134f78bbe8a674d177115f]');
+copyBtnbtn_46e3cd5a07134f78bbe8a674d177115f.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Plaintext connection (port 110)\nnc $IP 110\n\n# TLS connection (port 995)\nopenssl s_client -connect $IP:995\n\n# Example session\nUSER alice\nPASS password\nSTAT                          # How many messages?\nLIST                          # List all with sizes\nRETR 1                        # Read message 1\nDELE 1                        # Mark for deletion\nQUIT                          # End session, apply deletions\n`);copyBtnbtn_46e3cd5a07134f78bbe8a674d177115f.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_46e3cd5a07134f78bbe8a674d177115f.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Plaintext connection (port 110)
+<pre class="src src-shell"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Plaintext connection (port 110)
 </span>nc $<span style="color: var(--clr-variable); background-color: var(--bg-variable);">IP</span> 110
 
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">TLS connection (port 995)
@@ -1067,13 +1067,13 @@ STAT                          <span style="color: var(--clr-comment-delimiter); 
 </span>RETR 1                        <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Read message 1
 </span>DELE 1                        <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Mark for deletion
 </span>QUIT                          <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">End session, apply deletions</span>
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org2e39218" class="outline-2">
-<h2 id="org2e39218">POP3 vs IMAP</h2>
-<div class="outline-text-2" id="text-org2e39218">
+<div id="outline-container-org76e02a7" class="outline-2">
+<h2 id="org76e02a7">POP3 vs IMAP</h2>
+<div class="outline-text-2" id="text-org76e02a7">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
 
@@ -1131,13 +1131,13 @@ STAT                          <span style="color: var(--clr-comment-delimiter); 
 </table>
 </div>
 </div>
-<div id="outline-container-org1baf8d9" class="outline-2">
-<h2 id="org1baf8d9">Security Relevance</h2>
-<div class="outline-text-2" id="text-org1baf8d9">
+<div id="outline-container-org28e2575" class="outline-2">
+<h2 id="org28e2575">Security Relevance</h2>
+<div class="outline-text-2" id="text-org28e2575">
 </div>
-<div id="outline-container-org025b9aa" class="outline-3">
-<h3 id="org025b9aa">Plaintext credentials</h3>
-<div class="outline-text-3" id="text-org025b9aa">
+<div id="outline-container-org081ad18" class="outline-3">
+<h3 id="org081ad18">Plaintext credentials</h3>
+<div class="outline-text-3" id="text-org081ad18">
 <p>
 POP3 on port 110 transmits usernames and passwords in cleartext —
 visible to anyone with network access. A finding if encountered
@@ -1145,61 +1145,61 @@ on an internal assessment.
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_a5abf2d5039c47d6b5e958c1a875d3ff>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_4fe3a58fd05c42c283618e967ae94d6c>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_a5abf2d5039c47d6b5e958c1a875d3ff=document.querySelector('button[name=btn_a5abf2d5039c47d6b5e958c1a875d3ff]');
-copyBtnbtn_a5abf2d5039c47d6b5e958c1a875d3ff.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Confirm plaintext auth in Wireshark\n# Filter: tcp.port == 110\n# Look for USER and PASS commands in packet data\n`);copyBtnbtn_a5abf2d5039c47d6b5e958c1a875d3ff.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_a5abf2d5039c47d6b5e958c1a875d3ff.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_4fe3a58fd05c42c283618e967ae94d6c=document.querySelector('button[name=btn_4fe3a58fd05c42c283618e967ae94d6c]');
+copyBtnbtn_4fe3a58fd05c42c283618e967ae94d6c.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Confirm plaintext auth in Wireshark\n# Filter: tcp.port == 110\n# Look for USER and PASS commands in packet data\n`);copyBtnbtn_4fe3a58fd05c42c283618e967ae94d6c.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_4fe3a58fd05c42c283618e967ae94d6c.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Confirm plaintext auth in Wireshark
+<pre class="src src-shell"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Confirm plaintext auth in Wireshark
 </span><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Filter: tcp.port == 110
 </span><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Look for USER and PASS commands in packet data</span>
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org29e519f" class="outline-3">
-<h3 id="org29e519f">Credential brute force</h3>
-<div class="outline-text-3" id="text-org29e519f">
+<div id="outline-container-org84aed6a" class="outline-3">
+<h3 id="org84aed6a">Credential brute force</h3>
+<div class="outline-text-3" id="text-org84aed6a">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_b909559a3d13444abe0e74a9cc21ac1c>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_e5667da8508a49f48c82ce457ec6f51d>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_b909559a3d13444abe0e74a9cc21ac1c=document.querySelector('button[name=btn_b909559a3d13444abe0e74a9cc21ac1c]');
-copyBtnbtn_b909559a3d13444abe0e74a9cc21ac1c.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Hydra against POP3\nhydra -l alice -P /usr/share/wordlists/rockyou.txt pop3://$IP\nhydra -l alice -P /usr/share/wordlists/rockyou.txt pop3s://$IP\n`);copyBtnbtn_b909559a3d13444abe0e74a9cc21ac1c.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_b909559a3d13444abe0e74a9cc21ac1c.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_e5667da8508a49f48c82ce457ec6f51d=document.querySelector('button[name=btn_e5667da8508a49f48c82ce457ec6f51d]');
+copyBtnbtn_e5667da8508a49f48c82ce457ec6f51d.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Hydra against POP3\nhydra -l alice -P /usr/share/wordlists/rockyou.txt pop3://$IP\nhydra -l alice -P /usr/share/wordlists/rockyou.txt pop3s://$IP\n`);copyBtnbtn_e5667da8508a49f48c82ce457ec6f51d.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_e5667da8508a49f48c82ce457ec6f51d.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Hydra against POP3
+<pre class="src src-shell"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Hydra against POP3
 </span>hydra -l alice -P /usr/share/wordlists/rockyou.txt pop3://$<span style="color: var(--clr-variable); background-color: var(--bg-variable);">IP</span>
 hydra -l alice -P /usr/share/wordlists/rockyou.txt pop3s://$<span style="color: var(--clr-variable); background-color: var(--bg-variable);">IP</span>
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-orgfd63423" class="outline-3">
-<h3 id="orgfd63423">Nmap enumeration</h3>
-<div class="outline-text-3" id="text-orgfd63423">
+<div id="outline-container-org5a685ec" class="outline-3">
+<h3 id="org5a685ec">Nmap enumeration</h3>
+<div class="outline-text-3" id="text-org5a685ec">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_2929505fe5864d53a44d6b2fd93f224e>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_cf5ab791d3ec4cf2b50e8740907e87e6>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_2929505fe5864d53a44d6b2fd93f224e=document.querySelector('button[name=btn_2929505fe5864d53a44d6b2fd93f224e]');
-copyBtnbtn_2929505fe5864d53a44d6b2fd93f224e.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`nmap -p 110,995 --script pop3-capabilities,pop3-ntlm-info $IP\n`);copyBtnbtn_2929505fe5864d53a44d6b2fd93f224e.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_2929505fe5864d53a44d6b2fd93f224e.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_cf5ab791d3ec4cf2b50e8740907e87e6=document.querySelector('button[name=btn_cf5ab791d3ec4cf2b50e8740907e87e6]');
+copyBtnbtn_cf5ab791d3ec4cf2b50e8740907e87e6.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`nmap -p 110,995 --script pop3-capabilities,pop3-ntlm-info $IP\n`);copyBtnbtn_cf5ab791d3ec4cf2b50e8740907e87e6.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_cf5ab791d3ec4cf2b50e8740907e87e6.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell">nmap -p 110,995 --script pop3-capabilities,pop3-ntlm-info $<span style="color: var(--clr-variable); background-color: var(--bg-variable);">IP</span>
-</pre>
+<pre class="src src-shell"><code>nmap -p 110,995 --script pop3-capabilities,pop3-ntlm-info $<span style="color: var(--clr-variable); background-color: var(--bg-variable);">IP</span>
+</code></pre>
 </div></div>
 </div>
 </div>
 </div>
-<div id="outline-container-org80cfa88" class="outline-2">
-<h2 id="org80cfa88">Tips</h2>
-<div class="outline-text-2" id="text-org80cfa88">
+<div id="outline-container-org10d118a" class="outline-2">
+<h2 id="org10d118a">Tips</h2>
+<div class="outline-text-2" id="text-org10d118a">
 <ul class="org-ul">
 <li>POP3 on port 110 is a straightforward finding in a pentest —
 credentials in cleartext over a network service is at minimum

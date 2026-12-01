@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-08-07 Fri 15:45 -->
+<!-- 2026-12-01 Tue 21:28 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Proxmox</title>
@@ -868,14 +868,14 @@ pre {
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org581fac8">Installation</a></li>
-<li><a href="#org9bc4ff8">VM Management</a></li>
-<li><a href="#orgb544455">Container (LXC) Management</a></li>
-<li><a href="#org00708cf">Storage</a></li>
-<li><a href="#org584208b">Networking</a></li>
-<li><a href="#org72b0bf3">Backups</a></li>
-<li><a href="#org4af04e4">API</a></li>
-<li><a href="#orgc75fb21">Tips</a></li>
+<li><a href="#org57b1902">Installation</a></li>
+<li><a href="#org50a6763">VM Management</a></li>
+<li><a href="#orgb7f3299">Container (LXC) Management</a></li>
+<li><a href="#orgaf32bee">Storage</a></li>
+<li><a href="#org0b1e8c3">Networking</a></li>
+<li><a href="#org3ac5b73">Backups</a></li>
+<li><a href="#org408b399">API</a></li>
+<li><a href="#org1348c94">Tips</a></li>
 </ul>
 </div>
 </div>
@@ -898,19 +898,19 @@ Related: <a href="20260206T060615--linux-containers__concept.html">Linux Contain
          <a href="20260314T005624--ansible__tool.html">Ansible</a>
          <a href="20260213T103802--virtual-local-area-networks__concept_networking.html">VLANs</a>
 </p>
-<div id="outline-container-org581fac8" class="outline-2">
-<h2 id="org581fac8">Installation</h2>
-<div class="outline-text-2" id="text-org581fac8">
+<div id="outline-container-org57b1902" class="outline-2">
+<h2 id="org57b1902">Installation</h2>
+<div class="outline-text-2" id="text-org57b1902">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_e6cf4e26823d44928ec438389c233fa6>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_d069d9e02b3b4892be450532060adbc7>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_e6cf4e26823d44928ec438389c233fa6=document.querySelector('button[name=btn_e6cf4e26823d44928ec438389c233fa6]');
-copyBtnbtn_e6cf4e26823d44928ec438389c233fa6.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Download ISO from https://www.proxmox.com/en/downloads\n# Flash to USB and boot — installer handles partitioning\n\n# Post-install: disable enterprise repo (requires subscription)\n# Edit /etc/apt/sources.list.d/pve-enterprise.list\n# Comment out the enterprise line, add community repo:\necho \"deb http://download.proxmox.com/debian/pve bookworm pve-no-subscription\" \\\n  >> /etc/apt/sources.list\n\napt update && apt full-upgrade -y\n`);copyBtnbtn_e6cf4e26823d44928ec438389c233fa6.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_e6cf4e26823d44928ec438389c233fa6.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_d069d9e02b3b4892be450532060adbc7=document.querySelector('button[name=btn_d069d9e02b3b4892be450532060adbc7]');
+copyBtnbtn_d069d9e02b3b4892be450532060adbc7.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Download ISO from https://www.proxmox.com/en/downloads\n# Flash to USB and boot — installer handles partitioning\n\n# Post-install: disable enterprise repo (requires subscription)\n# Edit /etc/apt/sources.list.d/pve-enterprise.list\n# Comment out the enterprise line, add community repo:\necho \"deb http://download.proxmox.com/debian/pve bookworm pve-no-subscription\" \\\n  >> /etc/apt/sources.list\n\napt update && apt full-upgrade -y\n`);copyBtnbtn_d069d9e02b3b4892be450532060adbc7.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_d069d9e02b3b4892be450532060adbc7.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Download ISO from https://www.proxmox.com/en/downloads
+<pre class="src src-shell"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Download ISO from https://www.proxmox.com/en/downloads
 </span><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Flash to USB and boot &#8212; installer handles partitioning
 </span>
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Post-install: disable enterprise repo (requires subscription)
@@ -920,23 +920,23 @@ let res = copyTextToClipboard(`# Download ISO from https://www.proxmox.com/en/do
   &gt;&gt; /etc/apt/sources.list
 
 apt update &amp;&amp; apt full-upgrade -y
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org9bc4ff8" class="outline-2">
-<h2 id="org9bc4ff8">VM Management</h2>
-<div class="outline-text-2" id="text-org9bc4ff8">
+<div id="outline-container-org50a6763" class="outline-2">
+<h2 id="org50a6763">VM Management</h2>
+<div class="outline-text-2" id="text-org50a6763">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_1bad6fb14b8949479a7b804971b151a4>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_a5dd53e0211249aea9b0160acc9a7a24>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_1bad6fb14b8949479a7b804971b151a4=document.querySelector('button[name=btn_1bad6fb14b8949479a7b804971b151a4]');
-copyBtnbtn_1bad6fb14b8949479a7b804971b151a4.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# List all VMs\nqm list\n\n# Start / stop / reset\nqm start <vmid>\nqm stop <vmid>\nqm reset <vmid>\nqm shutdown <vmid>     # graceful\n\n# Create VM (basic — easier via web UI)\nqm create 100 --name \"kali\" --memory 4096 --cores 2 \\\n  --net0 virtio,bridge=vmbr0 --cdrom local:iso/kali.iso\n\n# Clone a VM (for spinning up multiple targets)\nqm clone 100 101 --name \"target-1\" --full\n\n# Snapshots\nqm snapshot <vmid> <snapname>\nqm rollback <vmid> <snapname>\nqm delsnapshot <vmid> <snapname>\n\n# Delete VM\nqm destroy <vmid>\n`);copyBtnbtn_1bad6fb14b8949479a7b804971b151a4.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_1bad6fb14b8949479a7b804971b151a4.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_a5dd53e0211249aea9b0160acc9a7a24=document.querySelector('button[name=btn_a5dd53e0211249aea9b0160acc9a7a24]');
+copyBtnbtn_a5dd53e0211249aea9b0160acc9a7a24.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# List all VMs\nqm list\n\n# Start / stop / reset\nqm start <vmid>\nqm stop <vmid>\nqm reset <vmid>\nqm shutdown <vmid>     # graceful\n\n# Create VM (basic — easier via web UI)\nqm create 100 --name \"kali\" --memory 4096 --cores 2 \\\n  --net0 virtio,bridge=vmbr0 --cdrom local:iso/kali.iso\n\n# Clone a VM (for spinning up multiple targets)\nqm clone 100 101 --name \"target-1\" --full\n\n# Snapshots\nqm snapshot <vmid> <snapname>\nqm rollback <vmid> <snapname>\nqm delsnapshot <vmid> <snapname>\n\n# Delete VM\nqm destroy <vmid>\n`);copyBtnbtn_a5dd53e0211249aea9b0160acc9a7a24.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_a5dd53e0211249aea9b0160acc9a7a24.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">List all VMs
+<pre class="src src-shell"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">List all VMs
 </span>qm list
 
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Start / stop / reset
@@ -959,23 +959,23 @@ qm delsnapshot &lt;vmid&gt; &lt;snapname&gt;
 
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Delete VM
 </span>qm destroy &lt;vmid&gt;
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-orgb544455" class="outline-2">
-<h2 id="orgb544455">Container (LXC) Management</h2>
-<div class="outline-text-2" id="text-orgb544455">
+<div id="outline-container-orgb7f3299" class="outline-2">
+<h2 id="orgb7f3299">Container (LXC) Management</h2>
+<div class="outline-text-2" id="text-orgb7f3299">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_a519fb62ad0d4eee8fac7fb4f4dab104>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_76b18ad4f79347359c52fc01741a9a70>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_a519fb62ad0d4eee8fac7fb4f4dab104=document.querySelector('button[name=btn_a519fb62ad0d4eee8fac7fb4f4dab104]');
-copyBtnbtn_a519fb62ad0d4eee8fac7fb4f4dab104.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# List containers\npct list\n\n# Start / stop\npct start <ctid>\npct stop <ctid>\n\n# Shell into container\npct enter <ctid>\n\n# Create container from template\npct create 200 local:vztmpl/debian-12-standard_12.0-1_amd64.tar.zst \\\n  --hostname wazuh --memory 2048 --cores 2 \\\n  --net0 name=eth0,bridge=vmbr0,ip=dhcp\n\n# Download a container template\npveam update\npveam available | grep debian\npveam download local debian-12-standard_12.0-1_amd64.tar.zst\n`);copyBtnbtn_a519fb62ad0d4eee8fac7fb4f4dab104.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_a519fb62ad0d4eee8fac7fb4f4dab104.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_76b18ad4f79347359c52fc01741a9a70=document.querySelector('button[name=btn_76b18ad4f79347359c52fc01741a9a70]');
+copyBtnbtn_76b18ad4f79347359c52fc01741a9a70.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# List containers\npct list\n\n# Start / stop\npct start <ctid>\npct stop <ctid>\n\n# Shell into container\npct enter <ctid>\n\n# Create container from template\npct create 200 local:vztmpl/debian-12-standard_12.0-1_amd64.tar.zst \\\n  --hostname wazuh --memory 2048 --cores 2 \\\n  --net0 name=eth0,bridge=vmbr0,ip=dhcp\n\n# Download a container template\npveam update\npveam available | grep debian\npveam download local debian-12-standard_12.0-1_amd64.tar.zst\n`);copyBtnbtn_76b18ad4f79347359c52fc01741a9a70.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_76b18ad4f79347359c52fc01741a9a70.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">List containers
+<pre class="src src-shell"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">List containers
 </span>pct list
 
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Start / stop
@@ -994,23 +994,23 @@ pct stop &lt;ctid&gt;
 </span>pveam update
 pveam available | grep debian
 pveam download local debian-12-standard_12.0-1_amd64.tar.zst
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org00708cf" class="outline-2">
-<h2 id="org00708cf">Storage</h2>
-<div class="outline-text-2" id="text-org00708cf">
+<div id="outline-container-orgaf32bee" class="outline-2">
+<h2 id="orgaf32bee">Storage</h2>
+<div class="outline-text-2" id="text-orgaf32bee">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_7791bb0604dc4c79b7ed0336dd3d6d25>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_a9218570bd4a4dcda9a0876125673181>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_7791bb0604dc4c79b7ed0336dd3d6d25=document.querySelector('button[name=btn_7791bb0604dc4c79b7ed0336dd3d6d25]');
-copyBtnbtn_7791bb0604dc4c79b7ed0336dd3d6d25.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# List storage\npvesm status\n\n# List contents of a storage pool\npvesm list local\n\n# Common storage types:\n# local      → /var/lib/vz (ISO images, templates, backups)\n# local-lvm  → LVM thin pool (VM disks, container volumes)\n# NFS/CIFS   → network storage (shared across nodes)\n# ZFS pool   → advanced storage with snapshots and RAID\n`);copyBtnbtn_7791bb0604dc4c79b7ed0336dd3d6d25.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_7791bb0604dc4c79b7ed0336dd3d6d25.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_a9218570bd4a4dcda9a0876125673181=document.querySelector('button[name=btn_a9218570bd4a4dcda9a0876125673181]');
+copyBtnbtn_a9218570bd4a4dcda9a0876125673181.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# List storage\npvesm status\n\n# List contents of a storage pool\npvesm list local\n\n# Common storage types:\n# local      → /var/lib/vz (ISO images, templates, backups)\n# local-lvm  → LVM thin pool (VM disks, container volumes)\n# NFS/CIFS   → network storage (shared across nodes)\n# ZFS pool   → advanced storage with snapshots and RAID\n`);copyBtnbtn_a9218570bd4a4dcda9a0876125673181.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_a9218570bd4a4dcda9a0876125673181.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">List storage
+<pre class="src src-shell"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">List storage
 </span>pvesm status
 
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">List contents of a storage pool
@@ -1021,28 +1021,28 @@ let res = copyTextToClipboard(`# List storage\npvesm status\n\n# List contents o
 </span><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">local-lvm  &#8594; LVM thin pool (VM disks, container volumes)
 </span><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">NFS/CIFS   &#8594; network storage (shared across nodes)
 </span><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">ZFS pool   &#8594; advanced storage with snapshots and RAID</span>
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org584208b" class="outline-2">
-<h2 id="org584208b">Networking</h2>
-<div class="outline-text-2" id="text-org584208b">
+<div id="outline-container-org0b1e8c3" class="outline-2">
+<h2 id="org0b1e8c3">Networking</h2>
+<div class="outline-text-2" id="text-org0b1e8c3">
 <p>
 Proxmox uses Linux bridges for VM networking. <code>vmbr0</code> is created
 by default, bridged to the physical NIC.
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_acf57ee61f6c4397aa3f0d6f61c8e389>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_37f653c5fdb84f9c915e11ac640ba239>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_acf57ee61f6c4397aa3f0d6f61c8e389=document.querySelector('button[name=btn_acf57ee61f6c4397aa3f0d6f61c8e389]');
-copyBtnbtn_acf57ee61f6c4397aa3f0d6f61c8e389.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# View current network config\ncat /etc/network/interfaces\n\n# Add a VLAN-aware bridge (for lab network isolation)\n# Edit /etc/network/interfaces:\n# iface vmbr0 inet static\n#   bridge-vlan-aware yes\n#   bridge-vids 2-4094\n`);copyBtnbtn_acf57ee61f6c4397aa3f0d6f61c8e389.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_acf57ee61f6c4397aa3f0d6f61c8e389.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_37f653c5fdb84f9c915e11ac640ba239=document.querySelector('button[name=btn_37f653c5fdb84f9c915e11ac640ba239]');
+copyBtnbtn_37f653c5fdb84f9c915e11ac640ba239.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# View current network config\ncat /etc/network/interfaces\n\n# Add a VLAN-aware bridge (for lab network isolation)\n# Edit /etc/network/interfaces:\n# iface vmbr0 inet static\n#   bridge-vlan-aware yes\n#   bridge-vids 2-4094\n`);copyBtnbtn_37f653c5fdb84f9c915e11ac640ba239.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_37f653c5fdb84f9c915e11ac640ba239.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">View current network config
+<pre class="src src-shell"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">View current network config
 </span>cat /etc/network/interfaces
 
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Add a VLAN-aware bridge (for lab network isolation)
@@ -1050,7 +1050,7 @@ let res = copyTextToClipboard(`# View current network config\ncat /etc/network/i
 </span><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">iface vmbr0 inet static
 </span><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);">#   </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">bridge-vlan-aware yes
 </span><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);">#   </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">bridge-vids 2-4094</span>
-</pre>
+</code></pre>
 </div></div>
 
 <p>
@@ -1061,44 +1061,44 @@ running vulnerable machines safely.
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_422cc64694454388a3a9a31286dfb967>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_d64a146730bb4de18dad5b3122a9eeac>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_422cc64694454388a3a9a31286dfb967=document.querySelector('button[name=btn_422cc64694454388a3a9a31286dfb967]');
-copyBtnbtn_422cc64694454388a3a9a31286dfb967.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# /etc/network/interfaces — isolated lab bridge\nauto vmbr1\niface vmbr1 inet static\n    address 10.10.10.1/24\n    bridge-ports none\n    bridge-stp off\n    bridge-fd 0\n`);copyBtnbtn_422cc64694454388a3a9a31286dfb967.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_422cc64694454388a3a9a31286dfb967.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_d64a146730bb4de18dad5b3122a9eeac=document.querySelector('button[name=btn_d64a146730bb4de18dad5b3122a9eeac]');
+copyBtnbtn_d64a146730bb4de18dad5b3122a9eeac.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# /etc/network/interfaces — isolated lab bridge\nauto vmbr1\niface vmbr1 inet static\n    address 10.10.10.1/24\n    bridge-ports none\n    bridge-stp off\n    bridge-fd 0\n`);copyBtnbtn_d64a146730bb4de18dad5b3122a9eeac.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_d64a146730bb4de18dad5b3122a9eeac.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">/etc/network/interfaces &#8212; isolated lab bridge
+<pre class="src src-shell"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">/etc/network/interfaces &#8212; isolated lab bridge
 </span>auto vmbr1
 iface vmbr1 inet static
     address 10.10.10.1/24
     bridge-ports none
     bridge-stp off
     bridge-fd 0
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-org72b0bf3" class="outline-2">
-<h2 id="org72b0bf3">Backups</h2>
-<div class="outline-text-2" id="text-org72b0bf3">
+<div id="outline-container-org3ac5b73" class="outline-2">
+<h2 id="org3ac5b73">Backups</h2>
+<div class="outline-text-2" id="text-org3ac5b73">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_998d5ec8f0f24f27bdcd9f0dca808d2b>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_7eed8f96bc6e40e89c363cae1b5f04d1>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_998d5ec8f0f24f27bdcd9f0dca808d2b=document.querySelector('button[name=btn_998d5ec8f0f24f27bdcd9f0dca808d2b]');
-copyBtnbtn_998d5ec8f0f24f27bdcd9f0dca808d2b.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Manual backup via CLI\nvzdump <vmid> --storage local --mode snapshot --compress zstd\n\n# Restore\nqmrestore /var/lib/vz/dump/vzdump-qemu-<vmid>-*.tar.zst <new-vmid>\npct restore <new-ctid> /var/lib/vz/dump/vzdump-lxc-*.tar.zst\n`);copyBtnbtn_998d5ec8f0f24f27bdcd9f0dca808d2b.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_998d5ec8f0f24f27bdcd9f0dca808d2b.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_7eed8f96bc6e40e89c363cae1b5f04d1=document.querySelector('button[name=btn_7eed8f96bc6e40e89c363cae1b5f04d1]');
+copyBtnbtn_7eed8f96bc6e40e89c363cae1b5f04d1.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Manual backup via CLI\nvzdump <vmid> --storage local --mode snapshot --compress zstd\n\n# Restore\nqmrestore /var/lib/vz/dump/vzdump-qemu-<vmid>-*.tar.zst <new-vmid>\npct restore <new-ctid> /var/lib/vz/dump/vzdump-lxc-*.tar.zst\n`);copyBtnbtn_7eed8f96bc6e40e89c363cae1b5f04d1.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_7eed8f96bc6e40e89c363cae1b5f04d1.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-shell"><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Manual backup via CLI
+<pre class="src src-shell"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Manual backup via CLI
 </span>vzdump &lt;vmid&gt; --storage local --mode snapshot --compress zstd
 
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Restore
 </span>qmrestore /var/lib/vz/dump/vzdump-qemu-&lt;vmid&gt;-*.tar.zst &lt;new-vmid&gt;
 pct restore &lt;new-ctid&gt; /var/lib/vz/dump/vzdump-lxc-*.tar.zst
-</pre>
+</code></pre>
 </div></div>
 
 <p>
@@ -1107,19 +1107,19 @@ schedule, and retention from the web UI.
 </p>
 </div>
 </div>
-<div id="outline-container-org4af04e4" class="outline-2">
-<h2 id="org4af04e4">API</h2>
-<div class="outline-text-2" id="text-org4af04e4">
+<div id="outline-container-org408b399" class="outline-2">
+<h2 id="org408b399">API</h2>
+<div class="outline-text-2" id="text-org408b399">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_863d3ce1dd0f4b82b5cd0b446cb0920c>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_af18e880e9a54184b4531f2af65c0fda>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_863d3ce1dd0f4b82b5cd0b446cb0920c=document.querySelector('button[name=btn_863d3ce1dd0f4b82b5cd0b446cb0920c]');
-copyBtnbtn_863d3ce1dd0f4b82b5cd0b446cb0920c.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`import requests\n\n# Authenticate\nsession = requests.Session()\nresp = session.post(\"https://<host>:8006/api2/json/access/ticket\",\n    data={\"username\": \"root@pam\", \"password\": \"yourpassword\"},\n    verify=False)\nticket = resp.json()[\"data\"][\"ticket\"]\ncsrf = resp.json()[\"data\"][\"CSRFPreventionToken\"]\n\nheaders = {\"CSRFPreventionToken\": csrf}\ncookies = {\"PVEAuthCookie\": ticket}\n\n# List nodes\nnodes = session.get(\"https://<host>:8006/api2/json/nodes\",\n    headers=headers, cookies=cookies, verify=False)\nprint(nodes.json())\n`);copyBtnbtn_863d3ce1dd0f4b82b5cd0b446cb0920c.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_863d3ce1dd0f4b82b5cd0b446cb0920c.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_af18e880e9a54184b4531f2af65c0fda=document.querySelector('button[name=btn_af18e880e9a54184b4531f2af65c0fda]');
+copyBtnbtn_af18e880e9a54184b4531f2af65c0fda.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`import requests\n\n# Authenticate\nsession = requests.Session()\nresp = session.post(\"https://<host>:8006/api2/json/access/ticket\",\n    data={\"username\": \"root@pam\", \"password\": \"yourpassword\"},\n    verify=False)\nticket = resp.json()[\"data\"][\"ticket\"]\ncsrf = resp.json()[\"data\"][\"CSRFPreventionToken\"]\n\nheaders = {\"CSRFPreventionToken\": csrf}\ncookies = {\"PVEAuthCookie\": ticket}\n\n# List nodes\nnodes = session.get(\"https://<host>:8006/api2/json/nodes\",\n    headers=headers, cookies=cookies, verify=False)\nprint(nodes.json())\n`);copyBtnbtn_af18e880e9a54184b4531f2af65c0fda.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_af18e880e9a54184b4531f2af65c0fda.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
-<pre class="src src-python"><span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">import</span> requests
+<pre class="src src-python"><code><span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">import</span> requests
 
 <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">Authenticate
 </span><span style="color: var(--clr-variable); background-color: var(--bg-variable);">session</span> <span style="color: #ffffff;">=</span> requests.Session()
@@ -1136,13 +1136,13 @@ let res = copyTextToClipboard(`import requests\n\n# Authenticate\nsession = requ
 </span><span style="color: var(--clr-variable); background-color: var(--bg-variable);">nodes</span> <span style="color: #ffffff;">=</span> session.get(<span style="color: var(--clr-string); background-color: var(--bg-string);">"https://&lt;host&gt;:8006/api2/json/nodes"</span>,
     headers<span style="color: #ffffff;">=</span>headers, cookies<span style="color: #ffffff;">=</span>cookies, verify<span style="color: #ffffff;">=</span><span style="color: var(--clr-constant); background-color: var(--bg-constant);">False</span>)
 <span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">print</span>(nodes.json())
-</pre>
+</code></pre>
 </div></div>
 </div>
 </div>
-<div id="outline-container-orgc75fb21" class="outline-2">
-<h2 id="orgc75fb21">Tips</h2>
-<div class="outline-text-2" id="text-orgc75fb21">
+<div id="outline-container-org1348c94" class="outline-2">
+<h2 id="org1348c94">Tips</h2>
+<div class="outline-text-2" id="text-org1348c94">
 <ul class="org-ul">
 <li>Disable the enterprise repository subscription nag immediately
 after install — it appears on every login otherwise</li>
