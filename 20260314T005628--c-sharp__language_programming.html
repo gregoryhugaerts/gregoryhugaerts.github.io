@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-12-01 Tue 21:31 -->
+<!-- 2026-12-02 Wed 21:47 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>C#</title>
@@ -905,11 +905,11 @@ Related: <a href="20260206T060620--object-oriented-programming__concept_programm
 <h2 id="orgfc704c3">Syntax Quick Reference</h2>
 <div class="outline-text-2" id="text-orgfc704c3">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>CSHARP</span><button class='copyBtn' name=btn_c2a3ef57a3504de890e4fa962c2ab1cf>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>CSHARP</span><button class='copyBtn' name=btn_f5ee9ae9bdd64fd9a50b21c96c5901f7>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_c2a3ef57a3504de890e4fa962c2ab1cf=document.querySelector('button[name=btn_c2a3ef57a3504de890e4fa962c2ab1cf]');
-copyBtnbtn_c2a3ef57a3504de890e4fa962c2ab1cf.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`// Variables and types\nint count = 10;\nstring name = \"Alice\";\nbool active = true;\nvar inferred = 42;           // type inferred at compile time\nint? nullable = null;        // nullable value type\n\n// String interpolation\nConsole.WriteLine($\"Hello, {name}! Count: {count}\");\n\n// Collections\nvar list = new List<string> { \"a\", \"b\", \"c\" };\nvar dict = new Dictionary<string, int> { [\"one\"] = 1, [\"two\"] = 2 };\n\n// Control flow\nif (count > 5)\n    Console.WriteLine(\"big\");\nelse\n    Console.WriteLine(\"small\");\n\nfor (int i = 0; i < 10; i++) { }\nforeach (var item in list) { }\nwhile (count > 0) { count--; }\n\n// Switch expression (modern)\nstring result = count switch\n{\n    > 10  => \"large\",\n    > 5   => \"medium\",\n    _     => \"small\"\n};\n`);copyBtnbtn_c2a3ef57a3504de890e4fa962c2ab1cf.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_c2a3ef57a3504de890e4fa962c2ab1cf.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_f5ee9ae9bdd64fd9a50b21c96c5901f7=document.querySelector('button[name=btn_f5ee9ae9bdd64fd9a50b21c96c5901f7]');
+copyBtnbtn_f5ee9ae9bdd64fd9a50b21c96c5901f7.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`// Variables and types\nint count = 10;\nstring name = \"Alice\";\nbool active = true;\nvar inferred = 42;           // type inferred at compile time\nint? nullable = null;        // nullable value type\n\n// String interpolation\nConsole.WriteLine($\"Hello, {name}! Count: {count}\");\n\n// Collections\nvar list = new List<string> { \"a\", \"b\", \"c\" };\nvar dict = new Dictionary<string, int> { [\"one\"] = 1, [\"two\"] = 2 };\n\n// Control flow\nif (count > 5)\n    Console.WriteLine(\"big\");\nelse\n    Console.WriteLine(\"small\");\n\nfor (int i = 0; i < 10; i++) { }\nforeach (var item in list) { }\nwhile (count > 0) { count--; }\n\n// Switch expression (modern)\nstring result = count switch\n{\n    > 10  => \"large\",\n    > 5   => \"medium\",\n    _     => \"small\"\n};\n`);copyBtnbtn_f5ee9ae9bdd64fd9a50b21c96c5901f7.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_f5ee9ae9bdd64fd9a50b21c96c5901f7.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -952,11 +952,11 @@ let res = copyTextToClipboard(`// Variables and types\nint count = 10;\nstring n
 <h2 id="org3d28e97">Classes and OOP</h2>
 <div class="outline-text-2" id="text-org3d28e97">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>CSHARP</span><button class='copyBtn' name=btn_0ea6aebc1725435088f10c033383b4e1>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>CSHARP</span><button class='copyBtn' name=btn_f7b62dba203544c0ba1b06602e62da86>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_0ea6aebc1725435088f10c033383b4e1=document.querySelector('button[name=btn_0ea6aebc1725435088f10c033383b4e1]');
-copyBtnbtn_0ea6aebc1725435088f10c033383b4e1.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`public class User\n{\n    // Properties (auto-implemented)\n    public int Id       { get; set; }\n    public string Name  { get; private set; }\n    public bool Active  { get; init; }   // init-only (C# 9)\n\n    // Constructor\n    public User(int id, string name, bool active = true)\n    {\n        Id = id;\n        Name = name ?? throw new ArgumentNullException(nameof(name));\n        Active = active;\n    }\n\n    // Method\n    public string Greet() => $\"Hello, I am {Name}\";\n\n    // Override\n    public override string ToString() => $\"User({Id}, {Name})\";\n}\n\n// Inheritance\npublic class AdminUser : User\n{\n    public string Role { get; set; } = \"admin\";\n\n    public AdminUser(int id, string name) : base(id, name) { }\n}\n\n// Record (immutable, value semantics — C# 9)\npublic record Point(int X, int Y);\nvar p1 = new Point(1, 2);\nvar p2 = p1 with { Y = 5 };   // non-destructive mutation\n`);copyBtnbtn_0ea6aebc1725435088f10c033383b4e1.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_0ea6aebc1725435088f10c033383b4e1.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_f7b62dba203544c0ba1b06602e62da86=document.querySelector('button[name=btn_f7b62dba203544c0ba1b06602e62da86]');
+copyBtnbtn_f7b62dba203544c0ba1b06602e62da86.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`public class User\n{\n    // Properties (auto-implemented)\n    public int Id       { get; set; }\n    public string Name  { get; private set; }\n    public bool Active  { get; init; }   // init-only (C# 9)\n\n    // Constructor\n    public User(int id, string name, bool active = true)\n    {\n        Id = id;\n        Name = name ?? throw new ArgumentNullException(nameof(name));\n        Active = active;\n    }\n\n    // Method\n    public string Greet() => $\"Hello, I am {Name}\";\n\n    // Override\n    public override string ToString() => $\"User({Id}, {Name})\";\n}\n\n// Inheritance\npublic class AdminUser : User\n{\n    public string Role { get; set; } = \"admin\";\n\n    public AdminUser(int id, string name) : base(id, name) { }\n}\n\n// Record (immutable, value semantics — C# 9)\npublic record Point(int X, int Y);\nvar p1 = new Point(1, 2);\nvar p2 = p1 with { Y = 5 };   // non-destructive mutation\n`);copyBtnbtn_f7b62dba203544c0ba1b06602e62da86.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_f7b62dba203544c0ba1b06602e62da86.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -1002,11 +1002,11 @@ let res = copyTextToClipboard(`public class User\n{\n    // Properties (auto-imp
 <h2 id="orga4fa6ae">Interfaces and Generics</h2>
 <div class="outline-text-2" id="text-orga4fa6ae">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>CSHARP</span><button class='copyBtn' name=btn_1a9f9fbfe7e7493b8c4538e212d97cf3>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>CSHARP</span><button class='copyBtn' name=btn_8d0790ab12ce418f84df2b888a5a0055>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_1a9f9fbfe7e7493b8c4538e212d97cf3=document.querySelector('button[name=btn_1a9f9fbfe7e7493b8c4538e212d97cf3]');
-copyBtnbtn_1a9f9fbfe7e7493b8c4538e212d97cf3.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`public interface IRepository<T>\n{\n    T GetById(int id);\n    IEnumerable<T> GetAll();\n    void Save(T entity);\n}\n\npublic class UserRepository : IRepository<User>\n{\n    private readonly List<User> _users = new();\n\n    public User GetById(int id) =>\n        _users.FirstOrDefault(u => u.Id == id)\n        ?? throw new KeyNotFoundException();\n\n    public IEnumerable<User> GetAll() => _users.AsReadOnly();\n    public void Save(User entity) => _users.Add(entity);\n}\n`);copyBtnbtn_1a9f9fbfe7e7493b8c4538e212d97cf3.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_1a9f9fbfe7e7493b8c4538e212d97cf3.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_8d0790ab12ce418f84df2b888a5a0055=document.querySelector('button[name=btn_8d0790ab12ce418f84df2b888a5a0055]');
+copyBtnbtn_8d0790ab12ce418f84df2b888a5a0055.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`public interface IRepository<T>\n{\n    T GetById(int id);\n    IEnumerable<T> GetAll();\n    void Save(T entity);\n}\n\npublic class UserRepository : IRepository<User>\n{\n    private readonly List<User> _users = new();\n\n    public User GetById(int id) =>\n        _users.FirstOrDefault(u => u.Id == id)\n        ?? throw new KeyNotFoundException();\n\n    public IEnumerable<User> GetAll() => _users.AsReadOnly();\n    public void Save(User entity) => _users.Add(entity);\n}\n`);copyBtnbtn_8d0790ab12ce418f84df2b888a5a0055.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_8d0790ab12ce418f84df2b888a5a0055.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -1041,11 +1041,11 @@ syntax or fluent method chaining.
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>CSHARP</span><button class='copyBtn' name=btn_5497a9b458ed45ad84fe67ad31968715>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>CSHARP</span><button class='copyBtn' name=btn_366de3f91cb94c039620a188b20fe288>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_5497a9b458ed45ad84fe67ad31968715=document.querySelector('button[name=btn_5497a9b458ed45ad84fe67ad31968715]');
-copyBtnbtn_5497a9b458ed45ad84fe67ad31968715.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`var users = new List<User>\n{\n    new(1, \"Alice\"),\n    new(2, \"Bob\"),\n    new(3, \"Alice\")\n};\n\n// Method syntax (most common)\nvar activeAlices = users\n    .Where(u => u.Active && u.Name == \"Alice\")\n    .OrderBy(u => u.Id)\n    .Select(u => u.Name)\n    .ToList();\n\n// Query syntax\nvar result = from u in users\n             where u.Active\n             orderby u.Id\n             select u.Name;\n\n// Aggregation\nint count = users.Count(u => u.Active);\nvar grouped = users.GroupBy(u => u.Name);\nvar first = users.FirstOrDefault(u => u.Id == 1);\n\n// ToList(), ToArray(), ToDictionary() materialise the query\nvar byId = users.ToDictionary(u => u.Id, u => u.Name);\n`);copyBtnbtn_5497a9b458ed45ad84fe67ad31968715.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_5497a9b458ed45ad84fe67ad31968715.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_366de3f91cb94c039620a188b20fe288=document.querySelector('button[name=btn_366de3f91cb94c039620a188b20fe288]');
+copyBtnbtn_366de3f91cb94c039620a188b20fe288.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`var users = new List<User>\n{\n    new(1, \"Alice\"),\n    new(2, \"Bob\"),\n    new(3, \"Alice\")\n};\n\n// Method syntax (most common)\nvar activeAlices = users\n    .Where(u => u.Active && u.Name == \"Alice\")\n    .OrderBy(u => u.Id)\n    .Select(u => u.Name)\n    .ToList();\n\n// Query syntax\nvar result = from u in users\n             where u.Active\n             orderby u.Id\n             select u.Name;\n\n// Aggregation\nint count = users.Count(u => u.Active);\nvar grouped = users.GroupBy(u => u.Name);\nvar first = users.FirstOrDefault(u => u.Id == 1);\n\n// ToList(), ToArray(), ToDictionary() materialise the query\nvar byId = users.ToDictionary(u => u.Id, u => u.Name);\n`);copyBtnbtn_366de3f91cb94c039620a188b20fe288.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_366de3f91cb94c039620a188b20fe288.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -1084,11 +1084,11 @@ let res = copyTextToClipboard(`var users = new List<User>\n{\n    new(1, \"Alice
 <h2 id="orgad5f626">Async / Await</h2>
 <div class="outline-text-2" id="text-orgad5f626">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>CSHARP</span><button class='copyBtn' name=btn_7e411d4d159e40d1a8ead3e80901acd8>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>CSHARP</span><button class='copyBtn' name=btn_ca93e44274fb427c8ee6813911c52882>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_7e411d4d159e40d1a8ead3e80901acd8=document.querySelector('button[name=btn_7e411d4d159e40d1a8ead3e80901acd8]');
-copyBtnbtn_7e411d4d159e40d1a8ead3e80901acd8.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`public async Task<string> FetchDataAsync(string url)\n{\n    using var client = new HttpClient();\n    var response = await client.GetAsync(url);\n    response.EnsureSuccessStatusCode();\n    return await response.Content.ReadAsStringAsync();\n}\n\n// Call async from async\npublic async Task RunAsync()\n{\n    string data = await FetchDataAsync(\"https://api.example.com/data\");\n    Console.WriteLine(data);\n}\n\n// Run from synchronous context\nstring result = FetchDataAsync(\"https://api.example.com\").GetAwaiter().GetResult();\n\n// Parallel async\nvar tasks = urls.Select(u => FetchDataAsync(u));\nvar results = await Task.WhenAll(tasks);\n`);copyBtnbtn_7e411d4d159e40d1a8ead3e80901acd8.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_7e411d4d159e40d1a8ead3e80901acd8.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_ca93e44274fb427c8ee6813911c52882=document.querySelector('button[name=btn_ca93e44274fb427c8ee6813911c52882]');
+copyBtnbtn_ca93e44274fb427c8ee6813911c52882.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`public async Task<string> FetchDataAsync(string url)\n{\n    using var client = new HttpClient();\n    var response = await client.GetAsync(url);\n    response.EnsureSuccessStatusCode();\n    return await response.Content.ReadAsStringAsync();\n}\n\n// Call async from async\npublic async Task RunAsync()\n{\n    string data = await FetchDataAsync(\"https://api.example.com/data\");\n    Console.WriteLine(data);\n}\n\n// Run from synchronous context\nstring result = FetchDataAsync(\"https://api.example.com\").GetAwaiter().GetResult();\n\n// Parallel async\nvar tasks = urls.Select(u => FetchDataAsync(u));\nvar results = await Task.WhenAll(tasks);\n`);copyBtnbtn_ca93e44274fb427c8ee6813911c52882.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_ca93e44274fb427c8ee6813911c52882.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -1121,11 +1121,11 @@ let res = copyTextToClipboard(`public async Task<string> FetchDataAsync(string u
 <h2 id="org3acbd66">Exception Handling</h2>
 <div class="outline-text-2" id="text-org3acbd66">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>CSHARP</span><button class='copyBtn' name=btn_8185bbd6b85b4019bbd58d0855968c76>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>CSHARP</span><button class='copyBtn' name=btn_8876176c0cc04d6cbf095d2db0d9de79>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_8185bbd6b85b4019bbd58d0855968c76=document.querySelector('button[name=btn_8185bbd6b85b4019bbd58d0855968c76]');
-copyBtnbtn_8185bbd6b85b4019bbd58d0855968c76.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`try\n{\n    var result = int.Parse(\"not a number\");\n}\ncatch (FormatException ex)\n{\n    Console.WriteLine($\"Parse error: {ex.Message}\");\n}\ncatch (Exception ex) when (ex.Message.Contains(\"specific\"))\n{\n    // Exception filter — C# 6\n}\nfinally\n{\n    // Always runs — cleanup\n}\n\n// Custom exception\npublic class DomainException : Exception\n{\n    public DomainException(string message) : base(message) { }\n}\n`);copyBtnbtn_8185bbd6b85b4019bbd58d0855968c76.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_8185bbd6b85b4019bbd58d0855968c76.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_8876176c0cc04d6cbf095d2db0d9de79=document.querySelector('button[name=btn_8876176c0cc04d6cbf095d2db0d9de79]');
+copyBtnbtn_8876176c0cc04d6cbf095d2db0d9de79.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`try\n{\n    var result = int.Parse(\"not a number\");\n}\ncatch (FormatException ex)\n{\n    Console.WriteLine($\"Parse error: {ex.Message}\");\n}\ncatch (Exception ex) when (ex.Message.Contains(\"specific\"))\n{\n    // Exception filter — C# 6\n}\nfinally\n{\n    // Always runs — cleanup\n}\n\n// Custom exception\npublic class DomainException : Exception\n{\n    public DomainException(string message) : base(message) { }\n}\n`);copyBtnbtn_8876176c0cc04d6cbf095d2db0d9de79.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_8876176c0cc04d6cbf095d2db0d9de79.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -1159,11 +1159,11 @@ let res = copyTextToClipboard(`try\n{\n    var result = int.Parse(\"not a number
 <h2 id="orga47c674">Null Safety</h2>
 <div class="outline-text-2" id="text-orga47c674">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>CSHARP</span><button class='copyBtn' name=btn_c6d9bef354934293aede72ff7115ba9d>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>CSHARP</span><button class='copyBtn' name=btn_a9fb759e07ee42f8ae9f0770d19fb005>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_c6d9bef354934293aede72ff7115ba9d=document.querySelector('button[name=btn_c6d9bef354934293aede72ff7115ba9d]');
-copyBtnbtn_c6d9bef354934293aede72ff7115ba9d.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`// Null conditional operator\nstring? name = user?.Name;           // null if user is null\nint length = user?.Name?.Length ?? 0;\n\n// Null coalescing\nstring display = name ?? \"Unknown\";\n\n// Null coalescing assignment\nname ??= \"Default\";\n\n// Non-nullable reference types (C# 8 with nullable enabled)\n// string name = null;   ← compiler warning\n// string? name = null;  ← explicit nullable\n`);copyBtnbtn_c6d9bef354934293aede72ff7115ba9d.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_c6d9bef354934293aede72ff7115ba9d.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_a9fb759e07ee42f8ae9f0770d19fb005=document.querySelector('button[name=btn_a9fb759e07ee42f8ae9f0770d19fb005]');
+copyBtnbtn_a9fb759e07ee42f8ae9f0770d19fb005.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`// Null conditional operator\nstring? name = user?.Name;           // null if user is null\nint length = user?.Name?.Length ?? 0;\n\n// Null coalescing\nstring display = name ?? \"Unknown\";\n\n// Null coalescing assignment\nname ??= \"Default\";\n\n// Non-nullable reference types (C# 8 with nullable enabled)\n// string name = null;   ← compiler warning\n// string? name = null;  ← explicit nullable\n`);copyBtnbtn_a9fb759e07ee42f8ae9f0770d19fb005.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_a9fb759e07ee42f8ae9f0770d19fb005.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -1235,11 +1235,11 @@ let res = copyTextToClipboard(`// Null conditional operator\nstring? name = user
 </table>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_bd307016d25349bebf786756a515d3ce>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_61249fe0804c4b63af8d03dfbc6780f1>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_bd307016d25349bebf786756a515d3ce=document.querySelector('button[name=btn_bd307016d25349bebf786756a515d3ce]');
-copyBtnbtn_bd307016d25349bebf786756a515d3ce.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# CLI commands\ndotnet new console -n MyApp\ndotnet new webapi -n MyApi\ndotnet run\ndotnet test\ndotnet build\ndotnet add package Newtonsoft.Json\ndotnet publish -c Release -r linux-x64 --self-contained\n`);copyBtnbtn_bd307016d25349bebf786756a515d3ce.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_bd307016d25349bebf786756a515d3ce.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_61249fe0804c4b63af8d03dfbc6780f1=document.querySelector('button[name=btn_61249fe0804c4b63af8d03dfbc6780f1]');
+copyBtnbtn_61249fe0804c4b63af8d03dfbc6780f1.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# CLI commands\ndotnet new console -n MyApp\ndotnet new webapi -n MyApi\ndotnet run\ndotnet test\ndotnet build\ndotnet add package Newtonsoft.Json\ndotnet publish -c Release -r linux-x64 --self-contained\n`);copyBtnbtn_61249fe0804c4b63af8d03dfbc6780f1.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_61249fe0804c4b63af8d03dfbc6780f1.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -1272,11 +1272,11 @@ custom Sysmon parsers</li>
 </ul>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>CSHARP</span><button class='copyBtn' name=btn_e49d8e683d0c418d8ebc25eb31e036e4>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>CSHARP</span><button class='copyBtn' name=btn_34bf1be97f7746e0acc4d78691481481>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_e49d8e683d0c418d8ebc25eb31e036e4=document.querySelector('button[name=btn_e49d8e683d0c418d8ebc25eb31e036e4]');
-copyBtnbtn_e49d8e683d0c418d8ebc25eb31e036e4.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`// Minimal ASPX webshell (see File Upload note)\n// <%@ Page Language=\"C#\" %>\n// System.Diagnostics.Process.Start(cmd)\n`);copyBtnbtn_e49d8e683d0c418d8ebc25eb31e036e4.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_e49d8e683d0c418d8ebc25eb31e036e4.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_34bf1be97f7746e0acc4d78691481481=document.querySelector('button[name=btn_34bf1be97f7746e0acc4d78691481481]');
+copyBtnbtn_34bf1be97f7746e0acc4d78691481481.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`// Minimal ASPX webshell (see File Upload note)\n// <%@ Page Language=\"C#\" %>\n// System.Diagnostics.Process.Start(cmd)\n`);copyBtnbtn_34bf1be97f7746e0acc4d78691481481.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_34bf1be97f7746e0acc4d78691481481.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">

@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-12-01 Tue 21:28 -->
+<!-- 2026-12-02 Wed 21:42 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Ownership in Rust</title>
@@ -915,7 +915,7 @@ Ownership is Rust's most unique and fundamental concept, central to its promise 
 The range within a program for which an item is valid. In Rust, values are valid from the point they are declared until the end of their current scope (typically defined by curly braces <code>{}</code>).
 </p>
 
-<pre class="example" id="org7ae365c">
+<pre class="example" id="org7ca3374">
 ```rust
 { // s is not valid here, it's not yet declared
     let s = String::from("hello"); // s is valid from this point onward
@@ -937,11 +937,11 @@ A move means ownership is <i>transferred</i> to the new variable/function, and t
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_a500a8852dc64c069ca9bb2487d5ec54>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_5c5cd8ed12b54f6a9e0de1794456499b>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_a500a8852dc64c069ca9bb2487d5ec54=document.querySelector('button[name=btn_a500a8852dc64c069ca9bb2487d5ec54]');
-copyBtnbtn_a500a8852dc64c069ca9bb2487d5ec54.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`let s1 = String::from(\"hello\");\nlet s2 = s1; // Ownership of \"hello\" is moved from s1 to s2.\n             // s1 is now invalid and cannot be used.\n\n// println!(\"{}\", s1); // This would cause a compile-time error!\n\nprintln!(\"{}\", s2); // This is fine.\n`);copyBtnbtn_a500a8852dc64c069ca9bb2487d5ec54.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_a500a8852dc64c069ca9bb2487d5ec54.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_5c5cd8ed12b54f6a9e0de1794456499b=document.querySelector('button[name=btn_5c5cd8ed12b54f6a9e0de1794456499b]');
+copyBtnbtn_5c5cd8ed12b54f6a9e0de1794456499b.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`let s1 = String::from(\"hello\");\nlet s2 = s1; // Ownership of \"hello\" is moved from s1 to s2.\n             // s1 is now invalid and cannot be used.\n\n// println!(\"{}\", s1); // This would cause a compile-time error!\n\nprintln!(\"{}\", s2); // This is fine.\n`);copyBtnbtn_5c5cd8ed12b54f6a9e0de1794456499b.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_5c5cd8ed12b54f6a9e0de1794456499b.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -968,11 +968,11 @@ When a copy occurs, both variables are valid.
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_efa55b64533c4e3ba679d2705debf7a0>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_5425d93143ac4770a55ebee8f36f9003>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_efa55b64533c4e3ba679d2705debf7a0=document.querySelector('button[name=btn_efa55b64533c4e3ba679d2705debf7a0]');
-copyBtnbtn_efa55b64533c4e3ba679d2705debf7a0.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`let x = 5;\nlet y = x; // 5 is copied. Both x and y are valid.\n\nprintln!(\"x = {}, y = {}\", x, y); // Output: x = 5, y = 5\n`);copyBtnbtn_efa55b64533c4e3ba679d2705debf7a0.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_efa55b64533c4e3ba679d2705debf7a0.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_5425d93143ac4770a55ebee8f36f9003=document.querySelector('button[name=btn_5425d93143ac4770a55ebee8f36f9003]');
+copyBtnbtn_5425d93143ac4770a55ebee8f36f9003.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`let x = 5;\nlet y = x; // 5 is copied. Both x and y are valid.\n\nprintln!(\"x = {}, y = {}\", x, y); // Output: x = 5, y = 5\n`);copyBtnbtn_5425d93143ac4770a55ebee8f36f9003.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_5425d93143ac4770a55ebee8f36f9003.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -996,11 +996,11 @@ Returning a value from a function also moves ownership.
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_29107f76eea14e78a09272651f12b3e7>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_d6b5272947d34ecdb7e7a8fb05b41b17>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_29107f76eea14e78a09272651f12b3e7=document.querySelector('button[name=btn_29107f76eea14e78a09272651f12b3e7]');
-copyBtnbtn_29107f76eea14e78a09272651f12b3e7.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`fn takes_ownership(some_string: String) { // some_string comes into scope\n    println!(\"{}\", some_string);\n} // some_string goes out of scope and \`drop\` is called.\n\nfn makes_copy(some_integer: i32) { // some_integer comes into scope\n    println!(\"{}\", some_integer);\n} // some_integer goes out of scope. Nothing special happens as it's Copy.\n\nlet s = String::from(\"world\");\ntakes_ownership(s); // s's value moves into the function.\n                    // s is now invalid.\n\n// println!(\"{}\", s); // Compile-time error!\n\nlet x = 5;\nmakes_copy(x); // x's value copies into the function.\n               // x is still valid.\n\nprintln!(\"{}\", x); // This is fine.\n`);copyBtnbtn_29107f76eea14e78a09272651f12b3e7.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_29107f76eea14e78a09272651f12b3e7.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_d6b5272947d34ecdb7e7a8fb05b41b17=document.querySelector('button[name=btn_d6b5272947d34ecdb7e7a8fb05b41b17]');
+copyBtnbtn_d6b5272947d34ecdb7e7a8fb05b41b17.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`fn takes_ownership(some_string: String) { // some_string comes into scope\n    println!(\"{}\", some_string);\n} // some_string goes out of scope and \`drop\` is called.\n\nfn makes_copy(some_integer: i32) { // some_integer comes into scope\n    println!(\"{}\", some_integer);\n} // some_integer goes out of scope. Nothing special happens as it's Copy.\n\nlet s = String::from(\"world\");\ntakes_ownership(s); // s's value moves into the function.\n                    // s is now invalid.\n\n// println!(\"{}\", s); // Compile-time error!\n\nlet x = 5;\nmakes_copy(x); // x's value copies into the function.\n               // x is still valid.\n\nprintln!(\"{}\", x); // This is fine.\n`);copyBtnbtn_d6b5272947d34ecdb7e7a8fb05b41b17.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_d6b5272947d34ecdb7e7a8fb05b41b17.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">

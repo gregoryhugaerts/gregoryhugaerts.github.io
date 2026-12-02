@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-12-01 Tue 21:33 -->
+<!-- 2026-12-02 Wed 21:49 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Powershell App Deployment Toolkit</title>
@@ -868,13 +868,13 @@ pre {
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org1ba6b9c">Installation</a></li>
+<li><a href="#orgfc55200">Installation</a></li>
 <li><a href="#org190eaf3">Folder Structure</a></li>
 <li><a href="#org4380998">Deployment Phases</a></li>
 <li><a href="#orgf6b9cfb">Deploy-Application.ps1 Structure</a></li>
 <li><a href="#org88aa582">Key Functions</a>
 <ul>
-<li><a href="#orgfc55200">Installation</a></li>
+<li><a href="#org40dd64a">Installation</a></li>
 <li><a href="#orgcda21c5">User interaction</a></li>
 <li><a href="#org3c07a80">File and registry operations</a></li>
 <li><a href="#org3c82cb3">Detection and conditions</a></li>
@@ -906,15 +906,15 @@ GitHub: <a href="https://github.com/PSAppDeployToolkit/PSAppDeployToolkit">https
 Related: <a href="20260314T005652--powershell__tool.html">PowerShell</a>
          <a href="Microsoft Intune.html">Microsoft Intune</a>
 </p>
-<div id="outline-container-org1ba6b9c" class="outline-2">
-<h2 id="org1ba6b9c">Installation</h2>
-<div class="outline-text-2" id="text-org1ba6b9c">
+<div id="outline-container-orgfc55200" class="outline-2">
+<h2 id="orgfc55200">Installation</h2>
+<div class="outline-text-2" id="text-orgfc55200">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>POWERSHELL</span><button class='copyBtn' name=btn_19c9f2dec76a4759864a4c5a39131d5e>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>POWERSHELL</span><button class='copyBtn' name=btn_a877082bc2eb43c686ef7e08483907fe>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_19c9f2dec76a4759864a4c5a39131d5e=document.querySelector('button[name=btn_19c9f2dec76a4759864a4c5a39131d5e]');
-copyBtnbtn_19c9f2dec76a4759864a4c5a39131d5e.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# From PowerShell Gallery (recommended)\nInstall-Module -Name PSAppDeployToolkit -Scope CurrentUser\n\n# Or download the zip from GitHub releases and extract\n# https://github.com/PSAppDeployToolkit/PSAppDeployToolkit/releases\n`);copyBtnbtn_19c9f2dec76a4759864a4c5a39131d5e.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_19c9f2dec76a4759864a4c5a39131d5e.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_a877082bc2eb43c686ef7e08483907fe=document.querySelector('button[name=btn_a877082bc2eb43c686ef7e08483907fe]');
+copyBtnbtn_a877082bc2eb43c686ef7e08483907fe.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# From PowerShell Gallery (recommended)\nInstall-Module -Name PSAppDeployToolkit -Scope CurrentUser\n\n# Or download the zip from GitHub releases and extract\n# https://github.com/PSAppDeployToolkit/PSAppDeployToolkit/releases\n`);copyBtnbtn_a877082bc2eb43c686ef7e08483907fe.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_a877082bc2eb43c686ef7e08483907fe.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -931,11 +931,11 @@ let res = copyTextToClipboard(`# From PowerShell Gallery (recommended)\nInstall-
 <h2 id="org190eaf3">Folder Structure</h2>
 <div class="outline-text-2" id="text-org190eaf3">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_cfd15f412cca428f98500f64ec2858a5>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_520a9b68961f4b4f858fdb3f6ffd3f0a>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_cfd15f412cca428f98500f64ec2858a5=document.querySelector('button[name=btn_cfd15f412cca428f98500f64ec2858a5]');
-copyBtnbtn_cfd15f412cca428f98500f64ec2858a5.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`MyApp-1.0\\\n├── Deploy-Application.ps1      ← your deployment script\n├── Deploy-Application.exe      ← launcher (runs as SYSTEM)\n├── AppDeployToolkit\\           ← toolkit files (don't edit)\n│   ├── PSAppDeployToolkit\\     ← PowerShell module\n│   └── AppDeployToolkitConfig.psd1\n└── Files\\                      ← your installer files go here\n    ├── setup.msi\n    └── setup.exe\n`);copyBtnbtn_cfd15f412cca428f98500f64ec2858a5.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_cfd15f412cca428f98500f64ec2858a5.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_520a9b68961f4b4f858fdb3f6ffd3f0a=document.querySelector('button[name=btn_520a9b68961f4b4f858fdb3f6ffd3f0a]');
+copyBtnbtn_520a9b68961f4b4f858fdb3f6ffd3f0a.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`MyApp-1.0\\\n├── Deploy-Application.ps1      ← your deployment script\n├── Deploy-Application.exe      ← launcher (runs as SYSTEM)\n├── AppDeployToolkit\\           ← toolkit files (don't edit)\n│   ├── PSAppDeployToolkit\\     ← PowerShell module\n│   └── AppDeployToolkitConfig.psd1\n└── Files\\                      ← your installer files go here\n    ├── setup.msi\n    └── setup.exe\n`);copyBtnbtn_520a9b68961f4b4f858fdb3f6ffd3f0a.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_520a9b68961f4b4f858fdb3f6ffd3f0a.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -1006,11 +1006,11 @@ Same three phases apply to Uninstallation and Repair.
 <h2 id="orgf6b9cfb">Deploy-Application.ps1 Structure</h2>
 <div class="outline-text-2" id="text-orgf6b9cfb">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>POWERSHELL</span><button class='copyBtn' name=btn_992fde7150c846f496722909271c7b61>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>POWERSHELL</span><button class='copyBtn' name=btn_1189ab779a3544c889925545c586d707>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_992fde7150c846f496722909271c7b61=document.querySelector('button[name=btn_992fde7150c846f496722909271c7b61]');
-copyBtnbtn_992fde7150c846f496722909271c7b61.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`$adtSession = @{\n    AppName    = 'Mozilla Firefox'\n    AppVersion = '126.0'\n    AppVendor  = 'Mozilla'\n    DeploymentType = 'Install'   # Install | Uninstall | Repair\n}\n\n# Open the session\nOpen-ADTSession -SessionState $ExecutionContext.SessionState @adtSession\n\n##*===============================================\n##* PRE-INSTALLATION\n##*===============================================\n\n# Prompt user to close Firefox before installing\nShow-ADTInstallationWelcome -CloseProcesses 'firefox' -AllowDefer -DeferTimes 3\n\n##*===============================================\n##* INSTALLATION\n##*===============================================\n\n# Install MSI\nStart-ADTMsiProcess -Action 'Install' -FilePath 'Firefox Setup 126.0.msi' \`\n    -AdditionalArguments '/QB-'\n\n# Or install EXE\nStart-Process -FilePath 'Files\\setup.exe' -ArgumentList '/S' -Wait\n\n##*===============================================\n##* POST-INSTALLATION\n##*===============================================\n\n# Set a registry key\nSet-ADTRegistryKey -Key 'HKLM:\\Software\\MyApp' -Name 'Installed' -Value '1'\n\n# Close the session\nClose-ADTSession\n`);copyBtnbtn_992fde7150c846f496722909271c7b61.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_992fde7150c846f496722909271c7b61.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_1189ab779a3544c889925545c586d707=document.querySelector('button[name=btn_1189ab779a3544c889925545c586d707]');
+copyBtnbtn_1189ab779a3544c889925545c586d707.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`$adtSession = @{\n    AppName    = 'Mozilla Firefox'\n    AppVersion = '126.0'\n    AppVendor  = 'Mozilla'\n    DeploymentType = 'Install'   # Install | Uninstall | Repair\n}\n\n# Open the session\nOpen-ADTSession -SessionState $ExecutionContext.SessionState @adtSession\n\n##*===============================================\n##* PRE-INSTALLATION\n##*===============================================\n\n# Prompt user to close Firefox before installing\nShow-ADTInstallationWelcome -CloseProcesses 'firefox' -AllowDefer -DeferTimes 3\n\n##*===============================================\n##* INSTALLATION\n##*===============================================\n\n# Install MSI\nStart-ADTMsiProcess -Action 'Install' -FilePath 'Firefox Setup 126.0.msi' \`\n    -AdditionalArguments '/QB-'\n\n# Or install EXE\nStart-Process -FilePath 'Files\\setup.exe' -ArgumentList '/S' -Wait\n\n##*===============================================\n##* POST-INSTALLATION\n##*===============================================\n\n# Set a registry key\nSet-ADTRegistryKey -Key 'HKLM:\\Software\\MyApp' -Name 'Installed' -Value '1'\n\n# Close the session\nClose-ADTSession\n`);copyBtnbtn_1189ab779a3544c889925545c586d707.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_1189ab779a3544c889925545c586d707.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -1059,15 +1059,15 @@ let res = copyTextToClipboard(`$adtSession = @{\n    AppName    = 'Mozilla Firef
 <h2 id="org88aa582">Key Functions</h2>
 <div class="outline-text-2" id="text-org88aa582">
 </div>
-<div id="outline-container-orgfc55200" class="outline-3">
-<h3 id="orgfc55200">Installation</h3>
-<div class="outline-text-3" id="text-orgfc55200">
+<div id="outline-container-org40dd64a" class="outline-3">
+<h3 id="org40dd64a">Installation</h3>
+<div class="outline-text-3" id="text-org40dd64a">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>POWERSHELL</span><button class='copyBtn' name=btn_fd1557600587452d87a864d4b9f8e25e>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>POWERSHELL</span><button class='copyBtn' name=btn_e289817362e74f56af38b6a386d06028>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_fd1557600587452d87a864d4b9f8e25e=document.querySelector('button[name=btn_fd1557600587452d87a864d4b9f8e25e]');
-copyBtnbtn_fd1557600587452d87a864d4b9f8e25e.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# MSI install / uninstall\nStart-ADTMsiProcess -Action 'Install' -FilePath 'app.msi'\nStart-ADTMsiProcess -Action 'Uninstall' -FilePath 'app.msi'\nStart-ADTMsiProcess -Action 'Uninstall' -ProductCode '{GUID}'\n\n# Run any executable\nStart-Process -FilePath 'Files\\setup.exe' -ArgumentList '/silent' -Wait\n`);copyBtnbtn_fd1557600587452d87a864d4b9f8e25e.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_fd1557600587452d87a864d4b9f8e25e.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_e289817362e74f56af38b6a386d06028=document.querySelector('button[name=btn_e289817362e74f56af38b6a386d06028]');
+copyBtnbtn_e289817362e74f56af38b6a386d06028.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# MSI install / uninstall\nStart-ADTMsiProcess -Action 'Install' -FilePath 'app.msi'\nStart-ADTMsiProcess -Action 'Uninstall' -FilePath 'app.msi'\nStart-ADTMsiProcess -Action 'Uninstall' -ProductCode '{GUID}'\n\n# Run any executable\nStart-Process -FilePath 'Files\\setup.exe' -ArgumentList '/silent' -Wait\n`);copyBtnbtn_e289817362e74f56af38b6a386d06028.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_e289817362e74f56af38b6a386d06028.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -1086,11 +1086,11 @@ let res = copyTextToClipboard(`# MSI install / uninstall\nStart-ADTMsiProcess -A
 <h3 id="orgcda21c5">User interaction</h3>
 <div class="outline-text-3" id="text-orgcda21c5">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>POWERSHELL</span><button class='copyBtn' name=btn_98ac472bf4c44a32a3fe3abf0bcf6f7d>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>POWERSHELL</span><button class='copyBtn' name=btn_252df66c65154d789c6ae8ab76a36281>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_98ac472bf4c44a32a3fe3abf0bcf6f7d=document.querySelector('button[name=btn_98ac472bf4c44a32a3fe3abf0bcf6f7d]');
-copyBtnbtn_98ac472bf4c44a32a3fe3abf0bcf6f7d.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Prompt user to close apps (with optional deferral)\nShow-ADTInstallationWelcome -CloseProcesses 'word','excel' -AllowDefer -DeferTimes 3\n\n# Show progress bar\nShow-ADTInstallationProgress -StatusMessage 'Installing Firefox...'\n\n# Show completion\nShow-ADTInstallationPrompt -Message 'Installation complete.' -ButtonRightText 'OK'\n\n# Prompt restart\nShow-ADTInstallationRestartPrompt -CountdownSeconds 120\n`);copyBtnbtn_98ac472bf4c44a32a3fe3abf0bcf6f7d.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_98ac472bf4c44a32a3fe3abf0bcf6f7d.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_252df66c65154d789c6ae8ab76a36281=document.querySelector('button[name=btn_252df66c65154d789c6ae8ab76a36281]');
+copyBtnbtn_252df66c65154d789c6ae8ab76a36281.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Prompt user to close apps (with optional deferral)\nShow-ADTInstallationWelcome -CloseProcesses 'word','excel' -AllowDefer -DeferTimes 3\n\n# Show progress bar\nShow-ADTInstallationProgress -StatusMessage 'Installing Firefox...'\n\n# Show completion\nShow-ADTInstallationPrompt -Message 'Installation complete.' -ButtonRightText 'OK'\n\n# Prompt restart\nShow-ADTInstallationRestartPrompt -CountdownSeconds 120\n`);copyBtnbtn_252df66c65154d789c6ae8ab76a36281.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_252df66c65154d789c6ae8ab76a36281.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -1113,11 +1113,11 @@ let res = copyTextToClipboard(`# Prompt user to close apps (with optional deferr
 <h3 id="org3c07a80">File and registry operations</h3>
 <div class="outline-text-3" id="text-org3c07a80">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>POWERSHELL</span><button class='copyBtn' name=btn_4a609cfc97314e57af1f12832b4af73c>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>POWERSHELL</span><button class='copyBtn' name=btn_4873d04b3e5d4d49a2f4c751b6edd510>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_4a609cfc97314e57af1f12832b4af73c=document.querySelector('button[name=btn_4a609cfc97314e57af1f12832b4af73c]');
-copyBtnbtn_4a609cfc97314e57af1f12832b4af73c.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Copy files\nCopy-ADTFile -Path 'Files\\config.ini' -Destination \"$env:ProgramFiles\\MyApp\\\"\n\n# Registry\nSet-ADTRegistryKey -Key 'HKLM:\\Software\\MyApp' -Name 'Setting' -Value 'Value'\nRemove-ADTRegistryKey -Key 'HKLM:\\Software\\MyApp'\nGet-ADTRegistryKey -Key 'HKLM:\\Software\\MyApp' -Value 'Setting'\n`);copyBtnbtn_4a609cfc97314e57af1f12832b4af73c.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_4a609cfc97314e57af1f12832b4af73c.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_4873d04b3e5d4d49a2f4c751b6edd510=document.querySelector('button[name=btn_4873d04b3e5d4d49a2f4c751b6edd510]');
+copyBtnbtn_4873d04b3e5d4d49a2f4c751b6edd510.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Copy files\nCopy-ADTFile -Path 'Files\\config.ini' -Destination \"$env:ProgramFiles\\MyApp\\\"\n\n# Registry\nSet-ADTRegistryKey -Key 'HKLM:\\Software\\MyApp' -Name 'Setting' -Value 'Value'\nRemove-ADTRegistryKey -Key 'HKLM:\\Software\\MyApp'\nGet-ADTRegistryKey -Key 'HKLM:\\Software\\MyApp' -Value 'Setting'\n`);copyBtnbtn_4873d04b3e5d4d49a2f4c751b6edd510.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_4873d04b3e5d4d49a2f4c751b6edd510.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -1136,11 +1136,11 @@ let res = copyTextToClipboard(`# Copy files\nCopy-ADTFile -Path 'Files\\config.i
 <h3 id="org3c82cb3">Detection and conditions</h3>
 <div class="outline-text-3" id="text-org3c82cb3">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>POWERSHELL</span><button class='copyBtn' name=btn_c1bfd1476f5c4865961cde1296fc0967>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>POWERSHELL</span><button class='copyBtn' name=btn_39305f28ee6e4d05a220cbcb3443e53d>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_c1bfd1476f5c4865961cde1296fc0967=document.querySelector('button[name=btn_c1bfd1476f5c4865961cde1296fc0967]');
-copyBtnbtn_c1bfd1476f5c4865961cde1296fc0967.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Check if application is already installed\n$installed = Get-ADTApplication -Name 'Firefox'\nif ($installed) { Close-ADTSession -ExitCode 0 }   # already installed, exit cleanly\n\n# Get free disk space\n$freeDisk = Get-ADTFreeDiskSpace -Drive 'C:'\n`);copyBtnbtn_c1bfd1476f5c4865961cde1296fc0967.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_c1bfd1476f5c4865961cde1296fc0967.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_39305f28ee6e4d05a220cbcb3443e53d=document.querySelector('button[name=btn_39305f28ee6e4d05a220cbcb3443e53d]');
+copyBtnbtn_39305f28ee6e4d05a220cbcb3443e53d.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Check if application is already installed\n$installed = Get-ADTApplication -Name 'Firefox'\nif ($installed) { Close-ADTSession -ExitCode 0 }   # already installed, exit cleanly\n\n# Get free disk space\n$freeDisk = Get-ADTFreeDiskSpace -Drive 'C:'\n`);copyBtnbtn_39305f28ee6e4d05a220cbcb3443e53d.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_39305f28ee6e4d05a220cbcb3443e53d.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -1203,11 +1203,11 @@ let res = copyTextToClipboard(`# Check if application is already installed\n$ins
 </table>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>POWERSHELL</span><button class='copyBtn' name=btn_464ec0fc4d16439faa8e9fd473284857>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>POWERSHELL</span><button class='copyBtn' name=btn_23f87fd74591499f9d2227675dd6e687>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_464ec0fc4d16439faa8e9fd473284857=document.querySelector('button[name=btn_464ec0fc4d16439faa8e9fd473284857]');
-copyBtnbtn_464ec0fc4d16439faa8e9fd473284857.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Override mode at runtime\nDeploy-Application.exe -DeploymentType Install -DeployMode Silent\n`);copyBtnbtn_464ec0fc4d16439faa8e9fd473284857.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_464ec0fc4d16439faa8e9fd473284857.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_23f87fd74591499f9d2227675dd6e687=document.querySelector('button[name=btn_23f87fd74591499f9d2227675dd6e687]');
+copyBtnbtn_23f87fd74591499f9d2227675dd6e687.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Override mode at runtime\nDeploy-Application.exe -DeploymentType Install -DeployMode Silent\n`);copyBtnbtn_23f87fd74591499f9d2227675dd6e687.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_23f87fd74591499f9d2227675dd6e687.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -1225,11 +1225,11 @@ No longer requires ServiceUI to display UI from SYSTEM context — v4 uses a cli
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_3df07a08715947ba9e6fe165ee5a25ce>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_15c328ee72e44b20bcf5899c65364852>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_3df07a08715947ba9e6fe165ee5a25ce=document.querySelector('button[name=btn_3df07a08715947ba9e6fe165ee5a25ce]');
-copyBtnbtn_3df07a08715947ba9e6fe165ee5a25ce.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`Intune Win32 app settings:\nInstall command:   Deploy-Application.exe -DeploymentType Install\nUninstall command: Deploy-Application.exe -DeploymentType Uninstall\nDetection rule:    Registry key or file set during Post-installation\n`);copyBtnbtn_3df07a08715947ba9e6fe165ee5a25ce.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_3df07a08715947ba9e6fe165ee5a25ce.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_15c328ee72e44b20bcf5899c65364852=document.querySelector('button[name=btn_15c328ee72e44b20bcf5899c65364852]');
+copyBtnbtn_15c328ee72e44b20bcf5899c65364852.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`Intune Win32 app settings:\nInstall command:   Deploy-Application.exe -DeploymentType Install\nUninstall command: Deploy-Application.exe -DeploymentType Uninstall\nDetection rule:    Registry key or file set during Post-installation\n`);copyBtnbtn_15c328ee72e44b20bcf5899c65364852.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_15c328ee72e44b20bcf5899c65364852.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -1253,11 +1253,11 @@ PSADT provides extensive logging of both toolkit functions and MSI installation/
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_49d3c303d57147978052c0d7445db0f5>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>TEXT</span><button class='copyBtn' name=btn_bbd6e674512f46348be98f93e8c32075>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_49d3c303d57147978052c0d7445db0f5=document.querySelector('button[name=btn_49d3c303d57147978052c0d7445db0f5]');
-copyBtnbtn_49d3c303d57147978052c0d7445db0f5.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`Default log location: C:\\Windows\\Logs\\Software\\\nLog filename:         AppName_DeploymentType_DateTime.log\n\nLogs capture:\n— Every function called\n— MSI verbose output\n— Exit codes\n— User interaction choices (deferred, accepted, etc.)\n`);copyBtnbtn_49d3c303d57147978052c0d7445db0f5.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_49d3c303d57147978052c0d7445db0f5.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_bbd6e674512f46348be98f93e8c32075=document.querySelector('button[name=btn_bbd6e674512f46348be98f93e8c32075]');
+copyBtnbtn_bbd6e674512f46348be98f93e8c32075.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`Default log location: C:\\Windows\\Logs\\Software\\\nLog filename:         AppName_DeploymentType_DateTime.log\n\nLogs capture:\n— Every function called\n— MSI verbose output\n— Exit codes\n— User interaction choices (deferred, accepted, etc.)\n`);copyBtnbtn_bbd6e674512f46348be98f93e8c32075.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_bbd6e674512f46348be98f93e8c32075.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
