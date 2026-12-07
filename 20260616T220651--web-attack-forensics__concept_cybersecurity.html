@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-12-02 Wed 21:48 -->
+<!-- 2026-12-07 Mon 09:55 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Web Attack Forensics Web Attack Forensics</title>
@@ -930,7 +930,7 @@ server process, file system changes, user logins</li>
 <div id="outline-container-org0814939" class="outline-3">
 <h3 id="org0814939">Apache / Nginx — Combined Log Format</h3>
 <div class="outline-text-3" id="text-org0814939">
-<pre class="example" id="org69eeeac">
+<pre class="example" id="org2ade193">
 &lt;IP&gt; - &lt;user&gt; [&lt;timestamp&gt;] "&lt;method&gt; &lt;uri&gt; &lt;protocol&gt;" &lt;status&gt; &lt;bytes&gt; "&lt;referer&gt;" "&lt;user-agent&gt;"
 
 192.168.1.5 - - [15/Dec/2025:10:30:45 +0000] "GET /index.php HTTP/1.1" 200 1234 "-" "Mozilla/5.0"
@@ -940,7 +940,7 @@ server process, file system changes, user logins</li>
 <div id="outline-container-org4930725" class="outline-3">
 <h3 id="org4930725">IIS — W3C Extended Log Format</h3>
 <div class="outline-text-3" id="text-org4930725">
-<pre class="example" id="org5eaa139">
+<pre class="example" id="org489ffd4">
 # Fields: date time s-ip cs-method cs-uri-stem cs-uri-query s-port cs-username c-ip cs-version sc-status sc-bytes
 2025-12-15 10:30:45 10.0.0.1 GET /index.aspx - 443 - 192.168.1.5 HTTP/1.1 200 1234
 </pre>
@@ -958,7 +958,7 @@ IIS log location: <code>C:\inetpub\logs\LogFiles\W3SVC1\</code>
 <div id="outline-container-orgd3aa5ac" class="outline-3">
 <h3 id="orgd3aa5ac">SQL Injection</h3>
 <div class="outline-text-3" id="text-orgd3aa5ac">
-<pre class="example" id="org22c4cc1">
+<pre class="example" id="org8ca900c">
 # URL-encoded payloads in GET parameters
 GET /search?q=%27+OR+1%3D1--  HTTP/1.1        ← ' OR 1=1--
 GET /page?id=1+UNION+SELECT+NULL,NULL--  HTTP/1.1
@@ -978,7 +978,7 @@ The key pattern: a POST to an upload endpoint followed within
 seconds by a GET to the newly created file with a command parameter.
 </p>
 
-<pre class="example" id="org406605a">
+<pre class="example" id="orge46b335">
 # Upload
 192.168.1.5 - - [15/Dec/2025:10:30:45 +0000] "POST /upload.php HTTP/1.1" 200 15
 # Execution — 5 seconds later
@@ -998,7 +998,7 @@ account (<code>IUSR</code>, <code>IIS APPPOOL\DefaultAppPool</code>, <code>www-d
 <div id="outline-container-orgff1eb04" class="outline-3">
 <h3 id="orgff1eb04">Directory Traversal and LFI</h3>
 <div class="outline-text-3" id="text-orgff1eb04">
-<pre class="example" id="orga86e36e">
+<pre class="example" id="orgfce0716">
 GET /page?file=../../../../windows/system32/drivers/etc/hosts HTTP/1.1
 GET /page?file=..%2F..%2F..%2Fetc%2Fpasswd HTTP/1.1
 GET /page?template=%2e%2e%2f%2e%2e%2fwindows%2fwin.ini HTTP/1.1
@@ -1008,7 +1008,7 @@ GET /page?template=%2e%2e%2f%2e%2e%2fwindows%2fwin.ini HTTP/1.1
 <div id="outline-container-org111617b" class="outline-3">
 <h3 id="org111617b">IDOR / BOLA — Sequential Enumeration</h3>
 <div class="outline-text-3" id="text-org111617b">
-<pre class="example" id="org49e731d">
+<pre class="example" id="org39e77ac">
 # Authenticated user cycling through IDs they should not access
 GET /api/users/1001 HTTP/1.1  200
 GET /api/users/1002 HTTP/1.1  200
@@ -1023,7 +1023,7 @@ GET /api/users/1004 HTTP/1.1  200
 <div id="outline-container-org5e31dde" class="outline-3">
 <h3 id="org5e31dde">Scanning and Reconnaissance</h3>
 <div class="outline-text-3" id="text-org5e31dde">
-<pre class="example" id="orgfe8c76a">
+<pre class="example" id="org2f92551">
 # High volume of 404s from same IP in short time window
 # Directory brute-forcing pattern
 192.168.1.5 - - [15/Dec/2025:10:00:01] "GET /admin HTTP/1.1" 404
@@ -1041,7 +1041,7 @@ GET /api/users/1004 HTTP/1.1  200
 <div id="outline-container-orgf3f29ba" class="outline-3">
 <h3 id="orgf3f29ba">Brute Force / Credential Stuffing</h3>
 <div class="outline-text-3" id="text-orgf3f29ba">
-<pre class="example" id="orgc24040b">
+<pre class="example" id="orgd7c2559">
 # Many POST requests to login endpoint, same IP, 401 responses
 192.168.1.5 - - [15/Dec/2025:10:00:01] "POST /login HTTP/1.1" 401
 192.168.1.5 - - [15/Dec/2025:10:00:02] "POST /login HTTP/1.1" 401
@@ -1067,7 +1067,7 @@ evidence of what happened next.
 <div id="outline-container-org4d3c9e8" class="outline-3">
 <h3 id="org4d3c9e8">IIS / Windows Server</h3>
 <div class="outline-text-3" id="text-org4d3c9e8">
-<pre class="example" id="org2e6cdad">
+<pre class="example" id="orgae04753">
 # IIS worker process (w3wp.exe) spawning cmd.exe or PowerShell
 # Check Windows Security log and Sysmon if deployed
 
@@ -1089,11 +1089,11 @@ time of the incident:
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_3746afc557d94930b63d99d867a16151>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_41ee99cfa439401f807eb606586c88fd>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_3746afc557d94930b63d99d867a16151=document.querySelector('button[name=btn_3746afc557d94930b63d99d867a16151]');
-copyBtnbtn_3746afc557d94930b63d99d867a16151.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Windows — files created in last N days in web root\nforfiles /p C:\\inetpub\\wwwroot /s /d -1 /c \"cmd /c echo @path @fdate @ftime\"\n\n# Hash all files in web root and compare to baseline\nGet-ChildItem -Recurse C:\\inetpub\\wwwroot | Get-FileHash | Export-Csv hashes.csv\n# Compare against known-good baseline hashes\n`);copyBtnbtn_3746afc557d94930b63d99d867a16151.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_3746afc557d94930b63d99d867a16151.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_41ee99cfa439401f807eb606586c88fd=document.querySelector('button[name=btn_41ee99cfa439401f807eb606586c88fd]');
+copyBtnbtn_41ee99cfa439401f807eb606586c88fd.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Windows — files created in last N days in web root\nforfiles /p C:\\inetpub\\wwwroot /s /d -1 /c \"cmd /c echo @path @fdate @ftime\"\n\n# Hash all files in web root and compare to baseline\nGet-ChildItem -Recurse C:\\inetpub\\wwwroot | Get-FileHash | Export-Csv hashes.csv\n# Compare against known-good baseline hashes\n`);copyBtnbtn_41ee99cfa439401f807eb606586c88fd.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_41ee99cfa439401f807eb606586c88fd.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -1112,11 +1112,11 @@ let res = copyTextToClipboard(`# Windows — files created in last N days in web
 <h2 id="orgcff7079">5. Log Analysis Workflow</h2>
 <div class="outline-text-2" id="text-orgcff7079">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_a7e70ae009584cc49bfe4c09248fa6dd>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_82cc7cc0c14944cdad82323361ccd5c0>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_a7e70ae009584cc49bfe4c09248fa6dd=document.querySelector('button[name=btn_a7e70ae009584cc49bfe4c09248fa6dd]');
-copyBtnbtn_a7e70ae009584cc49bfe4c09248fa6dd.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Extract all requests from a specific IP\ngrep \"192.168.1.5\" access.log\n\n# Find all POST requests (uploads, form submissions)\ngrep \"POST\" access.log | grep \" 200 \"\n\n# Find requests to newly discovered webshell\ngrep \"shell.php\\|shell.aspx\" access.log\n\n# Find scanning — IPs with high 404 count\nawk '{print $1, $9}' access.log | grep 404 | sort | uniq -c | sort -rn | head -20\n\n# Find all unique IPs that POSTed successfully\nawk '$6 == \"\\\"POST\" && $9 == \"200\"' access.log | awk '{print $1}' | sort -u\n\n# Extract requests in time window\nawk -F'[' '$2 >= \"15/Dec/2025:10:00:00\" && $2 <= \"15/Dec/2025:11:00:00\"' access.log\n\n# IIS log — find all non-200 responses\nSelect-String -Path \"*.log\" -Pattern \" [45][0-9][0-9] \"\n\n# PowerShell — parse IIS logs for POST requests\nGet-Content u_ex251215.log | Where-Object { $_ -match \"POST\" -and $_ -match \" 200 \" }\n`);copyBtnbtn_a7e70ae009584cc49bfe4c09248fa6dd.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_a7e70ae009584cc49bfe4c09248fa6dd.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_82cc7cc0c14944cdad82323361ccd5c0=document.querySelector('button[name=btn_82cc7cc0c14944cdad82323361ccd5c0]');
+copyBtnbtn_82cc7cc0c14944cdad82323361ccd5c0.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Extract all requests from a specific IP\ngrep \"192.168.1.5\" access.log\n\n# Find all POST requests (uploads, form submissions)\ngrep \"POST\" access.log | grep \" 200 \"\n\n# Find requests to newly discovered webshell\ngrep \"shell.php\\|shell.aspx\" access.log\n\n# Find scanning — IPs with high 404 count\nawk '{print $1, $9}' access.log | grep 404 | sort | uniq -c | sort -rn | head -20\n\n# Find all unique IPs that POSTed successfully\nawk '$6 == \"\\\"POST\" && $9 == \"200\"' access.log | awk '{print $1}' | sort -u\n\n# Extract requests in time window\nawk -F'[' '$2 >= \"15/Dec/2025:10:00:00\" && $2 <= \"15/Dec/2025:11:00:00\"' access.log\n\n# IIS log — find all non-200 responses\nSelect-String -Path \"*.log\" -Pattern \" [45][0-9][0-9] \"\n\n# PowerShell — parse IIS logs for POST requests\nGet-Content u_ex251215.log | Where-Object { $_ -match \"POST\" -and $_ -match \" 200 \" }\n`);copyBtnbtn_82cc7cc0c14944cdad82323361ccd5c0.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_82cc7cc0c14944cdad82323361ccd5c0.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">

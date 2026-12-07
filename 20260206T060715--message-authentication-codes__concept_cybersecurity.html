@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-12-02 Wed 21:43 -->
+<!-- 2026-12-07 Mon 09:52 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Message Authentication Codes</title>
@@ -974,11 +974,11 @@ frequent choice for signing session tokens/cookies directly.
 <h2 id="orgdab051d">Computing an HMAC</h2>
 <div class="outline-text-2" id="text-orgdab051d">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_3934bc98f1d24608a90a31d8f5397954>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_5394a817a9594f429233d5da99cb1260>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_3934bc98f1d24608a90a31d8f5397954=document.querySelector('button[name=btn_3934bc98f1d24608a90a31d8f5397954]');
-copyBtnbtn_3934bc98f1d24608a90a31d8f5397954.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# HMAC-SHA256 of a message with a known key, via openssl\necho -n \"user=admin&role=user\" | openssl dgst -sha256 -hmac \"supersecretkey\"\n`);copyBtnbtn_3934bc98f1d24608a90a31d8f5397954.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_3934bc98f1d24608a90a31d8f5397954.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_5394a817a9594f429233d5da99cb1260=document.querySelector('button[name=btn_5394a817a9594f429233d5da99cb1260]');
+copyBtnbtn_5394a817a9594f429233d5da99cb1260.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# HMAC-SHA256 of a message with a known key, via openssl\necho -n \"user=admin&role=user\" | openssl dgst -sha256 -hmac \"supersecretkey\"\n`);copyBtnbtn_5394a817a9594f429233d5da99cb1260.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_5394a817a9594f429233d5da99cb1260.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -988,11 +988,11 @@ let res = copyTextToClipboard(`# HMAC-SHA256 of a message with a known key, via 
 </div></div>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_50d48fdce9a84e66bb05d4226c714c4a>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_f116353a034f4153a9dd811f8f640036>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_50d48fdce9a84e66bb05d4226c714c4a=document.querySelector('button[name=btn_50d48fdce9a84e66bb05d4226c714c4a]');
-copyBtnbtn_50d48fdce9a84e66bb05d4226c714c4a.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`import hmac\nimport hashlib\n\nmessage = b\"user=admin&role=user\"\nkey = b\"supersecretkey\"\n\ntag = hmac.new(key, message, hashlib.sha256).hexdigest()\nprint(tag)\n`);copyBtnbtn_50d48fdce9a84e66bb05d4226c714c4a.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_50d48fdce9a84e66bb05d4226c714c4a.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_f116353a034f4153a9dd811f8f640036=document.querySelector('button[name=btn_f116353a034f4153a9dd811f8f640036]');
+copyBtnbtn_f116353a034f4153a9dd811f8f640036.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`import hmac\nimport hashlib\n\nmessage = b\"user=admin&role=user\"\nkey = b\"supersecretkey\"\n\ntag = hmac.new(key, message, hashlib.sha256).hexdigest()\nprint(tag)\n`);copyBtnbtn_f116353a034f4153a9dd811f8f640036.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_f116353a034f4153a9dd811f8f640036.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -1029,11 +1029,11 @@ session cookies with valid signatures.
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_98517b5ca2154c1391500e10dcd4c79d>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_c1291e7725d14d8cac1939a0cee434dd>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_98517b5ca2154c1391500e10dcd4c79d=document.querySelector('button[name=btn_98517b5ca2154c1391500e10dcd4c79d]');
-copyBtnbtn_98517b5ca2154c1391500e10dcd4c79d.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`import hmac, hashlib\n\n# Once the key is known (leaked, hardcoded, or cracked):\nforged_message = b\"user=admin&role=admin\"\nkey = b\"leaked_secret_key\"\nforged_tag = hmac.new(key, forged_message, hashlib.sha256).hexdigest()\n\n# Send forged_message + forged_tag as the cookie/token — the server\n# will recompute the same tag and accept it as valid\n`);copyBtnbtn_98517b5ca2154c1391500e10dcd4c79d.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_98517b5ca2154c1391500e10dcd4c79d.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_c1291e7725d14d8cac1939a0cee434dd=document.querySelector('button[name=btn_c1291e7725d14d8cac1939a0cee434dd]');
+copyBtnbtn_c1291e7725d14d8cac1939a0cee434dd.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`import hmac, hashlib\n\n# Once the key is known (leaked, hardcoded, or cracked):\nforged_message = b\"user=admin&role=admin\"\nkey = b\"leaked_secret_key\"\nforged_tag = hmac.new(key, forged_message, hashlib.sha256).hexdigest()\n\n# Send forged_message + forged_tag as the cookie/token — the server\n# will recompute the same tag and accept it as valid\n`);copyBtnbtn_c1291e7725d14d8cac1939a0cee434dd.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_c1291e7725d14d8cac1939a0cee434dd.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -1061,11 +1061,11 @@ cracking:
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_c5845255837746979db5f6499d526ab9>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_c3822dd5bcac41f5808781112e1d1356>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_c5845255837746979db5f6499d526ab9=document.querySelector('button[name=btn_c5845255837746979db5f6499d526ab9]');
-copyBtnbtn_c5845255837746979db5f6499d526ab9.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Mode 16500 covers JWT (HS256) specifically\nhashcat -m 16500 -a 0 token.txt /usr/share/wordlists/rockyou.txt\n`);copyBtnbtn_c5845255837746979db5f6499d526ab9.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_c5845255837746979db5f6499d526ab9.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_c3822dd5bcac41f5808781112e1d1356=document.querySelector('button[name=btn_c3822dd5bcac41f5808781112e1d1356]');
+copyBtnbtn_c3822dd5bcac41f5808781112e1d1356.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Mode 16500 covers JWT (HS256) specifically\nhashcat -m 16500 -a 0 token.txt /usr/share/wordlists/rockyou.txt\n`);copyBtnbtn_c3822dd5bcac41f5808781112e1d1356.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_c3822dd5bcac41f5808781112e1d1356.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">

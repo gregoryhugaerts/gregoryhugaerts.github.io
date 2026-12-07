@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-12-02 Wed 21:42 -->
+<!-- 2026-12-07 Mon 09:51 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Fearless concurrency in rust</title>
@@ -967,11 +967,11 @@ To pass data to a new thread, you must transfer ownership. The <code>move</code>
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_fd96d2382a5948b3a1b9332f3c7efcf9>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_72a6704e24cf4768b62a3ed1c2a6779d>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_fd96d2382a5948b3a1b9332f3c7efcf9=document.querySelector('button[name=btn_fd96d2382a5948b3a1b9332f3c7efcf9]');
-copyBtnbtn_fd96d2382a5948b3a1b9332f3c7efcf9.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`use std::thread;\n\nfn main() {\n    let data = vec![1, 2, 3];\n\n    // 'thread::spawn' starts a new thread.\n    // The 'move' keyword transfers ownership of 'data' to the new thread.\n    let handle = thread::spawn(move || {\n        println!(\"Here's the data from the new thread: {:?}\", data);\n    });\n\n    // This line would cause a compile-time error because 'data' has been moved\n    // and the main thread no longer owns it.\n    // println!(\"Can't access data from main thread: {:?}\", data);\n\n    // Wait for the spawned thread to finish.\n    handle.join().unwrap();\n}\n`);copyBtnbtn_fd96d2382a5948b3a1b9332f3c7efcf9.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_fd96d2382a5948b3a1b9332f3c7efcf9.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_72a6704e24cf4768b62a3ed1c2a6779d=document.querySelector('button[name=btn_72a6704e24cf4768b62a3ed1c2a6779d]');
+copyBtnbtn_72a6704e24cf4768b62a3ed1c2a6779d.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`use std::thread;\n\nfn main() {\n    let data = vec![1, 2, 3];\n\n    // 'thread::spawn' starts a new thread.\n    // The 'move' keyword transfers ownership of 'data' to the new thread.\n    let handle = thread::spawn(move || {\n        println!(\"Here's the data from the new thread: {:?}\", data);\n    });\n\n    // This line would cause a compile-time error because 'data' has been moved\n    // and the main thread no longer owns it.\n    // println!(\"Can't access data from main thread: {:?}\", data);\n\n    // Wait for the spawned thread to finish.\n    handle.join().unwrap();\n}\n`);copyBtnbtn_72a6704e24cf4768b62a3ed1c2a6779d.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_72a6704e24cf4768b62a3ed1c2a6779d.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -1009,11 +1009,11 @@ If you need multiple threads to <i>read</i> the same data without transferring o
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_f799aa07ca7c446aae6f5f8e26e47fb5>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_c3c01b7289a641ca8abd57f831c23c03>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_f799aa07ca7c446aae6f5f8e26e47fb5=document.querySelector('button[name=btn_f799aa07ca7c446aae6f5f8e26e47fb5]');
-copyBtnbtn_f799aa07ca7c446aae6f5f8e26e47fb5.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`use std::sync::Arc;\nuse std::thread;\n\nfn main() {\n    // Wrap the data in an Arc to enable shared ownership.\n    let shared_data = Arc::new(vec![10, 20, 30]);\n    let mut handles = vec![];\n\n    for i in 0..3 {\n        // Create a new reference-counted pointer for the new thread.\n        // This is cheap as it only bumps a counter, not a deep copy.\n        let data_clone = Arc::clone(&shared_data);\n        \n        let handle = thread::spawn(move || {\n            println!(\"Thread {} sees data: {:?}\", i, data_clone);\n        });\n        handles.push(handle);\n    }\n\n    for handle in handles {\n        handle.join().unwrap();\n    }\n}\n`);copyBtnbtn_f799aa07ca7c446aae6f5f8e26e47fb5.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_f799aa07ca7c446aae6f5f8e26e47fb5.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_c3c01b7289a641ca8abd57f831c23c03=document.querySelector('button[name=btn_c3c01b7289a641ca8abd57f831c23c03]');
+copyBtnbtn_c3c01b7289a641ca8abd57f831c23c03.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`use std::sync::Arc;\nuse std::thread;\n\nfn main() {\n    // Wrap the data in an Arc to enable shared ownership.\n    let shared_data = Arc::new(vec![10, 20, 30]);\n    let mut handles = vec![];\n\n    for i in 0..3 {\n        // Create a new reference-counted pointer for the new thread.\n        // This is cheap as it only bumps a counter, not a deep copy.\n        let data_clone = Arc::clone(&shared_data);\n        \n        let handle = thread::spawn(move || {\n            println!(\"Thread {} sees data: {:?}\", i, data_clone);\n        });\n        handles.push(handle);\n    }\n\n    for handle in handles {\n        handle.join().unwrap();\n    }\n}\n`);copyBtnbtn_c3c01b7289a641ca8abd57f831c23c03.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_c3c01b7289a641ca8abd57f831c23c03.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -1056,11 +1056,11 @@ To allow multiple threads to <i>modify</i> shared data, you must combine <code>A
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_4a1945e31cfc4c259dd577341aea746a>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_1cb0ed78cb0d4402be71d7d4a180b3bf>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_4a1945e31cfc4c259dd577341aea746a=document.querySelector('button[name=btn_4a1945e31cfc4c259dd577341aea746a]');
-copyBtnbtn_4a1945e31cfc4c259dd577341aea746a.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`use std::sync::{Arc, Mutex};\nuse std::thread;\n\nfn main() {\n    // Wrap a counter in a Mutex, then wrap the Mutex in an Arc.\n    let counter = Arc::new(Mutex::new(0));\n    let mut handles = vec![];\n\n    for _ in 0..10 {\n        let counter_clone = Arc::clone(&counter);\n        let handle = thread::spawn(move || {\n            // 'lock()' acquires the mutex, blocking until it's available.\n            // It returns a 'MutexGuard', a smart pointer.\n            let mut num = counter_clone.lock().unwrap();\n            \n            // The MutexGuard dereferences to the inner data.\n            *num += 1;\n\n            // The lock is automatically released when 'num' (the MutexGuard)\n            // goes out of scope at the end of this closure.\n        });\n        handles.push(handle);\n    }\n\n    for handle in handles {\n        handle.join().unwrap();\n    }\n\n    // Lock the mutex in the main thread to print the final result.\n    println!(\"Result: {}\", *counter.lock().unwrap()); // Prints \"Result: 10\"\n}\n`);copyBtnbtn_4a1945e31cfc4c259dd577341aea746a.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_4a1945e31cfc4c259dd577341aea746a.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_1cb0ed78cb0d4402be71d7d4a180b3bf=document.querySelector('button[name=btn_1cb0ed78cb0d4402be71d7d4a180b3bf]');
+copyBtnbtn_1cb0ed78cb0d4402be71d7d4a180b3bf.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`use std::sync::{Arc, Mutex};\nuse std::thread;\n\nfn main() {\n    // Wrap a counter in a Mutex, then wrap the Mutex in an Arc.\n    let counter = Arc::new(Mutex::new(0));\n    let mut handles = vec![];\n\n    for _ in 0..10 {\n        let counter_clone = Arc::clone(&counter);\n        let handle = thread::spawn(move || {\n            // 'lock()' acquires the mutex, blocking until it's available.\n            // It returns a 'MutexGuard', a smart pointer.\n            let mut num = counter_clone.lock().unwrap();\n            \n            // The MutexGuard dereferences to the inner data.\n            *num += 1;\n\n            // The lock is automatically released when 'num' (the MutexGuard)\n            // goes out of scope at the end of this closure.\n        });\n        handles.push(handle);\n    }\n\n    for handle in handles {\n        handle.join().unwrap();\n    }\n\n    // Lock the mutex in the main thread to print the final result.\n    println!(\"Result: {}\", *counter.lock().unwrap()); // Prints \"Result: 10\"\n}\n`);copyBtnbtn_1cb0ed78cb0d4402be71d7d4a180b3bf.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_1cb0ed78cb0d4402be71d7d4a180b3bf.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
