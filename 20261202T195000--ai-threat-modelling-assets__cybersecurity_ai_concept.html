@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-12-07 Mon 09:57 -->
+<!-- 2026-12-08 Tue 21:27 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>AI Threat Modelling Assets</title>
@@ -868,18 +868,18 @@ pre {
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org3ae3679">AI-specific assets</a></li>
-<li><a href="#org4d896fb">Non-determinism and the black box</a></li>
-<li><a href="#orgdf472ce">Tips</a></li>
+<li><a href="#org18cda6e">AI-specific assets</a></li>
+<li><a href="#org1d35711">Non-determinism and the black box</a></li>
+<li><a href="#org75ef273">Tips</a></li>
 </ul>
 </div>
 </div>
 <p>
-Threat modelling an AI deployment needs a wider asset inventory than a traditional deterministic application. Models rely on learned parameters, dynamic data pipelines, and non-deterministic inference, so compromises often stay latent until retraining or a runtime trigger. This note lists the assets to inventory; the data pipeline that feeds them is in <a href="20261202T195001--ai-data-supply-chain__cybersecurity_ai_concept.html">AI Data Supply Chain</a>. Category and technique frameworks: <a href="20261202T195109--stride-ai-and-mitre-atlas-threat-modelling__ai_concept_cybersecurity_model.html">STRIDE-AI</a>, <a href="20261202T195110--mitre-atlas__cybersecurity_ai_concept.html">MITRE ATLAS</a>, <a href="20261202T195227--owasp-llm-top-10-component-mapping-and-layered-threat-assessment__ai_concept_cybersecurity_model.html">OWASP LLM Top 10 Component Mapping</a>. See also <a href="20260214T083828--artificial-intelligence__ai_moc.html">Artificial Intelligence MOC</a>.
+Threat modelling an AI deployment needs a wider asset inventory than a traditional deterministic application. Models rely on learned parameters, dynamic data pipelines, and non-deterministic inference, so compromises often stay latent until retraining or a runtime trigger. This note lists the assets to inventory; the data pipeline that feeds them is in <a href="20261202T195001--ai-data-supply-chain__cybersecurity_ai_concept.html">AI Data Supply Chain</a>. Category and technique frameworks: <a href="20261202T195109--stride-ai__cybersecurity_ai_concept.html">STRIDE-AI</a>, <a href="20260806T093000--mitre-atlas__cybersecurity_ai_concept_model.html">MITRE ATLAS</a>, <a href="20261202T195227--owasp-llm-top-10-component-mapping__cybersecurity_ai_concept.html">OWASP LLM Top 10 Component Mapping</a>. See also <a href="20260214T083828--artificial-intelligence__ai_moc.html">Artificial Intelligence MOC</a>.
 </p>
-<div id="outline-container-org3ae3679" class="outline-2">
-<h2 id="org3ae3679">AI-specific assets</h2>
-<div class="outline-text-2" id="text-org3ae3679">
+<div id="outline-container-org18cda6e" class="outline-2">
+<h2 id="org18cda6e">AI-specific assets</h2>
+<div class="outline-text-2" id="text-org18cda6e">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
 
@@ -941,17 +941,17 @@ Related notes: system prompts in <a href="20261207T090523--llm-context-window__c
 </p>
 </div>
 </div>
-<div id="outline-container-org4d896fb" class="outline-2">
-<h2 id="org4d896fb">Non-determinism and the black box</h2>
-<div class="outline-text-2" id="text-org4d896fb">
+<div id="outline-container-org1d35711" class="outline-2">
+<h2 id="org1d35711">Non-determinism and the black box</h2>
+<div class="outline-text-2" id="text-org1d35711">
 <p>
 Probabilistic outputs mean identical inputs can give different responses, which complicates deterministic testing, auditability, and incident reproduction. Opaque neural network internals also limit step-by-step code tracing. Defenders therefore evaluate input-output behaviour, telemetry, and failure modes across trust boundaries, and log enough context (model version, inputs, retrieved content, parameters) to reconstruct an event.
 </p>
 </div>
 </div>
-<div id="outline-container-orgdf472ce" class="outline-2">
-<h2 id="orgdf472ce">Tips</h2>
-<div class="outline-text-2" id="text-orgdf472ce">
+<div id="outline-container-org75ef273" class="outline-2">
+<h2 id="org75ef273">Tips</h2>
+<div class="outline-text-2" id="text-org75ef273">
 <ul class="org-ul">
 <li>Inventory model weights, feature stores, embedding indices, and system prompts separately from standard databases and application code.</li>
 <li>Treat a latent compromise as the default assumption: ask what would trigger it, and at which stage it could have entered.</li>

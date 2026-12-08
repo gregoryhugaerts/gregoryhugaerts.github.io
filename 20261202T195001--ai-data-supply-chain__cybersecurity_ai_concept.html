@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-12-07 Mon 09:57 -->
+<!-- 2026-12-08 Tue 21:27 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>AI Data Supply Chain</title>
@@ -868,18 +868,18 @@ pre {
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgac8ad40">Pipeline stages</a></li>
-<li><a href="#orgbd2575b">Example: gradual drift</a></li>
-<li><a href="#orgf14c937">Tips</a></li>
+<li><a href="#org014594a">Pipeline stages</a></li>
+<li><a href="#org14150fb">Example: gradual drift</a></li>
+<li><a href="#org8790ff1">Tips</a></li>
 </ul>
 </div>
 </div>
 <p>
-Software dependencies can often be reverted quickly once a problem is spotted. Data supply chain compromises are different: they can incubate across several pipeline stages before surfacing in production. This note walks the stages and where each can be attacked. Asset inventory: <a href="20261202T195000--ai-threat-modelling-assets-and-supply-chain__ai_concept_cybersecurity.html">AI Threat Modelling Assets</a>. Corpus-side attacks: [[Denote query for ‘20261130T214600’]]. See also <a href="20260214T083828--artificial-intelligence__ai_moc.html">Artificial Intelligence MOC</a>.
+Software dependencies can often be reverted quickly once a problem is spotted. Data supply chain compromises are different: they can incubate across several pipeline stages before surfacing in production. This note walks the stages and where each can be attacked. Asset inventory: <a href="20261202T195000--ai-threat-modelling-assets__cybersecurity_ai_concept.html">AI Threat Modelling Assets</a>. Corpus-side attacks: [[Denote query for ‘20261130T214600’]]. See also <a href="20260214T083828--artificial-intelligence__ai_moc.html">Artificial Intelligence MOC</a>.
 </p>
-<div id="outline-container-orgac8ad40" class="outline-2">
-<h2 id="orgac8ad40">Pipeline stages</h2>
-<div class="outline-text-2" id="text-orgac8ad40">
+<div id="outline-container-org014594a" class="outline-2">
+<h2 id="org014594a">Pipeline stages</h2>
+<div class="outline-text-2" id="text-org014594a">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
 
@@ -931,21 +931,21 @@ Software dependencies can often be reverted quickly once a problem is spotted. D
 </table>
 
 <p>
-Framework references: OWASP LLM03 (Supply Chain) and LLM04 (Data and Model Poisoning) in <a href="20261202T195227--owasp-llm-top-10-component-mapping-and-layered-threat-assessment__ai_concept_cybersecurity_model.html">OWASP LLM Top 10 Component Mapping</a>; <code>AML.T0010</code> (ML Supply Chain Compromise) and <code>AML.T0020</code> (Poison Training Data) in <a href="20261202T195110--mitre-atlas__cybersecurity_ai_concept.html">MITRE ATLAS</a>; tampering in <a href="20261202T195109--stride-ai-and-mitre-atlas-threat-modelling__ai_concept_cybersecurity_model.html">STRIDE-AI</a>.
+Framework references: OWASP LLM03 (Supply Chain) and LLM04 (Data and Model Poisoning) in <a href="20261202T195227--owasp-llm-top-10-component-mapping__cybersecurity_ai_concept.html">OWASP LLM Top 10 Component Mapping</a>; <code>AML.T0010</code> (ML Supply Chain Compromise) and <code>AML.T0020</code> (Poison Training Data) in <a href="20260806T093000--mitre-atlas__cybersecurity_ai_concept_model.html">MITRE ATLAS</a>; tampering in <a href="20261202T195109--stride-ai__cybersecurity_ai_concept.html">STRIDE-AI</a>.
 </p>
 </div>
 </div>
-<div id="outline-container-orgbd2575b" class="outline-2">
-<h2 id="orgbd2575b">Example: gradual drift</h2>
-<div class="outline-text-2" id="text-orgbd2575b">
+<div id="outline-container-org14150fb" class="outline-2">
+<h2 id="org14150fb">Example: gradual drift</h2>
+<div class="outline-text-2" id="text-org14150fb">
 <p>
 A fraud model is retrained monthly on transactions. An attacker influences those transactions over several cycles, gradually shifting decision boundaries so specific fraud patterns evade detection for weeks. The entry point is data collection and the damage lands at training, so no single deployment looks like an incident.
 </p>
 </div>
 </div>
-<div id="outline-container-orgf14c937" class="outline-2">
-<h2 id="orgf14c937">Tips</h2>
-<div class="outline-text-2" id="text-orgf14c937">
+<div id="outline-container-org8790ff1" class="outline-2">
+<h2 id="org8790ff1">Tips</h2>
+<div class="outline-text-2" id="text-org8790ff1">
 <ul class="org-ul">
 <li>Pair training data provenance and drift monitoring with inference-time input and output checks, so delayed poisoning effects are detected early.</li>
 <li>Review each stage as a separate trust boundary: who can write, and who verifies.</li>

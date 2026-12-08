@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-12-07 Mon 09:57 -->
+<!-- 2026-12-08 Tue 21:28 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>React and Next.js Stack</title>
@@ -968,7 +968,7 @@ can render pages on the server (SSR), at build time (SSG), or
 on the client depending on configuration.
 </p>
 
-<pre class="example" id="orgea2204a">
+<pre class="example" id="org0de0faa">
 Browser → Next.js (SSR/SSG/CSR) → API Routes or Express → Database
 </pre>
 
@@ -1047,11 +1047,11 @@ injection are possible.
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_d521d73f808b43d08d08dfd13401414e>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_d6b1ee052ae84dad8c6a477749f98482>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_d521d73f808b43d08d08dfd13401414e=document.querySelector('button[name=btn_d521d73f808b43d08d08dfd13401414e]');
-copyBtnbtn_d521d73f808b43d08d08dfd13401414e.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Test for SSRF via a parameter that influences server-side fetching\ncurl \"http://$IP/api/preview?url=http://169.254.169.254/latest/meta-data/\"\n`);copyBtnbtn_d521d73f808b43d08d08dfd13401414e.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_d521d73f808b43d08d08dfd13401414e.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_d6b1ee052ae84dad8c6a477749f98482=document.querySelector('button[name=btn_d6b1ee052ae84dad8c6a477749f98482]');
+copyBtnbtn_d6b1ee052ae84dad8c6a477749f98482.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Test for SSRF via a parameter that influences server-side fetching\ncurl \"http://$IP/api/preview?url=http://169.254.169.254/latest/meta-data/\"\n`);copyBtnbtn_d6b1ee052ae84dad8c6a477749f98482.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_d6b1ee052ae84dad8c6a477749f98482.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -1075,11 +1075,11 @@ browsing since they aren't linked in the UI. Enumerate them:
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_e58918cd9d6d4a75b09bf41e9d7b429d>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_4bcb8279de024f7fb284640e6a439b3f>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_e58918cd9d6d4a75b09bf41e9d7b429d=document.querySelector('button[name=btn_e58918cd9d6d4a75b09bf41e9d7b429d]');
-copyBtnbtn_e58918cd9d6d4a75b09bf41e9d7b429d.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`feroxbuster -u http://$IP/api \\\n  -w /usr/share/wordlists/seclists/Discovery/Web-Content/api/objects.txt \\\n  -x json\n`);copyBtnbtn_e58918cd9d6d4a75b09bf41e9d7b429d.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_e58918cd9d6d4a75b09bf41e9d7b429d.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_4bcb8279de024f7fb284640e6a439b3f=document.querySelector('button[name=btn_4bcb8279de024f7fb284640e6a439b3f]');
+copyBtnbtn_4bcb8279de024f7fb284640e6a439b3f.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`feroxbuster -u http://$IP/api \\\n  -w /usr/share/wordlists/seclists/Discovery/Web-Content/api/objects.txt \\\n  -x json\n`);copyBtnbtn_4bcb8279de024f7fb284640e6a439b3f.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_4bcb8279de024f7fb284640e6a439b3f.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -1109,11 +1109,11 @@ vice versa. Test both sets of endpoints independently:
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_e83526b1279e4f80ab8d96ae2433601c>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_caac174b4a704794b0c8d127f6c08774>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_e83526b1279e4f80ab8d96ae2433601c=document.querySelector('button[name=btn_e83526b1279e4f80ab8d96ae2433601c]');
-copyBtnbtn_e83526b1279e4f80ab8d96ae2433601c.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Next.js API route\ncurl http://$IP/api/users -H \"Authorization: Bearer $TOKEN\"\n\n# Express route\ncurl http://$IP/express/users -H \"Authorization: Bearer $TOKEN\"\n\n# Try without token on both\ncurl http://$IP/api/users\ncurl http://$IP/express/users\n`);copyBtnbtn_e83526b1279e4f80ab8d96ae2433601c.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_e83526b1279e4f80ab8d96ae2433601c.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_caac174b4a704794b0c8d127f6c08774=document.querySelector('button[name=btn_caac174b4a704794b0c8d127f6c08774]');
+copyBtnbtn_caac174b4a704794b0c8d127f6c08774.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Next.js API route\ncurl http://$IP/api/users -H \"Authorization: Bearer $TOKEN\"\n\n# Express route\ncurl http://$IP/express/users -H \"Authorization: Bearer $TOKEN\"\n\n# Try without token on both\ncurl http://$IP/api/users\ncurl http://$IP/express/users\n`);copyBtnbtn_caac174b4a704794b0c8d127f6c08774.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_caac174b4a704794b0c8d127f6c08774.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -1138,7 +1138,7 @@ React escapes output by default but <code>dangerouslySetInnerHTML</code>
 bypasses this. Search the bundled JavaScript for it:
 </p>
 
-<pre class="example" id="orgb3843fb">
+<pre class="example" id="orge32fca2">
 dangerouslySetInnerHTML={{ __html: userInput }}
 </pre>
 
@@ -1158,11 +1158,11 @@ prototype chain.
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_e9dbc483280046a5bd63f61ae25351c2>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_68c1a146c6b74c0b8e3e3b9600051fe6>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_e9dbc483280046a5bd63f61ae25351c2=document.querySelector('button[name=btn_e9dbc483280046a5bd63f61ae25351c2]');
-copyBtnbtn_e9dbc483280046a5bd63f61ae25351c2.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`curl -X POST http://$IP/api/data \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"__proto__\":{\"admin\":true}}'\n`);copyBtnbtn_e9dbc483280046a5bd63f61ae25351c2.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_e9dbc483280046a5bd63f61ae25351c2.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_68c1a146c6b74c0b8e3e3b9600051fe6=document.querySelector('button[name=btn_68c1a146c6b74c0b8e3e3b9600051fe6]');
+copyBtnbtn_68c1a146c6b74c0b8e3e3b9600051fe6.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`curl -X POST http://$IP/api/data \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"__proto__\":{\"admin\":true}}'\n`);copyBtnbtn_68c1a146c6b74c0b8e3e3b9600051fe6.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_68c1a146c6b74c0b8e3e3b9600051fe6.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -1189,11 +1189,11 @@ weak</li>
 </ul>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_a409a4247460429281728ca47b9e9aef>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_ed0328c8863c4fc08292c6175318e175>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_a409a4247460429281728ca47b9e9aef=document.querySelector('button[name=btn_a409a4247460429281728ca47b9e9aef]');
-copyBtnbtn_a409a4247460429281728ca47b9e9aef.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Check for next-auth endpoints\ncurl http://$IP/api/auth/session\ncurl http://$IP/api/auth/providers\ncurl http://$IP/api/auth/csrf\n`);copyBtnbtn_a409a4247460429281728ca47b9e9aef.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_a409a4247460429281728ca47b9e9aef.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_ed0328c8863c4fc08292c6175318e175=document.querySelector('button[name=btn_ed0328c8863c4fc08292c6175318e175]');
+copyBtnbtn_ed0328c8863c4fc08292c6175318e175.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Check for next-auth endpoints\ncurl http://$IP/api/auth/session\ncurl http://$IP/api/auth/providers\ncurl http://$IP/api/auth/csrf\n`);copyBtnbtn_ed0328c8863c4fc08292c6175318e175.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_ed0328c8863c4fc08292c6175318e175.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -1224,11 +1224,11 @@ expose secrets to the browser.
 Check the bundled JavaScript for leaked variables:
 </p>
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_dc05a2f8014441ac9ceb7d9a337f4281>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_c2f4a55d225040bd9c5c29dd9d4a71f6>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_dc05a2f8014441ac9ceb7d9a337f4281=document.querySelector('button[name=btn_dc05a2f8014441ac9ceb7d9a337f4281]');
-copyBtnbtn_dc05a2f8014441ac9ceb7d9a337f4281.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Download and search the main bundle\ncurl http://$IP/_next/static/chunks/main.js | grep -i \"secret\\|key\\|token\\|password\"\n`);copyBtnbtn_dc05a2f8014441ac9ceb7d9a337f4281.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_dc05a2f8014441ac9ceb7d9a337f4281.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_c2f4a55d225040bd9c5c29dd9d4a71f6=document.querySelector('button[name=btn_c2f4a55d225040bd9c5c29dd9d4a71f6]');
+copyBtnbtn_c2f4a55d225040bd9c5c29dd9d4a71f6.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Download and search the main bundle\ncurl http://$IP/_next/static/chunks/main.js | grep -i \"secret\\|key\\|token\\|password\"\n`);copyBtnbtn_c2f4a55d225040bd9c5c29dd9d4a71f6.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_c2f4a55d225040bd9c5c29dd9d4a71f6.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -1241,11 +1241,11 @@ let res = copyTextToClipboard(`# Download and search the main bundle\ncurl http:
 Also check for exposed <code>.env</code> files:
 </p>
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_53b717dcaee14f029583cdba042ddce9>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_b74e1f83404041de9a78e4dda78f4429>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_53b717dcaee14f029583cdba042ddce9=document.querySelector('button[name=btn_53b717dcaee14f029583cdba042ddce9]');
-copyBtnbtn_53b717dcaee14f029583cdba042ddce9.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`curl http://$IP/.env\ncurl http://$IP/.env.local\ncurl http://$IP/.env.production\n`);copyBtnbtn_53b717dcaee14f029583cdba042ddce9.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_53b717dcaee14f029583cdba042ddce9.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_b74e1f83404041de9a78e4dda78f4429=document.querySelector('button[name=btn_b74e1f83404041de9a78e4dda78f4429]');
+copyBtnbtn_b74e1f83404041de9a78e4dda78f4429.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`curl http://$IP/.env\ncurl http://$IP/.env.local\ncurl http://$IP/.env.production\n`);copyBtnbtn_b74e1f83404041de9a78e4dda78f4429.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_b74e1f83404041de9a78e4dda78f4429.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -1266,11 +1266,11 @@ comments.
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_4e10da101ff947c690b46bda2d7cf826>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_9d5d0caecbf44b729f9e3155536d2243>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_4e10da101ff947c690b46bda2d7cf826=document.querySelector('button[name=btn_4e10da101ff947c690b46bda2d7cf826]');
-copyBtnbtn_4e10da101ff947c690b46bda2d7cf826.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`# Check for source maps\ncurl http://$IP/_next/static/chunks/main.js.map\n`);copyBtnbtn_4e10da101ff947c690b46bda2d7cf826.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_4e10da101ff947c690b46bda2d7cf826.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_9d5d0caecbf44b729f9e3155536d2243=document.querySelector('button[name=btn_9d5d0caecbf44b729f9e3155536d2243]');
+copyBtnbtn_9d5d0caecbf44b729f9e3155536d2243.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`# Check for source maps\ncurl http://$IP/_next/static/chunks/main.js.map\n`);copyBtnbtn_9d5d0caecbf44b729f9e3155536d2243.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_9d5d0caecbf44b729f9e3155536d2243.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -1294,11 +1294,11 @@ Next.js applications pull in large npm dependency trees. If
 </p>
 
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_52560e66c6bf422cb09add56cc5b3302>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>SHELL</span><button class='copyBtn' name=btn_9076efed4f94446c9a2bced5aa81f096>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_52560e66c6bf422cb09add56cc5b3302=document.querySelector('button[name=btn_52560e66c6bf422cb09add56cc5b3302]');
-copyBtnbtn_52560e66c6bf422cb09add56cc5b3302.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`curl http://$IP/package.json\n`);copyBtnbtn_52560e66c6bf422cb09add56cc5b3302.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_52560e66c6bf422cb09add56cc5b3302.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_9076efed4f94446c9a2bced5aa81f096=document.querySelector('button[name=btn_9076efed4f94446c9a2bced5aa81f096]');
+copyBtnbtn_9076efed4f94446c9a2bced5aa81f096.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`curl http://$IP/package.json\n`);copyBtnbtn_9076efed4f94446c9a2bced5aa81f096.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_9076efed4f94446c9a2bced5aa81f096.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">

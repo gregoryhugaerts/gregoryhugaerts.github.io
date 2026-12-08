@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-12-07 Mon 09:57 -->
+<!-- 2026-12-08 Tue 21:28 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>OWASP LLM02: Sensitive Information Disclosure</title>
@@ -868,37 +868,47 @@ pre {
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgd6d2342">Definition &amp; CIA Impact</a></li>
-<li><a href="#org636fefd">Attack / Incident Scenarios</a></li>
-<li><a href="#orgc334826">Defences</a></li>
+<li><a href="#org0538c2d">Definition &amp; CIA Impact</a></li>
+<li><a href="#orge2d7291">Attack / Incident Scenarios</a></li>
+<li><a href="#orgb22c6f3">Defences</a></li>
+<li><a href="#org87f2ddb">Related notes</a></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-orgd6d2342" class="outline-2">
-<h2 id="orgd6d2342">Definition &amp; CIA Impact</h2>
-<div class="outline-text-2" id="text-orgd6d2342">
+<div id="outline-container-org0538c2d" class="outline-2">
+<h2 id="org0538c2d">Definition &amp; CIA Impact</h2>
+<div class="outline-text-2" id="text-org0538c2d">
 <ul class="org-ul">
 <li><b>CIA Triad</b>: <b>Confidentiality</b></li>
 <li><b>Concept</b> ("The Casual Breach"): The AI system leaks confidential data, PII, credentials, or proprietary code through its responses or operational logging—often without any exploit required.</li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org636fefd" class="outline-2">
-<h2 id="org636fefd">Attack / Incident Scenarios</h2>
-<div class="outline-text-2" id="text-org636fefd">
+<div id="outline-container-orge2d7291" class="outline-2">
+<h2 id="orge2d7291">Attack / Incident Scenarios</h2>
+<div class="outline-text-2" id="text-orge2d7291">
 <ul class="org-ul">
 <li><b>Samsung (2023)</b>: Engineers pasted proprietary semiconductor source code and meeting notes into ChatGPT; data left organisational control simply because the tool worked as designed.</li>
 <li><b>Internal Logging Leak</b>: A developer pastes a private SSH key into a chat window during a review. The system logs the raw conversation to an unencrypted database readable by the entire operations team.</li>
 </ul>
 </div>
 </div>
-<div id="outline-container-orgc334826" class="outline-2">
-<h2 id="orgc334826">Defences</h2>
-<div class="outline-text-2" id="text-orgc334826">
+<div id="outline-container-orgb22c6f3" class="outline-2">
+<h2 id="orgb22c6f3">Defences</h2>
+<div class="outline-text-2" id="text-orgb22c6f3">
 <ul class="org-ul">
 <li><b>Redact/strip PII and secrets</b> from prompts and responses before writing to logs.</li>
 <li><b>Encrypt conversation logs</b> at rest and enforce strict role-based access control (RBAC) on log storage.</li>
 <li>Establish clear data-handling policies governing what data may be sent to external LLM APIs.</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org87f2ddb" class="outline-2">
+<h2 id="org87f2ddb">Related notes</h2>
+<div class="outline-text-2" id="text-org87f2ddb">
+<ul class="org-ul">
+<li>RAG leakage: <a href="20261207T224006--sensitive-information-disclosure-in-rag__cybersecurity_ai_concept.html">Sensitive Information Disclosure in RAG</a>, <a href="20261207T224009--reducing-rag-disclosure-risk__cybersecurity_ai_technique.html">Reducing RAG Disclosure Risk</a>, <a href="20261207T224008--rag-retrieval-access-control-and-segmentation__cybersecurity_ai_technique.html">RAG Retrieval Access Control and Segmentation</a>, <a href="20261208T200008--owasp-llm08-vector-and-embedding-weaknesses__cybersecurity_ai_technique.html">OWASP LLM08</a>.</li>
+<li>Memorisation attacks: <a href="20261201T200807--training-data-extraction__cybersecurity_ai_technique.html">Training Data Extraction</a>, <a href="20261201T200808--membership-inference__cybersecurity_ai_technique.html">Membership Inference</a>.</li>
 </ul>
 </div>
 </div>

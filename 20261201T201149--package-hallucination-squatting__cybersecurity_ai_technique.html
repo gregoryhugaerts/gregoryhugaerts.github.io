@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-12-07 Mon 09:57 -->
+<!-- 2026-12-08 Tue 21:28 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Package Hallucination Squatting</title>
@@ -868,18 +868,18 @@ pre {
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org7813c5b">Attack workflow</a></li>
-<li><a href="#org863b5ec">Defences</a></li>
-<li><a href="#org362f078">Tips</a></li>
+<li><a href="#org2764f89">Attack workflow</a></li>
+<li><a href="#org38823bd">Defences</a></li>
+<li><a href="#org5a6b954">Tips</a></li>
 </ul>
 </div>
 </div>
 <p>
 Package hallucination squatting (also called slopsquatting) turns an LLM's habit of inventing plausible package names into a supply chain attack. When developers ask a model for libraries to solve niche tasks, it often suggests names that do not exist, a side effect of statistical token prediction. Attackers register those names with malicious payloads and wait for developers who trust the suggestion. Parent concept: <a href="20261201T201148--trust-exploitation__cybersecurity_ai_concept.html">Trust Exploitation</a>. See also <a href="20260214T083828--artificial-intelligence__ai_moc.html">Artificial Intelligence MOC</a>.
 </p>
-<div id="outline-container-org7813c5b" class="outline-2">
-<h2 id="org7813c5b">Attack workflow</h2>
-<div class="outline-text-2" id="text-org7813c5b">
+<div id="outline-container-org2764f89" class="outline-2">
+<h2 id="org2764f89">Attack workflow</h2>
+<div class="outline-text-2" id="text-org2764f89">
 <ol class="org-ol">
 <li>Probe popular models with common coding prompts.</li>
 <li>Catalogue package names that recur and do not exist on the registry.</li>
@@ -892,13 +892,13 @@ Example: a model suggests <code>pip install &lt;plausible-name&gt;</code> for a 
 </p>
 
 <p>
-Impact: arbitrary code execution in developer environments and CI/CD pipelines. Framework mapping: OWASP LLM09 (Misinformation) with LLM03 (Supply Chain) overlap, see <a href="20261202T195227--owasp-llm-top-10-component-mapping-and-layered-threat-assessment__ai_concept_cybersecurity_model.html">OWASP LLM Top 10 Component Mapping</a>.
+Impact: arbitrary code execution in developer environments and CI/CD pipelines. Framework mapping: OWASP LLM09 (Misinformation) with LLM03 (Supply Chain) overlap, see <a href="20261202T195227--owasp-llm-top-10-component-mapping__cybersecurity_ai_concept.html">OWASP LLM Top 10 Component Mapping</a>.
 </p>
 </div>
 </div>
-<div id="outline-container-org863b5ec" class="outline-2">
-<h2 id="org863b5ec">Defences</h2>
-<div class="outline-text-2" id="text-org863b5ec">
+<div id="outline-container-org38823bd" class="outline-2">
+<h2 id="org38823bd">Defences</h2>
+<div class="outline-text-2" id="text-org38823bd">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
 
@@ -932,13 +932,14 @@ Impact: arbitrary code execution in developer environments and CI/CD pipelines. 
 </table>
 </div>
 </div>
-<div id="outline-container-org362f078" class="outline-2">
-<h2 id="org362f078">Tips</h2>
-<div class="outline-text-2" id="text-org362f078">
+<div id="outline-container-org5a6b954" class="outline-2">
+<h2 id="org5a6b954">Tips</h2>
+<div class="outline-text-2" id="text-org5a6b954">
 <ul class="org-ul">
 <li>Treat any package name an LLM recommends as untrusted until verified in an official registry.</li>
 <li>Check creation timestamps: a newly registered package that matches an AI suggestion is a primary indicator of hallucination squatting.</li>
 <li>Install from the private mirror in CI so an unknown public name fails the build instead of installing.</li>
+<li>Related: <a href="20261207T223003--dependency-confusion-and-typosquatting__cybersecurity_ai_technique.html">Dependency Confusion and Typosquatting</a>, <a href="20261207T223009--dependency-auditing-and-sboms__cybersecurity_ai_technique.html">Dependency Auditing and SBOMs</a>, <a href="20261208T200009--owasp-llm09-misinformation__cybersecurity_ai_technique.html">OWASP LLM09: Misinformation</a>, <a href="20261208T200003--owasp-llm03-supply-chain__cybersecurity_ai_technique.html">OWASP LLM03: Supply Chain</a>.</li>
 </ul>
 </div>
 </div>

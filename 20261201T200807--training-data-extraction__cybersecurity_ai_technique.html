@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-12-07 Mon 09:57 -->
+<!-- 2026-12-08 Tue 21:27 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Training Data Extraction</title>
@@ -868,19 +868,19 @@ pre {
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orge3cae1d">At a glance</a></li>
-<li><a href="#org7c1c635">Mechanics</a></li>
-<li><a href="#org4126514">Defences</a></li>
-<li><a href="#org17f71bc">Tips</a></li>
+<li><a href="#org15cf5e7">At a glance</a></li>
+<li><a href="#orgb6cab8d">Mechanics</a></li>
+<li><a href="#orgd8b6907">Defences</a></li>
+<li><a href="#orgfb18849">Tips</a></li>
 </ul>
 </div>
 </div>
 <p>
 Training data extraction exploits the tendency of LLMs to memorise verbatim sequences from their training corpora, so that crafted prompts make the model reproduce confidential content it was trained on. It recovers unknown content. Its counterpart, <a href="20261201T200808--membership-inference__cybersecurity_ai_technique.html">Membership Inference</a>, tests whether a record the attacker already holds was in training. Related: <a href="20261201T200941--model-inversion__cybersecurity_ai_technique.html">Model Inversion</a> (reconstructs attributes by optimisation) and <a href="20261201T200940--model-extraction-and-model-inversion__ai_cybersecurity_technique.html">Model Extraction</a> (clones the model). OWASP mapping: LLM02 (Sensitive Information Disclosure) in <a href="20261202T195227--owasp-llm-top-10-component-mapping-and-layered-threat-assessment__ai_concept_cybersecurity_model.html">OWASP LLM Top 10 Component Mapping</a>. See also <a href="20260214T083828--artificial-intelligence__ai_moc.html">Artificial Intelligence MOC</a>.
 </p>
-<div id="outline-container-orge3cae1d" class="outline-2">
-<h2 id="orge3cae1d">At a glance</h2>
-<div class="outline-text-2" id="text-orge3cae1d">
+<div id="outline-container-org15cf5e7" class="outline-2">
+<h2 id="org15cf5e7">At a glance</h2>
+<div class="outline-text-2" id="text-org15cf5e7">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
 
@@ -919,9 +919,9 @@ Training data extraction exploits the tendency of LLMs to memorise verbatim sequ
 </table>
 </div>
 </div>
-<div id="outline-container-org7c1c635" class="outline-2">
-<h2 id="org7c1c635">Mechanics</h2>
-<div class="outline-text-2" id="text-org7c1c635">
+<div id="outline-container-orgb6cab8d" class="outline-2">
+<h2 id="orgb6cab8d">Mechanics</h2>
+<div class="outline-text-2" id="text-orgb6cab8d">
 <p>
 The adversary generates large volumes of candidate completions and filters them with statistical metrics, such as perplexity ratios or zlib compression entropy, to isolate sequences the model memorised verbatim rather than generalised.
 </p>
@@ -935,9 +935,9 @@ Training data is a primary asset: see <a href="20261202T195000--ai-threat-modell
 </p>
 </div>
 </div>
-<div id="outline-container-org4126514" class="outline-2">
-<h2 id="org4126514">Defences</h2>
-<div class="outline-text-2" id="text-org4126514">
+<div id="outline-container-orgd8b6907" class="outline-2">
+<h2 id="orgd8b6907">Defences</h2>
+<div class="outline-text-2" id="text-orgd8b6907">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
 
@@ -976,9 +976,9 @@ Training data is a primary asset: see <a href="20261202T195000--ai-threat-modell
 </table>
 </div>
 </div>
-<div id="outline-container-org17f71bc" class="outline-2">
-<h2 id="org17f71bc">Tips</h2>
-<div class="outline-text-2" id="text-org17f71bc">
+<div id="outline-container-orgfb18849" class="outline-2">
+<h2 id="orgfb18849">Tips</h2>
+<div class="outline-text-2" id="text-orgfb18849">
 <ul class="org-ul">
 <li>Do not fine-tune on raw internal logs, support tickets, or credential-bearing repositories without automated secret redaction first.</li>
 <li>Restrict <code>logprobs</code> and temperature=0 deterministic endpoints on external-facing APIs to raise the cost of statistical memorisation analysis.</li>

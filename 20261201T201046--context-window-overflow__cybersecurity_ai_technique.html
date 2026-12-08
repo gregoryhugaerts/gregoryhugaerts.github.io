@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-12-07 Mon 09:58 -->
+<!-- 2026-12-08 Tue 21:28 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Context Window Overflow</title>
@@ -868,19 +868,19 @@ pre {
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org1f237d7">At a glance</a></li>
-<li><a href="#org9f35934">Mechanics</a></li>
-<li><a href="#orgedd11dc">Defences</a></li>
-<li><a href="#org738060d">Tips</a></li>
+<li><a href="#org7dfccd2">At a glance</a></li>
+<li><a href="#org543d876">Mechanics</a></li>
+<li><a href="#orgfbf3a08">Defences</a></li>
+<li><a href="#org81a23e6">Tips</a></li>
 </ul>
 </div>
 </div>
 <p>
 Context window overflow exploits the finite token limit of an LLM to push system instructions out of the context or to drive up cost. When the total exceeds the limit, truncation logic often behaves as a First-In-First-Out buffer and evicts the oldest tokens first, which typically hold the developer's system prompt and safety boundaries. Forcing maximum-length contexts repeatedly also inflates GPU time and API billing, a Denial of Wallet attack (OWASP LLM10). Background: <a href="20261207T090523--llm-context-window__cybersecurity_ai_concept.html">LLM Context Window</a>. Related stateful attack: <a href="20261201T201047--memory-poisoning__cybersecurity_ai_technique.html">Memory Poisoning</a>. See also <a href="20260214T083828--artificial-intelligence__ai_moc.html">Artificial Intelligence MOC</a>.
 </p>
-<div id="outline-container-org1f237d7" class="outline-2">
-<h2 id="org1f237d7">At a glance</h2>
-<div class="outline-text-2" id="text-org1f237d7">
+<div id="outline-container-org7dfccd2" class="outline-2">
+<h2 id="org7dfccd2">At a glance</h2>
+<div class="outline-text-2" id="text-org7dfccd2">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
 
@@ -914,9 +914,9 @@ Context window overflow exploits the finite token limit of an LLM to push system
 </table>
 </div>
 </div>
-<div id="outline-container-org9f35934" class="outline-2">
-<h2 id="org9f35934">Mechanics</h2>
-<div class="outline-text-2" id="text-org9f35934">
+<div id="outline-container-org543d876" class="outline-2">
+<h2 id="org543d876">Mechanics</h2>
+<div class="outline-text-2" id="text-org543d876">
 <p>
 The context window holds the system prompt, conversation history, retrieved context, and generated output within one strict token ceiling. Once the oldest tokens are evicted, the system instructions are no longer in the model's active context, and later malicious instructions face no competing rule.
 </p>
@@ -934,9 +934,9 @@ The cost side works independently: a handful of maximum-context requests can cos
 </p>
 </div>
 </div>
-<div id="outline-container-orgedd11dc" class="outline-2">
-<h2 id="orgedd11dc">Defences</h2>
-<div class="outline-text-2" id="text-orgedd11dc">
+<div id="outline-container-orgfbf3a08" class="outline-2">
+<h2 id="orgfbf3a08">Defences</h2>
+<div class="outline-text-2" id="text-orgfbf3a08">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
 
@@ -975,9 +975,9 @@ The cost side works independently: a handful of maximum-context requests can cos
 </table>
 </div>
 </div>
-<div id="outline-container-org738060d" class="outline-2">
-<h2 id="org738060d">Tips</h2>
-<div class="outline-text-2" id="text-org738060d">
+<div id="outline-container-org81a23e6" class="outline-2">
+<h2 id="org81a23e6">Tips</h2>
+<div class="outline-text-2" id="text-org81a23e6">
 <ul class="org-ul">
 <li>Verify how your orchestration framework handles truncation; never rely on a naive FIFO sliding window that silently drops the initial system message.</li>
 <li>Bound both request frequency and total token throughput per identity.</li>

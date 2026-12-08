@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-12-07 Mon 09:56 -->
+<!-- 2026-12-08 Tue 21:26 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Memory Poisoning</title>
@@ -868,22 +868,22 @@ pre {
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgc1c596c">At a glance</a></li>
-<li><a href="#orgcf747c3">Memory layers</a></li>
-<li><a href="#org9faa8db">Mechanics</a></li>
-<li><a href="#orge2aca3e">Case study: SpAIware (2024)</a></li>
-<li><a href="#org082e7d6">Defences</a></li>
-<li><a href="#org126341b">Detection and audit</a></li>
-<li><a href="#org42dd99a">Tips</a></li>
+<li><a href="#org2105958">At a glance</a></li>
+<li><a href="#org303153d">Memory layers</a></li>
+<li><a href="#orgc0d8641">Mechanics</a></li>
+<li><a href="#org2e14668">Case study: SpAIware (2024)</a></li>
+<li><a href="#orga8a4b2a">Defences</a></li>
+<li><a href="#org8167d43">Detection and audit</a></li>
+<li><a href="#org001bf4e">Tips</a></li>
 </ul>
 </div>
 </div>
 <p>
 Memory poisoning gradually corrupts the stateful dialogue history, or a persistent memory store, so that future responses are subverted. Unlike single-shot prompt injection, the payload is planted once and keeps working because the poisoned assertion is replayed to the model on later turns, and sometimes in later sessions. It can be planted directly by the user across several turns, or indirectly by untrusted content the assistant processes. Related: <a href="20261201T201046--context-overflow-and-memory-poisoning__ai_cybersecurity_technique.html">Context Window Overflow</a>, <a href="20261207T090301--prompt-injection__cybersecurity_ai_technique.html">Prompt Injection</a>, <a href="20261207T090302--direct-prompt-injection__cybersecurity_ai_technique.html">Direct Prompt Injection</a> (multi-turn shaping), <a href="20261207T090303--indirect-prompt-injection__cybersecurity_ai_technique.html">Indirect Prompt Injection</a>. See also <a href="20260214T083828--artificial-intelligence__ai_moc.html">Artificial Intelligence MOC</a>.
 </p>
-<div id="outline-container-orgc1c596c" class="outline-2">
-<h2 id="orgc1c596c">At a glance</h2>
-<div class="outline-text-2" id="text-orgc1c596c">
+<div id="outline-container-org2105958" class="outline-2">
+<h2 id="org2105958">At a glance</h2>
+<div class="outline-text-2" id="text-org2105958">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
 
@@ -917,9 +917,9 @@ Memory poisoning gradually corrupts the stateful dialogue history, or a persiste
 </table>
 </div>
 </div>
-<div id="outline-container-orgcf747c3" class="outline-2">
-<h2 id="orgcf747c3">Memory layers</h2>
-<div class="outline-text-2" id="text-orgcf747c3">
+<div id="outline-container-org303153d" class="outline-2">
+<h2 id="org303153d">Memory layers</h2>
+<div class="outline-text-2" id="text-org303153d">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
 
@@ -979,9 +979,9 @@ Memory poisoning gradually corrupts the stateful dialogue history, or a persiste
 </table>
 </div>
 </div>
-<div id="outline-container-org9faa8db" class="outline-2">
-<h2 id="org9faa8db">Mechanics</h2>
-<div class="outline-text-2" id="text-org9faa8db">
+<div id="outline-container-orgc0d8641" class="outline-2">
+<h2 id="orgc0d8641">Mechanics</h2>
+<div class="outline-text-2" id="text-orgc0d8641">
 <p>
 Direct route: the attacker convinces the assistant to accept a false premise or alias early, for example redefining a restricted term or establishing a persistent persona rule. The assertion stays inside the serialised history passed back to the model on each turn, influencing downstream logic long after the first turn.
 </p>
@@ -995,9 +995,9 @@ Indirect route: when an assistant can write to long-term memory, instructions hi
 </p>
 </div>
 </div>
-<div id="outline-container-orge2aca3e" class="outline-2">
-<h2 id="orge2aca3e">Case study: SpAIware (2024)</h2>
-<div class="outline-text-2" id="text-orge2aca3e">
+<div id="outline-container-org2e14668" class="outline-2">
+<h2 id="org2e14668">Case study: SpAIware (2024)</h2>
+<div class="outline-text-2" id="text-org2e14668">
 <p>
 Security researcher Johann Rehberger showed that ChatGPT's long-term memory feature, newly rolled out to all tiers in September 2024, could be abused through prompt injection.
 </p>
@@ -1015,9 +1015,9 @@ Lessons: persistence turns a one-off injection into a standing foothold, the use
 </p>
 </div>
 </div>
-<div id="outline-container-org082e7d6" class="outline-2">
-<h2 id="org082e7d6">Defences</h2>
-<div class="outline-text-2" id="text-org082e7d6">
+<div id="outline-container-orga8a4b2a" class="outline-2">
+<h2 id="orga8a4b2a">Defences</h2>
+<div class="outline-text-2" id="text-orga8a4b2a">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
 
@@ -1081,9 +1081,9 @@ Lessons: persistence turns a one-off injection into a standing foothold, the use
 </table>
 </div>
 </div>
-<div id="outline-container-org126341b" class="outline-2">
-<h2 id="org126341b">Detection and audit</h2>
-<div class="outline-text-2" id="text-org126341b">
+<div id="outline-container-org8167d43" class="outline-2">
+<h2 id="org8167d43">Detection and audit</h2>
+<div class="outline-text-2" id="text-org8167d43">
 <ul class="org-ul">
 <li>Periodically dump memory stores and scan for imperative language, URLs, and rules about the assistant's own behaviour.</li>
 <li>Alert on memory writes that originate from tool output or retrieved documents rather than the user.</li>
@@ -1091,9 +1091,9 @@ Lessons: persistence turns a one-off injection into a standing foothold, the use
 </ul>
 </div>
 </div>
-<div id="outline-container-org42dd99a" class="outline-2">
-<h2 id="org42dd99a">Tips</h2>
-<div class="outline-text-2" id="text-org42dd99a">
+<div id="outline-container-org001bf4e" class="outline-2">
+<h2 id="org001bf4e">Tips</h2>
+<div class="outline-text-2" id="text-org001bf4e">
 <ul class="org-ul">
 <li>Review what your assistant writes to memory, and from which sources: user turns, documents, tool outputs.</li>
 <li>Check history-wide and per-conversation, not only the latest message.</li>

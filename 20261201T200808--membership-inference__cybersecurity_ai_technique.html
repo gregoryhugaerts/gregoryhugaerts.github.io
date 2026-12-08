@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-12-07 Mon 09:57 -->
+<!-- 2026-12-08 Tue 21:28 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Membership Inference</title>
@@ -868,21 +868,21 @@ pre {
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org4ec06f9">At a glance</a></li>
-<li><a href="#org6392cc6">Mechanics</a></li>
-<li><a href="#orgdbb8551">Reality check for LLMs</a></li>
-<li><a href="#org3cfc4a7">Uses beyond attack</a></li>
-<li><a href="#org266ed4f">Defences</a></li>
-<li><a href="#orgdcfe9ab">Tips</a></li>
+<li><a href="#orge5dd92d">At a glance</a></li>
+<li><a href="#org8090401">Mechanics</a></li>
+<li><a href="#org6c3bc53">Reality check for LLMs</a></li>
+<li><a href="#org4187e2e">Uses beyond attack</a></li>
+<li><a href="#orga0bed02">Defences</a></li>
+<li><a href="#orge488557">Tips</a></li>
 </ul>
 </div>
 </div>
 <p>
-Membership inference determines whether a specific record the attacker already holds was part of a model's training data. It does not recover unknown content; it confirms presence, which can itself be a privacy breach (a person's data was used) or a compliance finding (consent, copyright). ATLAS maps it to <code>AML.T0024.000</code> (Infer Training Data Membership), a sub-technique of Exfiltration via ML Inference API. Counterpart: <a href="20261201T200807--training-data-extraction-and-membership-inference__ai_cybersecurity_technique.html">Training Data Extraction</a>. Related: <a href="20261201T200941--model-inversion__cybersecurity_ai_technique.html">Model Inversion</a>, <a href="20261201T200940--model-extraction-and-model-inversion__ai_cybersecurity_technique.html">Model Extraction</a>. See also <a href="20260214T083828--artificial-intelligence__ai_moc.html">Artificial Intelligence MOC</a>.
+Membership inference determines whether a specific record the attacker already holds was part of a model's training data. It does not recover unknown content; it confirms presence, which can itself be a privacy breach (a person's data was used) or a compliance finding (consent, copyright). ATLAS maps it to <code>AML.T0024.000</code> (Infer Training Data Membership), a sub-technique of Exfiltration via ML Inference API. Counterpart: <a href="20261201T200807--training-data-extraction__cybersecurity_ai_technique.html">Training Data Extraction</a>. Related: <a href="20261201T200941--model-inversion__cybersecurity_ai_technique.html">Model Inversion</a>, <a href="20261201T200940--model-extraction__cybersecurity_ai_technique.html">Model Extraction</a>. See also <a href="20260214T083828--artificial-intelligence__ai_moc.html">Artificial Intelligence MOC</a>.
 </p>
-<div id="outline-container-org4ec06f9" class="outline-2">
-<h2 id="org4ec06f9">At a glance</h2>
-<div class="outline-text-2" id="text-org4ec06f9">
+<div id="outline-container-orge5dd92d" class="outline-2">
+<h2 id="orge5dd92d">At a glance</h2>
+<div class="outline-text-2" id="text-orge5dd92d">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
 
@@ -921,9 +921,9 @@ Membership inference determines whether a specific record the attacker already h
 </table>
 </div>
 </div>
-<div id="outline-container-org6392cc6" class="outline-2">
-<h2 id="org6392cc6">Mechanics</h2>
-<div class="outline-text-2" id="text-org6392cc6">
+<div id="outline-container-org8090401" class="outline-2">
+<h2 id="org8090401">Mechanics</h2>
+<div class="outline-text-2" id="text-org8090401">
 <p>
 The attack exploits overfitting fingerprints. Models assign higher probability and lower loss to examples seen during training, so the target sample's score differs from that of unseen data. The attacker computes a membership score for the candidate and thresholds it into a decision.
 </p>
@@ -984,9 +984,9 @@ Attack families:
 </table>
 </div>
 </div>
-<div id="outline-container-orgdbb8551" class="outline-2">
-<h2 id="orgdbb8551">Reality check for LLMs</h2>
-<div class="outline-text-2" id="text-orgdbb8551">
+<div id="outline-container-org6c3bc53" class="outline-2">
+<h2 id="org6c3bc53">Reality check for LLMs</h2>
+<div class="outline-text-2" id="text-org6c3bc53">
 <p>
 Membership inference works well on small, overfit models, but results on large language models are mixed, which matters when judging real risk.
 </p>
@@ -1003,9 +1003,9 @@ Takeaway: treat membership inference as a real but conditional risk, and judge a
 </p>
 </div>
 </div>
-<div id="outline-container-org3cfc4a7" class="outline-2">
-<h2 id="org3cfc4a7">Uses beyond attack</h2>
-<div class="outline-text-2" id="text-org3cfc4a7">
+<div id="outline-container-org4187e2e" class="outline-2">
+<h2 id="org4187e2e">Uses beyond attack</h2>
+<div class="outline-text-2" id="text-org4187e2e">
 <ul class="org-ul">
 <li>Privacy auditing: red-team your own model to estimate how much it leaks about individual training records.</li>
 <li>Data provenance checks: test whether copyrighted or restricted data was used in training.</li>
@@ -1013,9 +1013,9 @@ Takeaway: treat membership inference as a real but conditional risk, and judge a
 </ul>
 </div>
 </div>
-<div id="outline-container-org266ed4f" class="outline-2">
-<h2 id="org266ed4f">Defences</h2>
-<div class="outline-text-2" id="text-org266ed4f">
+<div id="outline-container-orga0bed02" class="outline-2">
+<h2 id="orga0bed02">Defences</h2>
+<div class="outline-text-2" id="text-orga0bed02">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
 
@@ -1064,15 +1064,16 @@ Takeaway: treat membership inference as a real but conditional risk, and judge a
 </table>
 </div>
 </div>
-<div id="outline-container-orgdcfe9ab" class="outline-2">
-<h2 id="orgdcfe9ab">Tips</h2>
-<div class="outline-text-2" id="text-orgdcfe9ab">
+<div id="outline-container-orge488557" class="outline-2">
+<h2 id="orge488557">Tips</h2>
+<div class="outline-text-2" id="text-orge488557">
 <ul class="org-ul">
 <li>Treat confidence scores and <code>logprobs</code> as sensitive outputs; they are the main signal for this attack.</li>
 <li>Limit access to deterministic, temperature=0 endpoints on external-facing APIs.</li>
 <li>Remember that presence in a training set can matter on its own (consent, regulation), not only the content.</li>
 <li>Be sceptical of a published attack result until the evaluation set rules out distribution shift.</li>
-<li>Category view: information disclosure in <a href="20261202T195109--stride-ai-and-mitre-atlas-threat-modelling__ai_concept_cybersecurity_model.html">STRIDE-AI</a>; technique entry in <a href="20261202T195110--mitre-atlas__cybersecurity_ai_concept.html">MITRE ATLAS</a>.</li>
+<li>Category view: information disclosure in <a href="20261202T195109--stride-ai__cybersecurity_ai_concept.html">STRIDE-AI</a>; technique entry in <a href="20260806T093000--mitre-atlas__cybersecurity_ai_concept_model.html">MITRE ATLAS</a>.</li>
+<li>Same attack against retrieval stores: <a href="20261207T224007--vector-database-attacks__cybersecurity_ai_technique.html">Vector Database Attacks</a>; disclosure in RAG: <a href="20261207T224006--sensitive-information-disclosure-in-rag__cybersecurity_ai_concept.html">Sensitive Information Disclosure in RAG</a>.</li>
 </ul>
 </div>
 </div>

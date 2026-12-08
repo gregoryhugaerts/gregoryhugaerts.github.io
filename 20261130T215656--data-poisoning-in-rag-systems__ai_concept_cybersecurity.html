@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-12-07 Mon 09:57 -->
+<!-- 2026-12-08 Tue 21:28 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Data Poisoning in RAG Systems</title>
@@ -868,22 +868,22 @@ pre {
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgbb903a8">Poisoning versus prompt injection</a></li>
-<li><a href="#orgeae5902">Training data poisoning</a></li>
-<li><a href="#org84e7e89">Embeddings and vector databases</a></li>
-<li><a href="#org89cc7bc">Ingestion pipeline attacks</a></li>
-<li><a href="#org1cb4713">Impact on model behaviour</a></li>
-<li><a href="#org0700175">Detection and mitigation</a></li>
-<li><a href="#orgd91e651">Tips</a></li>
+<li><a href="#org01d5bf1">Poisoning versus prompt injection</a></li>
+<li><a href="#orgab35592">Training data poisoning</a></li>
+<li><a href="#org36085d7">Embeddings and vector databases</a></li>
+<li><a href="#org74daee6">Ingestion pipeline attacks</a></li>
+<li><a href="#orgb5a6dc9">Impact on model behaviour</a></li>
+<li><a href="#org88e8bb8">Detection and mitigation</a></li>
+<li><a href="#org8a7be23">Tips</a></li>
 </ul>
 </div>
 </div>
 <p>
 Data poisoning (also model poisoning, OWASP LLM04) is the manipulation of the data an LLM system learns from or retrieves from, so that its behaviour changes without anyone touching the model or its prompts. The attack happens upstream of the query: by the time a user asks something, the damage is already in the training set, the vector store, or the corpus.
 </p>
-<div id="outline-container-orgbb903a8" class="outline-2">
-<h2 id="orgbb903a8">Poisoning versus prompt injection</h2>
-<div class="outline-text-2" id="text-orgbb903a8">
+<div id="outline-container-org01d5bf1" class="outline-2">
+<h2 id="org01d5bf1">Poisoning versus prompt injection</h2>
+<div class="outline-text-2" id="text-org01d5bf1">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
 
@@ -941,11 +941,15 @@ The line blurs with indirect prompt injection: a poisoned document that carries 
 <p>
 Poisoning is an attack class, not a misconfiguration. Fixing a setting does not remove it; the data itself has to be trusted or cleaned.
 </p>
+
+<p>
+Deeper notes: <a href="20261207T224002--data-and-model-poisoning__cybersecurity_ai_concept.html">Data and Model Poisoning</a>, <a href="20261207T224003--embedding-and-corpus-poisoning__cybersecurity_ai_technique.html">Embedding and Corpus Poisoning</a>, <a href="20261207T224004--rag-ingestion-pipeline-attacks__cybersecurity_ai_technique.html">RAG Ingestion Pipeline Attacks</a>, <a href="20261207T224005--detecting-and-mitigating-rag-poisoning__cybersecurity_ai_technique.html">Detecting and Mitigating RAG Poisoning</a>, <a href="20261207T224000--rag-architecture-and-attack-surface__cybersecurity_ai_concept.html">RAG Architecture and Attack Surface</a>. OWASP entries: <a href="20261208T200004--owasp-llm04-data-and-model-poisoning__cybersecurity_ai_technique.html">LLM04</a>, <a href="20261208T200008--owasp-llm08-vector-and-embedding-weaknesses__cybersecurity_ai_technique.html">LLM08</a>.
+</p>
 </div>
 </div>
-<div id="outline-container-orgeae5902" class="outline-2">
-<h2 id="orgeae5902">Training data poisoning</h2>
-<div class="outline-text-2" id="text-orgeae5902">
+<div id="outline-container-orgab35592" class="outline-2">
+<h2 id="orgab35592">Training data poisoning</h2>
+<div class="outline-text-2" id="text-orgab35592">
 <p>
 The attacker influences data used for pre-training, fine-tuning, or feedback loops.
 </p>
@@ -996,9 +1000,9 @@ Example: Carlini et al. (2023) showed web-scale datasets can be poisoned cheaply
 </p>
 </div>
 </div>
-<div id="outline-container-org84e7e89" class="outline-2">
-<h2 id="org84e7e89">Embeddings and vector databases</h2>
-<div class="outline-text-2" id="text-org84e7e89">
+<div id="outline-container-org36085d7" class="outline-2">
+<h2 id="org36085d7">Embeddings and vector databases</h2>
+<div class="outline-text-2" id="text-org36085d7">
 <p>
 Text is converted to vectors; retrieval returns the chunks closest to the query vector (typically cosine similarity). Poisoning here targets what gets retrieved, not what the model was trained on.
 </p>
@@ -1019,9 +1023,9 @@ Example: a poisoned wiki page titled like a common HR question ranks first for t
 </p>
 </div>
 </div>
-<div id="outline-container-org89cc7bc" class="outline-2">
-<h2 id="org89cc7bc">Ingestion pipeline attacks</h2>
-<div class="outline-text-2" id="text-org89cc7bc">
+<div id="outline-container-org74daee6" class="outline-2">
+<h2 id="org74daee6">Ingestion pipeline attacks</h2>
+<div class="outline-text-2" id="text-org74daee6">
 <p>
 The pipeline (collect, parse, chunk, embed, index) is often more trusted than it should be.
 </p>
@@ -1079,9 +1083,9 @@ The pipeline (collect, parse, chunk, embed, index) is often more trusted than it
 </table>
 </div>
 </div>
-<div id="outline-container-org1cb4713" class="outline-2">
-<h2 id="org1cb4713">Impact on model behaviour</h2>
-<div class="outline-text-2" id="text-org1cb4713">
+<div id="outline-container-orgb5a6dc9" class="outline-2">
+<h2 id="orgb5a6dc9">Impact on model behaviour</h2>
+<div class="outline-text-2" id="text-orgb5a6dc9">
 <ul class="org-ul">
 <li>Confident wrong answers backed by real citations (trust laundering).</li>
 <li>Targeted misinformation on specific questions while everything else looks healthy.</li>
@@ -1093,9 +1097,9 @@ The pipeline (collect, parse, chunk, embed, index) is often more trusted than it
 </ul>
 </div>
 </div>
-<div id="outline-container-org0700175" class="outline-2">
-<h2 id="org0700175">Detection and mitigation</h2>
-<div class="outline-text-2" id="text-org0700175">
+<div id="outline-container-org88e8bb8" class="outline-2">
+<h2 id="org88e8bb8">Detection and mitigation</h2>
+<div class="outline-text-2" id="text-org88e8bb8">
 <p>
 No single control is enough; layer them.
 </p>
@@ -1158,9 +1162,9 @@ No single control is enough; layer them.
 </table>
 </div>
 </div>
-<div id="outline-container-orgd91e651" class="outline-2">
-<h2 id="orgd91e651">Tips</h2>
-<div class="outline-text-2" id="text-orgd91e651">
+<div id="outline-container-org8a7be23" class="outline-2">
+<h2 id="org8a7be23">Tips</h2>
+<div class="outline-text-2" id="text-org8a7be23">
 <ul class="org-ul">
 <li>Think of the corpus as code: it needs review, provenance, versioning, and rollback.</li>
 <li>Poisoning leaves no errors, so detection must be behavioural: compare answers against known-good baselines.</li>

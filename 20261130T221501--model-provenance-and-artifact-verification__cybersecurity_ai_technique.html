@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-12-07 Mon 09:55 -->
+<!-- 2026-12-08 Tue 21:25 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Model Provenance and Artifact Verification</title>
@@ -868,18 +868,18 @@ pre {
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org0256e1a">Verification controls</a></li>
-<li><a href="#org77ce98b">Where it fits</a></li>
-<li><a href="#orgd8d7f0c">Tips</a></li>
+<li><a href="#orgfd081b2">Verification controls</a></li>
+<li><a href="#orgdb60773">Where it fits</a></li>
+<li><a href="#orgfcdb2fd">Tips</a></li>
 </ul>
 </div>
 </div>
 <p>
 Model provenance and artifact verification ensure that pre-trained weights, fine-tuned adapters, and tokenizers come from a trusted publisher (authenticity) and have not been altered or embedded with malicious code (integrity). Because many model formats can execute code on load, verifying artifacts before deployment is a primary defence against OWASP LLM03 (Supply Chain), mapped in <a href="20261202T195227--owasp-llm-top-10-component-mapping-and-layered-threat-assessment__ai_concept_cybersecurity_model.html">OWASP LLM Top 10 Component Mapping</a>. Format risks: <a href="20261130T221502--model-serialization-formats__cybersecurity_ai_concept.html">Model Serialization Formats</a>. See also <a href="20260214T083828--artificial-intelligence__ai_moc.html">Artificial Intelligence MOC</a>.
 </p>
-<div id="outline-container-org0256e1a" class="outline-2">
-<h2 id="org0256e1a">Verification controls</h2>
-<div class="outline-text-2" id="text-org0256e1a">
+<div id="outline-container-orgfd081b2" class="outline-2">
+<h2 id="orgfd081b2">Verification controls</h2>
+<div class="outline-text-2" id="text-orgfd081b2">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
 
@@ -925,15 +925,15 @@ Scanners can be evaded, so they supplement safe formats and pinning rather than 
 Example: loading a pinned, safe-format model.
 </p>
 
-<pre class="example" id="org6da5633">
+<pre class="example" id="org66d7bc4">
 AutoModel.from_pretrained("org/model", revision="&lt;commit-sha&gt;",
                           use_safetensors=True, trust_remote_code=False)
 </pre>
 </div>
 </div>
-<div id="outline-container-org77ce98b" class="outline-2">
-<h2 id="org77ce98b">Where it fits</h2>
-<div class="outline-text-2" id="text-org77ce98b">
+<div id="outline-container-orgdb60773" class="outline-2">
+<h2 id="orgdb60773">Where it fits</h2>
+<div class="outline-text-2" id="text-orgdb60773">
 <ul class="org-ul">
 <li>Validation and packaging is the pipeline stage where backdoored artifacts are swapped in: <a href="20261202T195001--ai-data-supply-chain__cybersecurity_ai_concept.html">AI Data Supply Chain</a>.</li>
 <li>The model registry is a named asset to protect: <a href="20261202T195000--ai-threat-modelling-assets-and-supply-chain__ai_concept_cybersecurity.html">AI Threat Modelling Assets</a>.</li>
@@ -942,9 +942,9 @@ AutoModel.from_pretrained("org/model", revision="&lt;commit-sha&gt;",
 </ul>
 </div>
 </div>
-<div id="outline-container-orgd8d7f0c" class="outline-2">
-<h2 id="orgd8d7f0c">Tips</h2>
-<div class="outline-text-2" id="text-orgd8d7f0c">
+<div id="outline-container-orgfcdb2fd" class="outline-2">
+<h2 id="orgfcdb2fd">Tips</h2>
+<div class="outline-text-2" id="text-orgfcdb2fd">
 <ul class="org-ul">
 <li>Pin third-party model downloads to immutable Git commit hashes, not mutable branch names like <code>main</code>, to prevent silent upstream tampering.</li>
 <li>Verify at ingestion and again in CI before deployment; do not trust a hub copy because it was fine last week.</li>

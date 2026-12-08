@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-12-07 Mon 09:56 -->
+<!-- 2026-12-08 Tue 21:26 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>OWASP LLM06: Excessive Agency</title>
@@ -868,25 +868,26 @@ pre {
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgb2d52f5">Definition &amp; CIA Impact</a></li>
-<li><a href="#org3d7410c">Three Failure Modes</a></li>
-<li><a href="#org29d13b0">Attack Scenario</a></li>
-<li><a href="#org7b27bc5">Defences</a></li>
+<li><a href="#orgc50e456">Definition &amp; CIA Impact</a></li>
+<li><a href="#orgc920fd9">Three Failure Modes</a></li>
+<li><a href="#org8a1f9a4">Attack Scenario</a></li>
+<li><a href="#org37eca7a">Defences</a></li>
+<li><a href="#org50b5bb1">Related notes</a></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-orgb2d52f5" class="outline-2">
-<h2 id="orgb2d52f5">Definition &amp; CIA Impact</h2>
-<div class="outline-text-2" id="text-orgb2d52f5">
+<div id="outline-container-orgc50e456" class="outline-2">
+<h2 id="orgc50e456">Definition &amp; CIA Impact</h2>
+<div class="outline-text-2" id="text-orgc50e456">
 <ul class="org-ul">
 <li><b>CIA Triad</b>: <b>Integrity</b> and <b>Availability</b></li>
 <li><b>Concept</b> ("The Genie with Too Many Keys"): Granting an AI system more tools, permissions, or autonomy than required to fulfil its intended function.</li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org3d7410c" class="outline-2">
-<h2 id="org3d7410c">Three Failure Modes</h2>
-<div class="outline-text-2" id="text-org3d7410c">
+<div id="outline-container-orgc920fd9" class="outline-2">
+<h2 id="orgc920fd9">Three Failure Modes</h2>
+<div class="outline-text-2" id="text-orgc920fd9">
 <ol class="org-ol">
 <li><b>Excessive Functionality</b>: Access to unnecessary tools (e.g., a read-only code review bot given a tool that deploys code to production).</li>
 <li><b>Excessive Permissions</b>: Tools hold over-privileged credentials (e.g., full read-write DB access instead of read-only).</li>
@@ -894,22 +895,32 @@ pre {
 </ol>
 </div>
 </div>
-<div id="outline-container-org29d13b0" class="outline-2">
-<h2 id="org29d13b0">Attack Scenario</h2>
-<div class="outline-text-2" id="text-org29d13b0">
+<div id="outline-container-org8a1f9a4" class="outline-2">
+<h2 id="org8a1f9a4">Attack Scenario</h2>
+<div class="outline-text-2" id="text-org8a1f9a4">
 <ul class="org-ul">
 <li>An assistant's database tool is configured with <code>UPDATE</code> and <code>DELETE</code> privileges instead of just <code>SELECT</code>. A manipulated prompt causes the LLM to invoke the tool and wipe review records. (Similar to 2023 ChatGPT plugin indirect prompt injection attacks).</li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org7b27bc5" class="outline-2">
-<h2 id="org7b27bc5">Defences</h2>
-<div class="outline-text-2" id="text-org7b27bc5">
+<div id="outline-container-org37eca7a" class="outline-2">
+<h2 id="org37eca7a">Defences</h2>
+<div class="outline-text-2" id="text-org37eca7a">
 <ul class="org-ul">
 <li>Apply <b>Least Privilege</b> across all AI tools (read-only DB access by default).</li>
 <li>Use tightly <b>scoped API tokens</b> (never admin/root keys).</li>
 <li>Implement <b>tool allowlisting</b> so only explicitly registered functions can be invoked.</li>
 <li>Enforce <b>Human-in-the-Loop (HITL)</b> approval for all state-modifying actions (writes, deletes, deployments, external emails).</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org50b5bb1" class="outline-2">
+<h2 id="org50b5bb1">Related notes</h2>
+<div class="outline-text-2" id="text-org50b5bb1">
+<ul class="org-ul">
+<li><a href="20261207T090301--prompt-injection__cybersecurity_ai_technique.html">Prompt Injection</a> and <a href="20261208T200001--owasp-llm01-prompt-injection__cybersecurity_ai_technique.html">OWASP LLM01</a>: the usual trigger for misuse of agent tools.</li>
+<li><a href="20261207T222003--llm-deployment-controls__cybersecurity_ai_concept.html">LLM Deployment Controls</a>: least privilege and output handling in practice.</li>
+<li><a href="20260314T005612--agentic-ai__ai_concept.html">Agentic AI</a>.</li>
 </ul>
 </div>
 </div>

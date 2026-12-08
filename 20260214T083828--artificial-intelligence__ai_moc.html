@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-12-07 Mon 09:56 -->
+<!-- 2026-12-08 Tue 21:26 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Artificial Intelligence</title>
@@ -868,13 +868,16 @@ pre {
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org52659e0">Foundations</a></li>
-<li><a href="#org6342392">Prompting Techniques</a></li>
-<li><a href="#orgedb5c1e">Data and Training Supply Chain</a></li>
-<li><a href="#org6eb2d30">Vulnerabilities and Threats</a></li>
-<li><a href="#org73f69e8">Defense and Governance</a></li>
-<li><a href="#org261b3ce">Frameworks and Models</a></li>
-<li><a href="#org894b9ef">Certifications and Learning Paths</a></li>
+<li><a href="#orgd573257">Foundations</a></li>
+<li><a href="#orgbd038a8">Prompting Techniques</a></li>
+<li><a href="#org4dea46d">Data and Training Supply Chain</a></li>
+<li><a href="#org4a0c7f1">Prompt Security</a></li>
+<li><a href="#org47e5d39">RAG and Data Poisoning</a></li>
+<li><a href="#org57e1e5c">Vulnerabilities and Threats</a></li>
+<li><a href="#org27c10b6">Reconnaissance and Offensive Operations</a></li>
+<li><a href="#org1aae3f0">Defense and Governance</a></li>
+<li><a href="#orge27c9c3">Frameworks and Models</a></li>
+<li><a href="#orgbd875d4">Certifications and Learning Paths</a></li>
 </ul>
 </div>
 </div>
@@ -887,59 +890,147 @@ techniques, and the security-relevant intersection with LLMs.
 Related: <a href="20260408T063702--cyber-security__cybersecurity_moc.html">Cyber Security</a>
          <a href="../org/private/mobile/20260806T090000--tryhackme-ai1__certification_cybersecurity_project.html">TryHackMe AI1</a>
 </p>
-<div id="outline-container-org52659e0" class="outline-2">
-<h2 id="org52659e0">Foundations</h2>
-<div class="outline-text-2" id="text-org52659e0">
+<div id="outline-container-orgd573257" class="outline-2">
+<h2 id="orgd573257">Foundations</h2>
+<div class="outline-text-2" id="text-orgd573257">
 <ul class="org-ul">
-<li><a href="20260214T083828--artificial-intelligence__ai_concept.html">Artificial Intelligence</a> (this note)</li>
 <li><a href="20260806T091500--machine-learning-fundamentals__ai_concept.html">Machine Learning Fundamentals</a></li>
 <li><a href="20260806T091600--neural-networks-and-deep-learning__ai_concept.html">Neural Networks and Deep Learning</a></li>
 <li><a href="20260314T005614--large-language-models__ai_concept.html">Large Language Models</a></li>
 <li><a href="20260314T005612--agentic-ai__ai_concept.html">Agentic AI</a></li>
 <li><a href="20260806T123000--llm-sampling-mechanics-and-nondeterminism__ai_cybersecurity.html">LLM Sampling Mechanics and Nondeterminism</a></li>
+<li><a href="20261207T090523--llm-context-window__cybersecurity_ai_concept.html">LLM Context Window</a></li>
+<li><a href="20261207T090524--instruction-hierarchy-and-chat-templates__cybersecurity_ai_concept.html">Instruction Hierarchy and Chat Templates</a></li>
+<li><a href="20261116T194340--ai-augmented-system-architecture-trust-boundaries__ai_architecture_concept_cybersecurity.html">AI-Augmented System Architecture &amp; Trust Boundaries</a></li>
+<li><a href="20261202T212429--ai-infrastructure-stack-reference__cybersecurity_ai_concept.html">AI Infrastructure Stack Reference</a></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org6342392" class="outline-2">
-<h2 id="org6342392">Prompting Techniques</h2>
-<div class="outline-text-2" id="text-org6342392">
+<div id="outline-container-orgbd038a8" class="outline-2">
+<h2 id="orgbd038a8">Prompting Techniques</h2>
+<div class="outline-text-2" id="text-orgbd038a8">
 <ul class="org-ul">
 <li><a href="20260806T113000--prompt-engineering__ai.html">Prompt Engineering</a> (general overview/hub)</li>
 <li><a href="20260806T124500--the-four-pillars-of-prompt-engineering__ai_cybersecurity.html">The Four Pillars of Prompt Engineering</a></li>
-<li><a href="20260806T131500--the-shot-spectrum-and-prompt-templates__ai_cybersecurity.html">The Shot Spectrum and Prompt Templates</a></li>
+<li><a href="20260806T131500--shot-prompting__ai_cybersecurity.html">The Shot Spectrum and Prompt Templates</a></li>
 <li><a href="20260314T005613--chain-of-thought-prompting__ai_concept.html">Chain-of-thought Prompting</a></li>
 <li><a href="20260314T005615--react-prompting-context-awareness__ai_concept.html">ReAct Prompting &amp; Context-Awareness</a></li>
 <li><a href="20260806T130000--system-vs-user-prompt-hierarchy__ai_cybersecurity.html">System vs User Prompt Hierarchy</a></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-orgedb5c1e" class="outline-2">
-<h2 id="orgedb5c1e">Data and Training Supply Chain</h2>
-<div class="outline-text-2" id="text-orgedb5c1e">
+<div id="outline-container-org4dea46d" class="outline-2">
+<h2 id="org4dea46d">Data and Training Supply Chain</h2>
+<div class="outline-text-2" id="text-org4dea46d">
 <ul class="org-ul">
 <li><a href="20260806T110000--ai-training-data-supply-chain-risk__ai_concept_cybersecurity.html">AI Training Data Supply Chain Risk</a></li>
+<li><a href="20261202T195001--ai-data-supply-chain__cybersecurity_ai_concept.html">AI Data Supply Chain</a></li>
 <li><a href="20260806T111500--model-building-decisions-and-their-security-trade-offs__ai_concept_cybersecurity.html">Model Building Decisions and Their Security Trade-offs</a></li>
 <li><a href="20260806T120001--the-inheritance-problem-in-fine-tuning__ai_concept_cybersecurity.html">The Inheritance Problem in Fine-Tuning</a></li>
 <li><a href="20260806T121500--model-opacity-and-model-cards__ai_concept_cybersecurity.html">Model Opacity and Model Cards</a></li>
+<li><a href="20261130T221501--model-provenance-and-artifact-verification__cybersecurity_ai_technique.html">Model Provenance and Artifact Verification</a></li>
+<li><a href="20261130T221502--model-serialization-formats__cybersecurity_ai_concept.html">Model Serialization Formats</a></li>
+<li><a href="20261201T201149--package-hallucination-squatting__cybersecurity_ai_technique.html">Package Hallucination Squatting</a></li>
+<li><a href="20261207T223000--ai-supply-chain__cybersecurity_ai_concept.html">AI Supply Chain</a></li>
+<li><a href="20261207T223001--ai-supply-chain-incidents__cybersecurity_ai_concept.html">AI Supply Chain Incidents</a></li>
+<li><a href="20261207T223002--malicious-model-files__cybersecurity_ai_technique.html">Malicious Model Files</a></li>
+<li><a href="20261207T223003--dependency-confusion-and-typosquatting__cybersecurity_ai_technique.html">Dependency Confusion and Typosquatting</a></li>
+<li><a href="20261207T223004--model-repository-attacks__cybersecurity_ai_technique.html">Model Repository Attacks</a></li>
+<li><a href="20261207T223005--ai-api-supply-chain-risks__cybersecurity_ai_concept.html">AI API Supply Chain Risks</a></li>
+<li><a href="20261207T223006--model-acquisition-framework__cybersecurity_ai_technique.html">Model Acquisition Framework</a></li>
+<li><a href="20261207T223007--safe-model-loading-and-scanning__cybersecurity_ai_technique.html">Safe Model Loading and Scanning</a></li>
+<li><a href="20261207T223009--dependency-auditing-and-sboms__cybersecurity_ai_technique.html">Dependency Auditing and SBOMs</a></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org6eb2d30" class="outline-2">
-<h2 id="org6eb2d30">Vulnerabilities and Threats</h2>
-<div class="outline-text-2" id="text-org6eb2d30">
+<div id="outline-container-org4a0c7f1" class="outline-2">
+<h2 id="org4a0c7f1">Prompt Security</h2>
+<div class="outline-text-2" id="text-org4a0c7f1">
+<ul class="org-ul">
+<li><a href="20261207T221000--jailbreaking__cybersecurity_ai_concept.html">Jailbreaking</a></li>
+<li><a href="20261207T221001--safety-alignment-and-refusal-as-probability__cybersecurity_ai_concept.html">Safety Alignment and Refusal as Probability</a></li>
+<li><a href="20261207T221002--classic-jailbreak-techniques__cybersecurity_ai_technique.html">Classic Jailbreak Techniques</a></li>
+<li><a href="20261207T221003--multi-turn-jailbreaking__cybersecurity_ai_technique.html">Multi-turn Jailbreaking</a></li>
+<li><a href="20261207T221004--dan-and-community-driven-jailbreaking__cybersecurity_ai_concept.html">DAN and Community-driven Jailbreaking</a></li>
+<li><a href="20261207T222000--defence-in-depth-for-prompt-attacks__cybersecurity_ai_concept.html">Defence in Depth for Prompt Attacks</a></li>
+<li><a href="20261207T222001--system-prompt-hardening__cybersecurity_ai_technique.html">System Prompt Hardening</a></li>
+<li><a href="20261207T222002--llm-guardrails__cybersecurity_ai_concept.html">LLM Guardrails</a></li>
+<li><a href="20261207T222003--llm-deployment-controls__cybersecurity_ai_concept.html">LLM Deployment Controls</a></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org47e5d39" class="outline-2">
+<h2 id="org47e5d39">RAG and Data Poisoning</h2>
+<div class="outline-text-2" id="text-org47e5d39">
+<ul class="org-ul">
+<li><a href="20261207T224000--rag-architecture-and-attack-surface__cybersecurity_ai_concept.html">RAG Architecture and Attack Surface</a></li>
+<li><a href="20261207T224001--retrieval-abuse-and-context-manipulation__cybersecurity_ai_technique.html">Retrieval Abuse and Context Manipulation</a></li>
+<li><a href="20261207T224002--data-and-model-poisoning__cybersecurity_ai_concept.html">Data and Model Poisoning</a></li>
+<li><a href="20261207T224003--embedding-and-corpus-poisoning__cybersecurity_ai_technique.html">Embedding and Corpus Poisoning</a></li>
+<li><a href="20261207T224004--rag-ingestion-pipeline-attacks__cybersecurity_ai_technique.html">RAG Ingestion Pipeline Attacks</a></li>
+<li><a href="20261207T224005--detecting-and-mitigating-rag-poisoning__cybersecurity_ai_technique.html">Detecting and Mitigating RAG Poisoning</a></li>
+<li><a href="20261207T224006--sensitive-information-disclosure-in-rag__cybersecurity_ai_concept.html">Sensitive Information Disclosure in RAG</a></li>
+<li><a href="20261207T224007--vector-database-attacks__cybersecurity_ai_technique.html">Vector Database Attacks</a></li>
+<li><a href="20261207T224008--rag-retrieval-access-control-and-segmentation__cybersecurity_ai_technique.html">RAG Retrieval Access Control and Segmentation</a></li>
+<li><a href="20261207T224009--reducing-rag-disclosure-risk__cybersecurity_ai_technique.html">Reducing RAG Disclosure Risk</a></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org57e1e5c" class="outline-2">
+<h2 id="org57e1e5c">Vulnerabilities and Threats</h2>
+<div class="outline-text-2" id="text-org57e1e5c">
 <ul class="org-ul">
 <li><a href="20260806T093500--ai-model-vulnerability-categories__comparison_cybersecurity_ai_reference.html">AI Model Vulnerability Categories</a></li>
+<li><a href="20261201T200637--llm-attack-surface-taxonomy__ai_concept_cybersecurity.html">LLM Attack Surface Taxonomy</a></li>
+<li><a href="20261202T212537--ai-attack-surface-expansion__cybersecurity_ai_concept.html">AI Attack Surface Expansion</a></li>
+<li><a href="20261202T195000--ai-threat-modelling-assets__cybersecurity_ai_concept.html">AI Threat Modelling Assets</a></li>
 <li><a href="20260314T005724--prompt-injection__ai_concept_cybersecurity.html">Prompt Injection</a></li>
+<li><a href="20261207T090301--prompt-injection__cybersecurity_ai_technique.html">Prompt Injection</a></li>
+<li><a href="20261207T090302--direct-prompt-injection__cybersecurity_ai_technique.html">Direct Prompt Injection</a></li>
+<li><a href="20261207T090303--indirect-prompt-injection__cybersecurity_ai_technique.html">Indirect Prompt Injection</a></li>
 <li><a href="20260806T094500--ai-enhanced-attack-techniques__cybersecurity_ai_technique.html">AI-Enhanced Attack Techniques</a></li>
+<li><a href="20261130T215656--data-poisoning-in-rag-systems__ai_concept_cybersecurity.html">Data Poisoning in RAG Systems</a></li>
+<li><a href="20261201T201047--memory-poisoning__cybersecurity_ai_technique.html">Memory Poisoning</a></li>
+<li><a href="20261201T201046--context-window-overflow__cybersecurity_ai_technique.html">Context Window Overflow</a></li>
+<li><a href="20261201T201148--trust-exploitation__cybersecurity_ai_concept.html">Trust Exploitation</a></li>
+<li><a href="20261130T221500--sponge-examples-in-ai-systems__ai_cybersecurity_technique.html">Sponge Examples in AI Systems</a></li>
+<li><a href="20261201T200807--training-data-extraction__cybersecurity_ai_technique.html">Training Data Extraction</a></li>
+<li><a href="20261201T200808--membership-inference__cybersecurity_ai_technique.html">Membership Inference</a></li>
+<li><a href="20261201T200940--model-extraction__cybersecurity_ai_technique.html">Model Extraction</a></li>
+<li><a href="20261201T200941--model-inversion__cybersecurity_ai_technique.html">Model Inversion</a></li>
+<li><a href="20261208T200001--owasp-llm01-prompt-injection__cybersecurity_ai_technique.html">OWASP LLM01: Prompt Injection</a></li>
+<li><a href="20261116T213625--owasp-llm02-sensitive-information-disclosure__ai_cybersecurity_technique.html">OWASP LLM02: Sensitive Information Disclosure</a></li>
+<li><a href="20261208T200003--owasp-llm03-supply-chain__cybersecurity_ai_technique.html">OWASP LLM03: Supply Chain</a></li>
+<li><a href="20261208T200004--owasp-llm04-data-and-model-poisoning__cybersecurity_ai_technique.html">OWASP LLM04: Data and Model Poisoning</a></li>
+<li><a href="20261116T213426--owasp-llm05-improper-output-handling__ai_technique.html">OWASP LLM05: Improper Output Handling</a></li>
+<li><a href="20261116T213534--owasp-llm06-excessive-agency__ai_cybersecurity_technique.html">OWASP LLM06: Excessive Agency</a></li>
+<li><a href="20261116T213145--owasp-llm07-system-prompt-leakage__ai_technique.html">OWASP LLM07: System Prompt Leakage</a></li>
+<li><a href="20261208T200008--owasp-llm08-vector-and-embedding-weaknesses__cybersecurity_ai_technique.html">OWASP LLM08: Vector and Embedding Weaknesses</a></li>
+<li><a href="20261208T200009--owasp-llm09-misinformation__cybersecurity_ai_technique.html">OWASP LLM09: Misinformation</a></li>
+<li><a href="20261116T194717--owasp-llm10-unbounded-consumption__ai_technique.html">OWASP LLM10: Unbounded Consumption</a></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org73f69e8" class="outline-2">
-<h2 id="org73f69e8">Defense and Governance</h2>
-<div class="outline-text-2" id="text-org73f69e8">
+<div id="outline-container-org27c10b6" class="outline-2">
+<h2 id="org27c10b6">Reconnaissance and Offensive Operations</h2>
+<div class="outline-text-2" id="text-org27c10b6">
+<ul class="org-ul">
+<li><a href="20261202T212626--ai-infrastructure-reconnaissance__cybersecurity_ai_technique.html">AI Infrastructure Reconnaissance</a></li>
+<li><a href="20261202T212430--ai-service-fingerprinting__cybersecurity_ai_technique.html">AI Service Fingerprinting</a></li>
+<li><a href="20261202T212536--ai-metadata-enumeration__cybersecurity_ai_technique.html">AI Metadata Enumeration</a></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org1aae3f0" class="outline-2">
+<h2 id="org1aae3f0">Defense and Governance</h2>
+<div class="outline-text-2" id="text-org1aae3f0">
 <ul class="org-ul">
 <li><a href="20260806T100000--ai-enhanced-defensive-security__cybersecurity_ai_technique.html">AI-Enhanced Defensive Security</a></li>
 <li><a href="20260806T101000--secure-ai-adoption__cybersecurity_ai_concept.html">Secure AI Adoption</a></li>
+<li><a href="20261116T213728--ai-defence-in-depth-observability-mlsecops__ai_cybersecurity.html">AI Defence-in-Depth, Observability &amp; MLSecOps</a></li>
+<li><a href="20261202T212627--detecting-and-hardening-against-ai-reconnaissance__cybersecurity_ai_technique.html">Detecting and Hardening Against AI Reconnaissance</a></li>
+<li><a href="20261202T195228--ai-threat-modelling-workflow__cybersecurity_ai_concept.html">AI Threat Modelling Workflow</a></li>
+<li><a href="20261208T200010--ai-red-teaming-methodology__cybersecurity_ai_technique.html">AI Red Teaming Methodology</a></li>
 <li><a href="20260806T140000--ai-applications-in-digital-forensics__cybersecurity_ai_technique.html">AI Applications in Digital Forensics</a></li>
 <li><a href="20260806T141500--ai-limitations-in-forensic-contexts__cybersecurity_ai_concept.html">AI Limitations in Forensic Contexts</a></li>
 <li><a href="20260806T143000--aiml-techniques-across-dfir-domains__cybersecurity_ai_technique.html">AI/ML Techniques Across DFIR Domains</a></li>
@@ -947,17 +1038,21 @@ Related: <a href="20260408T063702--cyber-security__cybersecurity_moc.html">Cyber
 </ul>
 </div>
 </div>
-<div id="outline-container-org261b3ce" class="outline-2">
-<h2 id="org261b3ce">Frameworks and Models</h2>
-<div class="outline-text-2" id="text-org261b3ce">
+<div id="outline-container-orge27c9c3" class="outline-2">
+<h2 id="orge27c9c3">Frameworks and Models</h2>
+<div class="outline-text-2" id="text-orge27c9c3">
 <ul class="org-ul">
-<li><a href="20260806T093000--mitre-atlas__cybersecurity_model.html">MITRE ATLAS</a></li>
+<li><a href="20260806T093000--mitre-atlas__cybersecurity_ai_concept_model.html">MITRE ATLAS</a></li>
+<li><a href="20261202T195109--stride-ai__cybersecurity_ai_concept.html">STRIDE-AI</a></li>
+<li><a href="20261130T221224--parkerian-hexad-mapped-to-ai-threats__ai_concept_cybersecurity.html">Parkerian Hexad Mapped to AI Threats</a></li>
+<li><a href="20261116T194604--ai-threat-risk-governance-frameworks__ai_concept_cybersecurity_model.html">AI Threat &amp; Risk Governance Frameworks</a></li>
+<li><a href="20261202T195227--owasp-llm-top-10-component-mapping__cybersecurity_ai_concept.html">OWASP LLM Top 10 Component Mapping</a></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org894b9ef" class="outline-2">
-<h2 id="org894b9ef">Certifications and Learning Paths</h2>
-<div class="outline-text-2" id="text-org894b9ef">
+<div id="outline-container-orgbd875d4" class="outline-2">
+<h2 id="orgbd875d4">Certifications and Learning Paths</h2>
+<div class="outline-text-2" id="text-orgbd875d4">
 <ul class="org-ul">
 <li><a href="../org/private/mobile/20260806T090000--tryhackme-ai1__certification_cybersecurity_project.html">TryHackMe AI1</a></li>
 </ul>

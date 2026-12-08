@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-12-07 Mon 09:55 -->
+<!-- 2026-12-08 Tue 21:25 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Lifetimes in Rust</title>
@@ -935,11 +935,11 @@ When a function takes multiple references as input and returns one of them, or a
 <li><a id="orged58286"></a><b>Example:</b><br />
 <div class="outline-text-5" id="text-orged58286">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_5e29afdd192945c88d6cf257e1a2d156>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_bacfbb635bdc474a8393ad28e12700b3>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_5e29afdd192945c88d6cf257e1a2d156=document.querySelector('button[name=btn_5e29afdd192945c88d6cf257e1a2d156]');
-copyBtnbtn_5e29afdd192945c88d6cf257e1a2d156.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`// This function takes two string slices and returns the longest one.\n// The returned slice's data must be valid for at least as long\n// as the shortest of the two input slices.\nfn longest<'a>(x: &'a str, y: &'a str) -> &'a str {\n    if x.len() > y.len() {\n        x\n    } else {\n        y\n    }\n}\n`);copyBtnbtn_5e29afdd192945c88d6cf257e1a2d156.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_5e29afdd192945c88d6cf257e1a2d156.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_bacfbb635bdc474a8393ad28e12700b3=document.querySelector('button[name=btn_bacfbb635bdc474a8393ad28e12700b3]');
+copyBtnbtn_bacfbb635bdc474a8393ad28e12700b3.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`// This function takes two string slices and returns the longest one.\n// The returned slice's data must be valid for at least as long\n// as the shortest of the two input slices.\nfn longest<'a>(x: &'a str, y: &'a str) -> &'a str {\n    if x.len() > y.len() {\n        x\n    } else {\n        y\n    }\n}\n`);copyBtnbtn_bacfbb635bdc474a8393ad28e12700b3.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_bacfbb635bdc474a8393ad28e12700b3.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -971,14 +971,14 @@ If a struct contains a reference, it means the struct does not own the data it p
 </p>
 </div>
 <ul class="org-ul">
-<li><a id="org70821f5"></a>Example<br />
-<div class="outline-text-5" id="text-org70821f5">
+<li><a id="orgd45aa3d"></a>Example<br />
+<div class="outline-text-5" id="text-orgd45aa3d">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_2b5701975e234216950607279c34a979>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_194d207229264b51a70ef62862498f1b>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_2b5701975e234216950607279c34a979=document.querySelector('button[name=btn_2b5701975e234216950607279c34a979]');
-copyBtnbtn_2b5701975e234216950607279c34a979.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`struct ImportantExcerpt<'a> {\n    part: &'a str,\n}\n\nfn main() {\n    let novel = String::from(\"Call me Ishmael. Some years ago...\");\n    let first_sentence = novel.split('.').next().expect(\"Could not find a '.'\");\n    let i = ImportantExcerpt {\n        part: first_sentence,\n    };\n    // The 'a lifetime here ensures that 'novel' lives at least as long as 'i'.\n    // If 'novel' went out of scope before 'i', it would be a compile-time error.\n}\n`);copyBtnbtn_2b5701975e234216950607279c34a979.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_2b5701975e234216950607279c34a979.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_194d207229264b51a70ef62862498f1b=document.querySelector('button[name=btn_194d207229264b51a70ef62862498f1b]');
+copyBtnbtn_194d207229264b51a70ef62862498f1b.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`struct ImportantExcerpt<'a> {\n    part: &'a str,\n}\n\nfn main() {\n    let novel = String::from(\"Call me Ishmael. Some years ago...\");\n    let first_sentence = novel.split('.').next().expect(\"Could not find a '.'\");\n    let i = ImportantExcerpt {\n        part: first_sentence,\n    };\n    // The 'a lifetime here ensures that 'novel' lives at least as long as 'i'.\n    // If 'novel' went out of scope before 'i', it would be a compile-time error.\n}\n`);copyBtnbtn_194d207229264b51a70ef62862498f1b.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_194d207229264b51a70ef62862498f1b.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">
@@ -1014,14 +1014,14 @@ The lifetime annotation 'a on <code>ImportantExcerpt</code> means that any insta
 </ul>
 </div>
 <ul class="org-ul">
-<li><a id="orgd45aa3d"></a>Example<br />
-<div class="outline-text-5" id="text-orgd45aa3d">
+<li><a id="orgeea8af9"></a>Example<br />
+<div class="outline-text-5" id="text-orgeea8af9">
 <div class='org-src-wrapper'>
-<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_a6f86ecf8eb74562b680a826c440b4c7>&#10697;</button>
+<div class='org-src-bar'><span class='srcLangLabel'>RUST</span><button class='copyBtn' name=btn_dca026a488a14b23981f44765d2f6a6e>&#10697;</button>
 <script type='text/javascript'>
-var copyBtnbtn_a6f86ecf8eb74562b680a826c440b4c7=document.querySelector('button[name=btn_a6f86ecf8eb74562b680a826c440b4c7]');
-copyBtnbtn_a6f86ecf8eb74562b680a826c440b4c7.addEventListener('click', function(event) {
-let res = copyTextToClipboard(`let s: &'static str = \"I am a string literal with a static lifetime.\";\n`);copyBtnbtn_a6f86ecf8eb74562b680a826c440b4c7.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_a6f86ecf8eb74562b680a826c440b4c7.innerHTML = '&#10697;'}, 3000);
+var copyBtnbtn_dca026a488a14b23981f44765d2f6a6e=document.querySelector('button[name=btn_dca026a488a14b23981f44765d2f6a6e]');
+copyBtnbtn_dca026a488a14b23981f44765d2f6a6e.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`let s: &'static str = \"I am a string literal with a static lifetime.\";\n`);copyBtnbtn_dca026a488a14b23981f44765d2f6a6e.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_dca026a488a14b23981f44765d2f6a6e.innerHTML = '&#10697;'}, 3000);
 });
 </script>
 </div><div class="org-src-container">

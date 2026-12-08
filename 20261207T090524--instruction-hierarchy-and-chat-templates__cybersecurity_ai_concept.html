@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-12-07 Mon 09:55 -->
+<!-- 2026-12-08 Tue 21:25 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Instruction Hierarchy and Chat Templates</title>
@@ -868,20 +868,20 @@ pre {
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org3abe1f7">ChatML</a></li>
-<li><a href="#org05b6a60">Harmony</a></li>
-<li><a href="#org16c2e72">Application-level measures</a></li>
-<li><a href="#org485cb7c">Limits</a></li>
-<li><a href="#org00d74bc">Tips</a></li>
+<li><a href="#org82d8811">ChatML</a></li>
+<li><a href="#org6540af8">Harmony</a></li>
+<li><a href="#orgf183ca4">Application-level measures</a></li>
+<li><a href="#orge18d3c6">Limits</a></li>
+<li><a href="#orgbdbc74a">Tips</a></li>
 </ul>
 </div>
 </div>
 <p>
 Because a model reads tokens sequentially, providers use structured templates and role hierarchies to help it tell trusted instructions from untrusted content. These mechanisms work at the formatting and training-alignment layer; they reduce risk but are not an enforced boundary. Background: <a href="20261207T090523--llm-context-window__cybersecurity_ai_concept.html">LLM Context Window</a>. Attacks that target the gap: <a href="20261207T090301--prompt-injection__cybersecurity_ai_technique.html">Prompt Injection</a>.
 </p>
-<div id="outline-container-org3abe1f7" class="outline-2">
-<h2 id="org3abe1f7">ChatML</h2>
-<div class="outline-text-2" id="text-org3abe1f7">
+<div id="outline-container-org82d8811" class="outline-2">
+<h2 id="org82d8811">ChatML</h2>
+<div class="outline-text-2" id="text-org82d8811">
 <p>
 Chat Markup Language wraps each message in a role label and special control tokens (<code>&lt;|im_start|&gt;</code> and <code>&lt;|im_end|&gt;</code>). It originated at OpenAI and is used by open-weight families such as Qwen. The explicit delimiters give the model clear turn boundaries.
 </p>
@@ -890,7 +890,7 @@ Chat Markup Language wraps each message in a role label and special control toke
 Example (illustrative; tool-role handling varies by chat template):
 </p>
 
-<pre class="example" id="org8d12212">
+<pre class="example" id="org96d4e70">
 &lt;|im_start|&gt;tool
 {"name": "weather_api", "result": "Rainy and 12°C"}
 &lt;|im_end|&gt;
@@ -900,9 +900,9 @@ Can you explain what prompt injection is?
 </pre>
 </div>
 </div>
-<div id="outline-container-org05b6a60" class="outline-2">
-<h2 id="org05b6a60">Harmony</h2>
-<div class="outline-text-2" id="text-org05b6a60">
+<div id="outline-container-org6540af8" class="outline-2">
+<h2 id="org6540af8">Harmony</h2>
+<div class="outline-text-2" id="text-org6540af8">
 <p>
 The format used by OpenAI's open-weight <code>gpt-oss</code> models. It structures messages and reasoning and enforces an explicit instruction hierarchy:
 </p>
@@ -916,9 +916,9 @@ Higher-priority roles are trained to take precedence over lower ones when instru
 </p>
 </div>
 </div>
-<div id="outline-container-org16c2e72" class="outline-2">
-<h2 id="org16c2e72">Application-level measures</h2>
-<div class="outline-text-2" id="text-org16c2e72">
+<div id="outline-container-orgf183ca4" class="outline-2">
+<h2 id="orgf183ca4">Application-level measures</h2>
+<div class="outline-text-2" id="text-orgf183ca4">
 <ul class="org-ul">
 <li>Sentinel markers and provenance labels, such as "From knowledge base", on inserted content.</li>
 <li>Re-applying the system prompt across multi-turn conversations to keep directives in view.</li>
@@ -926,9 +926,9 @@ Higher-priority roles are trained to take precedence over lower ones when instru
 </ul>
 </div>
 </div>
-<div id="outline-container-org485cb7c" class="outline-2">
-<h2 id="org485cb7c">Limits</h2>
-<div class="outline-text-2" id="text-org485cb7c">
+<div id="outline-container-orge18d3c6" class="outline-2">
+<h2 id="orge18d3c6">Limits</h2>
+<div class="outline-text-2" id="text-orge18d3c6">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
 
@@ -984,9 +984,9 @@ Everything still ends up as one token stream, so the model predicts a plausible 
 </p>
 </div>
 </div>
-<div id="outline-container-org00d74bc" class="outline-2">
-<h2 id="org00d74bc">Tips</h2>
-<div class="outline-text-2" id="text-org00d74bc">
+<div id="outline-container-orgbdbc74a" class="outline-2">
+<h2 id="orgbdbc74a">Tips</h2>
+<div class="outline-text-2" id="text-orgbdbc74a">
 <ul class="org-ul">
 <li>Use these mechanisms as defence in depth, never as the control that decides whether an action is allowed.</li>
 <li>Strip or escape control tokens in untrusted input before templating.</li>

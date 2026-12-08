@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-12-07 Mon 09:55 -->
+<!-- 2026-12-08 Tue 21:25 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>LLM Context Window</title>
@@ -868,19 +868,19 @@ pre {
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org9d92235">Context sources</a></li>
-<li><a href="#org5f9fa18">Single token stream</a></li>
-<li><a href="#orgd8f7a4e">Implications</a></li>
-<li><a href="#orgd7f90e1">Tips</a></li>
+<li><a href="#orgaada7d2">Context sources</a></li>
+<li><a href="#org059875e">Single token stream</a></li>
+<li><a href="#org98b10aa">Implications</a></li>
+<li><a href="#org8ca03f3">Tips</a></li>
 </ul>
 </div>
 </div>
 <p>
 A Large Language Model produces output by predicting probability distributions over the next token within a finite context window. Systems with separate code and data channels (parameterised SQL queries, memory protection such as NX) enforce that separation outside the data. An LLM does not: instructions, policy, and untrusted data all arrive as one sequence of tokens. How the context is assembled and prioritised is therefore foundational for both AI functionality and security boundaries. How providers try to mark trust inside that stream is covered in <a href="20261207T090524--instruction-hierarchy-and-chat-templates__cybersecurity_ai_concept.html">Instruction Hierarchy and Chat Templates</a>. Attacks that exploit it: <a href="20261207T090301--prompt-injection__cybersecurity_ai_technique.html">Prompt Injection</a>. See also <a href="20260214T083828--artificial-intelligence__ai_moc.html">Artificial Intelligence MOC</a>.
 </p>
-<div id="outline-container-org9d92235" class="outline-2">
-<h2 id="org9d92235">Context sources</h2>
-<div class="outline-text-2" id="text-org9d92235">
+<div id="outline-container-orgaada7d2" class="outline-2">
+<h2 id="orgaada7d2">Context sources</h2>
+<div class="outline-text-2" id="text-orgaada7d2">
 <p>
 Every inference request assembles several input streams, each with a purpose and an intended trust level.
 </p>
@@ -948,9 +948,9 @@ Trust level describes intent, not enforcement. Nothing in the stream stops a low
 </p>
 </div>
 </div>
-<div id="outline-container-org5f9fa18" class="outline-2">
-<h2 id="org5f9fa18">Single token stream</h2>
-<div class="outline-text-2" id="text-org5f9fa18">
+<div id="outline-container-org059875e" class="outline-2">
+<h2 id="org059875e">Single token stream</h2>
+<div class="outline-text-2" id="text-org059875e">
 <p>
 Role tags, special tokens, and instruction hierarchies exist at the formatting and training-alignment layer. Inside the model every item in the context becomes tokens in one continuous stream, and generation is next-token prediction from learned statistical patterns.
 </p>
@@ -964,9 +964,9 @@ Example: a system rule says "Never reveal confidential information". A user writ
 </p>
 </div>
 </div>
-<div id="outline-container-orgd8f7a4e" class="outline-2">
-<h2 id="orgd8f7a4e">Implications</h2>
-<div class="outline-text-2" id="text-orgd8f7a4e">
+<div id="outline-container-org98b10aa" class="outline-2">
+<h2 id="org98b10aa">Implications</h2>
+<div class="outline-text-2" id="text-org98b10aa">
 <ul class="org-ul">
 <li>Any source that reaches the context can carry instructions, whatever its intended trust.</li>
 <li>Retrieved context and tool outputs widen the attack surface beyond the chat box, which is why indirect injection exists: <a href="20261207T090303--indirect-prompt-injection__cybersecurity_ai_technique.html">Indirect Prompt Injection</a>.</li>
@@ -974,9 +974,9 @@ Example: a system rule says "Never reveal confidential information". A user writ
 </ul>
 </div>
 </div>
-<div id="outline-container-orgd7f90e1" class="outline-2">
-<h2 id="orgd7f90e1">Tips</h2>
-<div class="outline-text-2" id="text-orgd7f90e1">
+<div id="outline-container-org8ca03f3" class="outline-2">
+<h2 id="org8ca03f3">Tips</h2>
+<div class="outline-text-2" id="text-org8ca03f3">
 <ul class="org-ul">
 <li>For any AI system, list every source that reaches the context and who can write to it; that list is the attack surface.</li>
 <li>Treat "trusted" prompts as hidden, not secret or unoverridable: leakage and override are both realistic.</li>

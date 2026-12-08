@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-12-07 Mon 09:57 -->
+<!-- 2026-12-08 Tue 21:27 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>AI Service Fingerprinting</title>
@@ -868,20 +868,20 @@ pre {
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org1c3a2e5">HTTP headers and telemetry</a></li>
-<li><a href="#org3b04802">JSON responses and verbose errors</a></li>
-<li><a href="#org8184528">Endpoint naming and gRPC</a></li>
-<li><a href="#org4f884e9">Network-layer fingerprints</a></li>
-<li><a href="#orgf1352b8">Tips</a></li>
+<li><a href="#orgbec8406">HTTP headers and telemetry</a></li>
+<li><a href="#orgaef4973">JSON responses and verbose errors</a></li>
+<li><a href="#orgb433a12">Endpoint naming and gRPC</a></li>
+<li><a href="#org51fd976">Network-layer fingerprints</a></li>
+<li><a href="#orge978529">Tips</a></li>
 </ul>
 </div>
 </div>
 <p>
 Nmap service probes frequently mislabel HTTP-alt and gRPC endpoints on AI ports, so accurate fingerprinting combines response headers, JSON schemas, verbose errors, AI-specific paths, gRPC reflection, and TLS traits. Port and endpoint reference: <a href="20261202T212429--ai-infrastructure-stack-and-service-fingerprinting__ai_concept_cybersecurity.html">AI Infrastructure Stack Reference</a>. Where this sits in the workflow: <a href="20261202T212626--ai-infrastructure-reconnaissance__cybersecurity_ai_technique.html">AI Infrastructure Reconnaissance</a>. See also <a href="20260214T083828--artificial-intelligence__ai_moc.html">Artificial Intelligence MOC</a>.
 </p>
-<div id="outline-container-org1c3a2e5" class="outline-2">
-<h2 id="org1c3a2e5">HTTP headers and telemetry</h2>
-<div class="outline-text-2" id="text-org1c3a2e5">
+<div id="outline-container-orgbec8406" class="outline-2">
+<h2 id="orgbec8406">HTTP headers and telemetry</h2>
+<div class="outline-text-2" id="text-orgbec8406">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
 
@@ -925,9 +925,9 @@ Nmap service probes frequently mislabel HTTP-alt and gRPC endpoints on AI ports,
 </table>
 </div>
 </div>
-<div id="outline-container-org3b04802" class="outline-2">
-<h2 id="org3b04802">JSON responses and verbose errors</h2>
-<div class="outline-text-2" id="text-org3b04802">
+<div id="outline-container-orgaef4973" class="outline-2">
+<h2 id="orgaef4973">JSON responses and verbose errors</h2>
+<div class="outline-text-2" id="text-orgaef4973">
 <ul class="org-ul">
 <li>TensorFlow Serving returns <code>model_version_status</code> JSON, and malformed tensor inputs produce errors referencing <code>tensorinfo_map</code>.</li>
 <li>Triton reports a model <code>platform</code> field, such as <code>tensorflow_graphdef</code>.</li>
@@ -936,9 +936,9 @@ Nmap service probes frequently mislabel HTTP-alt and gRPC endpoints on AI ports,
 </ul>
 </div>
 </div>
-<div id="outline-container-org8184528" class="outline-2">
-<h2 id="org8184528">Endpoint naming and gRPC</h2>
-<div class="outline-text-2" id="text-org8184528">
+<div id="outline-container-orgb433a12" class="outline-2">
+<h2 id="orgb433a12">Endpoint naming and gRPC</h2>
+<div class="outline-text-2" id="text-orgb433a12">
 <p>
 AI APIs favour paths such as <code>/predict</code>, <code>/invocations</code>, <code>/generate</code>, <code>/embeddings</code>, <code>/v1/models</code>, <code>/v2/models</code>, <code>/api/2.0/mlflow/</code>, and <code>/pipeline/apis/v1beta1/</code>.
 </p>
@@ -952,9 +952,9 @@ Example: <code>grpcurl -plaintext &lt;target&gt;:&lt;port&gt; list</code>, then 
 </p>
 </div>
 </div>
-<div id="outline-container-org4f884e9" class="outline-2">
-<h2 id="org4f884e9">Network-layer fingerprints</h2>
-<div class="outline-text-2" id="text-org4f884e9">
+<div id="outline-container-org51fd976" class="outline-2">
+<h2 id="org51fd976">Network-layer fingerprints</h2>
+<div class="outline-text-2" id="text-org51fd976">
 <p>
 JA3 and JA4 hashes (TLS client fingerprints) and JA4H (HTTP client fingerprint) distinguish automated Python or gRPC clients from browser traffic.
 </p>
@@ -964,9 +964,9 @@ Example: GreyNoise's Ollama honeypot telemetry recorded over 91,000 sessions bet
 </p>
 </div>
 </div>
-<div id="outline-container-orgf1352b8" class="outline-2">
-<h2 id="orgf1352b8">Tips</h2>
-<div class="outline-text-2" id="text-orgf1352b8">
+<div id="outline-container-orge978529" class="outline-2">
+<h2 id="orge978529">Tips</h2>
+<div class="outline-text-2" id="text-orge978529">
 <ul class="org-ul">
 <li>Pair port scans with explicit HTTP path probes (<code>/v2/models</code>, <code>/api/2.0/mlflow/experiments/search</code>, <code>/collections</code>, <code>/api/kernels</code>, <code>/metrics</code>) and <code>grpcurl</code> checks rather than relying on default Nmap service names.</li>
 <li>Use two independent signals (for example a header and a JSON field) before naming a service.</li>

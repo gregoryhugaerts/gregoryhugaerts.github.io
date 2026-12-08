@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-12-07 Mon 09:57 -->
+<!-- 2026-12-08 Tue 21:27 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Model Opacity and Model Cards</title>
@@ -868,59 +868,49 @@ pre {
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgf657502">The Black Box Problem</a></li>
-<li><a href="#orgdc265b8">Model Cards</a></li>
-<li><a href="#orgae06a1b">The Gaps</a></li>
-<li><a href="#orgd8d2bc4">Classification Note</a></li>
-<li><a href="#org1784616">Practical Application</a></li>
+<li><a href="#org19a9fdb">The black box problem</a></li>
+<li><a href="#orgbf9f8de">Testing is sampling, not auditing</a></li>
+<li><a href="#org3755c74">Model cards</a></li>
+<li><a href="#orgd8947d3">Related documentation artefacts</a></li>
+<li><a href="#org8c3597e">The gaps</a></li>
+<li><a href="#org3d14799">Why the gaps compound</a></li>
+<li><a href="#org844bd6a">Evaluating a vendor AI tool</a></li>
+<li><a href="#orga1c09e6">Tips</a></li>
 </ul>
 </div>
 </div>
-<dl class="org-dl">
-<dt>Related</dt><dd><a href="20260806T120001--the-inheritance-problem-in-fine-tuning__ai_concept_cybersecurity.html">The Inheritance Problem in Fine-Tuning</a></dd>
-<dt>Related</dt><dd><a href="20260806T110000--ai-training-data-supply-chain-risk__ai_concept_cybersecurity.html">AI Training Data Supply Chain Risk</a></dd>
-</dl>
-
 <p>
-A trained model's weights are billions of floating-point numbers with
-no human-readable record of how they were shaped, what data
-influenced them, or what behaviours they encode. Model cards are the
-industry's attempt at a transparency layer over that opacity, and
-they're frequently inadequate. Introduced in TryHackMe AI1 — AI
-Models &amp; Data (Room 3, Task 5).
+A trained model's weights are billions of floating-point numbers with no human-readable record of how they were shaped, what data influenced them, or what behaviours they encode. Model cards are the industry's attempt at a transparency layer over that opacity, and they are frequently inadequate. Introduced in TryHackMe AI1 — AI Models &amp; Data (Room 3, Task 5). Related: <a href="20260806T120001--the-inheritance-problem-in-fine-tuning__ai_concept_cybersecurity.html">The Inheritance Problem in Fine-Tuning</a>, <a href="20260806T110000--ai-training-data-supply-chain-risk__ai_concept_cybersecurity.html">AI Training Data Supply Chain Risk</a>, <a href="20260806T111501--pruning-and-quantisation__ai_concept_cybersecurity.html">Pruning and Quantisation</a>, <a href="20261130T221501--model-provenance-and-artifact-verification__cybersecurity_ai_technique.html">Model Provenance and Artifact Verification</a>. See also <a href="20260214T083828--artificial-intelligence__ai_moc.html">Artificial Intelligence MOC</a>.
 </p>
-<div id="outline-container-orgf657502" class="outline-2">
-<h2 id="orgf657502">The Black Box Problem</h2>
-<div class="outline-text-2" id="text-orgf657502">
+<div id="outline-container-org19a9fdb" class="outline-2">
+<h2 id="org19a9fdb">The black box problem</h2>
+<div class="outline-text-2" id="text-org19a9fdb">
 <p>
-Unlike source code (readable) or even compiled binaries (disassemblable,
-steppable), model weights carry no equivalent trail back to the
-decisions that shaped them. You cannot open a model and find the
-reason it behaves a certain way.
+Unlike source code (readable) or compiled binaries (disassemblable, steppable), model weights carry no equivalent trail back to the decisions that shaped them. You cannot open a model and find the reason it behaves a certain way.
 </p>
 
 <p>
-Consequence: trusting a model means trusting the <b>process</b> that
-produced it, not the artefact itself. Behavioural testing — running
-inputs through it, benchmarking against known tasks, red-teaming with
-adversarial prompts — is valuable but is <b>sampling</b>, not <b>auditing</b>.
-It tells you how the model behaved on inputs you tried; it cannot tell
-you what it will do on inputs nobody's thought of yet. The attack
-surface is defined by training, which stays opaque regardless of how
-much you test the output.
+Consequence: trusting a model means trusting the process that produced it, not the artefact itself.
 </p>
 </div>
 </div>
-<div id="outline-container-orgdc265b8" class="outline-2">
-<h2 id="orgdc265b8">Model Cards</h2>
-<div class="outline-text-2" id="text-orgdc265b8">
+<div id="outline-container-orgbf9f8de" class="outline-2">
+<h2 id="orgbf9f8de">Testing is sampling, not auditing</h2>
+<div class="outline-text-2" id="text-orgbf9f8de">
 <p>
-Structured documentation artefact accompanying a model, describing
-what it is, how it was built, and where it falls short. Introduced by
-Google researchers (2019); closest thing the industry has to a
-standard transparency format. Functions like a nutrition label — you
-can't see inside the product, but the label should tell you what went
-into it.
+Behavioural testing (running inputs through the model, benchmarking against known tasks, red-teaming with adversarial prompts) is valuable but is sampling, not auditing. It tells you how the model behaved on the inputs you tried; it cannot tell you what it will do on inputs nobody has thought of yet. The attack surface is defined by training, which stays opaque however much the output is tested. Outputs are also variable, see <a href="20260806T123001--llm-nondeterminism__ai_cybersecurity.html">LLM Nondeterminism</a>.
+</p>
+
+<p>
+Explainability methods such as SHAP and LIME estimate which inputs drove a prediction. They help with individual decisions but do not reveal training data, hidden backdoors, or what the model will do elsewhere.
+</p>
+</div>
+</div>
+<div id="outline-container-org3755c74" class="outline-2">
+<h2 id="org3755c74">Model cards</h2>
+<div class="outline-text-2" id="text-org3755c74">
+<p>
+A structured documentation artefact accompanying a model, describing what it is, how it was built, and where it falls short. Introduced by Google researchers (2019) and the closest thing the industry has to a standard transparency format. It works like a nutrition label: you cannot see inside the product, but the label should tell you what went into it.
 </p>
 
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
@@ -945,7 +935,7 @@ into it.
 
 <tr>
 <td class="org-left">Intended use</td>
-<td class="org-left">What the model was designed for — and explicitly what it wasn't</td>
+<td class="org-left">What the model was designed for, and explicitly what it was not</td>
 </tr>
 
 <tr>
@@ -965,65 +955,99 @@ into it.
 
 <tr>
 <td class="org-left">Licence</td>
-<td class="org-left">What you're legally permitted to do with the model</td>
+<td class="org-left">What you are legally permitted to do with the model</td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
-<div id="outline-container-orgae06a1b" class="outline-2">
-<h2 id="orgae06a1b">The Gaps</h2>
-<div class="outline-text-2" id="text-orgae06a1b">
+<div id="outline-container-orgd8947d3" class="outline-2">
+<h2 id="orgd8947d3">Related documentation artefacts</h2>
+<div class="outline-text-2" id="text-orgd8947d3">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">Artefact</th>
+<th scope="col" class="org-left">Describes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">Datasheet for a dataset</td>
+<td class="org-left">Origin, collection method, composition, and intended use of training data</td>
+</tr>
+
+<tr>
+<td class="org-left">System card</td>
+<td class="org-left">The deployed system around a model: safeguards, evaluations, known risks</td>
+</tr>
+
+<tr>
+<td class="org-left">ML or AI bill of materials</td>
+<td class="org-left">Components and dependencies (models, datasets, libraries) in machine-readable form</td>
+</tr>
+
+<tr>
+<td class="org-left">Signed provenance record</td>
+<td class="org-left">Who published the artefact and that it has not changed, see <a href="20261130T221501--model-provenance-and-artifact-verification__cybersecurity_ai_technique.html">Model Provenance and Artifact Verification</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="outline-container-org8c3597e" class="outline-2">
+<h2 id="org8c3597e">The gaps</h2>
+<div class="outline-text-2" id="text-org8c3597e">
 <p>
-No regulatory requirement to produce one for most use cases — entirely
-voluntary. Weak incentive to be thorough when disclosing limitations
-might reduce adoption. Same underdocumented-supply-chain pattern as
-the Data Provenance Initiative's audit findings (see
-<a href="20260806T110000--ai-training-data-supply-chain-risk__ai_concept_cybersecurity.html">AI Training Data Supply Chain Risk</a>) —
-model cards sit at the end of that same pipeline, so the gaps that
-exist upstream in training data documentation tend to persist all the
-way through to the model card, if one exists at all.
+There is no regulatory requirement to produce a model card for most use cases, so it is entirely voluntary. There is a weak incentive to be thorough when disclosing limitations might reduce adoption. This is the same underdocumented-supply-chain pattern as the Data Provenance Initiative's audit findings (see <a href="20260806T110000--ai-training-data-supply-chain-risk__ai_concept_cybersecurity.html">AI Training Data Supply Chain Risk</a>). Model cards sit at the end of that same pipeline, so gaps in training data documentation tend to persist all the way through to the model card, if one exists at all.
 </p>
 
 <p>
-Security framing: a sparse or missing model card is not an
-inconvenience, it's a signal. Either the distributing org didn't
-evaluate the model thoroughly enough to document findings, or chose
-not to share what they found. Either way, the downstream user has no
-audit trail — a black box plus hope, and hope is not a control.
+Security framing: a sparse or missing model card is not an inconvenience, it is a signal. Either the distributing organisation did not evaluate the model thoroughly enough to document findings, or chose not to share what it found. Either way the downstream user has no audit trail: a black box plus hope, and hope is not a control.
 </p>
 </div>
 </div>
-<div id="outline-container-orgd8d2bc4" class="outline-2">
-<h2 id="orgd8d2bc4">Classification Note</h2>
-<div class="outline-text-2" id="text-orgd8d2bc4">
+<div id="outline-container-org3d14799" class="outline-2">
+<h2 id="org3d14799">Why the gaps compound</h2>
+<div class="outline-text-2" id="text-org3d14799">
 <p>
-This task closes the loop the last three tasks opened: provenance
-gaps in training data
-(<a href="20260806T110000--ai-training-data-supply-chain-risk__ai_concept_cybersecurity.html">AI Training Data Supply Chain Risk</a>),
-undocumented post-training modification
-(<a href="20260806T111500--model-building-decisions-and-their-security-trade-offs__ai_concept_cybersecurity.html">Model Building Decisions and Their Security Trade-offs</a>),
-and inherited-but-invisible base model risk
-(<a href="20260806T120001--the-inheritance-problem-in-fine-tuning__ai_concept_cybersecurity.html">The Inheritance Problem in Fine-Tuning</a>)
-all converge on the same underlying issue: <b>nothing about a model's
-internals is independently verifiable</b>. The model card is the
-intended mitigation for that whole chain, and its frequent inadequacy
-means the mitigation itself inherits the same documentation-gap
-problem as everything upstream of it.
+Three problems converge on the same underlying issue, that nothing about a model's internals is independently verifiable:
 </p>
-</div>
-</div>
-<div id="outline-container-org1784616" class="outline-2">
-<h2 id="org1784616">Practical Application</h2>
-<div class="outline-text-2" id="text-org1784616">
+<ul class="org-ul">
+<li>Provenance gaps in training data: <a href="20260806T110000--ai-training-data-supply-chain-risk__ai_concept_cybersecurity.html">AI Training Data Supply Chain Risk</a>.</li>
+<li>Undocumented post-training modification: <a href="20260806T111501--pruning-and-quantisation__ai_concept_cybersecurity.html">Pruning and Quantisation</a>.</li>
+<li>Inherited but invisible base model risk: <a href="20260806T120001--the-inheritance-problem-in-fine-tuning__ai_concept_cybersecurity.html">The Inheritance Problem in Fine-Tuning</a>.</li>
+</ul>
+
 <p>
-When evaluating a third-party or vendor AI tool (e.g. assessing
-Copilot or an AI transcription tool for org rollout), the presence,
-completeness, and specificity of its model card/documentation is
-itself a security-relevant data point — not just a compliance
-checkbox. Absence or vagueness should be treated as an unresolved
-open question in the threat model, not a gap to route around.
+The model card is the intended mitigation for that whole chain, and its frequent inadequacy means the mitigation inherits the same documentation-gap problem as everything upstream of it.
 </p>
+</div>
+</div>
+<div id="outline-container-org844bd6a" class="outline-2">
+<h2 id="org844bd6a">Evaluating a vendor AI tool</h2>
+<div class="outline-text-2" id="text-org844bd6a">
+<p>
+When assessing a third-party or vendor AI tool (for example Copilot or an AI transcription tool for organisational rollout), the presence, completeness, and specificity of its model card or documentation is itself a security-relevant data point, not just a compliance checkbox. Absence or vagueness should be treated as an unresolved open question in the threat model, not a gap to route around.
+</p>
+</div>
+</div>
+<div id="outline-container-orga1c09e6" class="outline-2">
+<h2 id="orga1c09e6">Tips</h2>
+<div class="outline-text-2" id="text-orga1c09e6">
+<ul class="org-ul">
+<li>Read the model card for training data sources, evaluation conditions, and stated limits, and note what is missing.</li>
+<li>Record missing documentation as a risk-register item, with an owner and a follow-up question for the vendor.</li>
+<li>Ask for the same documentation for fine-tuned and compressed variants, not only the base model.</li>
+<li>Combine documentation checks with technical verification; a card describes a model, it does not prove the file you hold is that model.</li>
+</ul>
 </div>
 </div>
 </div>

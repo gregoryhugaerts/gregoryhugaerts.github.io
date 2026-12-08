@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-12-07 Mon 09:55 -->
+<!-- 2026-12-08 Tue 21:25 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Model Serialization Formats</title>
@@ -868,21 +868,21 @@ pre {
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orged29241">Format risk reference</a></li>
-<li><a href="#org8e00bac">How pickle attacks work</a></li>
-<li><a href="#orgf1d4dd9">Incidents and research</a></li>
-<li><a href="#org865fb2c">Safe formats are not risk free</a></li>
-<li><a href="#org239b79e">Safe handling</a></li>
-<li><a href="#orgab7ca16">Tips</a></li>
+<li><a href="#orgb1d6871">Format risk reference</a></li>
+<li><a href="#org7dd054e">How pickle attacks work</a></li>
+<li><a href="#org49423e2">Incidents and research</a></li>
+<li><a href="#org884fe5f">Safe formats are not risk free</a></li>
+<li><a href="#orgea22d6b">Safe handling</a></li>
+<li><a href="#org698488f">Tips</a></li>
 </ul>
 </div>
 </div>
 <p>
-Machine learning models are shipped in serialization formats, and some can execute arbitrary code when loaded. Loading an untrusted model file can therefore compromise the host before inference even starts, and a poisoned file can also silently alter the model itself. This note is the reference for which formats are risky and what has gone wrong in practice; the controls are in <a href="20261130T221501--model-provenance-and-artifact-verification__ai_cybersecurity_technique.html">Model Provenance and Artifact Verification</a>. Framework mapping: OWASP LLM03 (Supply Chain) in <a href="20261202T195227--owasp-llm-top-10-component-mapping-and-layered-threat-assessment__ai_concept_cybersecurity_model.html">OWASP LLM Top 10 Component Mapping</a>. See also <a href="20260214T083828--artificial-intelligence__ai_moc.html">Artificial Intelligence MOC</a>.
+Machine learning models are shipped in serialization formats, and some can execute arbitrary code when loaded. Loading an untrusted model file can therefore compromise the host before inference even starts, and a poisoned file can also silently alter the model itself. This note is the reference for which formats are risky and what has gone wrong in practice; the controls are in <a href="20261130T221501--model-provenance-and-artifact-verification__cybersecurity_ai_technique.html">Model Provenance and Artifact Verification</a>. Framework mapping: OWASP LLM03 (Supply Chain) in <a href="20261202T195227--owasp-llm-top-10-component-mapping__cybersecurity_ai_concept.html">OWASP LLM Top 10 Component Mapping</a>. See also <a href="20260214T083828--artificial-intelligence__ai_moc.html">Artificial Intelligence MOC</a>.
 </p>
-<div id="outline-container-orged29241" class="outline-2">
-<h2 id="orged29241">Format risk reference</h2>
-<div class="outline-text-2" id="text-orged29241">
+<div id="outline-container-orgb1d6871" class="outline-2">
+<h2 id="orgb1d6871">Format risk reference</h2>
+<div class="outline-text-2" id="text-orgb1d6871">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
 
@@ -939,17 +939,17 @@ Other code-executing formats to treat like pickle: joblib and scikit-learn pickl
 </p>
 </div>
 </div>
-<div id="outline-container-org8e00bac" class="outline-2">
-<h2 id="org8e00bac">How pickle attacks work</h2>
-<div class="outline-text-2" id="text-org8e00bac">
+<div id="outline-container-org7dd054e" class="outline-2">
+<h2 id="org7dd054e">How pickle attacks work</h2>
+<div class="outline-text-2" id="text-org7dd054e">
 <p>
 Pickle is a program for rebuilding Python objects. An object can define <code>__reduce__</code>, which names a callable and its arguments; the unpickler calls it during loading. Any function reachable from Python, including ones that run commands or write files, can therefore run the moment the file is opened, with the loading process's privileges. No exploit of a bug is needed; this is how the format works.
 </p>
 </div>
 </div>
-<div id="outline-container-orgf1d4dd9" class="outline-2">
-<h2 id="orgf1d4dd9">Incidents and research</h2>
-<div class="outline-text-2" id="text-orgf1d4dd9">
+<div id="outline-container-org49423e2" class="outline-2">
+<h2 id="org49423e2">Incidents and research</h2>
+<div class="outline-text-2" id="text-org49423e2">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
 
@@ -1005,9 +1005,9 @@ Recent PyTorch releases default <code>torch.load</code> to <code>weights_only=Tr
 </p>
 </div>
 </div>
-<div id="outline-container-org865fb2c" class="outline-2">
-<h2 id="org865fb2c">Safe formats are not risk free</h2>
-<div class="outline-text-2" id="text-org865fb2c">
+<div id="outline-container-org884fe5f" class="outline-2">
+<h2 id="org884fe5f">Safe formats are not risk free</h2>
+<div class="outline-text-2" id="text-org884fe5f">
 <ul class="org-ul">
 <li>GGUF and ONNX parsers are software too; memory-corruption bugs in GGUF parsing libraries have been reported, so keep inference runtimes patched.</li>
 <li>Safe formats prove nothing about the weights themselves: a safetensors file can still contain a backdoored model. Integrity and provenance checks still apply.</li>
@@ -1015,9 +1015,9 @@ Recent PyTorch releases default <code>torch.load</code> to <code>weights_only=Tr
 </ul>
 </div>
 </div>
-<div id="outline-container-org239b79e" class="outline-2">
-<h2 id="org239b79e">Safe handling</h2>
-<div class="outline-text-2" id="text-org239b79e">
+<div id="outline-container-orgea22d6b" class="outline-2">
+<h2 id="orgea22d6b">Safe handling</h2>
+<div class="outline-text-2" id="text-orgea22d6b">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
 
@@ -1060,7 +1060,7 @@ Recent PyTorch releases default <code>torch.load</code> to <code>weights_only=Tr
 
 <tr>
 <td class="org-left">Provenance</td>
-<td class="org-left">Pin commits, verify checksums and signatures: <a href="20261130T221501--model-provenance-and-artifact-verification__ai_cybersecurity_technique.html">Model Provenance and Artifact Verification</a></td>
+<td class="org-left">Pin commits, verify checksums and signatures: <a href="20261130T221501--model-provenance-and-artifact-verification__cybersecurity_ai_technique.html">Model Provenance and Artifact Verification</a></td>
 </tr>
 
 <tr>
@@ -1075,15 +1075,16 @@ Sandboxing, isolation, privilege limits, firewalls, and egress control reduce wh
 </p>
 </div>
 </div>
-<div id="outline-container-orgab7ca16" class="outline-2">
-<h2 id="orgab7ca16">Tips</h2>
-<div class="outline-text-2" id="text-orgab7ca16">
+<div id="outline-container-org698488f" class="outline-2">
+<h2 id="org698488f">Tips</h2>
+<div class="outline-text-2" id="text-org698488f">
 <ul class="org-ul">
 <li>Never load <code>.pt</code> or <code>.bin</code> weights from untrusted sources outside an isolated sandbox, as the payload runs inside <code>torch.load()</code> before inference begins.</li>
 <li>Prefer <code>.safetensors</code> and convert legacy files in a sandbox.</li>
 <li>Treat a safe format as removing one risk, not as proof the model is trustworthy.</li>
 <li>Assume a scanner pass means "not known bad", not "safe".</li>
-<li>Category view: tampering with registry artifacts in <a href="20261202T195109--stride-ai-and-mitre-atlas-threat-modelling__ai_concept_cybersecurity_model.html">STRIDE-AI</a>; ATLAS entry for the supply chain route in <a href="20261202T195110--mitre-atlas__cybersecurity_ai_concept.html">MITRE ATLAS</a>.</li>
+<li>Category view: tampering with registry artifacts in <a href="20261202T195109--stride-ai__cybersecurity_ai_concept.html">STRIDE-AI</a>; ATLAS entry for the supply chain route in <a href="20260806T093000--mitre-atlas__cybersecurity_ai_concept_model.html">MITRE ATLAS</a>.</li>
+<li>Attack and defence detail: <a href="20261207T223002--malicious-model-files__cybersecurity_ai_technique.html">Malicious Model Files</a>, <a href="20261207T223007--safe-model-loading-and-scanning__cybersecurity_ai_technique.html">Safe Model Loading and Scanning</a>, <a href="20261207T223004--model-repository-attacks__cybersecurity_ai_technique.html">Model Repository Attacks</a>; framework index <a href="20261208T200003--owasp-llm03-supply-chain__cybersecurity_ai_technique.html">OWASP LLM03</a>.</li>
 </ul>
 </div>
 </div>

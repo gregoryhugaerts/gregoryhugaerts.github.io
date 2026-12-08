@@ -1,0 +1,1511 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+<!-- 2026-12-08 Tue 21:27 -->
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MP4 File Structure</title>
+<meta name="author" content="termux" />
+<meta name="generator" content="Org Mode" />
+<link rel="stylesheet" href="style.css" type="text/css"/>
+<style type='text/css'>
+<!--/*--><![CDATA[/*><!--*/
+/* nice-org-html.css
+;;==============================================================================
+;; Copyright (C) 2024, Ewan Townshend
+
+;; Author: Ewan Townshend
+;; URL: https://github.com/ewantown/nice-org-html
+;; Version: 1.2
+
+;;==============================================================================
+;; This program is free software; you can redistribute it and/or modify
+;; it under the terms of the GNU General Public License as published by
+;; the Free Software Foundation, either version 3 of the License, or
+;; (at your option) any later version.
+
+;; This program is distributed in the hope that it will be useful,
+;; but WITHOUT ANY WARRANTY; without even the implied warranty of
+;; MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+;; GNU General Public License for more details.
+
+;; You should have received a copy of the GNU General Public License
+;; along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+;; This file is not part of emacs.
+
+;;==============================================================================
+*/
+
+/* basic layout ***************************************************************/
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+html {
+    font-family: Sans;
+    line-height: 1.3;
+    font-size: calc(15px + 0.390625vw);
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    background: #999; /* overwritten with theme --bg */
+    width: 100%;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family:
+	-apple-system,
+	BlinkMacSystemFont,
+	segoe ui,
+	Roboto,
+	Oxygen,
+	Ubuntu,
+	Cantarell,
+	open sans,
+	helvetica neue,
+	sans-serif,
+	system-ui
+}
+
+#preamble,
+#postamble {
+    width: 100%;
+}
+
+#content {
+    width: 80%;
+    max-width: 80ch;
+    margin-left: 1rem;
+    margin-right: 1rem;
+    flex: 1;
+}
+
+/* custom facing **************************************************************/
+/* The variable values are injected by CSS pre-processing in et-org-html.el */
+:root {
+    --bc-tb: #000000;
+    --bc-block: #595959;
+    --clr: #000000;
+    --clr-tb-hd: #000000;
+    --clr-code: #000000;
+    --bg: #fbf7f0;
+    --bg-code: #cab9b2;
+    --bg-tb-hd: #cab9b2;
+    --bg-block: #efe9dd;
+    --clr-link: #531ab6;
+    --clr-title: #000000;
+    --clr-todo: #00598b;
+    --bg-todo: initial;
+    --clr-done: #7f0000;
+    --bg-done: initial;
+    --ts-clr: #0031a9;
+    --mg: 20px;
+    --w-toc: 300px;
+    --bg-keyword: initial;
+    --clr-keyword: #0031a9;
+    --bg-constant: initial;
+    --clr-constant: #531ab6;
+    --bg-comment: initial;
+    --clr-comment: #7f0000;
+    --bg-comment-delimiter: initial;
+    --clr-comment-delimiter: #7f0000;
+    --bg-function: initial;
+    --clr-function: #602938;
+    --bg-variable: initial;
+    --clr-variable: #00603f;
+    --bg-preprocessor: initial;
+    --clr-preprocessor: #894000;
+    --bg-doc: initial;
+    --clr-doc: #304463;
+    --bg-builtin: initial;
+    --clr-builtin: #721045;
+    --bg-string: initial;
+    --clr-string: #00598b;
+    --clr-note: #0969da;
+    --clr-tip: #1a7f37;
+    --clr-important: #8250df;
+    --clr-warning: #9a6700;
+    --clr-caution: #cf222e;
+}
+
+body[data-mode='light'] {
+    background: var(--bg);
+    color: var(--clr);
+}
+
+body[data-mode='dark'] {
+    background: var(--bg);
+    color: var(--clr);
+    --bc-tb: #ffffff;
+    --bc-block: #989898;
+    --clr: #ffffff;
+    --clr-code: #ffffff;
+    --clr-tb-hd: #ffffff;
+    --bg: #0d0e1c;
+    --bg-tb-hd: #484d67;
+    --bg-code: #484d67;
+    --bg-block: #1d2235;
+    --clr-link: #b6a0ff;
+    --clr-title: #ffffff;
+    --clr-todo: #2fafff;
+    --bg-todo: initial;
+    --clr-done: #ef8386;
+    --bg-done: initial;
+    --ts-clr: #79a8ff;
+    --mg: 20px;
+    --w-toc: 300px;
+    --bg-keyword: initial;
+    --clr-keyword: #79a8ff;
+    --bg-constant: initial;
+    --clr-constant: #b6a0ff;
+    --bg-comment: initial;
+    --clr-comment: #ef8386;
+    --bg-comment-delimiter: initial;
+    --clr-comment-delimiter: #ef8386;
+    --bg-function: initial;
+    --clr-function: #f78fe7;
+    --bg-variable: initial;
+    --clr-variable: #4ae2f0;
+    --bg-preprocessor: initial;
+    --clr-preprocessor: #ff7f86;
+    --bg-doc: initial;
+    --clr-doc: #9ac8e0;
+    --bg-builtin: initial;
+    --clr-builtin: #feacd0;
+    --bg-string: initial;
+    --clr-string: #2fafff;
+    --clr-note: #0969da;
+    --clr-tip: #1a7f37;
+    --clr-important: #8250df;
+    --clr-warning: #9a6700;
+    --clr-caution: #cf222e;
+}
+
+/* exceptions for badly rendering themes **************************************/
+body[data-theme='leuven'],
+body[data-theme='leuven-dark'] {
+    --bg-code: var(--bg-block);
+}
+
+/* ootb page layout ***********************************************************/
+#view-controls {
+    position: sticky;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: var(--bg);
+    color: var(--clr-code);
+    height: 2.5rem;
+    padding-top: 1.25rem;
+    padding-bottom: 1.25rem;
+    z-index: 100;
+    border-radius: 5px; /* Rounded corners */
+}
+#toggle-mode {
+    position: absolute;
+    right: 5%;
+    display: block;
+    text-align: center;
+    font-size: 1.5rem;
+    background: var(--bg);
+    color: var(--clr-code);
+    padding: 0.25rem 0;
+}
+#goto-top {
+    display: none;
+}
+#goto-top[data-show="true"] {
+    position: relative;
+    display: block;
+    text-align: center;
+    font-size: 1rem;
+    background: var(--bg);
+    color: var(--clr-code);
+    padding: 0.25rem 0;
+}
+#toggle-toc {
+    display: none;
+}
+#toggle-toc[data-show="true"] {
+    position: absolute;
+    left: 5%;
+    display: block;
+    text-align: center;
+    font-size: 1.5rem;
+    background: var(--bg);
+    color: var(--clr-code);
+    padding: 0.25rem 0;
+}
+
+#toggle-toc:hover,
+#goto-top:hover,
+#toggle-mode:hover {
+    cursor: pointer;
+}
+
+#table-of-contents {
+    display: none;
+}
+#table-of-contents[data-show="true"] {
+    width: 80%;
+    max-width: 80rem;
+    margin-left: 1rem;
+    margin-right: 1rem;
+    background: var(--bg);
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+#table-of-contents::-webkit-scrollbar {
+    display: none;
+}
+
+body[data-toc="true"] #content * {
+    display: none;
+}
+body[data-toc="true"] #content #table-of-contents,
+body[data-toc="true"] #content #table-of-contents * {
+    display: block;
+}
+
+
+/* misc elements **************************************************************/
+
+hr {
+    height: 0;
+    color: inherit;
+}
+
+b,
+strong {
+    font-weight: bolder;
+}
+
+code,
+kbd,
+samp,
+pre {
+    font-family:
+	Menlo,
+	ui-monospace,
+	SFMono-Regular,
+	Consolas,
+	'Liberation Mono',
+	monospace;
+}
+
+small {
+    font-size: 80%;
+}
+
+sub,
+sup {
+    font-size: 75%;
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline;
+}
+
+sub {
+    bottom: -0.25em;
+}
+
+sup {
+    top: -0.5em;
+}
+
+table {
+    text-indent: 0;
+    border-color: inherit;
+}
+
+summary {
+    display: list-item;
+}
+
+h1 {
+    color: var(--clr-title);
+    text-align: center;
+}
+h2 {
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+}
+
+code {
+    color: var(--clr-code);
+    background: var(--bg-code);
+    border-radius: 2px;
+    padding-left: 5px;
+    padding-right: 5px;
+}
+
+pre::-webkit-scrollbar {
+    display: none;
+}
+
+.todo {
+    color: var(--clr-todo);
+    background: var(--bg-todo);
+}
+
+.done {
+    color: var(--clr-done);
+    background: var(--bg-done);
+}
+
+.timestamp-wrapper {
+    font-size: 0.8rem;
+    color: var(--clr-ts);
+}
+
+table {
+    width: 100%;
+    border: 2px solid var(--bc-tb);
+}
+
+thead {
+    color: var(--clr-tb-hd);
+    background: var(--bg-tb-hd);
+}
+
+td, th {
+    border: thin solid var(--bc-tb);
+}
+
+li {
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+#text-table-of-contents li a:before {
+    content: "• "
+}
+
+a {
+    text-decoration: none;
+    color: var(--clr-link);
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.MathJax_Display {
+    font-size: 1.25em;
+}
+
+img {
+    max-width: 100%;
+}
+
+pre {
+    padding: 1rem;
+    border: 1px solid var(--bc-block);
+    border-radius: 0.5rem;
+    background: var(--bg-block);
+    font-size: 0.9rem;
+    overflow-x: auto;
+    -ms-overflow-style: none;
+    scrollbar-width: thin;
+}
+
+.org-src-wrapper {
+    position: relative;
+    border: 1px solid var(--bc-block);
+    border-radius: 0.5rem;
+    background: var(--bg-code);
+}
+
+.org-src-bar {
+    position: relative;
+    top: 0rem;
+    width: 100%;
+    background: var(--bg-code);
+    border-radius: 0.5rem;
+    text-align: right;
+    min-height: 1rem;
+}
+
+.org-src-wrapper .org-src-container {
+    position: relative;
+    border: none;
+    border-radius: 0.5rem;
+    background: var(--bg-code);
+    z-index: 0;
+}
+
+.org-src-wrapper .org-src-container pre.src {
+    border: none !important;
+    background: var(--bg-code) !important;
+    padding-top: 0rem;
+    padding-bottom: 0rem;
+    margin-top: 0rem;
+    margin-bottom: 0rem;
+    padding-bottom: 1.6rem;
+}
+
+.org-src-wrapper .org-src-bar .srcLangLabel {
+    top: 0rem;
+    right: 1.6rem;
+    background-color: transparent;
+    color: var(--clr-doc);
+    border: none;
+    padding: 0.5rem;
+    padding-bottom: 0.3rem;
+    text-align: center;
+    text-decoration: none;
+    font-size: 0.8rem;
+    opacity: 0.5;
+    z-index: 1;
+    display: none;
+}
+
+.org-src-wrapper .org-src-bar .copyBtn {
+    top: 0rem;
+    right: 0.1rem;
+    background-color: transparent;
+    color: var(--clr-doc);
+    border: none;
+    padding: 0.5rem;
+    padding-right: 0.7rem;
+    padding-bottom: 0.3rem;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 0.8rem;
+    cursor: pointer;
+    opacity: 0.5;
+    z-index: 1;
+    transition: opacity 0.3s;
+}
+
+.org-src-wrapper .copyBtn:hover {
+    opacity: 1;
+}
+
+.org-src-wrapper .copyBtn i {
+    margin-right: 0.5rem;
+    padding: 0.5rem;
+}
+
+.admonition {
+    margin: 0.2rem;
+    color: inherit;
+    border-left: .25rem solid;
+}
+.admonition-title {
+    margin: 0 0 0.5rem 0.5rem;
+    padding: 0.5rem 0 0 0;
+    display: flex;
+    align-items: center;
+}
+.admonition-content > p {
+    margin: 0.5rem 0 0 0.5rem;
+    padding: 0 0 0.5rem 0;
+}
+
+.admonition.note {
+    border-left-color: var(--clr-note);
+}
+.admonition-title.note {
+    color: var(--clr-note);
+}
+.admonition-title.note:before {
+    content: '';
+    display: inline-block;
+    margin-right: 0.5rem;
+    width: 1rem;
+    height: 1rem;
+    background-color: var(--clr-note);
+    mask-size: cover;    
+    mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="false"><path class="admonition-icon-note" d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>');    
+}
+.admonition-icon-note {
+    fill: var(--clr-note);
+}
+
+.admonition.tip {
+    border-left-color: var(--clr-tip);
+}
+.admonition-title.tip {
+    color: var(--clr-tip);
+}
+.admonition-title.tip:before {
+    content: '';
+    fill: var(--clr-tip);    
+    display: inline-block;
+    margin-right: 0.5rem;
+    width: 1rem;
+    height: 1rem;
+    background-color: var(--clr-tip);
+    mask-size: cover;
+    mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="false"><path d="M8 1.5c-2.363 0-4 1.69-4 3.75 0 .984.424 1.625.984 2.304l.214.253c.223.264.47.556.673.848.284.411.537.896.621 1.49a.75.75 0 0 1-1.484.211c-.04-.282-.163-.547-.37-.847a8.456 8.456 0 0 0-.542-.68c-.084-.1-.173-.205-.268-.32C3.201 7.75 2.5 6.766 2.5 5.25 2.5 2.31 4.863 0 8 0s5.5 2.31 5.5 5.25c0 1.516-.701 2.5-1.328 3.259-.095.115-.184.22-.268.319-.207.245-.383.453-.541.681-.208.3-.33.565-.37.847a.751.751 0 0 1-1.485-.212c.084-.593.337-1.078.621-1.489.203-.292.45-.584.673-.848.075-.088.147-.173.213-.253.561-.679.985-1.32.985-2.304 0-2.06-1.637-3.75-4-3.75ZM5.75 12h4.5a.75.75 0 0 1 0 1.5h-4.5a.75.75 0 0 1 0-1.5ZM6 15.25a.75.75 0 0 1 .75-.75h2.5a.75.75 0 0 1 0 1.5h-2.5a.75.75 0 0 1-.75-.75Z"></path></svg>');    
+}
+
+.admonition.important {
+    border-left-color: var(--clr-important);
+}
+.admonition-title.important {
+    color: var(--clr-important);
+}
+.admonition-title.important:before {
+    content: '';
+    fill: var(--clr-important);    
+    display: inline-block;
+    margin-right: 0.5rem;
+    width: 1rem;
+    height: 1rem;
+    background-color: var(--clr-important);
+    mask-size: cover;
+    mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="false"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>');    
+}
+
+.admonition.warning {
+    border-left-color: var(--clr-warning);
+}
+.admonition-title.warning {
+    color: var(--clr-warning);
+}
+.admonition-title.warning:before {
+    content: '';
+    color: var(--clr-warning);    
+    display: inline-block;
+    margin-right: 0.5rem;
+    width: 1rem;
+    height: 1rem;
+    background-color: var(--clr-warning);
+    mask-size: cover;
+    mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="false"><path d="M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575Zm1.763.707a.25.25 0 0 0-.44 0L1.698 13.132a.25.25 0 0 0 .22.368h12.164a.25.25 0 0 0 .22-.368Zm.53 3.996v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>');
+}
+
+
+.admonition.caution {
+    border-left-color: var(--clr-caution);
+}
+.admonition-title.caution {
+    color: var(--clr-caution);
+}
+.admonition-title.caution:before {
+    content: '';
+    fill: var(--clr-caution);    
+    display: inline-block;
+    margin-right: 0.5rem;
+    width: 1rem;
+    height: 1rem;
+    background-color: var(--clr-caution);
+    mask-size: cover;
+    mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="false"><path d="M4.47.22A.749.749 0 0 1 5 0h6c.199 0 .389.079.53.22l4.25 4.25c.141.14.22.331.22.53v6a.749.749 0 0 1-.22.53l-4.25 4.25A.749.749 0 0 1 11 16H5a.749.749 0 0 1-.53-.22L.22 11.53A.749.749 0 0 1 0 11V5c0-.199.079-.389.22-.53Zm.84 1.28L1.5 5.31v5.38l3.81 3.81h5.38l3.81-3.81V5.31L10.69 1.5ZM8 4a.75.75 0 0 1 .75.75v3.5a.75.75 0 0 1-1.5 0v-3.5A.75.75 0 0 1 8 4Zm0 8a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>');    
+}
+/* responsive layouts *********************************************************/
+
+@media only screen and (max-width: 768px) {
+    #toggle-toc[data-show='true'] {
+	padding-right: 5%;
+    }
+    #toggle-mode {
+	padding-left: 5%;
+    }
+    #content {
+	width: 90%;
+    }
+}
+
+@media only screen and (max-width: 480px) {
+    #view-controls {
+	padding-top: 1.5em;
+	padding-bottom: 1.5em;
+    }
+    #toggle-toc[data-show='true'] {
+	padding-right: 5%;
+    }
+    #toggle-mode {
+	padding-left: 5%;
+    }
+    #content {
+	width: 90%;
+    }
+}
+
+
+/* generated header and footer ************************************************/
+
+#generated-header,
+#generated-footer {
+    width: 90%;
+    margin-left: 5%;
+    margin-right: 5%;
+    line-height: 1;
+}
+.generated header {
+    top: 0;
+    left: 0;
+}
+.generated footer {
+    bottom: 0;
+    left: 0;
+}
+.generated header a,
+.generated footer a {
+    display: inline;
+    color: var(--clr-title);
+    text-decoration: none;
+    transition: color .15s ease-in;
+}
+.generated header a:hover,
+.generated footer a:hover {
+    color: var(--clr-link);
+}
+
+.generated header nav {
+    position: relative;
+    margin-top: 1rem;
+    top: 0;
+    left: 0;
+}
+.generated footer nav {
+    position: relative;
+    bottom: 0;
+    left: 0;
+}
+
+.generated .separator {
+    display: block;
+    width: 111%;
+    margin-left: -5.5%;
+    max-width: 100vw;
+    height: 0.125rem;
+    background: var(--bg-code);
+}
+
+.generated a .nav-title,
+.generated a .nav-author {
+    display: inline;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    padding-right: 10rem;
+}
+
+.generated .nav-title {
+    letter-spacing: .075rem;
+    font-weight: 500;
+}
+
+.generated .nav-toggle {
+    display: none;
+}
+.generated .nav-button {
+    display: none;
+}
+.generated .nav-list {
+    overflow-y: hidden;
+    display: block;
+    float: right;
+    list-style: none;
+    margin-bottom: 0;
+    margin-top: 0;
+}
+
+.generated .nav-item {
+    position: relative;
+    float: left;
+    margin: 0;
+}
+.generated .nav-link {
+    position: relative;
+    float: right;
+    margin-left: 2rem;
+    margin-right: 0rem;
+}
+
+.generated .nav-toggle {
+    max-height: 0;
+    visibility: hidden;
+    overflow-y: hidden;
+}
+
+.generated header .separator {
+    margin-top: 1rem;
+    margin-bottom: 0;
+}
+
+.generated footer .separator {
+    margin-bottom: 1rem;
+    margin-top: 0;
+}
+
+.generated .menu-sep {
+    display: none;
+    max-height: 0;
+    overflow-y: hidden;
+    transition: max-height 0.2s ease;
+}
+
+.generated footer {
+    padding-bottom: 1rem;
+}
+
+.generated.compact footer {
+    padding-bottom: 0;
+}
+
+.generated.compact header .separator {
+    margin-top: 0;
+    margin-bottom:0;
+}
+.generated.compact footer .separator {
+    margin-bottom: 1rem;
+}
+
+.generated.compact .nav-toggle {
+    visibility: visible;
+}
+
+.generated.compact .nav-toggle + label span::before {
+    transition: all 0.2s ease-in;
+}
+.generated.compact .nav-toggle:checked + label span::before {
+    transform: translateX(0.04rem) translateY(-0.25rem) rotate(90deg);
+    transition: all 0.2s ease;
+}
+
+.generated.compact .menu-sep {
+    display: flex;
+    max-height: 0rem;
+}
+.generated.compact .nav-toggle:checked + label + .menu-sep {
+    display: block;
+    position: relative;
+    max-height: 1rem;
+    transition: max-height 0.2s ease;
+}
+
+.generated.compact .nav-list {
+    float: none !important;
+    position: relative;
+    display: block;
+    padding-left: 0;
+    padding-right: 0;
+    z-index: 5;
+    width: 100%;
+    height: auto;
+    max-height: 0;
+    margin: 0;
+    overflow-x: hidden;
+    overflow-y: hidden;
+    transition: max-height 0.2s ease;
+}
+.generated.compact .nav-toggle:checked + label ~ .nav-list {
+    display: block;
+    max-height: 100rem;
+    overflow-y: hidden;
+}
+.generated.compact header .nav-toggle:checked + label ~ .nav-list {
+    transition: max-height 0.2s ease;
+}
+
+.generated.compact .nav-button {
+    display: inline;
+    position: relative;
+    float: right;
+    font-size: 1rem;
+}
+.generated.compact .nav-button span::before {
+    display: inline-block;
+    content: '\2807';
+    font-size: 2rem;
+    transform: translateX(0.25rem) translateY(-0.5rem);
+}
+
+.generated.compact .nav-item {
+    float: none !important;
+    text-align: center !important;
+}
+.generated.compact .nav-link {
+    line-height: 2rem;
+    margin-left: 2rem;
+    margin-right: 2rem;
+    float: none !important;
+}
+
+.generated.compact footer .separator.menu-sep {
+    margin-bottom: -1rem;
+}
+
+.hidden {
+    display: none;
+}
+
+.collapsible:hover {
+    cursor: pointer;
+}
+
+.collapsible.collapsed::after {
+    display: inline-block;
+    content: '...';
+}
+/*]]>*/-->
+</style>
+</head>
+<body>
+<div id="preamble" class="status">
+<div id='view-controls'><div id='toggle-mode' title='Mode'>&#9788;</div><div id='goto-top' title='Top'>&#8963;</div><div id='toggle-toc' title='Contents'>&#9776;</div></div>
+</div>
+<div id="content" class="content">
+<h1 class="title">MP4 File Structure</h1>
+<div id="table-of-contents" role="doc-toc">
+<h2>Table of Contents</h2>
+<div id="text-table-of-contents" role="doc-toc">
+<ul>
+<li><a href="#org81f1970">Box format</a></li>
+<li><a href="#org296dd78">Walking the top-level boxes</a></li>
+<li><a href="#org798dd23">Where the frames live</a></li>
+<li><a href="#org18c3561">Checking that mdat is fully referenced</a></li>
+<li><a href="#orgea8f29b">Hiding places</a></li>
+<li><a href="#org89dfe8a">Polyglot: an ELF hidden in a free box</a></li>
+<li><a href="#orgc4b9f98">Triage workflow</a></li>
+<li><a href="#orge1dfd4b">Tips</a></li>
+</ul>
+</div>
+</div>
+<p>
+An MP4 is a flat list of length-prefixed boxes (also called atoms). Video frames are not boxes: they are raw bytes inside a single <code>mdat</code> box, located by index tables in <code>moov</code>. Players follow the index and ignore everything it does not point to, so bytes in <code>free</code>, <code>skip</code>, <code>uuid</code> or <code>udta</code> boxes, or after the last box, are invisible during playback and to casual tools. That makes the box layout the first thing to check when a video is suspected of hiding data.
+</p>
+<div id="outline-container-org81f1970" class="outline-2">
+<h2 id="org81f1970">Box format</h2>
+<div class="outline-text-2" id="text-org81f1970">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-right" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-right">Bytes</th>
+<th scope="col" class="org-left">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-right">0-3</td>
+<td class="org-left">size, big-endian uint32, includes the 8-byte header</td>
+</tr>
+
+<tr>
+<td class="org-right">4-7</td>
+<td class="org-left">type, 4 ASCII chars (<code>ftyp</code>, <code>moov</code>, <code>mdat</code>, <code>free</code>)</td>
+</tr>
+
+<tr>
+<td class="org-right">8-15</td>
+<td class="org-left">only if size == 1: 64-bit size, header is then 16 bytes</td>
+</tr>
+</tbody>
+</table>
+
+<ul class="org-ul">
+<li><code>size =</code> 0= means the box runs to the end of the file (only valid for the last box).</li>
+<li>Boxes nest: <code>moov</code> contains <code>trak</code>, which contains <code>mdia/minf/stbl</code>. Container boxes to recurse into when hunting: <code>moov</code>, <code>trak</code>, <code>mdia</code>, <code>minf</code>, <code>stbl</code>, <code>udta</code>, <code>meta</code>.</li>
+<li>Fragmented MP4 (streaming, DASH) repeats <code>moof</code> + <code>mdat</code> pairs instead of one big <code>mdat</code>.</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org296dd78" class="outline-2">
+<h2 id="org296dd78">Walking the top-level boxes</h2>
+<div class="outline-text-2" id="text-org296dd78">
+<p>
+Each box states its own length, so the file can be walked without understanding any payload: read the header at <code>offset</code>, then jump to <code>offset + size</code>. If the offsets land exactly on the file size, the walk is consistent and no bytes are left over.
+</p>
+
+<div class='org-src-wrapper'>
+<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_e575645242c949e2a47a2a7bbc78ca84>&#10697;</button>
+<script type='text/javascript'>
+var copyBtnbtn_e575645242c949e2a47a2a7bbc78ca84=document.querySelector('button[name=btn_e575645242c949e2a47a2a7bbc78ca84]');
+copyBtnbtn_e575645242c949e2a47a2a7bbc78ca84.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`#!/usr/bin/env python3\nimport struct, sys\nd = open(sys.argv[1], 'rb').read()\ni = 0\nwhile i < len(d):\n    size, typ = struct.unpack('>I4s', d[i:i+8])\n    if size == 1:   size = struct.unpack('>Q', d[i+8:i+16])[0]\n    elif size == 0: size = len(d) - i\n    print(i, size, typ)\n    i += size\n`);copyBtnbtn_e575645242c949e2a47a2a7bbc78ca84.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_e575645242c949e2a47a2a7bbc78ca84.innerHTML = '&#10697;'}, 3000);
+});
+</script>
+</div><div class="org-src-container">
+<pre class="src src-python"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);">#</span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">!/usr/bin/env python3
+</span><span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">import</span> struct, sys
+<span style="color: var(--clr-variable); background-color: var(--bg-variable);">d</span> <span style="color: #ffffff;">=</span> <span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">open</span>(sys.argv[1], <span style="color: var(--clr-string); background-color: var(--bg-string);">'rb'</span>).read()
+<span style="color: var(--clr-variable); background-color: var(--bg-variable);">i</span> <span style="color: #ffffff;">=</span> 0
+<span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">while</span> i <span style="color: #ffffff;">&lt;</span> <span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">len</span>(d):
+    <span style="color: var(--clr-variable); background-color: var(--bg-variable);">size</span>, <span style="color: var(--clr-variable); background-color: var(--bg-variable);">typ</span> <span style="color: #ffffff;">=</span> struct.unpack(<span style="color: var(--clr-string); background-color: var(--bg-string);">'&gt;I4s'</span>, d[i:i<span style="color: #ffffff;">+</span>8])
+    <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">if</span> size <span style="color: #ffffff;">==</span> 1:   <span style="color: var(--clr-variable); background-color: var(--bg-variable);">size</span> <span style="color: #ffffff;">=</span> struct.unpack(<span style="color: var(--clr-string); background-color: var(--bg-string);">'&gt;Q'</span>, d[i<span style="color: #ffffff;">+</span>8:i<span style="color: #ffffff;">+</span>16])[0]
+    <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">elif</span> size <span style="color: #ffffff;">==</span> 0: <span style="color: var(--clr-variable); background-color: var(--bg-variable);">size</span> <span style="color: #ffffff;">=</span> <span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">len</span>(d) <span style="color: #ffffff;">-</span> i
+    <span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">print</span>(i, size, typ)
+    <span style="color: var(--clr-variable); background-color: var(--bg-variable);">i</span> <span style="color: #ffffff;">+=</span> size
+</code></pre>
+</div></div>
+
+<p>
+Output for a typical ffmpeg file made with <code>-movflags +faststart</code> (the index is moved in front of the media data):
+</p>
+<pre class="example" id="orgd209686">
+0        32      ftyp   brand / compatibility
+32       36417   moov   index + track metadata
+36449    8       free   leftover padding, header only = empty, normal
+36457    9809438 mdat   all audio and video samples
+9845895  7487    free   unexpected: padding should be empty, and ffmpeg does not append it
+</pre>
+
+<p>
+A 7 KB non-zero <code>free</code> box after <code>mdat</code> stands out immediately. Padding boxes are normally empty or zero-filled.
+</p>
+</div>
+</div>
+<div id="outline-container-org798dd23" class="outline-2">
+<h2 id="org798dd23">Where the frames live</h2>
+<div class="outline-text-2" id="text-org798dd23">
+<p>
+Video samples and audio packets are interleaved inside <code>mdat</code> with no per-frame header. The index lives in <code>moov/trak/mdia/minf/stbl</code>:
+</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">Box</th>
+<th scope="col" class="org-left">Tells you</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left"><code>stts</code></td>
+<td class="org-left">per-sample durations (timing)</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>stsz</code></td>
+<td class="org-left">size of each sample</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>stsc</code></td>
+<td class="org-left">samples per chunk</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>stco/co64</code></td>
+<td class="org-left">file offset of each chunk</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>stss</code></td>
+<td class="org-left">which samples are keyframes</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+<code>ffprobe</code> resolves all of this. Packet position and size per stream:
+</p>
+<div class='org-src-wrapper'>
+<div class='org-src-bar'><span class='srcLangLabel'>SH</span><button class='copyBtn' name=btn_e9c1654940d644a69d273c6c60cab69f>&#10697;</button>
+<script type='text/javascript'>
+var copyBtnbtn_e9c1654940d644a69d273c6c60cab69f=document.querySelector('button[name=btn_e9c1654940d644a69d273c6c60cab69f]');
+copyBtnbtn_e9c1654940d644a69d273c6c60cab69f.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`ffprobe -v error -show_entries packet=stream_index,size,pos -of csv=p=0 file.mp4\n`);copyBtnbtn_e9c1654940d644a69d273c6c60cab69f.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_e9c1654940d644a69d273c6c60cab69f.innerHTML = '&#10697;'}, 3000);
+});
+</script>
+</div><div class="org-src-container">
+<pre class="src src-sh"><code>ffprobe -v error -show_entries <span style="color: var(--clr-variable); background-color: var(--bg-variable);">packet</span>=stream_index,size,pos -of <span style="color: var(--clr-variable); background-color: var(--bg-variable);">csv</span>=<span style="color: var(--clr-variable); background-color: var(--bg-variable);">p</span>=0 file.mp4
+</code></pre>
+</div></div>
+
+<p>
+Inside an H.264 video sample the bytes are NAL units. SEI NAL units (type 6, <code>user_data_unregistered</code>) can carry arbitrary payloads and are another hiding place; list them with <code>ffmpeg -i f.mp4 -c copy -bsf:v trace_headers -f null -</code>.
+</p>
+</div>
+</div>
+<div id="outline-container-org18c3561" class="outline-2">
+<h2 id="org18c3561">Checking that mdat is fully referenced</h2>
+<div class="outline-text-2" id="text-org18c3561">
+<p>
+If every byte of <code>mdat</code> is pointed at by a packet, nothing is hiding inside it and the anomaly must be elsewhere. Compare the packet ranges (both streams) with the <code>mdat</code> payload range, which starts at box offset + 8:
+</p>
+
+<div class='org-src-wrapper'>
+<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_58d09ccae2a645d3a400d70209bfcb75>&#10697;</button>
+<script type='text/javascript'>
+var copyBtnbtn_58d09ccae2a645d3a400d70209bfcb75=document.querySelector('button[name=btn_58d09ccae2a645d3a400d70209bfcb75]');
+copyBtnbtn_58d09ccae2a645d3a400d70209bfcb75.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`#!/usr/bin/env python3\nimport subprocess, sys\nout = subprocess.run(['ffprobe','-v','error','-show_entries','packet=stream_index,size,pos',\n                      '-of','csv=p=0',sys.argv[1]],capture_output=True,text=True,check=True).stdout\npk = []\nfor line in out.split():\n    stream, size, pos = line.split(',')[:3]\n    if pos != 'N/A': pk.append((int(pos), int(size)))\npk.sort()\nend, gaps = pk[0][0], []\nfor pos, size in pk:\n    if pos > end: gaps.append((end, pos - end))\n    end = max(end, pos + size)\nprint('packets', len(pk), 'first', pk[0][0], 'last byte', end)\nprint('gaps', len(gaps), 'total bytes', sum(g for _, g in gaps), gaps[:10])\n`);copyBtnbtn_58d09ccae2a645d3a400d70209bfcb75.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_58d09ccae2a645d3a400d70209bfcb75.innerHTML = '&#10697;'}, 3000);
+});
+</script>
+</div><div class="org-src-container">
+<pre class="src src-python"><code><span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);">#</span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">!/usr/bin/env python3
+</span><span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">import</span> subprocess, sys
+<span style="color: var(--clr-variable); background-color: var(--bg-variable);">out</span> <span style="color: #ffffff;">=</span> subprocess.run([<span style="color: var(--clr-string); background-color: var(--bg-string);">'ffprobe'</span>,<span style="color: var(--clr-string); background-color: var(--bg-string);">'-v'</span>,<span style="color: var(--clr-string); background-color: var(--bg-string);">'error'</span>,<span style="color: var(--clr-string); background-color: var(--bg-string);">'-show_entries'</span>,<span style="color: var(--clr-string); background-color: var(--bg-string);">'packet=stream_index,size,pos'</span>,
+                      <span style="color: var(--clr-string); background-color: var(--bg-string);">'-of'</span>,<span style="color: var(--clr-string); background-color: var(--bg-string);">'csv=p=0'</span>,sys.argv[1]],capture_output<span style="color: #ffffff;">=</span><span style="color: var(--clr-constant); background-color: var(--bg-constant);">True</span>,text<span style="color: #ffffff;">=</span><span style="color: var(--clr-constant); background-color: var(--bg-constant);">True</span>,check<span style="color: #ffffff;">=</span><span style="color: var(--clr-constant); background-color: var(--bg-constant);">True</span>).stdout
+<span style="color: var(--clr-variable); background-color: var(--bg-variable);">pk</span> <span style="color: #ffffff;">=</span> []
+<span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">for</span> line <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">in</span> out.split():
+    <span style="color: var(--clr-variable); background-color: var(--bg-variable);">stream</span>, <span style="color: var(--clr-variable); background-color: var(--bg-variable);">size</span>, <span style="color: var(--clr-variable); background-color: var(--bg-variable);">pos</span> <span style="color: #ffffff;">=</span> line.split(<span style="color: var(--clr-string); background-color: var(--bg-string);">','</span>)[:3]
+    <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">if</span> pos <span style="color: #ffffff;">!=</span> <span style="color: var(--clr-string); background-color: var(--bg-string);">'N/A'</span>: pk.append((<span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">int</span>(pos), <span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">int</span>(size)))
+pk.sort()
+<span style="color: var(--clr-variable); background-color: var(--bg-variable);">end</span>, <span style="color: var(--clr-variable); background-color: var(--bg-variable);">gaps</span> <span style="color: #ffffff;">=</span> pk[0][0], []
+<span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">for</span> pos, size <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">in</span> pk:
+    <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">if</span> pos <span style="color: #ffffff;">&gt;</span> end: gaps.append((end, pos <span style="color: #ffffff;">-</span> end))
+    <span style="color: var(--clr-variable); background-color: var(--bg-variable);">end</span> <span style="color: #ffffff;">=</span> <span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">max</span>(end, pos <span style="color: #ffffff;">+</span> size)
+<span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">print</span>(<span style="color: var(--clr-string); background-color: var(--bg-string);">'packets'</span>, <span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">len</span>(pk), <span style="color: var(--clr-string); background-color: var(--bg-string);">'first'</span>, pk[0][0], <span style="color: var(--clr-string); background-color: var(--bg-string);">'last byte'</span>, end)
+<span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">print</span>(<span style="color: var(--clr-string); background-color: var(--bg-string);">'gaps'</span>, <span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">len</span>(gaps), <span style="color: var(--clr-string); background-color: var(--bg-string);">'total bytes'</span>, <span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">sum</span>(g <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">for</span> _, g <span style="color: var(--clr-keyword); background-color: var(--bg-keyword);">in</span> gaps), gaps[:10])
+</code></pre>
+</div></div>
+
+<p>
+For the file above this gave 3,316 packets from byte 36465 to 9845895 (exactly the <code>mdat</code> payload) with 0 gaps, so the hidden data was in the trailing <code>free</code> box instead. Note that <code>ffprobe</code> prints the fields in its own order (<code>stream_index,size,pos</code>), not the order requested.
+</p>
+</div>
+</div>
+<div id="outline-container-orgea8f29b" class="outline-2">
+<h2 id="orgea8f29b">Hiding places</h2>
+<div class="outline-text-2" id="text-orgea8f29b">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">Location</th>
+<th scope="col" class="org-left">Visible to a player?</th>
+<th scope="col" class="org-left">How to find it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">Bytes after the last box</td>
+<td class="org-left">no</td>
+<td class="org-left">box sizes do not reach EOF</td>
+</tr>
+
+<tr>
+<td class="org-left">Large or non-zero <code>free=/=skip</code></td>
+<td class="org-left">no</td>
+<td class="org-left">print the box payload, <code>strings</code>, <code>xxd</code></td>
+</tr>
+
+<tr>
+<td class="org-left"><code>uuid</code>, <code>udta</code>, <code>meta</code> boxes</td>
+<td class="org-left">no (metadata)</td>
+<td class="org-left"><code>exiftool -v3</code>, <code>mp4dump</code>, recurse into containers</td>
+</tr>
+
+<tr>
+<td class="org-left">Unreferenced gaps inside <code>mdat</code></td>
+<td class="org-left">no</td>
+<td class="org-left">coverage script above</td>
+</tr>
+
+<tr>
+<td class="org-left">H.264 SEI NAL units</td>
+<td class="org-left">no</td>
+<td class="org-left"><code>trace_headers</code> bitstream filter</td>
+</tr>
+
+<tr>
+<td class="org-left">Extra track (subtitle, data)</td>
+<td class="org-left">maybe</td>
+<td class="org-left"><code>ffprobe -show_streams</code>, <code>MP4Box -info</code></td>
+</tr>
+
+<tr>
+<td class="org-left">Audio (spectrogram, DTMF, SSTV)</td>
+<td class="org-left">yes</td>
+<td class="org-left">spectrogram; also look at L and R separately</td>
+</tr>
+
+<tr>
+<td class="org-left">Pixel level (LSB, near-black pixels)</td>
+<td class="org-left">yes</td>
+<td class="org-left">extract frames, boost levels; lossy codecs destroy LSBs</td>
+</tr>
+
+<tr>
+<td class="org-left">Polyglot: the file is also another format</td>
+<td class="org-left">yes, still plays</td>
+<td class="org-left"><code>file</code>, check for magic bytes in box payloads</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="outline-container-org89dfe8a" class="outline-2">
+<h2 id="org89dfe8a">Polyglot: an ELF hidden in a free box</h2>
+<div class="outline-text-2" id="text-org89dfe8a">
+<p>
+In the TryHackMe Advent of Cyber 2026 side quest 2, the trailing <code>free</code> box contained a four-line poem, a 128-character hex line, an ELF program header and x86-64 code. The hex line decoded to a complete 64-byte ELF64 header. The poem said to overwrite the first 64 bytes of the file with it:
+</p>
+
+<div class='org-src-wrapper'>
+<div class='org-src-bar'><span class='srcLangLabel'>PYTHON</span><button class='copyBtn' name=btn_d44b1277a3c24c7b97bc5dba10cd9b82>&#10697;</button>
+<script type='text/javascript'>
+var copyBtnbtn_d44b1277a3c24c7b97bc5dba10cd9b82=document.querySelector('button[name=btn_d44b1277a3c24c7b97bc5dba10cd9b82]');
+copyBtnbtn_d44b1277a3c24c7b97bc5dba10cd9b82.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`d = bytearray(open('challenge.mp4','rb').read())\nfree = bytes(d[9845895+8:])                  # payload of the trailing free box\ni = free.index(b'7f454c46')                  # hex of the ELF magic\nd[:64] = bytes.fromhex(free[i:i+128].decode())\nopen('game','wb').write(d)\n`);copyBtnbtn_d44b1277a3c24c7b97bc5dba10cd9b82.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_d44b1277a3c24c7b97bc5dba10cd9b82.innerHTML = '&#10697;'}, 3000);
+});
+</script>
+</div><div class="org-src-container">
+<pre class="src src-python"><code><span style="color: var(--clr-variable); background-color: var(--bg-variable);">d</span> <span style="color: #ffffff;">=</span> <span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">bytearray</span>(<span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">open</span>(<span style="color: var(--clr-string); background-color: var(--bg-string);">'challenge.mp4'</span>,<span style="color: var(--clr-string); background-color: var(--bg-string);">'rb'</span>).read())
+<span style="color: var(--clr-variable); background-color: var(--bg-variable);">free</span> <span style="color: #ffffff;">=</span> <span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">bytes</span>(d[9845895<span style="color: #ffffff;">+</span>8:])                  <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">payload of the trailing free box
+</span><span style="color: var(--clr-variable); background-color: var(--bg-variable);">i</span> <span style="color: #ffffff;">=</span> free.index(b<span style="color: var(--clr-string); background-color: var(--bg-string);">'7f454c46'</span>)                  <span style="color: var(--clr-comment-delimiter); background-color: var(--bg-comment-delimiter);"># </span><span style="color: var(--clr-comment); background-color: var(--bg-comment);">hex of the ELF magic
+</span><span style="color: var(--clr-variable); background-color: var(--bg-variable);">d</span>[:64] <span style="color: #ffffff;">=</span> <span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">bytes</span>.fromhex(free[i:i<span style="color: #ffffff;">+</span>128].decode())
+<span style="color: var(--clr-builtin); background-color: var(--bg-builtin);">open</span>(<span style="color: var(--clr-string); background-color: var(--bg-string);">'game'</span>,<span style="color: var(--clr-string); background-color: var(--bg-string);">'wb'</span>).write(d)
+</code></pre>
+</div></div>
+
+<p>
+This works because the ELF header fields point back into the same file: <code>e_phoff</code> is the offset of the program header inside the <code>free</code> box, the single PT<sub>LOAD</sub> maps the whole file (<code>p_filesz</code> equals the MP4 size), and the entry point lands in the code after the program header. The result is one file that is both a playable MP4 (before patching) and a runnable static ELF (after). Players skip <code>free</code> boxes, and <code>ffprobe</code> only reports streams, which is why metadata, spectrogram and frame checks found nothing.
+</p>
+</div>
+</div>
+<div id="outline-container-orgc4b9f98" class="outline-2">
+<h2 id="orgc4b9f98">Triage workflow</h2>
+<div class="outline-text-2" id="text-orgc4b9f98">
+<ol class="org-ol">
+<li><code>ffprobe -hide_banner file.mp4</code> and <code>exiftool file.mp4</code> for streams and tags.</li>
+<li>Walk the top-level boxes and look at sizes. Big or non-zero <code>free</code>, <code>skip</code> or <code>uuid</code> boxes, or bytes after the last box, are suspect.</li>
+<li>Dump the suspect box: <code>xxd -s &lt;offset&gt; -l 256 file.mp4</code> or <code>strings</code>.</li>
+<li>Run the <code>mdat</code> coverage check.</li>
+<li>Only then move to media-level checks: audio spectrogram and channels, frame extraction.</li>
+</ol>
+</div>
+</div>
+<div id="outline-container-orge1dfd4b" class="outline-2">
+<h2 id="orge1dfd4b">Tips</h2>
+<div class="outline-text-2" id="text-orge1dfd4b">
+<ul class="org-ul">
+<li>Walking only the top level misses data in nested boxes. Recurse into the container boxes before concluding a file is clean.</li>
+<li>A mono downmix cancels out-of-phase stereo content. Check L, R and L-R separately before dismissing the audio.</li>
+<li><code>mp4dump</code> (Bento4) and <code>MP4Box -info</code> (GPAC) print the full nested box tree if a hand-written walker is not enough.</li>
+<li>A recovered binary should only be run in a disposable VM with a timeout.</li>
+<li>If a hint says to "overwrite", "strike" or "bend" the first bytes, look for a header (ELF, PNG, ZIP) described in text or hex elsewhere in the file.</li>
+</ul>
+</div>
+</div>
+</div>
+<div id="postamble" class="status">
+<script type="text/javascript">
+<!--/*--><![CDATA[/*><!--*/
+if (!document.cookie.split('; ').find(r => r.startsWith('mode'))) {
+document.cookie = 'mode=dark'
+}
+document.cookie = 'light=modus-operandi-tinted'
+document.cookie = 'dark=modus-vivendi-tinted'
+/*
+;; nice-org-html.js
+;;==============================================================================
+;; Copyright (C) 2024, Ewan Townshend
+
+;; Author: Ewan Townshend
+;; URL: https://github.com/ewantown/nice-org-html
+;; Version: 1.2
+
+;;==============================================================================
+;; This program is free software; you can redistribute it and/or modify
+;; it under the terms of the GNU General Public License as published by
+;; the Free Software Foundation, either version 3 of the License, or
+;; (at your option) any later version.
+
+;; This program is distributed in the hope that it will be useful,
+;; but WITHOUT ANY WARRANTY; without even the implied warranty of
+;; MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+;; GNU General Public License for more details.
+
+;; You should have received a copy of the GNU General Public License
+;; along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+;; This file is not part of emacs.
+
+;;==============================================================================
+;; JS for html exported by et-org-html.el
+ */
+
+const preamble = document.getElementById("preamble");
+const content = document.getElementById("content");
+const postamble = document.getElementById("postamble");
+
+const controls = document.getElementById("view-controls");
+const toggleTocBtn = document.getElementById("toggle-toc");
+const gotoTopBtn = document.getElementById("goto-top");
+const toggleModeBtn = document.getElementById("toggle-mode");
+const toc = document.getElementById("table-of-contents");
+
+// Get and parse options passed in cookie string
+const optCookie = document.cookie.split('; ').find(r => r.startsWith('options'));
+const options = {};
+if (optCookie) {
+  optCookie.split('=')[1].split('__').forEach(pair => {
+    const [key, val] = pair.split(':');
+    if (key && val) {
+      options[key] = val;
+    }
+  })
+}
+
+// Move sticky control bar (injected within preamble)
+document.body.insertBefore(controls, content);
+
+// Mode handling
+function getMode() {
+  let cookie = document.cookie.split('; ').find(r => r.startsWith('mode'))
+  return cookie && cookie.split("=")[1];
+}
+
+function setMode(mode) {
+  document.body.dataset.mode = mode;
+  let thmCookie = document.cookie.split('; ').find(r => r.startsWith(mode));
+  document.body.dataset.theme = thmCookie ? thmCookie.split('=')[1] : 'unknown';
+  toggleModeBtn.innerHTML = (mode === 'light') ? '&#9789;' : '&#9788;';
+  document.cookie = 'mode=' + mode;
+}
+
+// Initially, set mode based on stored cookie
+let mode = getMode();
+if (mode && ["light", "dark"].includes(mode)) {
+  setMode(mode);
+} else {  
+  let prop = "prefers-color-scheme";
+  let pref = (mode === "query") && window.matchMedia &&
+    ["light", "dark"].find(s => window.matchMedia(`(${prop}: ${s})`).matches);
+  setMode(pref || "dark"); // fallback: dark
+}
+
+// Mode toggling
+toggleModeBtn.addEventListener('click', () => {
+  setMode(document.body.dataset.mode === 'dark' ? 'light' : 'dark');
+})
+
+
+// Jump to top
+let scrollY = document.documentElement.scrollTop;
+window.addEventListener('scroll', () => {
+  let atTop = document.documentElement.scrollTop <= preamble.offsetHeight;
+  gotoTopBtn.dataset.show = !atTop + "";
+});
+gotoTopBtn.addEventListener('click', () => {
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+})
+
+// Table-of-contents toggling
+if (toc) {
+  toggleTocBtn.dataset.show = 'true';
+  toggleTocBtn.addEventListener('click', () => {
+    let showingToc = document.body.dataset.toc;
+    scrollY = showingToc ? scrollY : document.documentElement.scrollTop;
+    if (showingToc) {
+      document.body.dataset.toc = '';
+      document.documentElement.scrollTop = scrollY;
+    } else {
+      let tocHeight =
+	Math.max(
+	  window.innerHeight - controls.offsetHeight,
+	  toc.offsetHeight
+	);
+      const header = document.getElementById("injected-header");
+      if (header && (scrollY > header.offsetHeight)) {
+	document.documentElement.scrollTop = preamble.offsetHeight;
+      }
+      toc.style.height = `${tocHeight}px`;
+      document.body.dataset.toc = 'true';
+    }
+    toc.addEventListener('click', () => {
+      if (document.body.dataset.toc) {
+	document.body.dataset.toc = '';
+	document.documentElement.scrollTop = scrollY;
+      }
+    })
+  })
+};
+
+// Instrument anchor linking for sticky control bar
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', (e) => {
+    e.preventDefault();
+    const targetId = e.currentTarget.getAttribute('href');
+    const target = document.querySelector(targetId);
+
+    setTimeout(() => {
+      const targetPos = target.getBoundingClientRect().top;
+      let offset = targetPos + document.documentElement.scrollTop;
+      offset -= controls.offsetHeight;
+      window.scrollTo({
+	top: offset,
+	behavior: "smooth"
+      });
+    }, 0);
+  });
+});
+
+function copyTextToClipboard(text) {
+  // Make invisible textarea
+  var textArea = document.createElement("textarea");
+  textArea.style.position = 'fixed';
+  textArea.style.top = 0;
+  textArea.style.left = 0;
+  textArea.style.width = '2em';
+  textArea.style.height = '2em';
+  textArea.style.padding = 0;
+  textArea.style.border = 'none';
+  textArea.style.outline = 'none';
+  textArea.style.boxShadow = 'none';
+  textArea.style.background = 'transparent';
+
+  // Copy contents into it
+  textArea.value = text;
+
+  // Try to copy from it to clipboard
+  document.body.appendChild(textArea);
+  textArea.focus();
+  textArea.select();
+  var res;
+  try {
+    res = document.execCommand('copy');
+  } catch (err) {
+    res = false;
+  }
+
+  // Remove invisible textarea
+  document.body.removeChild(textArea);
+
+  return res;
+}
+
+// Handle the default header / footer drawers
+const header = document.getElementById("generated-header");
+const footer = document.getElementById("generated-footer");
+
+if (header) {
+  let toggle = header.querySelector("header nav input.nav-toggle");
+  if (toggle) { toggle.checked = false; }
+}
+if (footer) {
+  let nav = footer.querySelector("nav");
+  let toggle = nav && nav.querySelector(".nav-toggle");
+  let navList = nav && nav.querySelector(".nav-list");
+  let navElem = navList && [...navList.querySelectorAll(".nav-item")];
+  let numLink = navElem && navElem.length;
+  if (numLink) {
+    toggle.checked = false;
+    toggle.addEventListener('change', () => {
+      if (toggle.checked) {
+	setTimeout(() => window.scrollTo({
+	  behavior: 'smooth',
+	  top: document.body.scrollHeight	  
+	}), 88);
+      }
+   });
+  }
+}
+
+function autoCompact() {
+  var anchor, links, overlap, trivial;
+  const domCompute = (node) => {
+    if (node) {
+      anchor = node.querySelector('.nav-title, .nav-author');
+      links = node.querySelector('.nav-list');
+      overlap = links.offsetLeft - 5 <= anchor.offsetLeft + anchor.offsetWidth;	
+      trivial = links.offsetLeft === anchor.offsetLeft;
+    }
+  };
+  let mediaMatch = window.matchMedia('(max-width: 768px)').matches;
+  [header, footer].forEach(e => {
+    if (e) {
+      if (mediaMatch) {
+	e.classList.add('compact');
+      } else {
+	domCompute(e);
+	if (overlap && !trivial) {
+	  e.classList.add('compact');
+	} else {	
+	  let clone = e.cloneNode(true);
+	  clone.style.top = '-2000px';
+	  clone.style.maxHeight = '0px';
+	  clone.classList.remove('compact');
+	  e.parentNode.insertBefore(clone, e);
+	  domCompute(clone);
+	  let toggle = e.querySelector('.nav-toggle');
+	  if (!overlap && toggle && !toggle.checked) {
+	    e.classList.remove('compact');
+	  }
+	  e.parentNode.removeChild(clone);
+	}
+      }
+    }
+  })
+}
+
+if ((header || footer)) {
+  if (options.hasOwnProperty('layout')) {
+    [header, footer].forEach(e => e ? e.classList.add(options.layout) : null);
+  } else {
+    autoCompact();
+    window.addEventListener('resize', autoCompact);
+  }
+}
+
+if (options.hasOwnProperty('src-lang') && options['src-lang'] == 't') {
+  let labels = [...document.querySelectorAll('.srcLangLabel')];
+  labels.forEach(l => l.style.display = 'inline-block');
+}
+
+if (options.hasOwnProperty('collapsing') && options.collapsing == 't') {
+  let levels = [2, 3, 4, 5, 6];
+  let containerPrefix = 'outline-container-';
+  levels.forEach(l => {
+    let containers = [...document.querySelectorAll(`.outline-${l}`)];
+    containers.forEach(c => {
+      let id = c.id.slice(containerPrefix.length);
+      let headline = document.getElementById(id);
+      let siblings = [...c.children].filter(child => child.id != id);
+      headline.classList.add('collapsible');
+      headline.addEventListener('click', () => {	
+	if (headline.classList.contains('collapsed')) {
+	  headline.classList.remove('collapsed');
+	  siblings.forEach(child => {
+	    child.classList.remove('hidden');
+	  });	  
+	} else {
+	  headline.classList.add('collapsed');
+	  siblings.forEach(child => {
+	    child.classList.add('hidden');
+	  });
+	}
+      })
+    })
+  })
+}
+/*]]>*/-->
+</script><div hidden>Generated by: https://github.com/ewantown/nice-org-html</div>
+</div>
+</body>
+</html>

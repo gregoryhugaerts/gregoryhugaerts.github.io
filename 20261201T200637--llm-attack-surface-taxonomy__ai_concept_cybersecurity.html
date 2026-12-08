@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-12-07 Mon 09:57 -->
+<!-- 2026-12-08 Tue 21:28 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>LLM Attack Surface Taxonomy</title>
@@ -868,18 +868,19 @@ pre {
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org15365b9">Four Threat Domains</a></li>
-<li><a href="#org0caa454">Architectural Root Cause</a></li>
-<li><a href="#orgdd56acf">Tips</a></li>
+<li><a href="#orga23a3f4">Four Threat Domains</a></li>
+<li><a href="#orgca1aadf">Architectural Root Cause</a></li>
+<li><a href="#orgb9d9328">Related notes</a></li>
+<li><a href="#org0bb9ea4">Tips</a></li>
 </ul>
 </div>
 </div>
 <p>
 Large Language Models introduce novel vulnerabilities that do not exist in traditional deterministic software or classical machine learning classifiers because they combine natural language interfaces, probabilistic token generation, and stateful context windows. Categorizing LLM threats by attack surface—data, model, system, and user—helps defenders map where controls must be placed across the lifecycle.
 </p>
-<div id="outline-container-org15365b9" class="outline-2">
-<h2 id="org15365b9">Four Threat Domains</h2>
-<div class="outline-text-2" id="text-org15365b9">
+<div id="outline-container-orga23a3f4" class="outline-2">
+<h2 id="orga23a3f4">Four Threat Domains</h2>
+<div class="outline-text-2" id="text-orga23a3f4">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
 
@@ -932,17 +933,29 @@ Large Language Models introduce novel vulnerabilities that do not exist in tradi
 </table>
 </div>
 </div>
-<div id="outline-container-org0caa454" class="outline-2">
-<h2 id="org0caa454">Architectural Root Cause</h2>
-<div class="outline-text-2" id="text-org0caa454">
+<div id="outline-container-orgca1aadf" class="outline-2">
+<h2 id="orgca1aadf">Architectural Root Cause</h2>
+<div class="outline-text-2" id="text-orgca1aadf">
 <p>
 Unlike conventional applications that separate control plane instructions from data plane parameters, an LLM processes system prompts, retrieved documents, conversation history, and user inputs as a single linear sequence of tokens. Every surface in the taxonomy ultimately stems from either what is encoded inside the weights or how untrusted tokens interact inside that shared context window.
 </p>
 </div>
 </div>
-<div id="outline-container-orgdd56acf" class="outline-2">
-<h2 id="orgdd56acf">Tips</h2>
-<div class="outline-text-2" id="text-orgdd56acf">
+<div id="outline-container-orgb9d9328" class="outline-2">
+<h2 id="orgb9d9328">Related notes</h2>
+<div class="outline-text-2" id="text-orgb9d9328">
+<ul class="org-ul">
+<li>System-based: <a href="20261207T090301--prompt-injection__cybersecurity_ai_technique.html">Prompt Injection</a>, <a href="20261207T221000--jailbreaking__cybersecurity_ai_concept.html">Jailbreaking</a>, <a href="20261207T224001--retrieval-abuse-and-context-manipulation__cybersecurity_ai_technique.html">Retrieval Abuse and Context Manipulation</a>.</li>
+<li>Data-based: <a href="20261207T224002--data-and-model-poisoning__cybersecurity_ai_concept.html">Data and Model Poisoning</a>, <a href="20261207T224006--sensitive-information-disclosure-in-rag__cybersecurity_ai_concept.html">Sensitive Information Disclosure in RAG</a>, <a href="20261207T224007--vector-database-attacks__cybersecurity_ai_technique.html">Vector Database Attacks</a>.</li>
+<li>Upstream components: <a href="20261207T223000--ai-supply-chain__cybersecurity_ai_concept.html">AI Supply Chain</a>, <a href="20261207T223002--malicious-model-files__cybersecurity_ai_technique.html">Malicious Model Files</a>.</li>
+<li>Controls: <a href="20261207T222000--defence-in-depth-for-prompt-attacks__cybersecurity_ai_concept.html">Defence in Depth for Prompt Attacks</a>.</li>
+<li>Framework view: <a href="20261202T195227--owasp-llm-top-10-component-mapping__cybersecurity_ai_concept.html">OWASP LLM Top 10 Component Mapping</a>.</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org0bb9ea4" class="outline-2">
+<h2 id="org0bb9ea4">Tips</h2>
+<div class="outline-text-2" id="text-org0bb9ea4">
 <ul class="org-ul">
 <li>Map security reviews across all four surfaces rather than focusing solely on prompt injection; a compromise in data extraction directly fuels user-based spear-phishing.</li>
 <li>Treat LLM outputs as untrusted user input whenever they cross into developer workflows, package managers, or automated execution pipelines.</li>

@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-12-07 Mon 09:55 -->
+<!-- 2026-12-08 Tue 21:25 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Prompt Injection</title>
@@ -868,20 +868,20 @@ pre {
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org05b27d0">Direct versus indirect</a></li>
-<li><a href="#org1217cb0">Why it works</a></li>
-<li><a href="#orgf8ebc47">Impact</a></li>
-<li><a href="#org00f88e2">Defences</a></li>
-<li><a href="#orgd75b8b3">Tips</a></li>
+<li><a href="#org86c0339">Direct versus indirect</a></li>
+<li><a href="#orgdbbe11e">Why it works</a></li>
+<li><a href="#org7299797">Impact</a></li>
+<li><a href="#orga4b4836">Defences</a></li>
+<li><a href="#orgb426e37">Tips</a></li>
 </ul>
 </div>
 </div>
 <p>
 Prompt injection (<code>MITRE ATLAS AML.T0051</code>, <code>OWASP LLM01</code>) is when attacker-crafted instructions inside text processed by an LLM are followed instead of, or alongside, the developer's instructions. Like SQL injection (<code>CWE-89</code>), the root cause is untrusted input sharing a channel with trusted instructions; the model has no hard boundary between the two. Impact scales with the data and tools the application exposes. Delivery splits into <a href="20261207T090302--direct-prompt-injection__cybersecurity_ai_technique.html">Direct Prompt Injection</a> and <a href="20261207T090303--indirect-prompt-injection__cybersecurity_ai_technique.html">Indirect Prompt Injection</a>. See also <a href="20260214T083828--artificial-intelligence__ai_moc.html">Artificial Intelligence MOC</a>.
 </p>
-<div id="outline-container-org05b27d0" class="outline-2">
-<h2 id="org05b27d0">Direct versus indirect</h2>
-<div class="outline-text-2" id="text-org05b27d0">
+<div id="outline-container-org86c0339" class="outline-2">
+<h2 id="org86c0339">Direct versus indirect</h2>
+<div class="outline-text-2" id="text-org86c0339">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
 
@@ -927,9 +927,9 @@ Prompt injection (<code>MITRE ATLAS AML.T0051</code>, <code>OWASP LLM01</code>) 
 </table>
 </div>
 </div>
-<div id="outline-container-org1217cb0" class="outline-2">
-<h2 id="org1217cb0">Why it works</h2>
-<div class="outline-text-2" id="text-org1217cb0">
+<div id="outline-container-orgdbbe11e" class="outline-2">
+<h2 id="orgdbbe11e">Why it works</h2>
+<div class="outline-text-2" id="text-orgdbbe11e">
 <p>
 The model interprets natural language semantically, so injected text is indistinguishable from legitimate instructions.
 </p>
@@ -939,9 +939,9 @@ Example: a translator with the system prompt "Translate the following text from 
 </p>
 </div>
 </div>
-<div id="outline-container-orgf8ebc47" class="outline-2">
-<h2 id="orgf8ebc47">Impact</h2>
-<div class="outline-text-2" id="text-orgf8ebc47">
+<div id="outline-container-org7299797" class="outline-2">
+<h2 id="org7299797">Impact</h2>
+<div class="outline-text-2" id="text-org7299797">
 <ul class="org-ul">
 <li>System prompt disclosure</li>
 <li>Guardrail bypass and unauthorised commitments</li>
@@ -951,9 +951,9 @@ Example: a translator with the system prompt "Translate the following text from 
 </ul>
 </div>
 </div>
-<div id="outline-container-org00f88e2" class="outline-2">
-<h2 id="org00f88e2">Defences</h2>
-<div class="outline-text-2" id="text-org00f88e2">
+<div id="outline-container-orga4b4836" class="outline-2">
+<h2 id="orga4b4836">Defences</h2>
+<div class="outline-text-2" id="text-orga4b4836">
 <p>
 Control what the system can do rather than trusting the prompt.
 </p>
@@ -967,13 +967,17 @@ Control what the system can do rather than trusting the prompt.
 </ul>
 
 <p>
-Overlap with corpus attacks: poisoned documents in a RAG knowledge base are an indirect injection route. See [[Denote query for ‘20261130T214600’]].
+Overlap with corpus attacks: poisoned documents in a RAG knowledge base are an indirect injection route. See <a href="20261130T215656--data-poisoning-in-rag-systems__ai_concept_cybersecurity.html">Data Poisoning in RAG Systems</a> and <a href="20261207T224001--retrieval-abuse-and-context-manipulation__cybersecurity_ai_technique.html">Retrieval Abuse and Context Manipulation</a>.
+</p>
+
+<p>
+Related: <a href="20261208T200001--owasp-llm01-prompt-injection__cybersecurity_ai_technique.html">OWASP LLM01: Prompt Injection</a> (framework index), <a href="20261207T221000--jailbreaking__cybersecurity_ai_concept.html">Jailbreaking</a> (attacks on safety training rather than application instructions), <a href="20261207T222000--defence-in-depth-for-prompt-attacks__cybersecurity_ai_concept.html">Defence in Depth for Prompt Attacks</a>, <a href="20261207T222001--system-prompt-hardening__cybersecurity_ai_technique.html">System Prompt Hardening</a>, <a href="20261207T222002--llm-guardrails__cybersecurity_ai_concept.html">LLM Guardrails</a>, <a href="20261207T222003--llm-deployment-controls__cybersecurity_ai_concept.html">LLM Deployment Controls</a>.
 </p>
 </div>
 </div>
-<div id="outline-container-orgd75b8b3" class="outline-2">
-<h2 id="orgd75b8b3">Tips</h2>
-<div class="outline-text-2" id="text-orgd75b8b3">
+<div id="outline-container-orgb426e37" class="outline-2">
+<h2 id="orgb426e37">Tips</h2>
+<div class="outline-text-2" id="text-orgb426e37">
 <ul class="org-ul">
 <li>Always classify a scenario as direct or indirect first, then map to <code>AML.T0051</code> and <code>OWASP LLM01</code>.</li>
 <li>For high blast radius scenarios (exfiltrating files, sending email, running code, approving transactions), answer with tool permission scoping, confirmation gates, and non-LLM authorisation rather than phrase filtering.</li>

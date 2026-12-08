@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-12-07 Mon 09:56 -->
+<!-- 2026-12-08 Tue 21:27 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>AI Infrastructure Reconnaissance</title>
@@ -868,22 +868,22 @@ pre {
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgfe8b5dd">Workflow overview</a></li>
-<li><a href="#org416fc7a">Passive reconnaissance</a></li>
-<li><a href="#orgf4a1d85">Active scanning</a></li>
-<li><a href="#org6b334e6">API fingerprinting</a></li>
-<li><a href="#org4578d1b">Metadata extraction</a></li>
-<li><a href="#org5132c83">Supply chain review</a></li>
-<li><a href="#orgc97df00">Tips</a></li>
+<li><a href="#orgc770af0">Workflow overview</a></li>
+<li><a href="#org95164d5">Passive reconnaissance</a></li>
+<li><a href="#org2a8ae08">Active scanning</a></li>
+<li><a href="#orgf7ef38a">API fingerprinting</a></li>
+<li><a href="#org6bcb8d4">Metadata extraction</a></li>
+<li><a href="#org5de862f">Supply chain review</a></li>
+<li><a href="#org01041df">Tips</a></li>
 </ul>
 </div>
 </div>
 <p>
 A five-phase workflow standardises discovery of AI infrastructure across external exposure, internal AI service ports, HTTP and gRPC endpoints, metadata APIs, and supply chain dependencies. Each phase leaves distinct telemetry, covered in <a href="20261202T212627--detecting-and-hardening-against-ai-reconnaissance__cybersecurity_ai_technique.html">Detecting and Hardening Against AI Reconnaissance</a>. See also <a href="20260214T083828--artificial-intelligence__ai_moc.html">Artificial Intelligence MOC</a>. Use only against systems in scope.
 </p>
-<div id="outline-container-orgfe8b5dd" class="outline-2">
-<h2 id="orgfe8b5dd">Workflow overview</h2>
-<div class="outline-text-2" id="text-orgfe8b5dd">
+<div id="outline-container-orgc770af0" class="outline-2">
+<h2 id="orgc770af0">Workflow overview</h2>
+<div class="outline-text-2" id="text-orgc770af0">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
 
@@ -935,9 +935,9 @@ A five-phase workflow standardises discovery of AI infrastructure across externa
 </table>
 </div>
 </div>
-<div id="outline-container-org416fc7a" class="outline-2">
-<h2 id="org416fc7a">Passive reconnaissance</h2>
-<div class="outline-text-2" id="text-org416fc7a">
+<div id="outline-container-org95164d5" class="outline-2">
+<h2 id="org95164d5">Passive reconnaissance</h2>
+<div class="outline-text-2" id="text-org95164d5">
 <p>
 Search exposed banners, leaked tokens, papers and blogs, container images, and job posts.
 </p>
@@ -949,9 +949,9 @@ Search exposed banners, leaked tokens, papers and blogs, container images, and j
 </ul>
 </div>
 </div>
-<div id="outline-container-orgf4a1d85" class="outline-2">
-<h2 id="orgf4a1d85">Active scanning</h2>
-<div class="outline-text-2" id="text-orgf4a1d85">
+<div id="outline-container-org2a8ae08" class="outline-2">
+<h2 id="org2a8ae08">Active scanning</h2>
+<div class="outline-text-2" id="text-org2a8ae08">
 <p>
 Scan the common AI ports and check gRPC and <code>/metrics</code> endpoints.
 </p>
@@ -1028,9 +1028,9 @@ Example: <code>nmap -sV --script=http-title,http-headers -p 5000,6333,8000-8002,
 </p>
 </div>
 </div>
-<div id="outline-container-org6b334e6" class="outline-2">
-<h2 id="org6b334e6">API fingerprinting</h2>
-<div class="outline-text-2" id="text-org6b334e6">
+<div id="outline-container-orgf7ef38a" class="outline-2">
+<h2 id="orgf7ef38a">API fingerprinting</h2>
+<div class="outline-text-2" id="text-orgf7ef38a">
 <p>
 Probe AI-specific routes and read headers and error messages.
 </p>
@@ -1096,17 +1096,17 @@ Verbose errors and version headers narrow the target for known CVEs.
 </p>
 </div>
 </div>
-<div id="outline-container-org4578d1b" class="outline-2">
-<h2 id="org4578d1b">Metadata extraction</h2>
-<div class="outline-text-2" id="text-org4578d1b">
+<div id="outline-container-org6bcb8d4" class="outline-2">
+<h2 id="org6bcb8d4">Metadata extraction</h2>
+<div class="outline-text-2" id="text-org6bcb8d4">
 <p>
 Enumerate MLflow runs, versions, and artifacts, tensor configurations, vector database schemas, and Jupyter kernels and cells. Run parameters and notebook cells often contain endpoints and credentials.
 </p>
 </div>
 </div>
-<div id="outline-container-org5132c83" class="outline-2">
-<h2 id="org5132c83">Supply chain review</h2>
-<div class="outline-text-2" id="text-org5132c83">
+<div id="outline-container-org5de862f" class="outline-2">
+<h2 id="org5de862f">Supply chain review</h2>
+<div class="outline-text-2" id="text-org5de862f">
 <ul class="org-ul">
 <li>Model sources: where weights are pulled from and whether they are verified.</li>
 <li>Storage: public S3, GCS, or MinIO buckets holding models or datasets.</li>
@@ -1115,9 +1115,9 @@ Enumerate MLflow runs, versions, and artifacts, tensor configurations, vector da
 </ul>
 </div>
 </div>
-<div id="outline-container-orgc97df00" class="outline-2">
-<h2 id="orgc97df00">Tips</h2>
-<div class="outline-text-2" id="text-orgc97df00">
+<div id="outline-container-org01041df" class="outline-2">
+<h2 id="org01041df">Tips</h2>
+<div class="outline-text-2" id="text-org01041df">
 <ul class="org-ul">
 <li>Work the phases in order; passive findings narrow the ports and routes worth scanning.</li>
 <li>Record the service, version, and auth state per host; that table drives the next phase.</li>
