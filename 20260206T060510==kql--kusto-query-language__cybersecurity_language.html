@@ -1,0 +1,1639 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+<!-- 2027-01-01 Fri 00:33 -->
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Kusto Query Language</title>
+<meta name="generator" content="Org Mode" />
+<link rel="stylesheet" href="style.css" type="text/css"/>
+<style type='text/css'>
+<!--/*--><![CDATA[/*><!--*/
+/* nice-org-html.css
+;;==============================================================================
+;; Copyright (C) 2024, Ewan Townshend
+
+;; Author: Ewan Townshend
+;; URL: https://github.com/ewantown/nice-org-html
+;; Version: 1.2
+
+;;==============================================================================
+;; This program is free software; you can redistribute it and/or modify
+;; it under the terms of the GNU General Public License as published by
+;; the Free Software Foundation, either version 3 of the License, or
+;; (at your option) any later version.
+
+;; This program is distributed in the hope that it will be useful,
+;; but WITHOUT ANY WARRANTY; without even the implied warranty of
+;; MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+;; GNU General Public License for more details.
+
+;; You should have received a copy of the GNU General Public License
+;; along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+;; This file is not part of emacs.
+
+;;==============================================================================
+*/
+
+/* basic layout ***************************************************************/
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+html {
+    font-family: Sans;
+    line-height: 1.3;
+    font-size: calc(15px + 0.390625vw);
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    background: #999; /* overwritten with theme --bg */
+    width: 100%;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family:
+	-apple-system,
+	BlinkMacSystemFont,
+	segoe ui,
+	Roboto,
+	Oxygen,
+	Ubuntu,
+	Cantarell,
+	open sans,
+	helvetica neue,
+	sans-serif,
+	system-ui
+}
+
+#preamble,
+#postamble {
+    width: 100%;
+}
+
+#content {
+    width: 80%;
+    max-width: 80ch;
+    margin-left: 1rem;
+    margin-right: 1rem;
+    flex: 1;
+}
+
+/* custom facing **************************************************************/
+/* The variable values are injected by CSS pre-processing in et-org-html.el */
+:root {
+    --bc-tb: #000000;
+    --bc-block: #595959;
+    --clr: #000000;
+    --clr-tb-hd: #000000;
+    --clr-code: #000000;
+    --bg: #fbf7f0;
+    --bg-code: #cab9b2;
+    --bg-tb-hd: #cab9b2;
+    --bg-block: #efe9dd;
+    --clr-link: #531ab6;
+    --clr-title: #000000;
+    --clr-todo: #00598b;
+    --bg-todo: initial;
+    --clr-done: #7f0000;
+    --bg-done: initial;
+    --ts-clr: #0031a9;
+    --mg: 20px;
+    --w-toc: 300px;
+    --bg-keyword: initial;
+    --clr-keyword: #0031a9;
+    --bg-constant: initial;
+    --clr-constant: #531ab6;
+    --bg-comment: initial;
+    --clr-comment: #7f0000;
+    --bg-comment-delimiter: initial;
+    --clr-comment-delimiter: #7f0000;
+    --bg-function: initial;
+    --clr-function: #602938;
+    --bg-variable: initial;
+    --clr-variable: #00603f;
+    --bg-preprocessor: initial;
+    --clr-preprocessor: #894000;
+    --bg-doc: initial;
+    --clr-doc: #304463;
+    --bg-builtin: initial;
+    --clr-builtin: #721045;
+    --bg-string: initial;
+    --clr-string: #00598b;
+    --clr-note: #0969da;
+    --clr-tip: #1a7f37;
+    --clr-important: #8250df;
+    --clr-warning: #9a6700;
+    --clr-caution: #cf222e;
+}
+
+body[data-mode='light'] {
+    background: var(--bg);
+    color: var(--clr);
+}
+
+body[data-mode='dark'] {
+    background: var(--bg);
+    color: var(--clr);
+    --bc-tb: #ffffff;
+    --bc-block: #989898;
+    --clr: #ffffff;
+    --clr-code: #ffffff;
+    --clr-tb-hd: #ffffff;
+    --bg: #0d0e1c;
+    --bg-tb-hd: #484d67;
+    --bg-code: #484d67;
+    --bg-block: #1d2235;
+    --clr-link: #b6a0ff;
+    --clr-title: #ffffff;
+    --clr-todo: #2fafff;
+    --bg-todo: initial;
+    --clr-done: #ef8386;
+    --bg-done: initial;
+    --ts-clr: #79a8ff;
+    --mg: 20px;
+    --w-toc: 300px;
+    --bg-keyword: initial;
+    --clr-keyword: #79a8ff;
+    --bg-constant: initial;
+    --clr-constant: #b6a0ff;
+    --bg-comment: initial;
+    --clr-comment: #ef8386;
+    --bg-comment-delimiter: initial;
+    --clr-comment-delimiter: #ef8386;
+    --bg-function: initial;
+    --clr-function: #f78fe7;
+    --bg-variable: initial;
+    --clr-variable: #4ae2f0;
+    --bg-preprocessor: initial;
+    --clr-preprocessor: #ff7f86;
+    --bg-doc: initial;
+    --clr-doc: #9ac8e0;
+    --bg-builtin: initial;
+    --clr-builtin: #feacd0;
+    --bg-string: initial;
+    --clr-string: #2fafff;
+    --clr-note: #0969da;
+    --clr-tip: #1a7f37;
+    --clr-important: #8250df;
+    --clr-warning: #9a6700;
+    --clr-caution: #cf222e;
+}
+
+/* exceptions for badly rendering themes **************************************/
+body[data-theme='leuven'],
+body[data-theme='leuven-dark'] {
+    --bg-code: var(--bg-block);
+}
+
+/* ootb page layout ***********************************************************/
+#view-controls {
+    position: sticky;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: var(--bg);
+    color: var(--clr-code);
+    height: 2.5rem;
+    padding-top: 1.25rem;
+    padding-bottom: 1.25rem;
+    z-index: 100;
+    border-radius: 5px; /* Rounded corners */
+}
+#toggle-mode {
+    position: absolute;
+    right: 5%;
+    display: block;
+    text-align: center;
+    font-size: 1.5rem;
+    background: var(--bg);
+    color: var(--clr-code);
+    padding: 0.25rem 0;
+}
+#goto-top {
+    display: none;
+}
+#goto-top[data-show="true"] {
+    position: relative;
+    display: block;
+    text-align: center;
+    font-size: 1rem;
+    background: var(--bg);
+    color: var(--clr-code);
+    padding: 0.25rem 0;
+}
+#toggle-toc {
+    display: none;
+}
+#toggle-toc[data-show="true"] {
+    position: absolute;
+    left: 5%;
+    display: block;
+    text-align: center;
+    font-size: 1.5rem;
+    background: var(--bg);
+    color: var(--clr-code);
+    padding: 0.25rem 0;
+}
+
+#toggle-toc:hover,
+#goto-top:hover,
+#toggle-mode:hover {
+    cursor: pointer;
+}
+
+#table-of-contents {
+    display: none;
+}
+#table-of-contents[data-show="true"] {
+    width: 80%;
+    max-width: 80rem;
+    margin-left: 1rem;
+    margin-right: 1rem;
+    background: var(--bg);
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+#table-of-contents::-webkit-scrollbar {
+    display: none;
+}
+
+body[data-toc="true"] #content * {
+    display: none;
+}
+body[data-toc="true"] #content #table-of-contents,
+body[data-toc="true"] #content #table-of-contents * {
+    display: block;
+}
+
+
+/* misc elements **************************************************************/
+
+hr {
+    height: 0;
+    color: inherit;
+}
+
+b,
+strong {
+    font-weight: bolder;
+}
+
+code,
+kbd,
+samp,
+pre {
+    font-family:
+	Menlo,
+	ui-monospace,
+	SFMono-Regular,
+	Consolas,
+	'Liberation Mono',
+	monospace;
+}
+
+small {
+    font-size: 80%;
+}
+
+sub,
+sup {
+    font-size: 75%;
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline;
+}
+
+sub {
+    bottom: -0.25em;
+}
+
+sup {
+    top: -0.5em;
+}
+
+table {
+    text-indent: 0;
+    border-color: inherit;
+}
+
+summary {
+    display: list-item;
+}
+
+h1 {
+    color: var(--clr-title);
+    text-align: center;
+}
+h2 {
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+}
+
+code {
+    color: var(--clr-code);
+    background: var(--bg-code);
+    border-radius: 2px;
+    padding-left: 5px;
+    padding-right: 5px;
+}
+
+pre::-webkit-scrollbar {
+    display: none;
+}
+
+.todo {
+    color: var(--clr-todo);
+    background: var(--bg-todo);
+}
+
+.done {
+    color: var(--clr-done);
+    background: var(--bg-done);
+}
+
+.timestamp-wrapper {
+    font-size: 0.8rem;
+    color: var(--clr-ts);
+}
+
+table {
+    width: 100%;
+    border: 2px solid var(--bc-tb);
+}
+
+thead {
+    color: var(--clr-tb-hd);
+    background: var(--bg-tb-hd);
+}
+
+td, th {
+    border: thin solid var(--bc-tb);
+}
+
+li {
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+#text-table-of-contents li a:before {
+    content: "• "
+}
+
+a {
+    text-decoration: none;
+    color: var(--clr-link);
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.MathJax_Display {
+    font-size: 1.25em;
+}
+
+img {
+    max-width: 100%;
+}
+
+pre {
+    padding: 1rem;
+    border: 1px solid var(--bc-block);
+    border-radius: 0.5rem;
+    background: var(--bg-block);
+    font-size: 0.9rem;
+    overflow-x: auto;
+    -ms-overflow-style: none;
+    scrollbar-width: thin;
+}
+
+.org-src-wrapper {
+    position: relative;
+    border: 1px solid var(--bc-block);
+    border-radius: 0.5rem;
+    background: var(--bg-code);
+}
+
+.org-src-bar {
+    position: relative;
+    top: 0rem;
+    width: 100%;
+    background: var(--bg-code);
+    border-radius: 0.5rem;
+    text-align: right;
+    min-height: 1rem;
+}
+
+.org-src-wrapper .org-src-container {
+    position: relative;
+    border: none;
+    border-radius: 0.5rem;
+    background: var(--bg-code);
+    z-index: 0;
+}
+
+.org-src-wrapper .org-src-container pre.src {
+    border: none !important;
+    background: var(--bg-code) !important;
+    padding-top: 0rem;
+    padding-bottom: 0rem;
+    margin-top: 0rem;
+    margin-bottom: 0rem;
+    padding-bottom: 1.6rem;
+}
+
+.org-src-wrapper .org-src-bar .srcLangLabel {
+    top: 0rem;
+    right: 1.6rem;
+    background-color: transparent;
+    color: var(--clr-doc);
+    border: none;
+    padding: 0.5rem;
+    padding-bottom: 0.3rem;
+    text-align: center;
+    text-decoration: none;
+    font-size: 0.8rem;
+    opacity: 0.5;
+    z-index: 1;
+    display: none;
+}
+
+.org-src-wrapper .org-src-bar .copyBtn {
+    top: 0rem;
+    right: 0.1rem;
+    background-color: transparent;
+    color: var(--clr-doc);
+    border: none;
+    padding: 0.5rem;
+    padding-right: 0.7rem;
+    padding-bottom: 0.3rem;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 0.8rem;
+    cursor: pointer;
+    opacity: 0.5;
+    z-index: 1;
+    transition: opacity 0.3s;
+}
+
+.org-src-wrapper .copyBtn:hover {
+    opacity: 1;
+}
+
+.org-src-wrapper .copyBtn i {
+    margin-right: 0.5rem;
+    padding: 0.5rem;
+}
+
+.admonition {
+    margin: 0.2rem;
+    color: inherit;
+    border-left: .25rem solid;
+}
+.admonition-title {
+    margin: 0 0 0.5rem 0.5rem;
+    padding: 0.5rem 0 0 0;
+    display: flex;
+    align-items: center;
+}
+.admonition-content > p {
+    margin: 0.5rem 0 0 0.5rem;
+    padding: 0 0 0.5rem 0;
+}
+
+.admonition.note {
+    border-left-color: var(--clr-note);
+}
+.admonition-title.note {
+    color: var(--clr-note);
+}
+.admonition-title.note:before {
+    content: '';
+    display: inline-block;
+    margin-right: 0.5rem;
+    width: 1rem;
+    height: 1rem;
+    background-color: var(--clr-note);
+    mask-size: cover;    
+    mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="false"><path class="admonition-icon-note" d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>');    
+}
+.admonition-icon-note {
+    fill: var(--clr-note);
+}
+
+.admonition.tip {
+    border-left-color: var(--clr-tip);
+}
+.admonition-title.tip {
+    color: var(--clr-tip);
+}
+.admonition-title.tip:before {
+    content: '';
+    fill: var(--clr-tip);    
+    display: inline-block;
+    margin-right: 0.5rem;
+    width: 1rem;
+    height: 1rem;
+    background-color: var(--clr-tip);
+    mask-size: cover;
+    mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="false"><path d="M8 1.5c-2.363 0-4 1.69-4 3.75 0 .984.424 1.625.984 2.304l.214.253c.223.264.47.556.673.848.284.411.537.896.621 1.49a.75.75 0 0 1-1.484.211c-.04-.282-.163-.547-.37-.847a8.456 8.456 0 0 0-.542-.68c-.084-.1-.173-.205-.268-.32C3.201 7.75 2.5 6.766 2.5 5.25 2.5 2.31 4.863 0 8 0s5.5 2.31 5.5 5.25c0 1.516-.701 2.5-1.328 3.259-.095.115-.184.22-.268.319-.207.245-.383.453-.541.681-.208.3-.33.565-.37.847a.751.751 0 0 1-1.485-.212c.084-.593.337-1.078.621-1.489.203-.292.45-.584.673-.848.075-.088.147-.173.213-.253.561-.679.985-1.32.985-2.304 0-2.06-1.637-3.75-4-3.75ZM5.75 12h4.5a.75.75 0 0 1 0 1.5h-4.5a.75.75 0 0 1 0-1.5ZM6 15.25a.75.75 0 0 1 .75-.75h2.5a.75.75 0 0 1 0 1.5h-2.5a.75.75 0 0 1-.75-.75Z"></path></svg>');    
+}
+
+.admonition.important {
+    border-left-color: var(--clr-important);
+}
+.admonition-title.important {
+    color: var(--clr-important);
+}
+.admonition-title.important:before {
+    content: '';
+    fill: var(--clr-important);    
+    display: inline-block;
+    margin-right: 0.5rem;
+    width: 1rem;
+    height: 1rem;
+    background-color: var(--clr-important);
+    mask-size: cover;
+    mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="false"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>');    
+}
+
+.admonition.warning {
+    border-left-color: var(--clr-warning);
+}
+.admonition-title.warning {
+    color: var(--clr-warning);
+}
+.admonition-title.warning:before {
+    content: '';
+    color: var(--clr-warning);    
+    display: inline-block;
+    margin-right: 0.5rem;
+    width: 1rem;
+    height: 1rem;
+    background-color: var(--clr-warning);
+    mask-size: cover;
+    mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="false"><path d="M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575Zm1.763.707a.25.25 0 0 0-.44 0L1.698 13.132a.25.25 0 0 0 .22.368h12.164a.25.25 0 0 0 .22-.368Zm.53 3.996v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>');
+}
+
+
+.admonition.caution {
+    border-left-color: var(--clr-caution);
+}
+.admonition-title.caution {
+    color: var(--clr-caution);
+}
+.admonition-title.caution:before {
+    content: '';
+    fill: var(--clr-caution);    
+    display: inline-block;
+    margin-right: 0.5rem;
+    width: 1rem;
+    height: 1rem;
+    background-color: var(--clr-caution);
+    mask-size: cover;
+    mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="false"><path d="M4.47.22A.749.749 0 0 1 5 0h6c.199 0 .389.079.53.22l4.25 4.25c.141.14.22.331.22.53v6a.749.749 0 0 1-.22.53l-4.25 4.25A.749.749 0 0 1 11 16H5a.749.749 0 0 1-.53-.22L.22 11.53A.749.749 0 0 1 0 11V5c0-.199.079-.389.22-.53Zm.84 1.28L1.5 5.31v5.38l3.81 3.81h5.38l3.81-3.81V5.31L10.69 1.5ZM8 4a.75.75 0 0 1 .75.75v3.5a.75.75 0 0 1-1.5 0v-3.5A.75.75 0 0 1 8 4Zm0 8a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>');    
+}
+/* responsive layouts *********************************************************/
+
+@media only screen and (max-width: 768px) {
+    #toggle-toc[data-show='true'] {
+	padding-right: 5%;
+    }
+    #toggle-mode {
+	padding-left: 5%;
+    }
+    #content {
+	width: 90%;
+    }
+}
+
+@media only screen and (max-width: 480px) {
+    #view-controls {
+	padding-top: 1.5em;
+	padding-bottom: 1.5em;
+    }
+    #toggle-toc[data-show='true'] {
+	padding-right: 5%;
+    }
+    #toggle-mode {
+	padding-left: 5%;
+    }
+    #content {
+	width: 90%;
+    }
+}
+
+
+/* generated header and footer ************************************************/
+
+#generated-header,
+#generated-footer {
+    width: 90%;
+    margin-left: 5%;
+    margin-right: 5%;
+    line-height: 1;
+}
+.generated header {
+    top: 0;
+    left: 0;
+}
+.generated footer {
+    bottom: 0;
+    left: 0;
+}
+.generated header a,
+.generated footer a {
+    display: inline;
+    color: var(--clr-title);
+    text-decoration: none;
+    transition: color .15s ease-in;
+}
+.generated header a:hover,
+.generated footer a:hover {
+    color: var(--clr-link);
+}
+
+.generated header nav {
+    position: relative;
+    margin-top: 1rem;
+    top: 0;
+    left: 0;
+}
+.generated footer nav {
+    position: relative;
+    bottom: 0;
+    left: 0;
+}
+
+.generated .separator {
+    display: block;
+    width: 111%;
+    margin-left: -5.5%;
+    max-width: 100vw;
+    height: 0.125rem;
+    background: var(--bg-code);
+}
+
+.generated a .nav-title,
+.generated a .nav-author {
+    display: inline;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    padding-right: 10rem;
+}
+
+.generated .nav-title {
+    letter-spacing: .075rem;
+    font-weight: 500;
+}
+
+.generated .nav-toggle {
+    display: none;
+}
+.generated .nav-button {
+    display: none;
+}
+.generated .nav-list {
+    overflow-y: hidden;
+    display: block;
+    float: right;
+    list-style: none;
+    margin-bottom: 0;
+    margin-top: 0;
+}
+
+.generated .nav-item {
+    position: relative;
+    float: left;
+    margin: 0;
+}
+.generated .nav-link {
+    position: relative;
+    float: right;
+    margin-left: 2rem;
+    margin-right: 0rem;
+}
+
+.generated .nav-toggle {
+    max-height: 0;
+    visibility: hidden;
+    overflow-y: hidden;
+}
+
+.generated header .separator {
+    margin-top: 1rem;
+    margin-bottom: 0;
+}
+
+.generated footer .separator {
+    margin-bottom: 1rem;
+    margin-top: 0;
+}
+
+.generated .menu-sep {
+    display: none;
+    max-height: 0;
+    overflow-y: hidden;
+    transition: max-height 0.2s ease;
+}
+
+.generated footer {
+    padding-bottom: 1rem;
+}
+
+.generated.compact footer {
+    padding-bottom: 0;
+}
+
+.generated.compact header .separator {
+    margin-top: 0;
+    margin-bottom:0;
+}
+.generated.compact footer .separator {
+    margin-bottom: 1rem;
+}
+
+.generated.compact .nav-toggle {
+    visibility: visible;
+}
+
+.generated.compact .nav-toggle + label span::before {
+    transition: all 0.2s ease-in;
+}
+.generated.compact .nav-toggle:checked + label span::before {
+    transform: translateX(0.04rem) translateY(-0.25rem) rotate(90deg);
+    transition: all 0.2s ease;
+}
+
+.generated.compact .menu-sep {
+    display: flex;
+    max-height: 0rem;
+}
+.generated.compact .nav-toggle:checked + label + .menu-sep {
+    display: block;
+    position: relative;
+    max-height: 1rem;
+    transition: max-height 0.2s ease;
+}
+
+.generated.compact .nav-list {
+    float: none !important;
+    position: relative;
+    display: block;
+    padding-left: 0;
+    padding-right: 0;
+    z-index: 5;
+    width: 100%;
+    height: auto;
+    max-height: 0;
+    margin: 0;
+    overflow-x: hidden;
+    overflow-y: hidden;
+    transition: max-height 0.2s ease;
+}
+.generated.compact .nav-toggle:checked + label ~ .nav-list {
+    display: block;
+    max-height: 100rem;
+    overflow-y: hidden;
+}
+.generated.compact header .nav-toggle:checked + label ~ .nav-list {
+    transition: max-height 0.2s ease;
+}
+
+.generated.compact .nav-button {
+    display: inline;
+    position: relative;
+    float: right;
+    font-size: 1rem;
+}
+.generated.compact .nav-button span::before {
+    display: inline-block;
+    content: '\2807';
+    font-size: 2rem;
+    transform: translateX(0.25rem) translateY(-0.5rem);
+}
+
+.generated.compact .nav-item {
+    float: none !important;
+    text-align: center !important;
+}
+.generated.compact .nav-link {
+    line-height: 2rem;
+    margin-left: 2rem;
+    margin-right: 2rem;
+    float: none !important;
+}
+
+.generated.compact footer .separator.menu-sep {
+    margin-bottom: -1rem;
+}
+
+.hidden {
+    display: none;
+}
+
+.collapsible:hover {
+    cursor: pointer;
+}
+
+.collapsible.collapsed::after {
+    display: inline-block;
+    content: '...';
+}
+/*]]>*/-->
+</style>
+</head>
+<body>
+<div id="preamble" class="status">
+<div id='view-controls'><div id='toggle-mode' title='Mode'>&#9788;</div><div id='goto-top' title='Top'>&#8963;</div><div id='toggle-toc' title='Contents'>&#9776;</div></div>
+</div>
+<div id="content" class="content">
+<h1 class="title">Kusto Query Language</h1>
+<div id="table-of-contents" role="doc-toc">
+<h2>Table of Contents</h2>
+<div id="text-table-of-contents" role="doc-toc">
+<ul>
+<li><a href="#org61dd0ba">Core Operators</a></li>
+<li><a href="#orge59d525">Time Functions</a></li>
+<li><a href="#orgce30b19">String Operators</a></li>
+<li><a href="#org3354967">Let Statements</a></li>
+<li><a href="#org63908e4">Security Examples</a>
+<ul>
+<li><a href="#org519be70">Failed logon enumeration</a></li>
+<li><a href="#orgdf92456">Successful logon after repeated failures (brute force success)</a></li>
+<li><a href="#orga69c003">Privilege escalation — special privileges assigned</a></li>
+<li><a href="#orgc2fcf9a">New local admin account created</a></li>
+<li><a href="#org82545ac">Scheduled task creation</a></li>
+<li><a href="#org89c4485">Outbound connections from unusual processes (requires Sysmon)</a></li>
+<li><a href="#org1eebfd2">Lateral movement — network logons</a></li>
+<li><a href="#org7a785f2">Cross-table correlation — join security events with sign-in logs</a></li>
+<li><a href="#orgcd60f60">Traffic spike detection (time chart)</a></li>
+</ul>
+</li>
+<li><a href="#org7c8ed6e">Tips</a></li>
+</ul>
+</div>
+</div>
+<p>
+Kusto Query Language — the primary query language for Microsoft
+Sentinel, Azure Log Analytics, and Azure Data Explorer. Queries
+are pipelines: data flows from a table through a sequence of
+operators separated by <code>|</code>. Each operator filters or transforms
+the dataset before passing it to the next.
+</p>
+
+<p>
+Related: <a href="20260206T060716--microsoft-sentinel__cybersecurity_tool.html">Microsoft Sentinel</a>
+         <a href="20260206T060740--windows-event-logs__concept_cybersecurity.html">Windows Event Logs</a>
+</p>
+<div id="outline-container-org61dd0ba" class="outline-2">
+<h2 id="org61dd0ba">Core Operators</h2>
+<div class="outline-text-2" id="text-org61dd0ba">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">Operator</th>
+<th scope="col" class="org-left">Purpose</th>
+<th scope="col" class="org-left">Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left"><code>where</code></td>
+<td class="org-left">Filter rows</td>
+<td class="org-left">=\</td>
+<td class="org-left">where EventID <code>= 4625</code></td>
+</tr>
+
+<tr>
+<td class="org-left"><code>project</code></td>
+<td class="org-left">Select/rename columns</td>
+<td class="org-left">=\</td>
+<td class="org-left">project TimeGenerated, AccountName=</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>extend</code></td>
+<td class="org-left">Add computed column</td>
+<td class="org-left">=\</td>
+<td class="org-left">extend Hour = bin(TimeGenerated, 1h)=</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>summarize</code></td>
+<td class="org-left">Aggregate</td>
+<td class="org-left">=\</td>
+<td class="org-left">summarize count() by AccountName=</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>order by</code></td>
+<td class="org-left">Sort results</td>
+<td class="org-left">=\</td>
+<td class="org-left">order by TimeGenerated desc=</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>limit</code> / <code>take</code></td>
+<td class="org-left">Return N rows</td>
+<td class="org-left">=\</td>
+<td class="org-left">limit 100=</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>distinct</code></td>
+<td class="org-left">Unique values</td>
+<td class="org-left">=\</td>
+<td class="org-left">distinct AccountName=</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>join</code></td>
+<td class="org-left">Combine tables</td>
+<td class="org-left">=\</td>
+<td class="org-left">join kind=inner (&hellip;)=</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>union</code></td>
+<td class="org-left">Combine rows from tables</td>
+<td class="org-left">=\</td>
+<td class="org-left">union SecurityEvent, Syslog=</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>parse</code></td>
+<td class="org-left">Extract structured data from string</td>
+<td class="org-left">=\</td>
+<td class="org-left">parse Message with &hellip;=</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>mv-expand</code></td>
+<td class="org-left">Expand array/dynamic field to rows</td>
+<td class="org-left">=\</td>
+<td class="org-left">mv-expand ParsedFields=</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>render</code></td>
+<td class="org-left">Visualise output</td>
+<td class="org-left">=\</td>
+<td class="org-left">render timechart=</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="outline-container-orge59d525" class="outline-2">
+<h2 id="orge59d525">Time Functions</h2>
+<div class="outline-text-2" id="text-orge59d525">
+<div class='org-src-wrapper'>
+<div class='org-src-bar'><span class='srcLangLabel'>KQL</span><button class='copyBtn' name=btn_bdc55d077e0a439e8cc43c7e7b971b37>&#10697;</button>
+<script type='text/javascript'>
+var copyBtnbtn_bdc55d077e0a439e8cc43c7e7b971b37=document.querySelector('button[name=btn_bdc55d077e0a439e8cc43c7e7b971b37]');
+copyBtnbtn_bdc55d077e0a439e8cc43c7e7b971b37.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`// Relative time\n| where TimeGenerated > ago(1h)\n| where TimeGenerated > ago(24h)\n| where TimeGenerated between (ago(7d) .. now())\n\n// Bin into intervals (for time charts)\n| summarize count() by bin(TimeGenerated, 1h)\n| summarize count() by bin(TimeGenerated, 15m)\n`);copyBtnbtn_bdc55d077e0a439e8cc43c7e7b971b37.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_bdc55d077e0a439e8cc43c7e7b971b37.innerHTML = '&#10697;'}, 3000);
+});
+</script>
+</div><div class="org-src-container">
+<pre class="src src-kql"><code>// Relative time
+| where TimeGenerated &gt; ago(1h)
+| where TimeGenerated &gt; ago(24h)
+| where TimeGenerated between (ago(7d) .. now())
+
+// Bin into intervals (for time charts)
+| summarize count() by bin(TimeGenerated, 1h)
+| summarize count() by bin(TimeGenerated, 15m)
+</code></pre>
+</div></div>
+</div>
+</div>
+<div id="outline-container-orgce30b19" class="outline-2">
+<h2 id="orgce30b19">String Operators</h2>
+<div class="outline-text-2" id="text-orgce30b19">
+<div class='org-src-wrapper'>
+<div class='org-src-bar'><span class='srcLangLabel'>KQL</span><button class='copyBtn' name=btn_9366621754334bd7bc7cd9085aaf6c51>&#10697;</button>
+<script type='text/javascript'>
+var copyBtnbtn_9366621754334bd7bc7cd9085aaf6c51=document.querySelector('button[name=btn_9366621754334bd7bc7cd9085aaf6c51]');
+copyBtnbtn_9366621754334bd7bc7cd9085aaf6c51.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`// Case-insensitive contains (most common)\n| where AccountName contains \"admin\"\n\n// Case-sensitive\n| where AccountName contains_cs \"Admin\"\n\n// Starts with / ends with\n| where IpAddress startswith \"192.168\"\n\n// Regex\n| where AccountName matches regex @\"^svc_\"\n\n// In list\n| where EventID in (4624, 4625, 4648, 4672)\n\n// Not in list\n| where EventID !in (4624, 4634)\n\n// Has (token-based — faster than contains for words)\n| where Message has \"failed\"\n| where Message has_all (\"failed\", \"login\")\n| where Message has_any (\"admin\", \"administrator\")\n`);copyBtnbtn_9366621754334bd7bc7cd9085aaf6c51.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_9366621754334bd7bc7cd9085aaf6c51.innerHTML = '&#10697;'}, 3000);
+});
+</script>
+</div><div class="org-src-container">
+<pre class="src src-kql"><code>// Case-insensitive contains (most common)
+| where AccountName contains "admin"
+
+// Case-sensitive
+| where AccountName contains_cs "Admin"
+
+// Starts with / ends with
+| where IpAddress startswith "192.168"
+
+// Regex
+| where AccountName matches regex @"^svc_"
+
+// In list
+| where EventID in (4624, 4625, 4648, 4672)
+
+// Not in list
+| where EventID !in (4624, 4634)
+
+// Has (token-based — faster than contains for words)
+| where Message has "failed"
+| where Message has_all ("failed", "login")
+| where Message has_any ("admin", "administrator")
+</code></pre>
+</div></div>
+</div>
+</div>
+<div id="outline-container-org3354967" class="outline-2">
+<h2 id="org3354967">Let Statements</h2>
+<div class="outline-text-2" id="text-org3354967">
+<p>
+Define variables and sub-queries for reuse:
+</p>
+
+<div class='org-src-wrapper'>
+<div class='org-src-bar'><span class='srcLangLabel'>KQL</span><button class='copyBtn' name=btn_b22d8d6e844f47aabf2f7ca1888103c4>&#10697;</button>
+<script type='text/javascript'>
+var copyBtnbtn_b22d8d6e844f47aabf2f7ca1888103c4=document.querySelector('button[name=btn_b22d8d6e844f47aabf2f7ca1888103c4]');
+copyBtnbtn_b22d8d6e844f47aabf2f7ca1888103c4.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`// Variable\nlet threshold = 10;\nlet lookback = 24h;\nSecurityEvent\n| where TimeGenerated > ago(lookback)\n| where EventID == 4625\n| summarize FailedAttempts = count() by AccountName\n| where FailedAttempts > threshold\n\n// Reusable sub-query\nlet FailedLogins = SecurityEvent\n    | where EventID == 4625\n    | summarize FailedCount = count() by AccountName;\nFailedLogins\n| where FailedCount > 10\n| order by FailedCount desc\n`);copyBtnbtn_b22d8d6e844f47aabf2f7ca1888103c4.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_b22d8d6e844f47aabf2f7ca1888103c4.innerHTML = '&#10697;'}, 3000);
+});
+</script>
+</div><div class="org-src-container">
+<pre class="src src-kql"><code>// Variable
+let threshold = 10;
+let lookback = 24h;
+SecurityEvent
+| where TimeGenerated &gt; ago(lookback)
+| where EventID == 4625
+| summarize FailedAttempts = count() by AccountName
+| where FailedAttempts &gt; threshold
+
+// Reusable sub-query
+let FailedLogins = SecurityEvent
+    | where EventID == 4625
+    | summarize FailedCount = count() by AccountName;
+FailedLogins
+| where FailedCount &gt; 10
+| order by FailedCount desc
+</code></pre>
+</div></div>
+</div>
+</div>
+<div id="outline-container-org63908e4" class="outline-2">
+<h2 id="org63908e4">Security Examples</h2>
+<div class="outline-text-2" id="text-org63908e4">
+</div>
+<div id="outline-container-org519be70" class="outline-3">
+<h3 id="org519be70">Failed logon enumeration</h3>
+<div class="outline-text-3" id="text-org519be70">
+<div class='org-src-wrapper'>
+<div class='org-src-bar'><span class='srcLangLabel'>KQL</span><button class='copyBtn' name=btn_808487ccf0c14e69a98f63ff66451421>&#10697;</button>
+<script type='text/javascript'>
+var copyBtnbtn_808487ccf0c14e69a98f63ff66451421=document.querySelector('button[name=btn_808487ccf0c14e69a98f63ff66451421]');
+copyBtnbtn_808487ccf0c14e69a98f63ff66451421.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`SecurityEvent\n| where TimeGenerated > ago(1h)\n| where EventID == 4625\n| summarize FailedAttempts = count() by AccountName, IpAddress\n| where FailedAttempts > 5\n| order by FailedAttempts desc\n`);copyBtnbtn_808487ccf0c14e69a98f63ff66451421.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_808487ccf0c14e69a98f63ff66451421.innerHTML = '&#10697;'}, 3000);
+});
+</script>
+</div><div class="org-src-container">
+<pre class="src src-kql"><code>SecurityEvent
+| where TimeGenerated &gt; ago(1h)
+| where EventID == 4625
+| summarize FailedAttempts = count() by AccountName, IpAddress
+| where FailedAttempts &gt; 5
+| order by FailedAttempts desc
+</code></pre>
+</div></div>
+</div>
+</div>
+<div id="outline-container-orgdf92456" class="outline-3">
+<h3 id="orgdf92456">Successful logon after repeated failures (brute force success)</h3>
+<div class="outline-text-3" id="text-orgdf92456">
+<div class='org-src-wrapper'>
+<div class='org-src-bar'><span class='srcLangLabel'>KQL</span><button class='copyBtn' name=btn_4920fb5b3cd1488ab01bb9da07ef5c4a>&#10697;</button>
+<script type='text/javascript'>
+var copyBtnbtn_4920fb5b3cd1488ab01bb9da07ef5c4a=document.querySelector('button[name=btn_4920fb5b3cd1488ab01bb9da07ef5c4a]');
+copyBtnbtn_4920fb5b3cd1488ab01bb9da07ef5c4a.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`let FailedAccounts =\n    SecurityEvent\n    | where TimeGenerated > ago(1h)\n    | where EventID == 4625\n    | summarize FailedAttempts = count() by AccountName\n    | where FailedAttempts > 10;\nSecurityEvent\n| where TimeGenerated > ago(1h)\n| where EventID == 4624\n| join kind=inner FailedAccounts on AccountName\n| project TimeGenerated, AccountName, IpAddress, FailedAttempts\n`);copyBtnbtn_4920fb5b3cd1488ab01bb9da07ef5c4a.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_4920fb5b3cd1488ab01bb9da07ef5c4a.innerHTML = '&#10697;'}, 3000);
+});
+</script>
+</div><div class="org-src-container">
+<pre class="src src-kql"><code>let FailedAccounts =
+    SecurityEvent
+    | where TimeGenerated &gt; ago(1h)
+    | where EventID == 4625
+    | summarize FailedAttempts = count() by AccountName
+    | where FailedAttempts &gt; 10;
+SecurityEvent
+| where TimeGenerated &gt; ago(1h)
+| where EventID == 4624
+| join kind=inner FailedAccounts on AccountName
+| project TimeGenerated, AccountName, IpAddress, FailedAttempts
+</code></pre>
+</div></div>
+</div>
+</div>
+<div id="outline-container-orga69c003" class="outline-3">
+<h3 id="orga69c003">Privilege escalation — special privileges assigned</h3>
+<div class="outline-text-3" id="text-orga69c003">
+<div class='org-src-wrapper'>
+<div class='org-src-bar'><span class='srcLangLabel'>KQL</span><button class='copyBtn' name=btn_480e5893e89f4ceb982b575fdbfe5d85>&#10697;</button>
+<script type='text/javascript'>
+var copyBtnbtn_480e5893e89f4ceb982b575fdbfe5d85=document.querySelector('button[name=btn_480e5893e89f4ceb982b575fdbfe5d85]');
+copyBtnbtn_480e5893e89f4ceb982b575fdbfe5d85.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`SecurityEvent\n| where TimeGenerated > ago(24h)\n| where EventID == 4672          // Special privileges assigned to logon\n| where AccountName !endswith \"$\" // Exclude machine accounts\n| project TimeGenerated, AccountName, PrivilegeList\n| order by TimeGenerated desc\n`);copyBtnbtn_480e5893e89f4ceb982b575fdbfe5d85.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_480e5893e89f4ceb982b575fdbfe5d85.innerHTML = '&#10697;'}, 3000);
+});
+</script>
+</div><div class="org-src-container">
+<pre class="src src-kql"><code>SecurityEvent
+| where TimeGenerated &gt; ago(24h)
+| where EventID == 4672          // Special privileges assigned to logon
+| where AccountName !endswith "$" // Exclude machine accounts
+| project TimeGenerated, AccountName, PrivilegeList
+| order by TimeGenerated desc
+</code></pre>
+</div></div>
+</div>
+</div>
+<div id="outline-container-orgc2fcf9a" class="outline-3">
+<h3 id="orgc2fcf9a">New local admin account created</h3>
+<div class="outline-text-3" id="text-orgc2fcf9a">
+<div class='org-src-wrapper'>
+<div class='org-src-bar'><span class='srcLangLabel'>KQL</span><button class='copyBtn' name=btn_9f77b21efa834874ba7f1a8e2ff1f719>&#10697;</button>
+<script type='text/javascript'>
+var copyBtnbtn_9f77b21efa834874ba7f1a8e2ff1f719=document.querySelector('button[name=btn_9f77b21efa834874ba7f1a8e2ff1f719]');
+copyBtnbtn_9f77b21efa834874ba7f1a8e2ff1f719.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`SecurityEvent\n| where TimeGenerated > ago(24h)\n| where EventID == 4732          // Member added to security-enabled local group\n| where TargetUserName == \"Administrators\"\n| project TimeGenerated, AccountName, MemberName\n`);copyBtnbtn_9f77b21efa834874ba7f1a8e2ff1f719.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_9f77b21efa834874ba7f1a8e2ff1f719.innerHTML = '&#10697;'}, 3000);
+});
+</script>
+</div><div class="org-src-container">
+<pre class="src src-kql"><code>SecurityEvent
+| where TimeGenerated &gt; ago(24h)
+| where EventID == 4732          // Member added to security-enabled local group
+| where TargetUserName == "Administrators"
+| project TimeGenerated, AccountName, MemberName
+</code></pre>
+</div></div>
+</div>
+</div>
+<div id="outline-container-org82545ac" class="outline-3">
+<h3 id="org82545ac">Scheduled task creation</h3>
+<div class="outline-text-3" id="text-org82545ac">
+<div class='org-src-wrapper'>
+<div class='org-src-bar'><span class='srcLangLabel'>KQL</span><button class='copyBtn' name=btn_95eb39677d42406ca231c99552ca9e6a>&#10697;</button>
+<script type='text/javascript'>
+var copyBtnbtn_95eb39677d42406ca231c99552ca9e6a=document.querySelector('button[name=btn_95eb39677d42406ca231c99552ca9e6a]');
+copyBtnbtn_95eb39677d42406ca231c99552ca9e6a.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`SecurityEvent\n| where TimeGenerated > ago(24h)\n| where EventID == 4698          // Scheduled task created\n| project TimeGenerated, AccountName, TaskName, TaskContent\n`);copyBtnbtn_95eb39677d42406ca231c99552ca9e6a.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_95eb39677d42406ca231c99552ca9e6a.innerHTML = '&#10697;'}, 3000);
+});
+</script>
+</div><div class="org-src-container">
+<pre class="src src-kql"><code>SecurityEvent
+| where TimeGenerated &gt; ago(24h)
+| where EventID == 4698          // Scheduled task created
+| project TimeGenerated, AccountName, TaskName, TaskContent
+</code></pre>
+</div></div>
+</div>
+</div>
+<div id="outline-container-org89c4485" class="outline-3">
+<h3 id="org89c4485">Outbound connections from unusual processes (requires Sysmon)</h3>
+<div class="outline-text-3" id="text-org89c4485">
+<div class='org-src-wrapper'>
+<div class='org-src-bar'><span class='srcLangLabel'>KQL</span><button class='copyBtn' name=btn_7216306b45414b988b79ff4d923cc765>&#10697;</button>
+<script type='text/javascript'>
+var copyBtnbtn_7216306b45414b988b79ff4d923cc765=document.querySelector('button[name=btn_7216306b45414b988b79ff4d923cc765]');
+copyBtnbtn_7216306b45414b988b79ff4d923cc765.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`SysmonEvent\n| where TimeGenerated > ago(1h)\n| where EventID == 3             // Network connection\n| where InitiatingProcessName !in (\"chrome.exe\",\"msedge.exe\",\"svchost.exe\")\n| project TimeGenerated, InitiatingProcessName, DestinationIp, DestinationPort\n| order by TimeGenerated desc\n`);copyBtnbtn_7216306b45414b988b79ff4d923cc765.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_7216306b45414b988b79ff4d923cc765.innerHTML = '&#10697;'}, 3000);
+});
+</script>
+</div><div class="org-src-container">
+<pre class="src src-kql"><code>SysmonEvent
+| where TimeGenerated &gt; ago(1h)
+| where EventID == 3             // Network connection
+| where InitiatingProcessName !in ("chrome.exe","msedge.exe","svchost.exe")
+| project TimeGenerated, InitiatingProcessName, DestinationIp, DestinationPort
+| order by TimeGenerated desc
+</code></pre>
+</div></div>
+</div>
+</div>
+<div id="outline-container-org1eebfd2" class="outline-3">
+<h3 id="org1eebfd2">Lateral movement — network logons</h3>
+<div class="outline-text-3" id="text-org1eebfd2">
+<div class='org-src-wrapper'>
+<div class='org-src-bar'><span class='srcLangLabel'>KQL</span><button class='copyBtn' name=btn_bd437474505d476390e18d13b317f156>&#10697;</button>
+<script type='text/javascript'>
+var copyBtnbtn_bd437474505d476390e18d13b317f156=document.querySelector('button[name=btn_bd437474505d476390e18d13b317f156]');
+copyBtnbtn_bd437474505d476390e18d13b317f156.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`SecurityEvent\n| where TimeGenerated > ago(24h)\n| where EventID == 4624\n| where LogonType == 3           // Network logon\n| where AccountName !endswith \"$\"\n| summarize count() by AccountName, IpAddress, Computer\n| order by count_ desc\n`);copyBtnbtn_bd437474505d476390e18d13b317f156.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_bd437474505d476390e18d13b317f156.innerHTML = '&#10697;'}, 3000);
+});
+</script>
+</div><div class="org-src-container">
+<pre class="src src-kql"><code>SecurityEvent
+| where TimeGenerated &gt; ago(24h)
+| where EventID == 4624
+| where LogonType == 3           // Network logon
+| where AccountName !endswith "$"
+| summarize count() by AccountName, IpAddress, Computer
+| order by count_ desc
+</code></pre>
+</div></div>
+</div>
+</div>
+<div id="outline-container-org7a785f2" class="outline-3">
+<h3 id="org7a785f2">Cross-table correlation — join security events with sign-in logs</h3>
+<div class="outline-text-3" id="text-org7a785f2">
+<div class='org-src-wrapper'>
+<div class='org-src-bar'><span class='srcLangLabel'>KQL</span><button class='copyBtn' name=btn_6bd696ed62174203b374bbc7cc8520a4>&#10697;</button>
+<script type='text/javascript'>
+var copyBtnbtn_6bd696ed62174203b374bbc7cc8520a4=document.querySelector('button[name=btn_6bd696ed62174203b374bbc7cc8520a4]');
+copyBtnbtn_6bd696ed62174203b374bbc7cc8520a4.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`SecurityEvent\n| where TimeGenerated > ago(1h)\n| where EventID == 4776          // Credential validation\n| project TimeGenerated, AccountName, IpAddress\n| join kind=inner (\n    SigninLogs\n    | where TimeGenerated > ago(1h)\n    | where ResultType == 50126  // Possible MFA bypass\n    | project SigninTime = TimeGenerated, UserPrincipalName\n) on $left.AccountName == $right.UserPrincipalName\n| extend TimeDiff = abs(TimeGenerated - SigninTime)\n| where TimeDiff < 1m\n`);copyBtnbtn_6bd696ed62174203b374bbc7cc8520a4.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_6bd696ed62174203b374bbc7cc8520a4.innerHTML = '&#10697;'}, 3000);
+});
+</script>
+</div><div class="org-src-container">
+<pre class="src src-kql"><code>SecurityEvent
+| where TimeGenerated &gt; ago(1h)
+| where EventID == 4776          // Credential validation
+| project TimeGenerated, AccountName, IpAddress
+| join kind=inner (
+    SigninLogs
+    | where TimeGenerated &gt; ago(1h)
+    | where ResultType == 50126  // Possible MFA bypass
+    | project SigninTime = TimeGenerated, UserPrincipalName
+) on $left.AccountName == $right.UserPrincipalName
+| extend TimeDiff = abs(TimeGenerated - SigninTime)
+| where TimeDiff &lt; 1m
+</code></pre>
+</div></div>
+</div>
+</div>
+<div id="outline-container-orgcd60f60" class="outline-3">
+<h3 id="orgcd60f60">Traffic spike detection (time chart)</h3>
+<div class="outline-text-3" id="text-orgcd60f60">
+<div class='org-src-wrapper'>
+<div class='org-src-bar'><span class='srcLangLabel'>KQL</span><button class='copyBtn' name=btn_ea2873e035da4ff4ad3550b9019262fb>&#10697;</button>
+<script type='text/javascript'>
+var copyBtnbtn_ea2873e035da4ff4ad3550b9019262fb=document.querySelector('button[name=btn_ea2873e035da4ff4ad3550b9019262fb]');
+copyBtnbtn_ea2873e035da4ff4ad3550b9019262fb.addEventListener('click', function(event) {
+let res = copyTextToClipboard(`AzureDiagnostics\n| where ResourceProvider == \"MICROSOFT.NETWORK\"\n| where Category == \"AzureFirewallApplicationRule\"\n| summarize TotalRequests = count() by bin(TimeGenerated, 1h)\n| render timechart\n`);copyBtnbtn_ea2873e035da4ff4ad3550b9019262fb.innerHTML = res ? '&#10003;' : 'error';setTimeout(() => { copyBtnbtn_ea2873e035da4ff4ad3550b9019262fb.innerHTML = '&#10697;'}, 3000);
+});
+</script>
+</div><div class="org-src-container">
+<pre class="src src-kql"><code>AzureDiagnostics
+| where ResourceProvider == "MICROSOFT.NETWORK"
+| where Category == "AzureFirewallApplicationRule"
+| summarize TotalRequests = count() by bin(TimeGenerated, 1h)
+| render timechart
+</code></pre>
+</div></div>
+</div>
+</div>
+</div>
+<div id="outline-container-org7c8ed6e" class="outline-2">
+<h2 id="org7c8ed6e">Tips</h2>
+<div class="outline-text-2" id="text-org7c8ed6e">
+<ul class="org-ul">
+<li><code>has</code> is faster than <code>contains</code> for searching word tokens in
+large tables — prefer it when searching for complete words</li>
+<li><code>ago()</code> is relative to query execution time — use
+<code>between (datetime(...) .. datetime(...))</code> for fixed ranges</li>
+<li><code>let</code> statements run once and are reused — essential for
+readable multi-step threat hunting queries</li>
+<li><code>project-away</code> removes columns instead of selecting them —
+useful when you want all columns except a few noisy ones</li>
+<li>When joining, specify <code>kind=</code> explicitly: <code>inner</code>, <code>leftouter</code>,
+<code>fullouter</code> — the default is <code>innerunique</code> which deduplicates
+the left side, which is often not what you want</li>
+<li><code>render timechart</code> only works in the Sentinel/Log Analytics
+portal — it has no effect in API or programmatic queries</li>
+</ul>
+</div>
+</div>
+</div>
+<div id="postamble" class="status">
+<script type="text/javascript">
+<!--/*--><![CDATA[/*><!--*/
+if (!document.cookie.split('; ').find(r => r.startsWith('mode'))) {
+document.cookie = 'mode=dark'
+}
+document.cookie = 'light=modus-operandi-tinted'
+document.cookie = 'dark=modus-vivendi-tinted'
+/*
+;; nice-org-html.js
+;;==============================================================================
+;; Copyright (C) 2024, Ewan Townshend
+
+;; Author: Ewan Townshend
+;; URL: https://github.com/ewantown/nice-org-html
+;; Version: 1.2
+
+;;==============================================================================
+;; This program is free software; you can redistribute it and/or modify
+;; it under the terms of the GNU General Public License as published by
+;; the Free Software Foundation, either version 3 of the License, or
+;; (at your option) any later version.
+
+;; This program is distributed in the hope that it will be useful,
+;; but WITHOUT ANY WARRANTY; without even the implied warranty of
+;; MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+;; GNU General Public License for more details.
+
+;; You should have received a copy of the GNU General Public License
+;; along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+;; This file is not part of emacs.
+
+;;==============================================================================
+;; JS for html exported by et-org-html.el
+ */
+
+const preamble = document.getElementById("preamble");
+const content = document.getElementById("content");
+const postamble = document.getElementById("postamble");
+
+const controls = document.getElementById("view-controls");
+const toggleTocBtn = document.getElementById("toggle-toc");
+const gotoTopBtn = document.getElementById("goto-top");
+const toggleModeBtn = document.getElementById("toggle-mode");
+const toc = document.getElementById("table-of-contents");
+
+// Get and parse options passed in cookie string
+const optCookie = document.cookie.split('; ').find(r => r.startsWith('options'));
+const options = {};
+if (optCookie) {
+  optCookie.split('=')[1].split('__').forEach(pair => {
+    const [key, val] = pair.split(':');
+    if (key && val) {
+      options[key] = val;
+    }
+  })
+}
+
+// Move sticky control bar (injected within preamble)
+document.body.insertBefore(controls, content);
+
+// Mode handling
+function getMode() {
+  let cookie = document.cookie.split('; ').find(r => r.startsWith('mode'))
+  return cookie && cookie.split("=")[1];
+}
+
+function setMode(mode) {
+  document.body.dataset.mode = mode;
+  let thmCookie = document.cookie.split('; ').find(r => r.startsWith(mode));
+  document.body.dataset.theme = thmCookie ? thmCookie.split('=')[1] : 'unknown';
+  toggleModeBtn.innerHTML = (mode === 'light') ? '&#9789;' : '&#9788;';
+  document.cookie = 'mode=' + mode;
+}
+
+// Initially, set mode based on stored cookie
+let mode = getMode();
+if (mode && ["light", "dark"].includes(mode)) {
+  setMode(mode);
+} else {  
+  let prop = "prefers-color-scheme";
+  let pref = (mode === "query") && window.matchMedia &&
+    ["light", "dark"].find(s => window.matchMedia(`(${prop}: ${s})`).matches);
+  setMode(pref || "dark"); // fallback: dark
+}
+
+// Mode toggling
+toggleModeBtn.addEventListener('click', () => {
+  setMode(document.body.dataset.mode === 'dark' ? 'light' : 'dark');
+})
+
+
+// Jump to top
+let scrollY = document.documentElement.scrollTop;
+window.addEventListener('scroll', () => {
+  let atTop = document.documentElement.scrollTop <= preamble.offsetHeight;
+  gotoTopBtn.dataset.show = !atTop + "";
+});
+gotoTopBtn.addEventListener('click', () => {
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+})
+
+// Table-of-contents toggling
+if (toc) {
+  toggleTocBtn.dataset.show = 'true';
+  toggleTocBtn.addEventListener('click', () => {
+    let showingToc = document.body.dataset.toc;
+    scrollY = showingToc ? scrollY : document.documentElement.scrollTop;
+    if (showingToc) {
+      document.body.dataset.toc = '';
+      document.documentElement.scrollTop = scrollY;
+    } else {
+      let tocHeight =
+	Math.max(
+	  window.innerHeight - controls.offsetHeight,
+	  toc.offsetHeight
+	);
+      const header = document.getElementById("injected-header");
+      if (header && (scrollY > header.offsetHeight)) {
+	document.documentElement.scrollTop = preamble.offsetHeight;
+      }
+      toc.style.height = `${tocHeight}px`;
+      document.body.dataset.toc = 'true';
+    }
+    toc.addEventListener('click', () => {
+      if (document.body.dataset.toc) {
+	document.body.dataset.toc = '';
+	document.documentElement.scrollTop = scrollY;
+      }
+    })
+  })
+};
+
+// Instrument anchor linking for sticky control bar
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', (e) => {
+    e.preventDefault();
+    const targetId = e.currentTarget.getAttribute('href');
+    const target = document.querySelector(targetId);
+
+    setTimeout(() => {
+      const targetPos = target.getBoundingClientRect().top;
+      let offset = targetPos + document.documentElement.scrollTop;
+      offset -= controls.offsetHeight;
+      window.scrollTo({
+	top: offset,
+	behavior: "smooth"
+      });
+    }, 0);
+  });
+});
+
+function copyTextToClipboard(text) {
+  // Make invisible textarea
+  var textArea = document.createElement("textarea");
+  textArea.style.position = 'fixed';
+  textArea.style.top = 0;
+  textArea.style.left = 0;
+  textArea.style.width = '2em';
+  textArea.style.height = '2em';
+  textArea.style.padding = 0;
+  textArea.style.border = 'none';
+  textArea.style.outline = 'none';
+  textArea.style.boxShadow = 'none';
+  textArea.style.background = 'transparent';
+
+  // Copy contents into it
+  textArea.value = text;
+
+  // Try to copy from it to clipboard
+  document.body.appendChild(textArea);
+  textArea.focus();
+  textArea.select();
+  var res;
+  try {
+    res = document.execCommand('copy');
+  } catch (err) {
+    res = false;
+  }
+
+  // Remove invisible textarea
+  document.body.removeChild(textArea);
+
+  return res;
+}
+
+// Handle the default header / footer drawers
+const header = document.getElementById("generated-header");
+const footer = document.getElementById("generated-footer");
+
+if (header) {
+  let toggle = header.querySelector("header nav input.nav-toggle");
+  if (toggle) { toggle.checked = false; }
+}
+if (footer) {
+  let nav = footer.querySelector("nav");
+  let toggle = nav && nav.querySelector(".nav-toggle");
+  let navList = nav && nav.querySelector(".nav-list");
+  let navElem = navList && [...navList.querySelectorAll(".nav-item")];
+  let numLink = navElem && navElem.length;
+  if (numLink) {
+    toggle.checked = false;
+    toggle.addEventListener('change', () => {
+      if (toggle.checked) {
+	setTimeout(() => window.scrollTo({
+	  behavior: 'smooth',
+	  top: document.body.scrollHeight	  
+	}), 88);
+      }
+   });
+  }
+}
+
+function autoCompact() {
+  var anchor, links, overlap, trivial;
+  const domCompute = (node) => {
+    if (node) {
+      anchor = node.querySelector('.nav-title, .nav-author');
+      links = node.querySelector('.nav-list');
+      overlap = links.offsetLeft - 5 <= anchor.offsetLeft + anchor.offsetWidth;	
+      trivial = links.offsetLeft === anchor.offsetLeft;
+    }
+  };
+  let mediaMatch = window.matchMedia('(max-width: 768px)').matches;
+  [header, footer].forEach(e => {
+    if (e) {
+      if (mediaMatch) {
+	e.classList.add('compact');
+      } else {
+	domCompute(e);
+	if (overlap && !trivial) {
+	  e.classList.add('compact');
+	} else {	
+	  let clone = e.cloneNode(true);
+	  clone.style.top = '-2000px';
+	  clone.style.maxHeight = '0px';
+	  clone.classList.remove('compact');
+	  e.parentNode.insertBefore(clone, e);
+	  domCompute(clone);
+	  let toggle = e.querySelector('.nav-toggle');
+	  if (!overlap && toggle && !toggle.checked) {
+	    e.classList.remove('compact');
+	  }
+	  e.parentNode.removeChild(clone);
+	}
+      }
+    }
+  })
+}
+
+if ((header || footer)) {
+  if (options.hasOwnProperty('layout')) {
+    [header, footer].forEach(e => e ? e.classList.add(options.layout) : null);
+  } else {
+    autoCompact();
+    window.addEventListener('resize', autoCompact);
+  }
+}
+
+if (options.hasOwnProperty('src-lang') && options['src-lang'] == 't') {
+  let labels = [...document.querySelectorAll('.srcLangLabel')];
+  labels.forEach(l => l.style.display = 'inline-block');
+}
+
+if (options.hasOwnProperty('collapsing') && options.collapsing == 't') {
+  let levels = [2, 3, 4, 5, 6];
+  let containerPrefix = 'outline-container-';
+  levels.forEach(l => {
+    let containers = [...document.querySelectorAll(`.outline-${l}`)];
+    containers.forEach(c => {
+      let id = c.id.slice(containerPrefix.length);
+      let headline = document.getElementById(id);
+      let siblings = [...c.children].filter(child => child.id != id);
+      headline.classList.add('collapsible');
+      headline.addEventListener('click', () => {	
+	if (headline.classList.contains('collapsed')) {
+	  headline.classList.remove('collapsed');
+	  siblings.forEach(child => {
+	    child.classList.remove('hidden');
+	  });	  
+	} else {
+	  headline.classList.add('collapsed');
+	  siblings.forEach(child => {
+	    child.classList.add('hidden');
+	  });
+	}
+      })
+    })
+  })
+}
+/*]]>*/-->
+</script><div hidden>Generated by: https://github.com/ewantown/nice-org-html</div>
+</div>
+</body>
+</html>

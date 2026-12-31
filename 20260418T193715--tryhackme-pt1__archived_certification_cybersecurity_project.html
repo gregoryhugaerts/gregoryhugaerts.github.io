@@ -1,0 +1,2032 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+<!-- 2027-01-01 Fri 00:33 -->
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>TryHackMe PT1</title>
+<meta name="generator" content="Org Mode" />
+<link rel="stylesheet" href="style.css" type="text/css"/>
+<style type='text/css'>
+<!--/*--><![CDATA[/*><!--*/
+/* nice-org-html.css
+;;==============================================================================
+;; Copyright (C) 2024, Ewan Townshend
+
+;; Author: Ewan Townshend
+;; URL: https://github.com/ewantown/nice-org-html
+;; Version: 1.2
+
+;;==============================================================================
+;; This program is free software; you can redistribute it and/or modify
+;; it under the terms of the GNU General Public License as published by
+;; the Free Software Foundation, either version 3 of the License, or
+;; (at your option) any later version.
+
+;; This program is distributed in the hope that it will be useful,
+;; but WITHOUT ANY WARRANTY; without even the implied warranty of
+;; MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+;; GNU General Public License for more details.
+
+;; You should have received a copy of the GNU General Public License
+;; along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+;; This file is not part of emacs.
+
+;;==============================================================================
+*/
+
+/* basic layout ***************************************************************/
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+html {
+    font-family: Sans;
+    line-height: 1.3;
+    font-size: calc(15px + 0.390625vw);
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    background: #999; /* overwritten with theme --bg */
+    width: 100%;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family:
+	-apple-system,
+	BlinkMacSystemFont,
+	segoe ui,
+	Roboto,
+	Oxygen,
+	Ubuntu,
+	Cantarell,
+	open sans,
+	helvetica neue,
+	sans-serif,
+	system-ui
+}
+
+#preamble,
+#postamble {
+    width: 100%;
+}
+
+#content {
+    width: 80%;
+    max-width: 80ch;
+    margin-left: 1rem;
+    margin-right: 1rem;
+    flex: 1;
+}
+
+/* custom facing **************************************************************/
+/* The variable values are injected by CSS pre-processing in et-org-html.el */
+:root {
+    --bc-tb: #000000;
+    --bc-block: #595959;
+    --clr: #000000;
+    --clr-tb-hd: #000000;
+    --clr-code: #000000;
+    --bg: #fbf7f0;
+    --bg-code: #cab9b2;
+    --bg-tb-hd: #cab9b2;
+    --bg-block: #efe9dd;
+    --clr-link: #531ab6;
+    --clr-title: #000000;
+    --clr-todo: #00598b;
+    --bg-todo: initial;
+    --clr-done: #7f0000;
+    --bg-done: initial;
+    --ts-clr: #0031a9;
+    --mg: 20px;
+    --w-toc: 300px;
+    --bg-keyword: initial;
+    --clr-keyword: #0031a9;
+    --bg-constant: initial;
+    --clr-constant: #531ab6;
+    --bg-comment: initial;
+    --clr-comment: #7f0000;
+    --bg-comment-delimiter: initial;
+    --clr-comment-delimiter: #7f0000;
+    --bg-function: initial;
+    --clr-function: #602938;
+    --bg-variable: initial;
+    --clr-variable: #00603f;
+    --bg-preprocessor: initial;
+    --clr-preprocessor: #894000;
+    --bg-doc: initial;
+    --clr-doc: #304463;
+    --bg-builtin: initial;
+    --clr-builtin: #721045;
+    --bg-string: initial;
+    --clr-string: #00598b;
+    --clr-note: #0969da;
+    --clr-tip: #1a7f37;
+    --clr-important: #8250df;
+    --clr-warning: #9a6700;
+    --clr-caution: #cf222e;
+}
+
+body[data-mode='light'] {
+    background: var(--bg);
+    color: var(--clr);
+}
+
+body[data-mode='dark'] {
+    background: var(--bg);
+    color: var(--clr);
+    --bc-tb: #ffffff;
+    --bc-block: #989898;
+    --clr: #ffffff;
+    --clr-code: #ffffff;
+    --clr-tb-hd: #ffffff;
+    --bg: #0d0e1c;
+    --bg-tb-hd: #484d67;
+    --bg-code: #484d67;
+    --bg-block: #1d2235;
+    --clr-link: #b6a0ff;
+    --clr-title: #ffffff;
+    --clr-todo: #2fafff;
+    --bg-todo: initial;
+    --clr-done: #ef8386;
+    --bg-done: initial;
+    --ts-clr: #79a8ff;
+    --mg: 20px;
+    --w-toc: 300px;
+    --bg-keyword: initial;
+    --clr-keyword: #79a8ff;
+    --bg-constant: initial;
+    --clr-constant: #b6a0ff;
+    --bg-comment: initial;
+    --clr-comment: #ef8386;
+    --bg-comment-delimiter: initial;
+    --clr-comment-delimiter: #ef8386;
+    --bg-function: initial;
+    --clr-function: #f78fe7;
+    --bg-variable: initial;
+    --clr-variable: #4ae2f0;
+    --bg-preprocessor: initial;
+    --clr-preprocessor: #ff7f86;
+    --bg-doc: initial;
+    --clr-doc: #9ac8e0;
+    --bg-builtin: initial;
+    --clr-builtin: #feacd0;
+    --bg-string: initial;
+    --clr-string: #2fafff;
+    --clr-note: #0969da;
+    --clr-tip: #1a7f37;
+    --clr-important: #8250df;
+    --clr-warning: #9a6700;
+    --clr-caution: #cf222e;
+}
+
+/* exceptions for badly rendering themes **************************************/
+body[data-theme='leuven'],
+body[data-theme='leuven-dark'] {
+    --bg-code: var(--bg-block);
+}
+
+/* ootb page layout ***********************************************************/
+#view-controls {
+    position: sticky;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: var(--bg);
+    color: var(--clr-code);
+    height: 2.5rem;
+    padding-top: 1.25rem;
+    padding-bottom: 1.25rem;
+    z-index: 100;
+    border-radius: 5px; /* Rounded corners */
+}
+#toggle-mode {
+    position: absolute;
+    right: 5%;
+    display: block;
+    text-align: center;
+    font-size: 1.5rem;
+    background: var(--bg);
+    color: var(--clr-code);
+    padding: 0.25rem 0;
+}
+#goto-top {
+    display: none;
+}
+#goto-top[data-show="true"] {
+    position: relative;
+    display: block;
+    text-align: center;
+    font-size: 1rem;
+    background: var(--bg);
+    color: var(--clr-code);
+    padding: 0.25rem 0;
+}
+#toggle-toc {
+    display: none;
+}
+#toggle-toc[data-show="true"] {
+    position: absolute;
+    left: 5%;
+    display: block;
+    text-align: center;
+    font-size: 1.5rem;
+    background: var(--bg);
+    color: var(--clr-code);
+    padding: 0.25rem 0;
+}
+
+#toggle-toc:hover,
+#goto-top:hover,
+#toggle-mode:hover {
+    cursor: pointer;
+}
+
+#table-of-contents {
+    display: none;
+}
+#table-of-contents[data-show="true"] {
+    width: 80%;
+    max-width: 80rem;
+    margin-left: 1rem;
+    margin-right: 1rem;
+    background: var(--bg);
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+#table-of-contents::-webkit-scrollbar {
+    display: none;
+}
+
+body[data-toc="true"] #content * {
+    display: none;
+}
+body[data-toc="true"] #content #table-of-contents,
+body[data-toc="true"] #content #table-of-contents * {
+    display: block;
+}
+
+
+/* misc elements **************************************************************/
+
+hr {
+    height: 0;
+    color: inherit;
+}
+
+b,
+strong {
+    font-weight: bolder;
+}
+
+code,
+kbd,
+samp,
+pre {
+    font-family:
+	Menlo,
+	ui-monospace,
+	SFMono-Regular,
+	Consolas,
+	'Liberation Mono',
+	monospace;
+}
+
+small {
+    font-size: 80%;
+}
+
+sub,
+sup {
+    font-size: 75%;
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline;
+}
+
+sub {
+    bottom: -0.25em;
+}
+
+sup {
+    top: -0.5em;
+}
+
+table {
+    text-indent: 0;
+    border-color: inherit;
+}
+
+summary {
+    display: list-item;
+}
+
+h1 {
+    color: var(--clr-title);
+    text-align: center;
+}
+h2 {
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+}
+
+code {
+    color: var(--clr-code);
+    background: var(--bg-code);
+    border-radius: 2px;
+    padding-left: 5px;
+    padding-right: 5px;
+}
+
+pre::-webkit-scrollbar {
+    display: none;
+}
+
+.todo {
+    color: var(--clr-todo);
+    background: var(--bg-todo);
+}
+
+.done {
+    color: var(--clr-done);
+    background: var(--bg-done);
+}
+
+.timestamp-wrapper {
+    font-size: 0.8rem;
+    color: var(--clr-ts);
+}
+
+table {
+    width: 100%;
+    border: 2px solid var(--bc-tb);
+}
+
+thead {
+    color: var(--clr-tb-hd);
+    background: var(--bg-tb-hd);
+}
+
+td, th {
+    border: thin solid var(--bc-tb);
+}
+
+li {
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+#text-table-of-contents li a:before {
+    content: "• "
+}
+
+a {
+    text-decoration: none;
+    color: var(--clr-link);
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.MathJax_Display {
+    font-size: 1.25em;
+}
+
+img {
+    max-width: 100%;
+}
+
+pre {
+    padding: 1rem;
+    border: 1px solid var(--bc-block);
+    border-radius: 0.5rem;
+    background: var(--bg-block);
+    font-size: 0.9rem;
+    overflow-x: auto;
+    -ms-overflow-style: none;
+    scrollbar-width: thin;
+}
+
+.org-src-wrapper {
+    position: relative;
+    border: 1px solid var(--bc-block);
+    border-radius: 0.5rem;
+    background: var(--bg-code);
+}
+
+.org-src-bar {
+    position: relative;
+    top: 0rem;
+    width: 100%;
+    background: var(--bg-code);
+    border-radius: 0.5rem;
+    text-align: right;
+    min-height: 1rem;
+}
+
+.org-src-wrapper .org-src-container {
+    position: relative;
+    border: none;
+    border-radius: 0.5rem;
+    background: var(--bg-code);
+    z-index: 0;
+}
+
+.org-src-wrapper .org-src-container pre.src {
+    border: none !important;
+    background: var(--bg-code) !important;
+    padding-top: 0rem;
+    padding-bottom: 0rem;
+    margin-top: 0rem;
+    margin-bottom: 0rem;
+    padding-bottom: 1.6rem;
+}
+
+.org-src-wrapper .org-src-bar .srcLangLabel {
+    top: 0rem;
+    right: 1.6rem;
+    background-color: transparent;
+    color: var(--clr-doc);
+    border: none;
+    padding: 0.5rem;
+    padding-bottom: 0.3rem;
+    text-align: center;
+    text-decoration: none;
+    font-size: 0.8rem;
+    opacity: 0.5;
+    z-index: 1;
+    display: none;
+}
+
+.org-src-wrapper .org-src-bar .copyBtn {
+    top: 0rem;
+    right: 0.1rem;
+    background-color: transparent;
+    color: var(--clr-doc);
+    border: none;
+    padding: 0.5rem;
+    padding-right: 0.7rem;
+    padding-bottom: 0.3rem;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 0.8rem;
+    cursor: pointer;
+    opacity: 0.5;
+    z-index: 1;
+    transition: opacity 0.3s;
+}
+
+.org-src-wrapper .copyBtn:hover {
+    opacity: 1;
+}
+
+.org-src-wrapper .copyBtn i {
+    margin-right: 0.5rem;
+    padding: 0.5rem;
+}
+
+.admonition {
+    margin: 0.2rem;
+    color: inherit;
+    border-left: .25rem solid;
+}
+.admonition-title {
+    margin: 0 0 0.5rem 0.5rem;
+    padding: 0.5rem 0 0 0;
+    display: flex;
+    align-items: center;
+}
+.admonition-content > p {
+    margin: 0.5rem 0 0 0.5rem;
+    padding: 0 0 0.5rem 0;
+}
+
+.admonition.note {
+    border-left-color: var(--clr-note);
+}
+.admonition-title.note {
+    color: var(--clr-note);
+}
+.admonition-title.note:before {
+    content: '';
+    display: inline-block;
+    margin-right: 0.5rem;
+    width: 1rem;
+    height: 1rem;
+    background-color: var(--clr-note);
+    mask-size: cover;    
+    mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="false"><path class="admonition-icon-note" d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>');    
+}
+.admonition-icon-note {
+    fill: var(--clr-note);
+}
+
+.admonition.tip {
+    border-left-color: var(--clr-tip);
+}
+.admonition-title.tip {
+    color: var(--clr-tip);
+}
+.admonition-title.tip:before {
+    content: '';
+    fill: var(--clr-tip);    
+    display: inline-block;
+    margin-right: 0.5rem;
+    width: 1rem;
+    height: 1rem;
+    background-color: var(--clr-tip);
+    mask-size: cover;
+    mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="false"><path d="M8 1.5c-2.363 0-4 1.69-4 3.75 0 .984.424 1.625.984 2.304l.214.253c.223.264.47.556.673.848.284.411.537.896.621 1.49a.75.75 0 0 1-1.484.211c-.04-.282-.163-.547-.37-.847a8.456 8.456 0 0 0-.542-.68c-.084-.1-.173-.205-.268-.32C3.201 7.75 2.5 6.766 2.5 5.25 2.5 2.31 4.863 0 8 0s5.5 2.31 5.5 5.25c0 1.516-.701 2.5-1.328 3.259-.095.115-.184.22-.268.319-.207.245-.383.453-.541.681-.208.3-.33.565-.37.847a.751.751 0 0 1-1.485-.212c.084-.593.337-1.078.621-1.489.203-.292.45-.584.673-.848.075-.088.147-.173.213-.253.561-.679.985-1.32.985-2.304 0-2.06-1.637-3.75-4-3.75ZM5.75 12h4.5a.75.75 0 0 1 0 1.5h-4.5a.75.75 0 0 1 0-1.5ZM6 15.25a.75.75 0 0 1 .75-.75h2.5a.75.75 0 0 1 0 1.5h-2.5a.75.75 0 0 1-.75-.75Z"></path></svg>');    
+}
+
+.admonition.important {
+    border-left-color: var(--clr-important);
+}
+.admonition-title.important {
+    color: var(--clr-important);
+}
+.admonition-title.important:before {
+    content: '';
+    fill: var(--clr-important);    
+    display: inline-block;
+    margin-right: 0.5rem;
+    width: 1rem;
+    height: 1rem;
+    background-color: var(--clr-important);
+    mask-size: cover;
+    mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="false"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>');    
+}
+
+.admonition.warning {
+    border-left-color: var(--clr-warning);
+}
+.admonition-title.warning {
+    color: var(--clr-warning);
+}
+.admonition-title.warning:before {
+    content: '';
+    color: var(--clr-warning);    
+    display: inline-block;
+    margin-right: 0.5rem;
+    width: 1rem;
+    height: 1rem;
+    background-color: var(--clr-warning);
+    mask-size: cover;
+    mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="false"><path d="M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575Zm1.763.707a.25.25 0 0 0-.44 0L1.698 13.132a.25.25 0 0 0 .22.368h12.164a.25.25 0 0 0 .22-.368Zm.53 3.996v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>');
+}
+
+
+.admonition.caution {
+    border-left-color: var(--clr-caution);
+}
+.admonition-title.caution {
+    color: var(--clr-caution);
+}
+.admonition-title.caution:before {
+    content: '';
+    fill: var(--clr-caution);    
+    display: inline-block;
+    margin-right: 0.5rem;
+    width: 1rem;
+    height: 1rem;
+    background-color: var(--clr-caution);
+    mask-size: cover;
+    mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="false"><path d="M4.47.22A.749.749 0 0 1 5 0h6c.199 0 .389.079.53.22l4.25 4.25c.141.14.22.331.22.53v6a.749.749 0 0 1-.22.53l-4.25 4.25A.749.749 0 0 1 11 16H5a.749.749 0 0 1-.53-.22L.22 11.53A.749.749 0 0 1 0 11V5c0-.199.079-.389.22-.53Zm.84 1.28L1.5 5.31v5.38l3.81 3.81h5.38l3.81-3.81V5.31L10.69 1.5ZM8 4a.75.75 0 0 1 .75.75v3.5a.75.75 0 0 1-1.5 0v-3.5A.75.75 0 0 1 8 4Zm0 8a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>');    
+}
+/* responsive layouts *********************************************************/
+
+@media only screen and (max-width: 768px) {
+    #toggle-toc[data-show='true'] {
+	padding-right: 5%;
+    }
+    #toggle-mode {
+	padding-left: 5%;
+    }
+    #content {
+	width: 90%;
+    }
+}
+
+@media only screen and (max-width: 480px) {
+    #view-controls {
+	padding-top: 1.5em;
+	padding-bottom: 1.5em;
+    }
+    #toggle-toc[data-show='true'] {
+	padding-right: 5%;
+    }
+    #toggle-mode {
+	padding-left: 5%;
+    }
+    #content {
+	width: 90%;
+    }
+}
+
+
+/* generated header and footer ************************************************/
+
+#generated-header,
+#generated-footer {
+    width: 90%;
+    margin-left: 5%;
+    margin-right: 5%;
+    line-height: 1;
+}
+.generated header {
+    top: 0;
+    left: 0;
+}
+.generated footer {
+    bottom: 0;
+    left: 0;
+}
+.generated header a,
+.generated footer a {
+    display: inline;
+    color: var(--clr-title);
+    text-decoration: none;
+    transition: color .15s ease-in;
+}
+.generated header a:hover,
+.generated footer a:hover {
+    color: var(--clr-link);
+}
+
+.generated header nav {
+    position: relative;
+    margin-top: 1rem;
+    top: 0;
+    left: 0;
+}
+.generated footer nav {
+    position: relative;
+    bottom: 0;
+    left: 0;
+}
+
+.generated .separator {
+    display: block;
+    width: 111%;
+    margin-left: -5.5%;
+    max-width: 100vw;
+    height: 0.125rem;
+    background: var(--bg-code);
+}
+
+.generated a .nav-title,
+.generated a .nav-author {
+    display: inline;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    padding-right: 10rem;
+}
+
+.generated .nav-title {
+    letter-spacing: .075rem;
+    font-weight: 500;
+}
+
+.generated .nav-toggle {
+    display: none;
+}
+.generated .nav-button {
+    display: none;
+}
+.generated .nav-list {
+    overflow-y: hidden;
+    display: block;
+    float: right;
+    list-style: none;
+    margin-bottom: 0;
+    margin-top: 0;
+}
+
+.generated .nav-item {
+    position: relative;
+    float: left;
+    margin: 0;
+}
+.generated .nav-link {
+    position: relative;
+    float: right;
+    margin-left: 2rem;
+    margin-right: 0rem;
+}
+
+.generated .nav-toggle {
+    max-height: 0;
+    visibility: hidden;
+    overflow-y: hidden;
+}
+
+.generated header .separator {
+    margin-top: 1rem;
+    margin-bottom: 0;
+}
+
+.generated footer .separator {
+    margin-bottom: 1rem;
+    margin-top: 0;
+}
+
+.generated .menu-sep {
+    display: none;
+    max-height: 0;
+    overflow-y: hidden;
+    transition: max-height 0.2s ease;
+}
+
+.generated footer {
+    padding-bottom: 1rem;
+}
+
+.generated.compact footer {
+    padding-bottom: 0;
+}
+
+.generated.compact header .separator {
+    margin-top: 0;
+    margin-bottom:0;
+}
+.generated.compact footer .separator {
+    margin-bottom: 1rem;
+}
+
+.generated.compact .nav-toggle {
+    visibility: visible;
+}
+
+.generated.compact .nav-toggle + label span::before {
+    transition: all 0.2s ease-in;
+}
+.generated.compact .nav-toggle:checked + label span::before {
+    transform: translateX(0.04rem) translateY(-0.25rem) rotate(90deg);
+    transition: all 0.2s ease;
+}
+
+.generated.compact .menu-sep {
+    display: flex;
+    max-height: 0rem;
+}
+.generated.compact .nav-toggle:checked + label + .menu-sep {
+    display: block;
+    position: relative;
+    max-height: 1rem;
+    transition: max-height 0.2s ease;
+}
+
+.generated.compact .nav-list {
+    float: none !important;
+    position: relative;
+    display: block;
+    padding-left: 0;
+    padding-right: 0;
+    z-index: 5;
+    width: 100%;
+    height: auto;
+    max-height: 0;
+    margin: 0;
+    overflow-x: hidden;
+    overflow-y: hidden;
+    transition: max-height 0.2s ease;
+}
+.generated.compact .nav-toggle:checked + label ~ .nav-list {
+    display: block;
+    max-height: 100rem;
+    overflow-y: hidden;
+}
+.generated.compact header .nav-toggle:checked + label ~ .nav-list {
+    transition: max-height 0.2s ease;
+}
+
+.generated.compact .nav-button {
+    display: inline;
+    position: relative;
+    float: right;
+    font-size: 1rem;
+}
+.generated.compact .nav-button span::before {
+    display: inline-block;
+    content: '\2807';
+    font-size: 2rem;
+    transform: translateX(0.25rem) translateY(-0.5rem);
+}
+
+.generated.compact .nav-item {
+    float: none !important;
+    text-align: center !important;
+}
+.generated.compact .nav-link {
+    line-height: 2rem;
+    margin-left: 2rem;
+    margin-right: 2rem;
+    float: none !important;
+}
+
+.generated.compact footer .separator.menu-sep {
+    margin-bottom: -1rem;
+}
+
+.hidden {
+    display: none;
+}
+
+.collapsible:hover {
+    cursor: pointer;
+}
+
+.collapsible.collapsed::after {
+    display: inline-block;
+    content: '...';
+}
+/*]]>*/-->
+</style>
+</head>
+<body>
+<div id="preamble" class="status">
+<div id='view-controls'><div id='toggle-mode' title='Mode'>&#9788;</div><div id='goto-top' title='Top'>&#8963;</div><div id='toggle-toc' title='Contents'>&#9776;</div></div>
+</div>
+<div id="content" class="content">
+<h1 class="title">TryHackMe PT1</h1>
+<div id="table-of-contents" role="doc-toc">
+<h2>Table of Contents</h2>
+<div id="text-table-of-contents" role="doc-toc">
+<ul>
+<li><a href="#org522551b">Exam History</a></li>
+<li><a href="#org142ac07">Attempt 1 — Original Path Tasks <code>[24/24]</code></a>
+<ul>
+<li>
+<ul>
+<li><a href="#orgd80dc8a"><span class="done DONE">DONE</span> Jr Penetration Tester Path on TryHackMe&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></a></li>
+<li><a href="#orgfab954e"><span class="done DONE">DONE</span> Web Fundamentals path on TryHackMe&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></a></li>
+<li><a href="#orge403ddf"><span class="done DONE">DONE</span> Windows Privilege Escalation&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></a></li>
+<li><a href="#org90e6be5"><span class="done DONE">DONE</span> Linux Privilege Escalation&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></a></li>
+<li><a href="#orge853033"><span class="done DONE">DONE</span> Lateral Movement&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></a></li>
+<li><a href="#org733f28e"><span class="done DONE">DONE</span> Credentials Harvesting&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></a></li>
+<li><a href="#orge422653"><span class="done DONE">DONE</span> Exploit Vulnerabilities&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></a></li>
+<li><a href="#orgc9b8a26"><span class="done DONE">DONE</span> Writing Pentest Reports&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></a></li>
+<li><a href="#org6cde60b"><span class="done DONE">DONE</span> AD Basic Enumeration&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></a></li>
+<li><a href="#org4204629"><span class="done DONE">DONE</span> AD Authenticated Enumeration&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></a></li>
+<li><a href="#org8d79b82"><span class="done DONE">DONE</span> Blue&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></a></li>
+<li><a href="#orge5c225a"><span class="done DONE">DONE</span> Net Sec Challenge&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></a></li>
+<li><a href="#orgb26f231"><span class="done DONE">DONE</span> Pickle Rick&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></a></li>
+<li><a href="#org999538e"><span class="done DONE">DONE</span> Reset&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></a></li>
+<li><a href="#org1512ded"><span class="done DONE">DONE</span> Ledger&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></a></li>
+<li><a href="#orgb0033bb"><span class="done DONE">DONE</span> Billing&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></a></li>
+<li><a href="#org9eb07ae"><span class="done DONE">DONE</span> Rabbit Store&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></a></li>
+<li><a href="#org2cc7ff5"><span class="done DONE">DONE</span> K2&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></a></li>
+<li><a href="#org15e5fba"><span class="done DONE">DONE</span> Stealth&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></a></li>
+<li><a href="#org4f1fa1c"><span class="done DONE">DONE</span> Silver Platter&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></a></li>
+<li><a href="#org401e547"><span class="done DONE">DONE</span> Lookback&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></a></li>
+<li><a href="#orgd329191"><span class="done DONE">DONE</span> AVenger&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></a></li>
+<li><a href="#orgcf95763"><span class="done DONE">DONE</span> Buy PT1 Certification Attempt&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></a></li>
+<li><a href="#org31800dc"><span class="done DONE">DONE</span> PT1 Certification Exam — Attempt 1&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="#org43986ac">Attempt 2 — Retake Preparation Tasks</a>
+<ul>
+<li><a href="#org4c2f47b"><span class="done DONE">DONE</span> Web Server Attacks I</a></li>
+<li><a href="#org8b7f678"><span class="done DONE">DONE</span> Web Server Attacks II</a></li>
+<li><a href="#org1d0bcad"><span class="done DONE">DONE</span> SQL injection introduction room</a>
+<ul>
+<li><a href="#org5088ee3"><span class="done DONE">DONE</span> Finish CSRF room on tryhackme&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></a></li>
+<li><a href="#orgfbc5b14"><span class="done DONE">DONE</span> Finish introduction to XSS room&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></a></li>
+</ul>
+</li>
+<li><a href="#org3a70c6f"><span class="done DONE">DONE</span> Recruit room&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></a></li>
+<li><a href="#orgee7745e"><span class="done DONE">DONE</span> Session management&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></a></li>
+<li><a href="#org147d17d"><span class="done DONE">DONE</span> Broken authentication&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></a></li>
+<li><a href="#orgf312590"><span class="done DONE">DONE</span> API Pentesting&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></a></li>
+<li><a href="#org0a3ca88"><span class="done DONE">DONE</span> Support room&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></a></li>
+<li><a href="#org54de657"><span class="done DONE">DONE</span> Understanding Vulnerability Databases&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></a></li>
+<li><a href="#orga81e2fb"><span class="done DONE">DONE</span> Vulnerability Scanning Tools&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></a></li>
+<li><a href="#orge24934d"><span class="done DONE">DONE</span> Basic Vulnerability Identification Techniques&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></a></li>
+<li><a href="#org5e880f2"><span class="done DONE">DONE</span> Tomcat: CVE-2024-50379&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></a></li>
+<li><a href="#org6747231"><span class="done DONE">DONE</span> n8n: CVE-2025-68613&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></a></li>
+<li><a href="#org8354b5a"><span class="done DONE">DONE</span> AD: BadSuccessor&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></a></li>
+<li><a href="#orgf1f2079"><span class="done DONE">DONE</span> CVE-2026-46300: Fragnesia&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></a></li>
+<li><a href="#org1ac5951"><span class="done DONE">DONE</span> CVE-2026-42945: Nginx Rift&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></a></li>
+<li><a href="#org6d9a598"><span class="done DONE">DONE</span> Phishing Basics&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></a></li>
+<li><a href="#org2131fe3"><span class="done DONE">DONE</span> Introduction to Wordlists&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></a></li>
+<li><a href="#orgf8ac8c8"><span class="done DONE">DONE</span> Password Cracking&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></a></li>
+<li><a href="#org991ec0b"><span class="done DONE">DONE</span> Checkmate CTF&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></a></li>
+<li><a href="#orgcb810ba"><span class="done DONE">DONE</span> Metasploit: The Basics&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></a></li>
+<li><a href="#orgc005b6b"><span class="done DONE">DONE</span> Metasploit: Scanning and Exploitation&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></a></li>
+<li><a href="#orgdca1a79"><span class="done DONE">DONE</span> Metasploit: Post-exploitation&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></a></li>
+<li><a href="#org32bb4c3"><span class="done DONE">DONE</span> Metasploit: Payload Generation&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></a></li>
+<li><a href="#org1427df7"><span class="done DONE">DONE</span> Exploitation and Weaponisation&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></a></li>
+<li><a href="#orga63521e"><span class="done DONE">DONE</span> Shells &amp; Listeners Fundamentals&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></a></li>
+<li><a href="#orgc8c1408"><span class="done DONE">DONE</span> Shell Payload Generation &amp; Delivery&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></a></li>
+<li><a href="#orga1301bc"><span class="done DONE">DONE</span> Host Server Configuration Reviews&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></a></li>
+<li><a href="#org1b1ab2e"><span class="done DONE">DONE</span> Linux Privilege Escalation: Enumeration&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></a></li>
+<li><a href="#org49a74ad"><span class="done DONE">DONE</span> Linux Privilege Escalation: Basics&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></a></li>
+<li><a href="#org265a108"><span class="done DONE">DONE</span> Linux Privilege Escalation: Automation&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></a></li>
+<li><a href="#orgad755dd"><span class="done DONE">DONE</span> Jump CTF&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></a></li>
+<li><a href="#org63764e6"><span class="done DONE">DONE</span> Windows Jump CTF&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></a></li>
+<li><a href="#org176a10c"><span class="done DONE">DONE</span> Active Directory Basics&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></a></li>
+<li><a href="#org256fd40"><span class="done DONE">DONE</span> Intro To AD Authentication&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></a></li>
+<li><a href="#org536c700"><span class="done DONE">DONE</span> Intro to AD Breaching&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></a></li>
+<li><a href="#orgc955a5c"><span class="done DONE">DONE</span> Intro to Credential Harvesting&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></a></li>
+<li><a href="#org1dffe2d"><span class="done DONE">DONE</span> Intro to AD Lateral Movement&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></a></li>
+<li><a href="#orgbbfa546"><span class="done DONE">DONE</span> Proxy CTF&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></a></li>
+<li><a href="#org95788ed"><span class="done DONE">DONE</span> Forward CTF&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></a></li>
+</ul>
+</li>
+<li><a href="#orgd652d25">CTF Challenges (Retake Prep)</a>
+<ul>
+<li><a href="#orgb7d1de5"><span class="done DONE">DONE</span> Domino CTF&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></a></li>
+<li><a href="#org02ab5c3"><span class="done DONE">DONE</span> Silent Monitor CTF</a></li>
+<li><a href="#orgb6b81f5"><span class="done DONE">DONE</span> Dead Drop CTF</a></li>
+<li><a href="#org37040fe"><span class="done DONE">DONE</span> Operation Promotion CTF</a></li>
+<li><a href="#org232a69f"><span class="done DONE">DONE</span> Operation Coldstart CTF&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></a></li>
+<li><a href="#org5625e07"><span class="done DONE">DONE</span> Interceptor CTF</a></li>
+</ul>
+</li>
+<li><a href="#org2ad0926">Resources</a>
+<ul>
+<li><a href="#org3a718cc">Exam Results</a></li>
+<li><a href="#org25e5283">Methodology and Reporting</a></li>
+<li><a href="#org0185f51">Classification Reference</a></li>
+<li><a href="#orgbb2e6f3">Security Models and Concepts</a></li>
+<li><a href="#orgca78668">Networking and Web Fundamentals</a></li>
+<li><a href="#org7dc79f6">Reconnaissance and Tools</a></li>
+<li><a href="#org556bfdb">Web Application Vulnerabilities</a></li>
+<li><a href="#org80bb38c">API and SPA Testing</a></li>
+<li><a href="#org0bcedcb">Network and Identity Attacks</a></li>
+<li><a href="#orgb4f6689">Exploitation Tools</a></li>
+<li><a href="#org0d2a5ba">Post-Exploitation</a></li>
+<li><a href="#org1312ea0">File Transfer</a></li>
+<li><a href="#org382b1cf">Active Directory</a></li>
+<li><a href="#org9318329">Vulnerability Management</a></li>
+<li><a href="#orgacfb528">CTF Writeups</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+<dl class="org-dl">
+<dt>URL</dt><dd><a href="https://tryhackme.com/certification/junior-penetration-tester/details">tryhackme.com</a></dd>
+<dt>Status</dt><dd>PASSED</dd>
+<dt>Badge</dt><dd><a href="https://www.credly.com/earner/earned/badge/88c204b2-edc9-4965-ba03-7d7ad14f0c26f">https://www.credly.com/earner/earned/badge/88c204b2-edc9-4965-ba03-7d7ad14f0c26f</a></dd>
+</dl>
+
+<p>
+Entry-level hands-on penetration testing certification. Covers
+network, web application, and Active Directory pentesting.
+</p>
+
+<p>
+Related: <a href="20260608T200021--certifications__certification_moc.html">certifications</a>
+         <a href="20260611T061629--penetration-testing-methodology__concept_cybersecurity_moc_pentesting.html">Penetration Testing Methodology</a>
+         <a href="20260614T002010--pt1-vulnerability-classification-cheat-sheet__comparison_cybersecurity_pentesting_reference.html">PT1 Vulnerability Classification Cheat Sheet</a>
+         <a href="pentest/20260717T134337--ctf-writeups__cybersecurity_moc_pentesting.html">CTF writeups</a>
+         <a href="20260206T060704--jr-penetration-tester-path-on-tryhackme__cybersecurity_tryhackme.html">Jr Penetration Tester Path on Tryhackme</a>
+         <a href="20260206T060738--web-fundamentals-path-on-tryhackme__cybersecurity_tryhackme.html">Web Fundamentals path on tryhackme</a>
+         <a href="20260221T151754--becode-cyber-security-bootcamp__archived_cybersecurity_project.html">BeCode Cyber Security Bootcamp</a>
+</p>
+<div id="outline-container-org522551b" class="outline-2">
+<h2 id="org522551b">Exam History</h2>
+<div class="outline-text-2" id="text-org522551b">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-right" />
+
+<col  class="org-right" />
+
+<col  class="org-right" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-right">Attempt</th>
+<th scope="col" class="org-right">Date</th>
+<th scope="col" class="org-right">Score</th>
+<th scope="col" class="org-left">Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-right">1</td>
+<td class="org-right">2026-04-18</td>
+<td class="org-right">655</td>
+<td class="org-left">Passed network, lost marks on web app — misclassified auth vulnerability, missed one finding</td>
+</tr>
+
+<tr>
+<td class="org-right">2</td>
+<td class="org-right">2026-08-05</td>
+<td class="org-right">841</td>
+<td class="org-left">PASSED — negative-amount transaction (business logic), BOLA on vault endpoint, stored XSS in loan field, unsafe dynamic import RCE (Linux), world-readable SSH key privesc, Tomcat weak creds → SeImpersonate → SYSTEM, GenericWrite on Administrators → DCSync → Domain Admin</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="outline-container-org142ac07" class="outline-2">
+<h2 id="org142ac07">Attempt 1 — Original Path Tasks <code>[24/24]</code></h2>
+<div class="outline-text-2" id="text-org142ac07">
+</div>
+<div id="outline-container-orgd80dc8a" class="outline-4">
+<h4 id="orgd80dc8a"><span class="done DONE">DONE</span> Jr Penetration Tester Path on TryHackMe&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></h4>
+</div>
+<div id="outline-container-orgfab954e" class="outline-4">
+<h4 id="orgfab954e"><span class="done DONE">DONE</span> Web Fundamentals path on TryHackMe&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></h4>
+</div>
+<div id="outline-container-orge403ddf" class="outline-4">
+<h4 id="orge403ddf"><span class="done DONE">DONE</span> Windows Privilege Escalation&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></h4>
+</div>
+<div id="outline-container-org90e6be5" class="outline-4">
+<h4 id="org90e6be5"><span class="done DONE">DONE</span> Linux Privilege Escalation&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></h4>
+</div>
+<div id="outline-container-orge853033" class="outline-4">
+<h4 id="orge853033"><span class="done DONE">DONE</span> Lateral Movement&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></h4>
+</div>
+<div id="outline-container-org733f28e" class="outline-4">
+<h4 id="org733f28e"><span class="done DONE">DONE</span> Credentials Harvesting&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></h4>
+</div>
+<div id="outline-container-orge422653" class="outline-4">
+<h4 id="orge422653"><span class="done DONE">DONE</span> Exploit Vulnerabilities&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></h4>
+</div>
+<div id="outline-container-orgc9b8a26" class="outline-4">
+<h4 id="orgc9b8a26"><span class="done DONE">DONE</span> Writing Pentest Reports&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></h4>
+</div>
+<div id="outline-container-org6cde60b" class="outline-4">
+<h4 id="org6cde60b"><span class="done DONE">DONE</span> AD Basic Enumeration&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></h4>
+</div>
+<div id="outline-container-org4204629" class="outline-4">
+<h4 id="org4204629"><span class="done DONE">DONE</span> AD Authenticated Enumeration&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></h4>
+<div class="outline-text-4" id="text-org4204629">
+</div>
+</div>
+<div id="outline-container-org8d79b82" class="outline-4">
+<h4 id="org8d79b82"><span class="done DONE">DONE</span> Blue&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></h4>
+</div>
+<div id="outline-container-orge5c225a" class="outline-4">
+<h4 id="orge5c225a"><span class="done DONE">DONE</span> Net Sec Challenge&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></h4>
+</div>
+<div id="outline-container-orgb26f231" class="outline-4">
+<h4 id="orgb26f231"><span class="done DONE">DONE</span> Pickle Rick&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></h4>
+</div>
+<div id="outline-container-org999538e" class="outline-4">
+<h4 id="org999538e"><span class="done DONE">DONE</span> Reset&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></h4>
+<div class="outline-text-4" id="text-org999538e">
+</div>
+</div>
+<div id="outline-container-org1512ded" class="outline-4">
+<h4 id="org1512ded"><span class="done DONE">DONE</span> Ledger&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></h4>
+<div class="outline-text-4" id="text-org1512ded">
+</div>
+</div>
+<div id="outline-container-orgb0033bb" class="outline-4">
+<h4 id="orgb0033bb"><span class="done DONE">DONE</span> Billing&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></h4>
+<div class="outline-text-4" id="text-orgb0033bb">
+</div>
+</div>
+<div id="outline-container-org9eb07ae" class="outline-4">
+<h4 id="org9eb07ae"><span class="done DONE">DONE</span> Rabbit Store&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></h4>
+<div class="outline-text-4" id="text-org9eb07ae">
+</div>
+</div>
+<div id="outline-container-org2cc7ff5" class="outline-4">
+<h4 id="org2cc7ff5"><span class="done DONE">DONE</span> K2&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></h4>
+<div class="outline-text-4" id="text-org2cc7ff5">
+</div>
+</div>
+<div id="outline-container-org15e5fba" class="outline-4">
+<h4 id="org15e5fba"><span class="done DONE">DONE</span> Stealth&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></h4>
+<div class="outline-text-4" id="text-org15e5fba">
+</div>
+</div>
+<div id="outline-container-org4f1fa1c" class="outline-4">
+<h4 id="org4f1fa1c"><span class="done DONE">DONE</span> Silver Platter&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></h4>
+<div class="outline-text-4" id="text-org4f1fa1c">
+</div>
+</div>
+<div id="outline-container-org401e547" class="outline-4">
+<h4 id="org401e547"><span class="done DONE">DONE</span> Lookback&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></h4>
+<div class="outline-text-4" id="text-org401e547">
+</div>
+</div>
+<div id="outline-container-orgd329191" class="outline-4">
+<h4 id="orgd329191"><span class="done DONE">DONE</span> AVenger&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></h4>
+<div class="outline-text-4" id="text-orgd329191">
+</div>
+</div>
+<div id="outline-container-orgcf95763" class="outline-4">
+<h4 id="orgcf95763"><span class="done DONE">DONE</span> Buy PT1 Certification Attempt&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></h4>
+</div>
+<div id="outline-container-org31800dc" class="outline-4">
+<h4 id="org31800dc"><span class="done DONE">DONE</span> PT1 Certification Exam — Attempt 1&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></h4>
+<div class="outline-text-4" id="text-org31800dc">
+<p>
+didn't pass, was very close though.
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-org43986ac" class="outline-2">
+<h2 id="org43986ac">Attempt 2 — Retake Preparation Tasks</h2>
+<div class="outline-text-2" id="text-org43986ac">
+</div>
+<div id="outline-container-org4c2f47b" class="outline-3">
+<h3 id="org4c2f47b"><span class="done DONE">DONE</span> <a href="https://tryhackme.com/room/webserverattacks">Web Server Attacks I</a></h3>
+<div class="outline-text-3" id="text-org4c2f47b">
+<ul class="org-ul">
+<li><a href="20260613T201506--lamp-stack__concept_cybersecurity_programming_web.html">LAMP Stack</a></li>
+<li><a href="20260613T235746--http-security-headers__cybersecurity_pentesting_technique.html">HTTP Security Headers</a></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org8b7f678" class="outline-3">
+<h3 id="org8b7f678"><span class="done DONE">DONE</span> <a href="https://tryhackme.com/room/webserverattacks2">Web Server Attacks II</a></h3>
+<div class="outline-text-3" id="text-org8b7f678">
+<ul class="org-ul">
+<li><a href="20260615T130136--iis-penetration-testing__cybersecurity_pentesting_technique.html">IIS Penetration Testing</a></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org1d0bcad" class="outline-3">
+<h3 id="org1d0bcad"><span class="done DONE">DONE</span> SQL injection introduction room</h3>
+<div class="outline-text-3" id="text-org1d0bcad">
+<ul class="org-ul">
+<li><a href="20260206T060728--sql-injection__cybersecurity_technique.html">SQL injection</a></li>
+</ul>
+</div>
+<div id="outline-container-org5088ee3" class="outline-4">
+<h4 id="org5088ee3"><span class="done DONE">DONE</span> Finish CSRF room on tryhackme&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></h4>
+<div class="outline-text-4" id="text-org5088ee3">
+<ul class="org-ul">
+<li><a href="20260213T071848==csrf--cross-site-request-forgery__cybersecurity_technique.html">Cross-Site Request Forgery</a></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-orgfbc5b14" class="outline-4">
+<h4 id="orgfbc5b14"><span class="done DONE">DONE</span> Finish introduction to XSS room&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></h4>
+<div class="outline-text-4" id="text-orgfbc5b14">
+<ul class="org-ul">
+<li><a href="20260207T065314--cross-site-scripting__cybersecurity_technique.html">Cross-Site Scripting</a></li>
+</ul>
+</div>
+</div>
+</div>
+<div id="outline-container-org3a70c6f" class="outline-3">
+<h3 id="org3a70c6f"><span class="done DONE">DONE</span> Recruit room&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></h3>
+<div class="outline-text-3" id="text-org3a70c6f">
+<ul class="org-ul">
+<li>Scan for mail.log file with feroxbuster</li>
+<li>File inclusion to the php config file mentioned in the mail</li>
+<li>Log in with hr/password in the config file</li>
+<li>SQL injection in the search input field for admin credentials</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-orgee7745e" class="outline-3">
+<h3 id="orgee7745e"><span class="done DONE">DONE</span> Session management&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></h3>
+<div class="outline-text-3" id="text-orgee7745e">
+<ul class="org-ul">
+<li><a href="20260613T215734--session-management-testing__cybersecurity_pentesting_technique.html">Session Management Testing</a></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org147d17d" class="outline-3">
+<h3 id="org147d17d"><span class="done DONE">DONE</span> Broken authentication&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></h3>
+<div class="outline-text-3" id="text-org147d17d">
+<ul class="org-ul">
+<li><a href="20260314T005611--broken-authentication__cybersecurity_technique.html">Broken Authentication</a></li>
+<li><a href="20260326T201939--ffuf__cybersecurity_tool.html">ffuf</a></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-orgf312590" class="outline-3">
+<h3 id="orgf312590"><span class="done DONE">DONE</span> API Pentesting&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></h3>
+<div class="outline-text-3" id="text-orgf312590">
+<ul class="org-ul">
+<li><a href="20260611T065009--api-testing-methodology__cybersecurity_pentesting_technique.html">API Testing Methodology</a></li>
+<li><a href="20260408T060128==jwt--json-web-tokens__concept_cybersecurity.html">JSON Web Tokens</a></li>
+<li><a href="20260621T180112==bola--broken-object-level-authorisation__cybersecurity_pentesting_technique.html">Broken Object Level Authorisation</a></li>
+<li><a href="20260206T060634==rest--representational-state-transfer__concept_programming.html">Representational State Transfer (REST)</a></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org0a3ca88" class="outline-3">
+<h3 id="org0a3ca88"><span class="done DONE">DONE</span> Support room&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></h3>
+<div class="outline-text-3" id="text-org0a3ca88">
+<ul class="org-ul">
+<li><a href="pentest/20260622T182856--support-ctf__ctf_web.html">Support CTF</a></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org54de657" class="outline-3">
+<h3 id="org54de657"><span class="done DONE">DONE</span> Understanding Vulnerability Databases&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></h3>
+<div class="outline-text-3" id="text-org54de657">
+<ul class="org-ul">
+<li><a href="20260624T094340--vulnerability-databases__concept_cybersecurity.html">Vulnerability Databases</a></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-orga81e2fb" class="outline-3">
+<h3 id="orga81e2fb"><span class="done DONE">DONE</span> Vulnerability Scanning Tools&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></h3>
+<div class="outline-text-3" id="text-orga81e2fb">
+<ul class="org-ul">
+<li><a href="20260624T191946--vulnerability-scanning-tools__concept_cybersecurity_technique.html">Vulnerability Scanning Tools</a></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-orge24934d" class="outline-3">
+<h3 id="orge24934d"><span class="done DONE">DONE</span> Basic Vulnerability Identification Techniques&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></h3>
+<div class="outline-text-3" id="text-orge24934d">
+<ul class="org-ul">
+<li><a href="20260624T193432--vulnerability-identification-techniques__cybersecurity_pentesting_technique.html">Vulnerability Identification Techniques</a></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org5e880f2" class="outline-3">
+<h3 id="org5e880f2"><span class="done DONE">DONE</span> Tomcat: CVE-2024-50379&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></h3>
+<div class="outline-text-3" id="text-org5e880f2">
+<ul class="org-ul">
+<li><a href="20260626T004221--cve-2024-50379-apache-tomcat-rce__cybersecurity_pentesting_technique_web.html">CVE-2024-50379 Apache Tomcat RCE</a></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org6747231" class="outline-3">
+<h3 id="org6747231"><span class="done DONE">DONE</span> n8n: CVE-2025-68613&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></h3>
+<div class="outline-text-3" id="text-org6747231">
+<ul class="org-ul">
+<li><a href="20260626T004325--cve-2025-68613-n8n-rce-expression-injection__cybersecurity_pentesting_technique_web.html">CVE-2025-68613 n8n RCE Expression Injection</a></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org8354b5a" class="outline-3">
+<h3 id="org8354b5a"><span class="done DONE">DONE</span> AD: BadSuccessor&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></h3>
+<div class="outline-text-3" id="text-org8354b5a">
+<ul class="org-ul">
+<li><a href="20260626T004419--badsuccessor-cve-2025-53779-active-directory-dmsa-privilege-escalation__cybersecurity_pentesting_technique_windows.html">BadSuccessor CVE-2025-53779 Active Directory dMSA Privilege Escalation</a></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-orgf1f2079" class="outline-3">
+<h3 id="orgf1f2079"><span class="done DONE">DONE</span> CVE-2026-46300: Fragnesia&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></h3>
+<div class="outline-text-3" id="text-orgf1f2079">
+<ul class="org-ul">
+<li><a href="20260626T004509--cve-2026-46300-fragnesia-linux-kernel-lpe__cybersecurity_linux_pentesting_technique.html">CVE-2026-46300 Fragnesia Linux Kernel LPE</a></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org1ac5951" class="outline-3">
+<h3 id="org1ac5951"><span class="done DONE">DONE</span> CVE-2026-42945: Nginx Rift&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></h3>
+<div class="outline-text-3" id="text-org1ac5951">
+<ul class="org-ul">
+<li><a href="20260626T004559--cve-2026-42945-nginx-rift-heap-buffer-overflow-rce__cybersecurity_pentesting_technique_web.html">CVE-2026-42945 NGINX Rift Heap Buffer Overflow RCE</a></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org6d9a598" class="outline-3">
+<h3 id="org6d9a598"><span class="done DONE">DONE</span> Phishing Basics&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></h3>
+<div class="outline-text-3" id="text-org6d9a598">
+<ul class="org-ul">
+<li><a href="20260214T083350--phishing__concept_cybersecurity_technique.html">Phishing</a></li>
+<li><a href="20260213T110420--social-engineering-toolkit__cybersecurity_tool.html">Social Engineering Toolkit</a></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org2131fe3" class="outline-3">
+<h3 id="org2131fe3"><span class="done DONE">DONE</span> Introduction to Wordlists&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></h3>
+<div class="outline-text-3" id="text-org2131fe3">
+<ul class="org-ul">
+<li><a href="20260627T192341--wordlists__cybersecurity_tool.html">Wordlists</a></li>
+<li><a href="20260627T192354--cewl__cybersecurity_tool.html">CeWL</a></li>
+<li><a href="20260627T225400--crunch__cybersecurity_tool.html">Crunch</a></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-orgf8ac8c8" class="outline-3">
+<h3 id="orgf8ac8c8"><span class="done DONE">DONE</span> Password Cracking&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></h3>
+<div class="outline-text-3" id="text-orgf8ac8c8">
+<ul class="org-ul">
+<li><a href="20260611T064004--password-cracking-methodology__cybersecurity_pentesting_technique.html">Password Cracking Methodology</a></li>
+<li><a href="20260611T064608--john-the-ripper__cybersecurity_tool.html">John The Ripper</a></li>
+<li><a href="20260314T005729--hashcat__cybersecurity_tool.html">Hashcat</a></li>
+<li><a href="20260314T005622--dictionary-attack__concept_cybersecurity_technique.html">Dictionary Attack</a></li>
+<li><a href="20260314T005734--mask-attack__cybersecurity_technique.html">Mask attack</a></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org991ec0b" class="outline-3">
+<h3 id="org991ec0b"><span class="done DONE">DONE</span> Checkmate CTF&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></h3>
+<div class="outline-text-3" id="text-org991ec0b">
+<ul class="org-ul">
+<li><a href="20260628T193210--cupp__cybersecurity_tool.html">CUPP</a></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-orgcb810ba" class="outline-3">
+<h3 id="orgcb810ba"><span class="done DONE">DONE</span> Metasploit: The Basics&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></h3>
+<div class="outline-text-3" id="text-orgcb810ba">
+<ul class="org-ul">
+<li><a href="20260213T110116--metasploit__cybersecurity_tool.html">Metasploit</a></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-orgc005b6b" class="outline-3">
+<h3 id="orgc005b6b"><span class="done DONE">DONE</span> Metasploit: Scanning and Exploitation&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></h3>
+<div class="outline-text-3" id="text-orgc005b6b">
+<ul class="org-ul">
+<li><a href="20260213T110116--metasploit__cybersecurity_tool.html">Metasploit</a></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-orgdca1a79" class="outline-3">
+<h3 id="orgdca1a79"><span class="done DONE">DONE</span> Metasploit: Post-exploitation&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></h3>
+<div class="outline-text-3" id="text-orgdca1a79">
+<ul class="org-ul">
+<li><a href="20260213T110116--metasploit__cybersecurity_tool.html">Metasploit</a></li>
+<li><a href="20260314T005735--meterpreter__cybersecurity_tool.html">Meterpreter</a></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org32bb4c3" class="outline-3">
+<h3 id="org32bb4c3"><span class="done DONE">DONE</span> Metasploit: Payload Generation&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></h3>
+<div class="outline-text-3" id="text-org32bb4c3">
+<ul class="org-ul">
+<li><a href="20260314T005736--msfvenom__cybersecurity_tool.html">Msfvenom</a></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org1427df7" class="outline-3">
+<h3 id="org1427df7"><span class="done DONE">DONE</span> Exploitation and Weaponisation&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></h3>
+<div class="outline-text-3" id="text-org1427df7">
+<ul class="org-ul">
+<li><a href="20260705T183338--exploitation-and-weaponisation__cybersecurity_pentesting_technique.html">Exploitation and Weaponisation</a></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-orga63521e" class="outline-3">
+<h3 id="orga63521e"><span class="done DONE">DONE</span> Shells &amp; Listeners Fundamentals&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></h3>
+</div>
+<div id="outline-container-orgc8c1408" class="outline-3">
+<h3 id="orgc8c1408"><span class="done DONE">DONE</span> Shell Payload Generation &amp; Delivery&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></h3>
+</div>
+<div id="outline-container-orga1301bc" class="outline-3">
+<h3 id="orga1301bc"><span class="done DONE">DONE</span> Host Server Configuration Reviews&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></h3>
+</div>
+<div id="outline-container-org1b1ab2e" class="outline-3">
+<h3 id="org1b1ab2e"><span class="done DONE">DONE</span> Linux Privilege Escalation: Enumeration&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></h3>
+</div>
+<div id="outline-container-org49a74ad" class="outline-3">
+<h3 id="org49a74ad"><span class="done DONE">DONE</span> Linux Privilege Escalation: Basics&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></h3>
+</div>
+<div id="outline-container-org265a108" class="outline-3">
+<h3 id="org265a108"><span class="done DONE">DONE</span> Linux Privilege Escalation: Automation&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></h3>
+</div>
+
+<div id="outline-container-orgad755dd" class="outline-3">
+<h3 id="orgad755dd"><span class="done DONE">DONE</span> Jump CTF&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></h3>
+<div class="outline-text-3" id="text-orgad755dd">
+<ul class="org-ul">
+<li><a href="pentest/20260731T205728--jump-ctf__ctf_web.html">Jump CTF</a></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org63764e6" class="outline-3">
+<h3 id="org63764e6"><span class="done DONE">DONE</span> Windows Jump CTF&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></h3>
+</div>
+<div id="outline-container-org176a10c" class="outline-3">
+<h3 id="org176a10c"><span class="done DONE">DONE</span> Active Directory Basics&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></h3>
+</div>
+<div id="outline-container-org256fd40" class="outline-3">
+<h3 id="org256fd40"><span class="done DONE">DONE</span> Intro To AD Authentication&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></h3>
+</div>
+<div id="outline-container-org536c700" class="outline-3">
+<h3 id="org536c700"><span class="done DONE">DONE</span> Intro to AD Breaching&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></h3>
+</div>
+<div id="outline-container-orgc955a5c" class="outline-3">
+<h3 id="orgc955a5c"><span class="done DONE">DONE</span> Intro to Credential Harvesting&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></h3>
+</div>
+<div id="outline-container-org1dffe2d" class="outline-3">
+<h3 id="org1dffe2d"><span class="done DONE">DONE</span> Intro to AD Lateral Movement&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></h3>
+</div>
+
+<div id="outline-container-orgbbfa546" class="outline-3">
+<h3 id="orgbbfa546"><span class="done DONE">DONE</span> Proxy CTF&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></h3>
+<div class="outline-text-3" id="text-orgbbfa546">
+<ul class="org-ul">
+<li><a href="pentest/20260721T183858--proxy-ctf__ad_ctf.html">Proxy CTF</a></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org95788ed" class="outline-3">
+<h3 id="org95788ed"><span class="done DONE">DONE</span> Forward CTF&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></h3>
+<div class="outline-text-3" id="text-org95788ed">
+<ul class="org-ul">
+<li><a href="pentest/20260726T201336--forward-ctf__ad_ctf.html">Forward CTF</a></li>
+</ul>
+</div>
+</div>
+</div>
+<div id="outline-container-orgd652d25" class="outline-2">
+<h2 id="orgd652d25">CTF Challenges (Retake Prep)</h2>
+<div class="outline-text-2" id="text-orgd652d25">
+</div>
+<div id="outline-container-orgb7d1de5" class="outline-3">
+<h3 id="orgb7d1de5"><span class="done DONE">DONE</span> Domino CTF&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></h3>
+<div class="outline-text-3" id="text-orgb7d1de5">
+<ul class="org-ul">
+<li><a href="pentest/20260705T183606--domino-ctf__ctf_web.html">Domino CTF</a></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org02ab5c3" class="outline-3">
+<h3 id="org02ab5c3"><span class="done DONE">DONE</span> Silent Monitor CTF</h3>
+<div class="outline-text-3" id="text-org02ab5c3">
+<ul class="org-ul">
+<li><a href="pentest/20260709T142918--silent-monitor-ctf__ctf_web.html">Silent Monitor CTF</a></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-orgb6b81f5" class="outline-3">
+<h3 id="orgb6b81f5"><span class="done DONE">DONE</span> Dead Drop CTF</h3>
+<div class="outline-text-3" id="text-orgb6b81f5">
+<ul class="org-ul">
+<li><a href="pentest/20260711T205041--dead-drop__ad_ctf_redo_web.html">Dead Drop</a></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org37040fe" class="outline-3">
+<h3 id="org37040fe"><span class="done DONE">DONE</span> Operation Promotion CTF</h3>
+<div class="outline-text-3" id="text-org37040fe">
+<ul class="org-ul">
+<li><a href="pentest/20260711T233622--operation-promotion__ctf.html">Operation Promotion</a></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org232a69f" class="outline-3">
+<h3 id="org232a69f"><span class="done DONE">DONE</span> Operation Coldstart CTF&nbsp;&nbsp;&nbsp<span class="tag"><span class="_PC">@PC</span></span></h3>
+<div class="outline-text-3" id="text-org232a69f">
+<ul class="org-ul">
+<li><a href="pentest/20260712T205856--operation-coldstart__ctf.html">Operation Coldstart</a></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org5625e07" class="outline-3">
+<h3 id="org5625e07"><span class="done DONE">DONE</span> Interceptor CTF</h3>
+<div class="outline-text-3" id="text-org5625e07">
+<ul class="org-ul">
+<li><a href="pentest/20260713T212319--interceptor-ctf__ctf_web.html">Interceptor CTF</a></li>
+</ul>
+</div>
+</div>
+</div>
+<div id="outline-container-org2ad0926" class="outline-2">
+<h2 id="org2ad0926">Resources</h2>
+<div class="outline-text-2" id="text-org2ad0926">
+</div>
+<div id="outline-container-org3a718cc" class="outline-3">
+<h3 id="org3a718cc">Exam Results</h3>
+<div class="outline-text-3" id="text-org3a718cc">
+<ul class="org-ul">
+<li><a href="#org522551b">Exam History</a></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org25e5283" class="outline-3">
+<h3 id="org25e5283">Methodology and Reporting</h3>
+<div class="outline-text-3" id="text-org25e5283">
+<ul class="org-ul">
+<li><a href="20260611T061629--penetration-testing-methodology__concept_cybersecurity_moc_pentesting.html">Penetration Testing Methodology</a></li>
+<li><a href="20260611T064753--web-application-testing-methodology__cybersecurity_pentesting_technique.html">Web Application Testing Methodology</a></li>
+<li><a href="20260611T065009--api-testing-methodology__cybersecurity_pentesting_technique.html">API Testing Methodology</a></li>
+<li><a href="20260408T063542--spa-penetration-testing__cybersecurity_moc.html">SPA Penetration Testing</a></li>
+<li><a href="20260213T093920--red-team-reporting__concept_cybersecurity.html">Red Team Reporting</a></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org0185f51" class="outline-3">
+<h3 id="org0185f51">Classification Reference</h3>
+<div class="outline-text-3" id="text-org0185f51">
+<ul class="org-ul">
+<li><a href="20260614T002010--pt1-vulnerability-classification-cheat-sheet__comparison_cybersecurity_pentesting_reference.html">PT1 Vulnerability Classification Cheat Sheet</a></li>
+<li><a href="20260207T070540==cvss--common-vulnerability-scoring-system__concept_cybersecurity.html">CVSS</a></li>
+<li><a href="20260206T060735--vulnerability-classification__concept_cybersecurity.html">Vulnerability Classification</a></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-orgbb2e6f3" class="outline-3">
+<h3 id="orgbb2e6f3">Security Models and Concepts</h3>
+<div class="outline-text-3" id="text-orgbb2e6f3">
+<ul class="org-ul">
+<li><a href="20260327T191855--cia-triad__concept_cybersecurity.html">CIA Triad</a></li>
+<li><a href="20260314T005708==iaaa--identification-authentication-authorization-and-accountability__cybersecurity_model.html">IAAA</a></li>
+<li><a href="20260327T192518--bell-la-padula-model__cybersecurity_model.html">Bell-La Padula Model</a></li>
+<li><a href="20260327T192757--biba-model__cybersecurity_model.html">Biba Model</a></li>
+<li><a href="20260327T192607--stride-model__cybersecurity_model.html">STRIDE Model</a></li>
+<li><a href="20260327T192729--pasta-model__cybersecurity_model.html">PASTA Model</a></li>
+<li><a href="20260327T191920--dad-triad__concept_cybersecurity.html">DAD Triad</a></li>
+<li><a href="20260314T005726--enumeration__concept_cybersecurity.html">Enumeration</a></li>
+<li><a href="20260206T060652--exploitation__concept_cybersecurity.html">Exploitation</a></li>
+<li><a href="20260214T085940--post-exploitation__concept_cybersecurity.html">Post Exploitation</a></li>
+<li><a href="20260314T005742--privilege-escalation__concept_cybersecurity.html">Privilege Escalation</a></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-orgca78668" class="outline-3">
+<h3 id="orgca78668">Networking and Web Fundamentals</h3>
+<div class="outline-text-3" id="text-orgca78668">
+<ul class="org-ul">
+<li><a href="20260314T005631--address-resolution-protocol__networking_protocol.html">Address Resolution Protocol</a></li>
+<li><a href="20260314T005632==dns--domain-name-system__networking_protocol.html">Domain Name System</a></li>
+<li><a href="20260314T005634--http-status-codes__concept_http_networking.html">HTTP status codes</a></li>
+<li><a href="20260207T064917==http--hypertext-transfer-protocol__networking_protocol.html">Hypertext Transfer Protocol</a></li>
+<li><a href="20260314T005635==icmp--internet-control-message-protocol__networking_protocol.html">Internet Control Message Protocol</a></li>
+<li><a href="20260207T065026==ssh--secure-shell__cybersecurity_tool.html">Secure Shell</a></li>
+<li><a href="20260207T065034==url--uniform-resource-locator__concept_networking.html">Uniform Resource Locator</a></li>
+<li><a href="20260206T060634==rest--representational-state-transfer__concept_programming.html">Representational State Transfer</a></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org7dc79f6" class="outline-3">
+<h3 id="org7dc79f6">Reconnaissance and Tools</h3>
+<div class="outline-text-3" id="text-org7dc79f6">
+<ul class="org-ul">
+<li><a href="20260314T005800--dig__cybersecurity_networking_tool.html">Dig</a></li>
+<li><a href="20260207T064727--dnsdumpster__cybersecurity_tool.html">DNSDumpster</a></li>
+<li><a href="20260206T060707--nslookup__cybersecurity_networking_tool.html">Nslookup</a></li>
+<li><a href="20260207T064802--shodan__cybersecurity_tool.html">Shodan</a></li>
+<li><a href="20260206T060712--whois__cybersecurity_networking_tool.html">WHOIS</a></li>
+<li><a href="20260206T060741--arp-scan__cybersecurity_tool.html">ARP Scan</a></li>
+<li><a href="20260206T060713--masscan__cybersecurity_tool.html">Masscan</a></li>
+<li><a href="20260206T060732--subdomain-enumeration__cybersecurity_technique.html">Subdomain Enumeration</a></li>
+<li><a href="20260206T060456--content-discovery__concept_cybersecurity_technique.html">Content Discovery</a></li>
+<li><a href="20260326T200820--nmap__cybersecurity_tool.html">Nmap</a></li>
+<li><a href="20260611T064645--feroxbuster__cybersecurity_tool.html">Feroxbuster</a></li>
+<li><a href="20260326T201939--ffuf__cybersecurity_tool.html">ffuf</a></li>
+<li><a href="20260617T103437--gobuster__cybersecurity_tool.html">Gobuster</a></li>
+<li><a href="20260613T201800--nikto__cybersecurity_tool.html">Nikto</a></li>
+<li><a href="20260624T191946--vulnerability-scanning-tools__concept_cybersecurity_technique.html">Vulnerability Scanning Tools</a></li>
+<li><a href="20260624T193432--vulnerability-identification-techniques__cybersecurity_pentesting_technique.html">Vulnerability Identification Techniques</a></li>
+<li><a href="20260613T220419--javascript-recon-and-source-analysis__cybersecurity_pentesting_technique.html">JavaScript Recon and Source Analysis</a></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org556bfdb" class="outline-3">
+<h3 id="org556bfdb">Web Application Vulnerabilities</h3>
+<div class="outline-text-3" id="text-org556bfdb">
+<ul class="org-ul">
+<li><a href="20260206T060448--authentication-bypass__cybersecurity_pentesting_technique.html">Authentication Bypass</a></li>
+<li><a href="20260314T005611--broken-authentication__cybersecurity_technique.html">Broken Authentication</a></li>
+<li><a href="20260613T215303--insecure-authentication-mechanism__cybersecurity_pentesting_technique.html">Insecure Authentication Mechanism</a></li>
+<li><a href="20260613T215734--session-management-testing__cybersecurity_pentesting_technique.html">Session Management Testing</a></li>
+<li><a href="20260206T060455--command-injection__concept_cybersecurity_technique.html">Command Injection</a></li>
+<li><a href="20260207T065314--cross-site-scripting__cybersecurity_technique.html">Cross-Site Scripting</a></li>
+<li><a href="20260213T071848==csrf--cross-site-request-forgery__cybersecurity_technique.html">Cross-Site Request Forgery</a></li>
+<li><a href="20260206T060654--file-inclusion__concept_cybersecurity_technique.html">File Inclusion</a></li>
+<li><a href="20260614T002700--file-upload-vulnerabilities__cybersecurity_pentesting_technique.html">File Upload Vulnerabilities</a></li>
+<li><a href="20260613T235746--http-security-headers__cybersecurity_pentesting_technique.html">HTTP Security Headers</a></li>
+<li><a href="20260207T065343==idor--insecure-direct-object-references__cybersecurity_technique.html">Insecure Direct Object References</a></li>
+<li><a href="20260621T180112==bola--broken-object-level-authorisation__cybersecurity_pentesting_technique.html">Broken Object Level Authorization</a></li>
+<li><a href="20260614T000755--mass-assignment__cybersecurity_pentesting_technique.html">Mass Assignment</a></li>
+<li><a href="20260206T060721--path-traversal__cybersecurity_technique.html">Path Traversal</a></li>
+<li><a href="20260314T005744--race-conditions__concept_cybersecurity.html">Race Conditions</a></li>
+<li><a href="20260207T065427==ssrf--server-side-request-forgery__cybersecurity_technique.html">Server-Side Request Forgery</a></li>
+<li><a href="20260624T213806==ssti--server-side-template-injection__cybersecurity_pentesting_technique.html">Server-Side Template Injection</a></li>
+<li><a href="20260206T060728--sql-injection__cybersecurity_technique.html">SQL injection</a></li>
+<li><a href="20260624T213851==xxe--xml-external-entity-injection__cybersecurity_pentesting_technique.html">XML External Entity Injection</a></li>
+<li><a href="20260611T065328--nosql-injection__cybersecurity_pentesting_technique.html">NoSQL Injection</a></li>
+<li><a href="20260611T070147--cors-misconfigurations__cybersecurity_pentesting_technique.html">CORS Misconfigurations</a></li>
+<li><a href="20260709T192458--security-misconfiguration__cybersecurity_pentesting_technique.html">Security Misconfiguration</a></li>
+<li><a href="20260709T192208--insecure-deserialization__cybersecurity_pentesting_technique.html">Insecure Deserialization</a></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org80bb38c" class="outline-3">
+<h3 id="org80bb38c">API and SPA Testing</h3>
+<div class="outline-text-3" id="text-org80bb38c">
+<ul class="org-ul">
+<li><a href="20260408T060128==jwt--json-web-tokens__concept_cybersecurity.html">JSON Web Tokens</a></li>
+<li><a href="20260611T065134--jwt-attacks__cybersecurity_pentesting_technique.html">JWT Attacks</a></li>
+<li><a href="20260611T065227--oauth-20__concept_cybersecurity.html">OAuth 2.0</a></li>
+<li><a href="20260613T194006--mern-stack__concept_cybersecurity_programming_web.html">MERN Stack</a></li>
+<li><a href="20260613T195125--react-and-nextjs-stack__concept_cybersecurity_programming_web.html">React and Next.js Stack</a></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org0bcedcb" class="outline-3">
+<h3 id="org0bcedcb">Network and Identity Attacks</h3>
+<div class="outline-text-3" id="text-org0bcedcb">
+<ul class="org-ul">
+<li><a href="20260314T005622--dictionary-attack__concept_cybersecurity_technique.html">Dictionary Attack</a></li>
+<li><a href="20260314T005733--man-in-the-middle-attack__concept_cybersecurity_technique.html">Man-in-the-Middle Attack</a></li>
+<li><a href="20260314T005621--credentials-harvesting__concept_cybersecurity_technique.html">Credentials Harvesting</a></li>
+<li><a href="20260314T005738--pass-the-hash__cybersecurity_technique.html">Pass-the-Hash</a></li>
+<li><a href="20260314T005739--pass-the-ticket__cybersecurity_technique.html">Pass-the-Ticket</a></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-orgb4f6689" class="outline-3">
+<h3 id="orgb4f6689">Exploitation Tools</h3>
+<div class="outline-text-3" id="text-orgb4f6689">
+<ul class="org-ul">
+<li><a href="20260314T005617--burp-suite__cybersecurity_tool.html">Burp Suite</a></li>
+<li><a href="20260617T103400--jwt-tool__cybersecurity_tool.html">jwt<sub>tool</sub></a></li>
+<li><a href="20260314T005730--hydra__cybersecurity_tool.html">Hydra</a></li>
+<li><a href="20260213T110116--metasploit__cybersecurity_tool.html">Metasploit</a></li>
+<li><a href="20260314T005735--meterpreter__cybersecurity_tool.html">Meterpreter</a></li>
+<li><a href="20260314T005736--msfvenom__cybersecurity_tool.html">Msfvenom</a></li>
+<li><a href="20260213T110135--searchsploit__cybersecurity_tool.html">SearchSploit</a></li>
+<li><a href="20260615T130136--iis-penetration-testing__cybersecurity_pentesting_technique.html">IIS Penetration Testing</a></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org0d2a5ba" class="outline-3">
+<h3 id="org0d2a5ba">Post-Exploitation</h3>
+<div class="outline-text-3" id="text-org0d2a5ba">
+<ul class="org-ul">
+<li><a href="20260314T005728--gtfobins__cybersecurity_tool.html">GTFOBins</a></li>
+<li><a href="20260314T005716--linpeas__cybersecurity_tool.html">LinPEAS</a></li>
+<li><a href="20260314T005717--linux-exploit-suggester__cybersecurity_tool.html">Linux Exploit Suggester</a></li>
+<li><a href="20260314T005718--linux-privilege-escalation__concept_cybersecurity.html">Linux Privilege Escalation</a></li>
+<li><a href="20260314T005757--windows-exploit-suggester__cybersecurity_tool.html">Windows Exploit Suggester</a></li>
+<li><a href="20260314T005756--winpeas__cybersecurity_tool.html">WinPEAS</a></li>
+<li><a href="20260314T005758--windows-privilege-escalation__concept_cybersecurity.html">Windows Privilege Escalation</a></li>
+<li><a href="20260206T060726--reverse-shell__concept_cybersecurity.html">Reverse Shell</a></li>
+<li><a href="20260314T005731--mimikatz__cybersecurity_tool.html">Mimikatz</a></li>
+<li><a href="20260617T103542--evil-winrm__cybersecurity_tool.html">evil-winrm</a></li>
+<li><a href="20260206T060709--socat__cybersecurity_tool.html">Socat</a></li>
+<li><a href="20260314T005725--webshell__concept_cybersecurity.html">Webshell</a></li>
+<li><a href="20260314T005740--pivoting__concept_cybersecurity.html">Pivoting</a></li>
+<li><a href="20260206T060723--persistence__concept_cybersecurity.html">Persistence</a></li>
+<li><a href="20260214T085940--post-exploitation__concept_cybersecurity.html">Post Exploitation</a></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org1312ea0" class="outline-3">
+<h3 id="org1312ea0">File Transfer</h3>
+<div class="outline-text-3" id="text-org1312ea0">
+<ul class="org-ul">
+<li><a href="20260611T063829--file-transfers__cybersecurity_pentesting_technique.html">File Transfers</a></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org382b1cf" class="outline-3">
+<h3 id="org382b1cf">Active Directory</h3>
+<div class="outline-text-3" id="text-org382b1cf">
+<ul class="org-ul">
+<li><a href="20260314T005712--kerberos__concept_cybersecurity.html">Kerberos</a></li>
+<li><a href="20260213T071359--bloodhound__cybersecurity_tool.html">BloodHound</a></li>
+<li><a href="20260314T005711--kerberoasting__concept_cybersecurity_technique.html">Kerberoasting</a></li>
+<li><a href="20260611T063409--active-directory-attack-path__cybersecurity_pentesting_technique.html">Active Directory Attack Path</a></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org9318329" class="outline-3">
+<h3 id="org9318329">Vulnerability Management</h3>
+<div class="outline-text-3" id="text-org9318329">
+<ul class="org-ul">
+<li><a href="20260624T094340--vulnerability-databases__concept_cybersecurity.html">Vulnerability Databases</a></li>
+<li><a href="20260314T005705--exploit-db__cybersecurity_tool.html">Exploit-DB</a></li>
+<li><a href="20260408T070215--owasp-api-security-top-10__concept_cybersecurity.html">OWASP API Security Top 10</a></li>
+<li><a href="20260207T072049--owasp-top-10__concept_cybersecurity.html">OWASP Top 10</a></li>
+<li><a href="20260212T065424--vulnerability-priority-rating__concept_cybersecurity.html">Vulnerability Priority Rating</a></li>
+<li><a href="20260206T060736--vulnerability-research__concept_cybersecurity.html">Vulnerability Research</a></li>
+<li><a href="20260314T005729--hashcat__cybersecurity_tool.html">Hashcat</a></li>
+<li><a href="20260611T064608--john-the-ripper__cybersecurity_tool.html">John The Ripper</a></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-orgacfb528" class="outline-3">
+<h3 id="orgacfb528">CTF Writeups</h3>
+<div class="outline-text-3" id="text-orgacfb528">
+<ul class="org-ul">
+<li><a href="pentest/20260622T182856--support-ctf__ctf_web.html">Support CTF</a></li>
+<li><a href="pentest/20260328T075740--k2__ad_ctf_redo_web.html">K2</a></li>
+<li><a href="pentest/20260328T090757--silver-platter__ctf_web.html">Silver Platter</a></li>
+<li><a href="pentest/20260329T191746--lo-fi__ctf_web.html">Lo-Fi</a></li>
+<li><a href="pentest/20260711T233622--operation-promotion__ctf.html">Operation Promotion</a></li>
+<li><a href="pentest/20260712T205856--operation-coldstart__ctf.html">Operation Coldstart</a></li>
+<li><a href="pentest/20260713T212319--interceptor-ctf__ctf_web.html">Interceptor CTF</a></li>
+<li><a href="pentest/20260705T183606--domino-ctf__ctf_web.html">Domino CTF</a></li>
+<li><a href="pentest/20260709T142918--silent-monitor-ctf__ctf_web.html">Silent Monitor CTF</a></li>
+<li><a href="pentest/20260711T205041--dead-drop__ad_ctf_redo_web.html">Dead Drop</a></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div id="postamble" class="status">
+<script type="text/javascript">
+<!--/*--><![CDATA[/*><!--*/
+if (!document.cookie.split('; ').find(r => r.startsWith('mode'))) {
+document.cookie = 'mode=dark'
+}
+document.cookie = 'light=modus-operandi-tinted'
+document.cookie = 'dark=modus-vivendi-tinted'
+/*
+;; nice-org-html.js
+;;==============================================================================
+;; Copyright (C) 2024, Ewan Townshend
+
+;; Author: Ewan Townshend
+;; URL: https://github.com/ewantown/nice-org-html
+;; Version: 1.2
+
+;;==============================================================================
+;; This program is free software; you can redistribute it and/or modify
+;; it under the terms of the GNU General Public License as published by
+;; the Free Software Foundation, either version 3 of the License, or
+;; (at your option) any later version.
+
+;; This program is distributed in the hope that it will be useful,
+;; but WITHOUT ANY WARRANTY; without even the implied warranty of
+;; MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+;; GNU General Public License for more details.
+
+;; You should have received a copy of the GNU General Public License
+;; along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+;; This file is not part of emacs.
+
+;;==============================================================================
+;; JS for html exported by et-org-html.el
+ */
+
+const preamble = document.getElementById("preamble");
+const content = document.getElementById("content");
+const postamble = document.getElementById("postamble");
+
+const controls = document.getElementById("view-controls");
+const toggleTocBtn = document.getElementById("toggle-toc");
+const gotoTopBtn = document.getElementById("goto-top");
+const toggleModeBtn = document.getElementById("toggle-mode");
+const toc = document.getElementById("table-of-contents");
+
+// Get and parse options passed in cookie string
+const optCookie = document.cookie.split('; ').find(r => r.startsWith('options'));
+const options = {};
+if (optCookie) {
+  optCookie.split('=')[1].split('__').forEach(pair => {
+    const [key, val] = pair.split(':');
+    if (key && val) {
+      options[key] = val;
+    }
+  })
+}
+
+// Move sticky control bar (injected within preamble)
+document.body.insertBefore(controls, content);
+
+// Mode handling
+function getMode() {
+  let cookie = document.cookie.split('; ').find(r => r.startsWith('mode'))
+  return cookie && cookie.split("=")[1];
+}
+
+function setMode(mode) {
+  document.body.dataset.mode = mode;
+  let thmCookie = document.cookie.split('; ').find(r => r.startsWith(mode));
+  document.body.dataset.theme = thmCookie ? thmCookie.split('=')[1] : 'unknown';
+  toggleModeBtn.innerHTML = (mode === 'light') ? '&#9789;' : '&#9788;';
+  document.cookie = 'mode=' + mode;
+}
+
+// Initially, set mode based on stored cookie
+let mode = getMode();
+if (mode && ["light", "dark"].includes(mode)) {
+  setMode(mode);
+} else {  
+  let prop = "prefers-color-scheme";
+  let pref = (mode === "query") && window.matchMedia &&
+    ["light", "dark"].find(s => window.matchMedia(`(${prop}: ${s})`).matches);
+  setMode(pref || "dark"); // fallback: dark
+}
+
+// Mode toggling
+toggleModeBtn.addEventListener('click', () => {
+  setMode(document.body.dataset.mode === 'dark' ? 'light' : 'dark');
+})
+
+
+// Jump to top
+let scrollY = document.documentElement.scrollTop;
+window.addEventListener('scroll', () => {
+  let atTop = document.documentElement.scrollTop <= preamble.offsetHeight;
+  gotoTopBtn.dataset.show = !atTop + "";
+});
+gotoTopBtn.addEventListener('click', () => {
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+})
+
+// Table-of-contents toggling
+if (toc) {
+  toggleTocBtn.dataset.show = 'true';
+  toggleTocBtn.addEventListener('click', () => {
+    let showingToc = document.body.dataset.toc;
+    scrollY = showingToc ? scrollY : document.documentElement.scrollTop;
+    if (showingToc) {
+      document.body.dataset.toc = '';
+      document.documentElement.scrollTop = scrollY;
+    } else {
+      let tocHeight =
+	Math.max(
+	  window.innerHeight - controls.offsetHeight,
+	  toc.offsetHeight
+	);
+      const header = document.getElementById("injected-header");
+      if (header && (scrollY > header.offsetHeight)) {
+	document.documentElement.scrollTop = preamble.offsetHeight;
+      }
+      toc.style.height = `${tocHeight}px`;
+      document.body.dataset.toc = 'true';
+    }
+    toc.addEventListener('click', () => {
+      if (document.body.dataset.toc) {
+	document.body.dataset.toc = '';
+	document.documentElement.scrollTop = scrollY;
+      }
+    })
+  })
+};
+
+// Instrument anchor linking for sticky control bar
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', (e) => {
+    e.preventDefault();
+    const targetId = e.currentTarget.getAttribute('href');
+    const target = document.querySelector(targetId);
+
+    setTimeout(() => {
+      const targetPos = target.getBoundingClientRect().top;
+      let offset = targetPos + document.documentElement.scrollTop;
+      offset -= controls.offsetHeight;
+      window.scrollTo({
+	top: offset,
+	behavior: "smooth"
+      });
+    }, 0);
+  });
+});
+
+function copyTextToClipboard(text) {
+  // Make invisible textarea
+  var textArea = document.createElement("textarea");
+  textArea.style.position = 'fixed';
+  textArea.style.top = 0;
+  textArea.style.left = 0;
+  textArea.style.width = '2em';
+  textArea.style.height = '2em';
+  textArea.style.padding = 0;
+  textArea.style.border = 'none';
+  textArea.style.outline = 'none';
+  textArea.style.boxShadow = 'none';
+  textArea.style.background = 'transparent';
+
+  // Copy contents into it
+  textArea.value = text;
+
+  // Try to copy from it to clipboard
+  document.body.appendChild(textArea);
+  textArea.focus();
+  textArea.select();
+  var res;
+  try {
+    res = document.execCommand('copy');
+  } catch (err) {
+    res = false;
+  }
+
+  // Remove invisible textarea
+  document.body.removeChild(textArea);
+
+  return res;
+}
+
+// Handle the default header / footer drawers
+const header = document.getElementById("generated-header");
+const footer = document.getElementById("generated-footer");
+
+if (header) {
+  let toggle = header.querySelector("header nav input.nav-toggle");
+  if (toggle) { toggle.checked = false; }
+}
+if (footer) {
+  let nav = footer.querySelector("nav");
+  let toggle = nav && nav.querySelector(".nav-toggle");
+  let navList = nav && nav.querySelector(".nav-list");
+  let navElem = navList && [...navList.querySelectorAll(".nav-item")];
+  let numLink = navElem && navElem.length;
+  if (numLink) {
+    toggle.checked = false;
+    toggle.addEventListener('change', () => {
+      if (toggle.checked) {
+	setTimeout(() => window.scrollTo({
+	  behavior: 'smooth',
+	  top: document.body.scrollHeight	  
+	}), 88);
+      }
+   });
+  }
+}
+
+function autoCompact() {
+  var anchor, links, overlap, trivial;
+  const domCompute = (node) => {
+    if (node) {
+      anchor = node.querySelector('.nav-title, .nav-author');
+      links = node.querySelector('.nav-list');
+      overlap = links.offsetLeft - 5 <= anchor.offsetLeft + anchor.offsetWidth;	
+      trivial = links.offsetLeft === anchor.offsetLeft;
+    }
+  };
+  let mediaMatch = window.matchMedia('(max-width: 768px)').matches;
+  [header, footer].forEach(e => {
+    if (e) {
+      if (mediaMatch) {
+	e.classList.add('compact');
+      } else {
+	domCompute(e);
+	if (overlap && !trivial) {
+	  e.classList.add('compact');
+	} else {	
+	  let clone = e.cloneNode(true);
+	  clone.style.top = '-2000px';
+	  clone.style.maxHeight = '0px';
+	  clone.classList.remove('compact');
+	  e.parentNode.insertBefore(clone, e);
+	  domCompute(clone);
+	  let toggle = e.querySelector('.nav-toggle');
+	  if (!overlap && toggle && !toggle.checked) {
+	    e.classList.remove('compact');
+	  }
+	  e.parentNode.removeChild(clone);
+	}
+      }
+    }
+  })
+}
+
+if ((header || footer)) {
+  if (options.hasOwnProperty('layout')) {
+    [header, footer].forEach(e => e ? e.classList.add(options.layout) : null);
+  } else {
+    autoCompact();
+    window.addEventListener('resize', autoCompact);
+  }
+}
+
+if (options.hasOwnProperty('src-lang') && options['src-lang'] == 't') {
+  let labels = [...document.querySelectorAll('.srcLangLabel')];
+  labels.forEach(l => l.style.display = 'inline-block');
+}
+
+if (options.hasOwnProperty('collapsing') && options.collapsing == 't') {
+  let levels = [2, 3, 4, 5, 6];
+  let containerPrefix = 'outline-container-';
+  levels.forEach(l => {
+    let containers = [...document.querySelectorAll(`.outline-${l}`)];
+    containers.forEach(c => {
+      let id = c.id.slice(containerPrefix.length);
+      let headline = document.getElementById(id);
+      let siblings = [...c.children].filter(child => child.id != id);
+      headline.classList.add('collapsible');
+      headline.addEventListener('click', () => {	
+	if (headline.classList.contains('collapsed')) {
+	  headline.classList.remove('collapsed');
+	  siblings.forEach(child => {
+	    child.classList.remove('hidden');
+	  });	  
+	} else {
+	  headline.classList.add('collapsed');
+	  siblings.forEach(child => {
+	    child.classList.add('hidden');
+	  });
+	}
+      })
+    })
+  })
+}
+/*]]>*/-->
+</script><div hidden>Generated by: https://github.com/ewantown/nice-org-html</div>
+</div>
+</body>
+</html>
